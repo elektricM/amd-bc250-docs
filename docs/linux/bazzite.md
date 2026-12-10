@@ -135,6 +135,29 @@ systemctl status cyan-skillfish-governor-smu  # Verify running
 
 `rpm-ostree rollback` takes you back to the previous deployment if the new one misbehaves.
 
+### Alternative: coenraadhuman images with more fixes built in
+
+[coenraadhuman/latest-bazzite-amd-bc-250-patched-images](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images) is a fork of the 62fixolab images that aims to work out of the box. It is also built from the official Bazzite `stable` image with no custom kernel, and signed with cosign. On top of the SMU governor it bakes in the fixes from this guide that you would otherwise apply by hand: the [`nct6687` sensors](../system/sensors.md), the `e-tho/bc250-acpi-fix` CPU tables, sleep turned off, a [VRAM split](../bios/vram.md) set to 6 GB without flashing the BIOS, `ttm.pages_limit`, a hardware watchdog, zswap with a swap file instead of ZRAM, and HDMI-CEC through DisplayPort adapters that pass it through. Each fix has a `ujust bc250-*` command to turn it off, and `ujust bc250-check` shows their state.
+
+Differences from the 62fixolab images worth knowing before you pick:
+
+- Only the Bazzite `stable` channel is built, with no `testing`, `unstable` or `-40cu` images.
+- There are six images: `deck`, `deck-gnome`, `kde`, `gnome`, `dx` and `dx-gnome`.
+- The defaults are not neutral: the images add `mitigations=off` and `amd_iommu=off`, and the first boot sets the VRAM split and adds kernel arguments, then reboots once by itself. Read the project's [included fixes](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images/blob/main/docs/fixes.md) page first.
+- If you applied the sensor or ACPI fixes by hand, undo them before rebasing, because duplicate ACPI tables fail to load. The project's [install notes](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images/blob/main/docs/install.md) list what to remove.
+
+Like 62fixolab's, it is a one-person community project, not part of Bazzite. The first rebase uses an unverified image because the signing policy ships inside the image; switch to the signed reference after the automatic reboot. Replace `deck-gnome` with the variant matching the desktop you already run:
+
+```bash
+rpm-ostree rebase ostree-unverified-registry:ghcr.io/coenraadhuman/bazzite-bc250-patched-deck-gnome:latest
+systemctl reboot
+
+# After the first boot has rebooted once by itself
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/coenraadhuman/bazzite-bc250-patched-deck-gnome:latest
+systemctl reboot
+ujust bc250-check
+```
+
 !!!note "Coming from the vietsman images?"
     The `ghcr.io/vietsman/bazzite-*-patched` images this page used to recommend are no longer maintained. Their build workflows have been disabled since the last builds on 2025-11-24, they are pinned to Bazzite 42 (Fedora 42, end of life), and they ship `oberon-governor` rather than the SMU governor. They were also where the USB WiFi breakage in [#10](https://github.com/elektricM/amd-bc250-docs/issues/10) was reported. If you are on one, rebase to stock Bazzite or to one of the images above. 62fixolab's README says to move the old `vietsman` patched-kernel COPR repo file out of `/etc/yum.repos.d` first, otherwise the rebase fails with a 404.
 
@@ -409,6 +432,7 @@ rpm-ostree rollback && systemctl reboot
 
 - **Bazzite Official:** [bazzite.gg](https://bazzite.gg)
 - **Prebuilt images:** [62fixolab/Latest-Bazzite-AMD-BC-250-Patched-Images](https://github.com/62fixolab/Latest-Bazzite-AMD-BC-250-Patched-Images)
+- **Prebuilt images with more fixes built in:** [coenraadhuman/latest-bazzite-amd-bc-250-patched-images](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images)
 - **GPU Governor:** [cyan-skillfish-governor-smu](https://github.com/filippor/cyan-skillfish-governor/tree/smu) (recommended) or [cyan-skillfish-governor-tt](https://github.com/filippor/cyan-skillfish-governor) (alternative)
 
 ---
