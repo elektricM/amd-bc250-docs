@@ -350,6 +350,31 @@ DXVK_HUD=fps,gpu,cpu %command%
 PROTON_LOG=1 %command%
 ```
 
+### WINE_HIDE_APU
+
+**Purpose:** Make games see the BC-250's full VRAM instead of treating it as a low-memory APU
+
+RADV reports the BC-250 as an integrated GPU, so Proton's AMD AGS library tells games it is an APU. Some games then size their VRAM budget from DXGI shared system memory (halved) instead of the dedicated video memory DXGI reports. With a 512MB VRAM split, The Last of Us Part I ends up with a VRAM budget of roughly 1.3GB, texture settings are restricted and textures may not be streamed in. `WINE_HIDE_APU=1` makes Proton's AGS report a discrete GPU, and the game uses the full video memory DXGI reports (5-6GB on a 512MB split):
+
+```bash
+WINE_HIDE_APU=1 %command%
+```
+
+**Check it worked (The Last of Us Part I):** the game log in the Proton prefix shows the detected type:
+
+```bash
+grep "Dedicated GPU" ~/.local/share/Steam/steamapps/compatdata/1888930/pfx/drive_c/users/steamuser/"Saved Games/The Last of Us Part I"/log.txt
+# Dedicated GPU       : 0   <- without the option (treated as APU)
+# Dedicated GPU       : 1   <- with WINE_HIDE_APU=1
+```
+
+**When needed:**
+
+- A game reports insufficient VRAM, or locks texture/quality settings, even though `vulkaninfo` shows several GB of device-local memory
+- Textures stay low resolution or fail to stream in
+
+Tested with The Last of Us Part I on a 512MB VRAM split (kernel 7.3.6, Mesa 26.2.1, Proton Hotfix). Other games that use AMD AGS may benefit too, but those are untested.
+
 ### PROTON_USE_WINED3D
 
 **Purpose:** Use OpenGL instead of Vulkan
