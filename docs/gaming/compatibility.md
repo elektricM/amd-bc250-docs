@@ -44,6 +44,12 @@ The BC-250 delivers solid 1080p gaming performance, comparable to an RX 6600 or 
 - Medium-High settings for 60 FPS
 - FSR helps maintain frame rate
 
+**Launch Options:**
+```
+WINE_HIDE_APU=1 %command%
+```
+Without it the game treats the BC-250 as an APU and budgets only about 1.3GB of VRAM on a 512MB split, so texture settings are restricted and textures may not stream in. See [WINE_HIDE_APU](../drivers/environment.md#wine_hide_apu).
+
 **Known Issues:**
 - Heat: 90-100°C during shader compilation
 - Some clicking in audio reported
