@@ -24,7 +24,7 @@ The BC-250 **only works on Linux** for gaming and desktop use. There is no Windo
 - **Architecture:** GFX1013 (RDNA 1.5)
 - **Compute Units:** 24 RDNA2 CUs
 - **Features:** Hardware ray tracing cores
-- **VRAM:** 512MB-15.5GB configurable (shared with CPU)
+- **VRAM:** 512MB BIOS split plus dynamic GTT up to about 14.4 GiB (shared with CPU), see [VRAM](../bios/vram.md#raising-the-dynamic-vram-limit)
 - **Vulkan ID:** `RADV GFX1013`
 
 !!! note "RDNA 1.5 Hybrid"
@@ -38,13 +38,12 @@ The BC-250 **only works on Linux** for gaming and desktop use. There is no Windo
 
 BC-250 support was added upstream in Mesa 25.1.0. **Do not use older versions** - they will not work properly or at all.
 
-### Recommended: Mesa 25.3.6+
+### Recommended: current stable, 25.3 or newer
 
-For stability and performance, use Mesa 25.3.6 or newer:
+Use the current stable Mesa from your distribution, 25.3 or newer. See [Mesa version requirements](../linux/mesa.md#version-requirements) for the minimum, the recommendation and the evidence.
 
-- **25.1.0** - Initial BC-250 support
-- **25.1.3+** - Minimum recommended
-- **25.3.6** - Confirmed working (Fedora 43, March 2026), current stable target
+- **25.1.0** - Initial BC-250 support (the minimum)
+- **25.3.6** - Confirmed working (Fedora 43, March 2026)
 
 ### What Changed in Mesa 25.1?
 
@@ -113,15 +112,15 @@ sudo pacman -S mesa-git vulkan-radeon-git
 
 ### Debian / PikaOS
 
-**Debian** requires the experimental repository for Mesa 25.1:
+**Debian 13 (trixie)** stable ships Mesa 25.0.7, which is too old. Use `trixie-backports` (see [Mesa on Debian](../linux/mesa.md#debian-13-trixie)), not experimental:
 
 ```bash
-# Add experimental repo to /etc/apt/sources.list
-deb http://deb.debian.org/debian experimental main contrib non-free
+# Add trixie-backports
+echo "deb http://deb.debian.org/debian trixie-backports main contrib non-free non-free-firmware" | sudo tee /etc/apt/sources.list.d/backports.list
 
-# Install Mesa from experimental
+# Install Mesa from backports
 sudo apt update
-sudo apt install -t experimental mesa-vulkan-drivers libgl1-mesa-dri mesa-utils
+sudo apt install -t trixie-backports mesa-vulkan-drivers libgl1-mesa-dri mesa-utils
 
 # Verify
 glxinfo | grep "OpenGL version"
@@ -214,19 +213,14 @@ These environment variables control RADV behavior and can fix issues or improve 
 # Force RADV (not AMDVLK) - usually automatic
 export AMD_VULKAN_ICD=RADV
 
-# Disable compute queue (may not be needed on Mesa 25.1+)
-# Only use if you have visual artifacts
-export RADV_DEBUG=nocompute
-
 # Disable hierarchical Z buffer (fixes some visual glitches)
 export RADV_DEBUG=nohiz
 
-# Combine multiple debug flags
-export RADV_DEBUG=nocompute,nohiz
+# nocompute is not needed on Mesa 25.1+, see the environment variables page
 ```
 
 !!! info "RADV_DEBUG=nocompute on Mesa 25.1+"
-    Mesa 25.1 includes [MR 33116](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/33116) which automatically disables the broken compute-only queue. You may not need `RADV_DEBUG=nocompute` anymore, but it doesn't hurt to keep it.
+    Mesa 25.1 includes [MR 33116](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/33116) which automatically disables the broken compute-only queue. You do not need `RADV_DEBUG=nocompute` on Mesa 25.1 and newer, see [environment variables](environment.md#radv_debugnocompute).
 
 #### Memory Management
 
@@ -265,9 +259,6 @@ Set environment variables per-game in Steam:
 
 # Basic (recommended)
 RADV_DEBUG=nohiz %command%
-
-# With compute queue disabled
-RADV_DEBUG=nocompute,nohiz %command%
 
 # With Zink for OpenGL games
 MESA_LOADER_DRIVER_OVERRIDE=zink %command%
@@ -325,7 +316,7 @@ This is rarely needed on modern distributions but may help with hardware acceler
 
 **Solutions:**
 
-1. **Update to Mesa 25.1.3+** - Many artifacts fixed in newer versions
+1. **Update Mesa** (current stable, 25.3 or newer) - Many artifacts fixed in newer versions
 2. **Use `RADV_DEBUG=nohiz`** - Disables hierarchical Z buffer
 3. **Apply [MR 33962](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/33962)** - Additional artifact fixes (may need to compile Mesa yourself)
 4. **Enable unified heap** - Add drirc configuration (see Memory Management section)
@@ -333,9 +324,6 @@ This is rarely needed on modern distributions but may help with hardware acceler
 ```bash
 # Test with nohiz first
 RADV_DEBUG=nohiz ./game
-
-# If that doesn't help, try nocompute as well
-RADV_DEBUG=nocompute,nohiz ./game
 
 # If nohiz doesn't fix black squares, force ACO backend
 RADV_DEBUG=aco AMD_DEBUG=aco ./game
@@ -353,11 +341,7 @@ RADV_DEBUG=aco AMD_DEBUG=aco ./game
 
 **Solution:**
 
-The compute-only queue on BC-250 is broken. Mesa 25.1+ disables it automatically, but you can force it:
-
-```bash
-export RADV_DEBUG=nocompute
-```
+The compute-only queue on BC-250 is broken. Mesa 25.1+ disables it automatically, so no environment variable is needed.
 
 **Background:** The BC-250's compute queue has hardware issues. Mesa 25.1 includes a workaround that detects GFX1013 and disables the compute-only queue by default.
 
@@ -685,11 +669,11 @@ sudo pacman -S vulkan-radeon            # Arch
 
 **Solution (priority order):**
 
-1. **Update to Mesa 25.1.5+**
+1. **Update to the current stable Mesa** (25.3 or newer)
 2. **Use `RADV_DEBUG=nohiz`**
 3. **Apply MR 33962 patch** (requires compiling Mesa)
 4. **Enable unified heap in drirc** (see Memory Management section)
-5. **Test with different kernel versions** (6.12-6.14 work best)
+5. **Test with a recommended kernel**, see [Recommended kernels](../linux/kernel.md#recommended-kernels)
 
 ### Games Crash on Shader Compilation
 
@@ -746,10 +730,10 @@ systemctl status cyan-skillfish-governor-smu
 
 **RADV** is the only working graphics driver for BC-250 on Linux:
 
-- ✅ **Required:** Mesa 25.1.0 minimum (25.1.5+ recommended)
+- ✅ **Required:** Mesa 25.1.0 minimum (current stable, 25.3 or newer, recommended)
 - ✅ **Works with:** All major Linux distributions (Fedora, Arch, Debian, Bazzite, etc.)
 - ✅ **Performance:** Good for 720p-1080p gaming, competitive with RX 6600
-- ✅ **Environment variables:** `RADV_DEBUG=nohiz` recommended, `nocompute` may not be needed on Mesa 25.1+
+- ✅ **Environment variables:** `RADV_DEBUG=nohiz` recommended, `nocompute` is not needed on Mesa 25.1+
 - ✅ **Known issues:** Visual artifacts (mostly fixed), limited VRAM visibility, no VA-API
 - ❌ **No Windows support:** BC-250 GPU does not work on Windows
 

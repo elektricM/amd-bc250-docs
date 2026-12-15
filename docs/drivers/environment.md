@@ -17,9 +17,7 @@ This guide covers all environment variables for BC-250 graphics configuration, p
 
 **Status:** DEPRECATED on Mesa 25.1+
 
-The compute queue issue is resolved upstream. Only use if running Mesa 25.0 or earlier.
-
-For Mesa 25.1 and newer, use RADV_DEBUG=nohiz instead for Game Mode stability.
+Mesa 25.1.0 itself disables the compute queue for the BC-250 (release note: "radv,radeonsi: disable compute queue for BC250"), so `nocompute` is no longer needed. This project requires Mesa 25.1 or newer, see [Mesa version requirements](../linux/mesa.md#version-requirements). On 25.1 and newer, use `RADV_DEBUG=nohiz` only if a specific symptom needs it.
 
 **What it did:**
 The BC-250's compute queue had hardware issues that caused graphical artifacts and rendering problems. This variable forced all workloads through the graphics queue instead.
@@ -29,24 +27,13 @@ The BC-250's compute queue had hardware issues that caused graphical artifacts a
 - Only needed on Mesa 25.0 or earlier
 - **Not needed on Mesa 25.1+** - compute queue issue is fixed
 
-**How to set (if needed for old Mesa):**
-
-```bash
-# Steam launch options
-RADV_DEBUG=nocompute %command%
-
-# System-wide (add to /etc/environment)
-RADV_DEBUG=nocompute
-
-# Per-application
-RADV_DEBUG=nocompute ./game
-```
+Do not add it to Steam launch options or `/etc/environment` on a supported Mesa.
 
 ### RADV_DEBUG=nohiz
 
 **Purpose:** Fixes additional graphical artifacts
 
-Some games experience rendering issues even with `nocompute`. This variable disables hierarchical Z-buffer optimization.
+Some games show Z-buffer artifacts. This variable disables hierarchical Z-buffer optimization.
 
 **When to use:**
 
@@ -57,7 +44,7 @@ Some games experience rendering issues even with `nocompute`. This variable disa
 
 ```bash
 # Combine multiple RADV_DEBUG flags with commas
-RADV_DEBUG=nocompute,nohiz %command%
+RADV_DEBUG=nohiz %command%
 ```
 
 ## RADV (Vulkan Driver) Variables
@@ -207,8 +194,9 @@ options ttm pages_limit=3959290 page_pool_size=3959290
 **Calculate pages_limit:**
 
 ```bash
-# For 15GB available to GPU (3959290 pages × 4KB)
-# (Total RAM - 1GB) / 4096 bytes per page
+# pages_limit = GiB * 262144 (pages are 4 KiB)
+# 3959290 pages is about 15.1 GiB; gttsize=14750 (MiB) is the effective cap
+# 12 GiB example: 3145728
 ```
 
 ## Performance Variables
@@ -301,8 +289,8 @@ cmake -S . -B build \
 Right-click game > Properties > Launch Options:
 
 ```bash
-RADV_DEBUG=nocompute %command%
-RADV_DEBUG=nocompute,nohiz DXVK_HUD=fps %command%
+RADV_DEBUG=nohiz %command%
+RADV_DEBUG=nohiz DXVK_HUD=fps %command%
 ```
 
 ### System-Wide (All Applications)
@@ -310,14 +298,14 @@ RADV_DEBUG=nocompute,nohiz DXVK_HUD=fps %command%
 Edit `/etc/environment`:
 
 ```bash
-RADV_DEBUG=nocompute
+RADV_DEBUG=nohiz
 VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json:/usr/share/vulkan/icd.d/radeon_icd.i686.json
 ```
 
 ### Per-Session (Terminal)
 
 ```bash
-export RADV_DEBUG=nocompute
+export RADV_DEBUG=nohiz
 export AMD_LOG_LEVEL=2
 ./your-application
 ```
@@ -328,7 +316,7 @@ For services like game servers:
 
 ```ini
 [Service]
-Environment="RADV_DEBUG=nocompute"
+Environment="RADV_DEBUG=nohiz"
 Environment="VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json"
 ```
 
@@ -400,7 +388,7 @@ Recommended launch options for Steam games (Mesa 25.1+):
 RADV_DEBUG=nohiz mangohud %command%
 ```
 
-With additional debugging (Mesa < 25.1 only — nocompute not needed on 25.1+):
+With additional debugging:
 
 ```bash
 RADV_DEBUG=nohiz DXVK_HUD=fps,gpu MANGOHUD=1 %command%
@@ -436,9 +424,8 @@ glxinfo | grep -i "opengl renderer"
 
 With Mesa 25.1 and later:
 
-- `RADV_DEBUG=nocompute` may no longer be needed (compute queue disabled by default)
+- `RADV_DEBUG=nocompute` is not needed (compute queue disabled for BC-250 by Mesa itself)
 - Test without the variable first
-- If issues persist, re-enable it
 - Monitor [Mesa MR #33116](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/33116) status
 
 ## Troubleshooting
@@ -456,7 +443,7 @@ VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json vulkaninfo
 Try:
 
 ```bash
-RADV_DEBUG=nocompute,nohiz %command%
+RADV_DEBUG=nohiz %command%
 ```
 
 ### Memory errors
@@ -483,7 +470,7 @@ ROCm support is experimental and very limited. Use Vulkan instead.
 
 | Variable | Purpose | Required | Value |
 |----------|---------|----------|-------|
-| `RADV_DEBUG=nocompute` | Fix compute queue | Yes (Mesa < 25.1) | `nocompute` |
+| `RADV_DEBUG=nocompute` | Fix compute queue | No (deprecated, Mesa 25.1+ handles it) | `nocompute` |
 | `RADV_DEBUG=nohiz` | Fix artifacts | Sometimes | `nohiz` |
 | `VK_ICD_FILENAMES` | Vulkan driver path | For Steam Big Picture | See above |
 | `AMD_LOG_LEVEL` | Debug logging | Debug only | `0-4` |
@@ -497,5 +484,5 @@ ROCm support is experimental and very limited. Use Vulkan instead.
 2. Add variables only when needed for specific issues
 3. Test changes one variable at a time
 4. Document working configurations per game
-5. Remove `RADV_DEBUG=nocompute` if you've upgraded to Mesa 25.1+ — it's handled automatically
+5. Remove `RADV_DEBUG=nocompute` if you still have it from an older guide, Mesa 25.1+ handles it automatically
 6. Use per-game settings in Steam rather than system-wide when possible
