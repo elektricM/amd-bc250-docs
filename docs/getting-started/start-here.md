@@ -12,12 +12,19 @@ The BC-250 is a small motherboard built around a cut-down PlayStation 5 APU, ori
 
 For the full background, read the [Introduction](introduction.md).
 
+## Words you will see
+
+- **BIOS:** the small program stored on the board that runs before any operating system. You replace it with a modified one in step 1 so the board exposes more settings.
+- **Linux distribution (distro):** a ready-made version of Linux, like Fedora or Bazzite. You install one to use as the operating system, the way other computers use Windows.
+- **Terminal:** a window where you type text commands. Guides on this site tell you when to use it and what each command does. Every unfamiliar term is explained in the [Glossary](../reference/glossary.md).
+- **Kernel, driver, Mesa:** the core of Linux, the software that talks to hardware, and the graphics driver collection. The guides tell you which versions to use.
+
 ## Step 0: Shopping checklist
 
 Get these before the board arrives. Exact requirements are kept on the linked pages so they stay in one place.
 
 - [ ] **Power supply:** see [Power Requirements](../hardware/power.md) and the PSU section of [Prerequisites](prerequisites.md).
-- [ ] **Cooling and fans:** see [Cooling Solutions](../hardware/cooling.md)..
+- [ ] **Cooling and fans:** see [Cooling Solutions](../hardware/cooling.md).
 - [ ] **Case or mounting:** see [Cases & Enclosures](../community/cases.md).
 - [ ] **Display and adapters:** see [Display Connectors](../hardware/display.md).
 - [ ] **Everything else** (monitor, keyboard, USB installer stick, storage, network): see the "Before You Order" section in [Prerequisites](prerequisites.md#before-you-order).
@@ -26,9 +33,9 @@ Get these before the board arrives. Exact requirements are kept on the linked pa
 
 Follow these in order.
 
-1. **Flash the modded BIOS.** This unlocks adjustable VRAM and the hidden chipset settings. Read the [BIOS Flashing Guide](../bios/flashing.md). If something goes wrong, use [Recovery](../bios/recovery.md).
+1. **Flash the modded BIOS.** Flashing rewrites the firmware on the board, so follow the guide exactly, and read the recovery page before you start. This unlocks adjustable VRAM and the hidden chipset settings. Read the [BIOS Flashing Guide](../bios/flashing.md). If something goes wrong, use [Recovery](../bios/recovery.md).
 2. **Choose an operating system.** The [Distribution Guide](../linux/distributions.md) compares the options. The beginner-oriented picks there are [Fedora](../linux/fedora.md) and [Bazzite](../linux/bazzite.md); [CachyOS](../linux/cachyos.md) is covered for people who want more tuning.
-3. **Post-install setup.** Follow the [Quick Start](quick-start.md) for the GPU governor, drivers and kernel notes, then check [VRAM Configuration](../bios/vram.md).
+3. **Post-install setup.** Follow the [Post-install setup](../linux/post-install.md) page, which lists each command with where to type it, and the [Quick Start](quick-start.md) checklist for the GPU governor, drivers and kernel notes, then check [VRAM Configuration](../bios/vram.md).
 4. **Play games.** See [Game Compatibility](../gaming/compatibility.md) for tested titles, Proton notes and launch options.
 
 ## When something goes wrong

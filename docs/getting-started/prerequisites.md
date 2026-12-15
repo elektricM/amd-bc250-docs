@@ -115,7 +115,7 @@ The BC-250 requires Linux for GPU support. Windows has NO drivers.
 
 **Avoid:**
 
-- Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 (GPU driver issues, reported fixed in 6.17.11). Pick a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels)
+- Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 (GPU driver issues). Pick a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels)
 
 [Full distribution comparison →](../linux/distributions.md)
 

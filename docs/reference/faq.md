@@ -32,11 +32,9 @@ Community members run local models on it with Ollama and Vulkan. The [home page]
 
 ## Can the BC-250 run GTA 6?
 
-No. GTA VI was released on 19 November 2026 for PlayStation 5 and Xbox Series X|S only. As of December 2026 no PC version has been announced.
+No. GTA VI was released on 19 November 2026 for PlayStation 5 and Xbox Series X|S. Rockstar and Take-Two have not announced a PC version, according to [PCGamesN](https://www.pcgamesn.com/gta-6-release-date), which says only that more announcements will follow "in due time".
 
-The BC-250 uses a cut-down PS5-derived APU, but it is a PC board, not a PS5, and it cannot run PS5 games. PS5 emulation is not able to run GTA VI either.
-
-As a reference point for the same studio's PC games, Notebookcheck reported about 65 FPS in GTA V Enhanced at 1440p high settings (no ray tracing) on a BC-250 running Linux. This is a reported figure, not tested by this project, and the settings and Proton version were not given: [Notebookcheck article](https://www.notebookcheck.net/This-PS5-based-AMD-BC250-board-was-turned-into-a-120-Linux-gaming-PC-that-runs-GTA-V-at-65-FPS.1158643.0.html). For tested titles see [Game Compatibility](../gaming/compatibility.md).
+The BC-250 is a PC board built around a cut-down PS5-style chip, but it is not a PS5 and it cannot run PS5 games. This site has no test results for GTA VI.
 
 This answer will be updated if a PC version is announced.
 
