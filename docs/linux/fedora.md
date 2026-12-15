@@ -59,7 +59,7 @@ Fedora is the most recommended distribution for BC-250, offering:
 !!!warning "Fedora 42 is End of Life"
     Fedora 42 reached EOL. If still running Fedora 42, upgrade to Fedora 43.
 
-**For Fedora 43 with working kernels (6.18.18 LTS or 6.17.11+):**
+**For Fedora 43 with a working kernel (see [Recommended kernels](kernel.md#recommended-kernels)):**
 
 You can try the standard "Install Fedora" option. If it boots successfully, no need for basic graphics mode.
 
@@ -70,13 +70,11 @@ You can try the standard "Install Fedora" option. If it boots successfully, no n
 3. This enables `nomodeset` automatically
 
 !!!info "Nomodeset May Not Be Required"
-    On Fedora 43 with working kernel versions (6.18.18 LTS or 6.17.11+), nomodeset is often no longer needed during installation. However, if you encounter a black screen, use basic graphics mode.
+    On Fedora 43 with a working kernel version, nomodeset is often no longer needed during installation. However, if you encounter a black screen, use basic graphics mode.
 
 !!!info "Recommended Kernel Versions"
-    - Kernel 6.18.18 LTS: Current LTS, RECOMMENDED
-    - Kernel 6.17.11+: Working (Dec 2025+)
-    - Kernels 6.17.8–6.17.10: Known broken, avoid
-    - Kernel 6.19.x: Current stable, works well
+    - Use the latest 6.18.x LTS or the newest stable series, see [Recommended kernels](kernel.md#recommended-kernels)
+    - Kernels 6.17.8-6.17.10 and 6.15.0-6.15.6: Known broken, avoid
     - Note: Unpatched kernels have 1000–2000 MHz frequency limits. Custom kernel compilation or distro patches (e.g., CachyOS) unlock higher ranges.
 
 ### Step 3: Complete Installation
@@ -155,7 +153,7 @@ sudo nano /etc/default/grub
 # Optional: Add mitigations=off for performance boost
 # GRUB_CMDLINE_LINUX_DEFAULT="quiet mitigations=off"
 
-# Note: amdgpu.sg_display=0 is only needed for kernels < 6.10
+# Note: amdgpu.sg_display=0 is not needed on kernels 6.10 and newer
 
 # Save (Ctrl+O, Enter, Ctrl+X)
 
@@ -166,7 +164,7 @@ sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 !!!info "Kernel Parameters Explained"
     - `quiet` - Reduces boot messages
     - `mitigations=off` - Disables CPU security mitigations (+18 FPS in Cyberpunk 2077)
-    - `amdgpu.sg_display=0` - Only needed for kernels < 6.10 (not needed on Fedora 43)
+    - `amdgpu.sg_display=0` - Only needed for kernels older than 6.10, so not needed on any supported kernel
 
 ### Step 7: Reboot
 
@@ -235,7 +233,7 @@ sudo dnf install mangohud goverlay gamemode gamescope
 
 ## Optional: Hold Kernel Version
 
-Since kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 break BC-250, you may want to prevent automatic kernel updates to broken versions. Note: 6.18.18 LTS and 6.17.11+ are confirmed working:
+Since kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 break BC-250, you may want to prevent automatic kernel updates to broken versions. See [Recommended kernels](kernel.md#recommended-kernels) for working versions:
 
 ```bash
 # Install versionlock plugin
@@ -304,11 +302,11 @@ sudo dnf remove kernel-6.15.5\*
 # Or for 6.17.8-6.17.10 range
 sudo dnf remove kernel-6.17.9\*
 
-# Upgrade to latest kernel (6.17.11+ has the fix)
+# Upgrade to latest kernel
 sudo dnf upgrade kernel
 
 # Or install LTS for stability
-sudo dnf install kernel-6.18.18-200
+sudo dnf install kernel-6.18.x-200   # replace x with the current 6.18 build
 ```
 
 ### MTG Arena Crashes on Fedora
@@ -322,7 +320,7 @@ sudo dnf install kernel-6.18.18-200
 ### CPU Frequency Scaling
 
 !!!info "Requires ACPI Fix"
-    CPU frequency scaling is not available by default on BC-250. Install the [bc250-acpi-fix](https://github.com/bc250-collective/bc250-acpi-fix) SSDT-PST table to enable cpufreq with 8 P-states (800-3200 MHz). With the fix, `schedutil` governor is recommended:
+    CPU frequency scaling is not available by default on BC-250. Install the [bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix) SSDT-PST table to enable cpufreq with 8 P-states (800-3200 MHz). With the fix, `schedutil` governor is recommended:
 
     ```bash
     echo schedutil | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor

@@ -100,7 +100,7 @@ Install Arch Linux first, then migrate to CachyOS repositories for optimized pac
    Follow the [Arch Installation Guide](https://wiki.archlinux.org/title/Installation_guide)
 
    **Key selections:**
-   - Kernel: `linux-lts` (6.18.18 LTS recommended) or `linux` (verify version is 6.17.11+)
+   - Kernel: `linux-lts` (latest 6.18.x LTS recommended) or `linux` (check the version against [Recommended kernels](kernel.md#recommended-kernels))
    - Desktop: KDE Plasma or GNOME
    - Bootloader: GRUB
 
@@ -366,9 +366,9 @@ sensors  # Expected: nct6686-isa-0a20, GPU temp, fan speeds
 ### Kernel Compatibility
 
 **Compatible kernels:**
-- **6.18.18 LTS** - Current LTS, RECOMMENDED
-- **6.17.11+** - Confirmed stable
-- **6.12.x - 6.14.x LTS** - Older but stable
+- **Latest 6.18.x LTS** - RECOMMENDED
+- **Newest stable series** - fine, see [Recommended kernels](kernel.md#recommended-kernels)
+- **6.12.78 and newer** - fallback
 
 **Broken kernels (avoid):**
 - **6.15.0 - 6.15.6** - GPU initialization failures, kernel panics
@@ -416,7 +416,7 @@ CachyOS now works well on BC-250 with standard installation. The complex custom 
 **Quick Start:**
 1. Download CachyOS ISO from [cachyos.org](https://cachyos.org/)
 2. Install normally (follow installer wizard)
-3. Verify compatible kernel is installed (6.18.18 LTS recommended, or 6.17.11+)
+3. Verify compatible kernel is installed (see [Recommended kernels](kernel.md#recommended-kernels))
 4. Install GPU governor (`cyan-skillfish-governor-smu` from AUR recommended)
 5. Configure sensors, install gaming tools, enjoy
 

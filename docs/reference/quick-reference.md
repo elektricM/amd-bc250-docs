@@ -365,7 +365,7 @@ RADV_DEBUG=nohiz %command%
     4. **Avoid kernel 6.15.0-6.15.6, 6.17.8-6.17.10** (GPU driver fails)
     5. **700mV minimum voltage** (GPU locks to 1500MHz below this)
     6. **DisplayPort audio needs a current kernel** — older kernels play it slow or not at all, over native DP and active adapters alike ([details](../troubleshooting/audio.md))
-    7. **ACPI fix recommended** — SSDT tables enable CPU C-States (idle power) and P-States (frequency scaling 800-3200 MHz). Confirmed working on kernel 6.19.8. ([bc250-acpi-fix](https://github.com/bc250-collective/bc250-acpi-fix))
+    7. **ACPI fix recommended** — SSDT tables enable CPU C-States (idle power) and P-States (frequency scaling 800-3200 MHz). Confirmed working on kernel 6.19.8. ([bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix))
     8. **No HW video encode/decode** — VCN firmware blocked by Sony, software decoding only
     9. **Do NOT use Smokeless_UMAF** — may cause permanent damage to the board
 

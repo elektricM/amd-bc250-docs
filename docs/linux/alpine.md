@@ -88,7 +88,7 @@ sudo apk upgrade
 Before installing the kernel, review the known-broken BC-250 ranges in [Kernel Configuration](kernel.md).
 
 !!! warning "Kernel Selection Still Matters"
-    Avoid known-broken BC-250 kernel ranges such as 6.15.0-6.15.6 and 6.17.8-6.17.10. Prefer confirmed working releases such as 6.18.18 LTS, 6.19.x stable, or 6.17.11+ where available.
+    Avoid known-broken BC-250 kernel ranges such as 6.15.0-6.15.6 and 6.17.8-6.17.10. Prefer the latest 6.18.x LTS or a newer stable series, see [Recommended kernels](kernel.md#recommended-kernels).
 
 Alpine's canonical kernel package is `linux-lts`:
 

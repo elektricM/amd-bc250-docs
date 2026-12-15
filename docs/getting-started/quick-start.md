@@ -76,7 +76,7 @@ sudo systemctl enable --now cyan-skillfish-governor-smu.service
     The `cyan-skillfish-governor-tt` is also available from the same COPR. It requires the kernel frequency range patch, which current Bazzite kernels do not carry.
 
 !!!success "ACPI Fix — Recommended"
-    The [bc250-collective/bc250-acpi-fix](https://github.com/bc250-collective/bc250-acpi-fix) enables CPU C-States (idle power savings) and P-States (CPU frequency scaling 800-3200 MHz). Loaded via initrd override. See the [Governor page](../system/governor.md) for installation instructions.
+    The [e-tho/bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix) enables CPU C-States (idle power savings) and P-States (CPU frequency scaling 800-3200 MHz). Loaded via initrd override. See the [Governor page](../system/governor.md) for installation instructions.
 
 !!!warning "Governor Device Targeting"
     **Known Issue:** Governor may target incorrect device (card0 vs card1). Verify correct device assignment in governor configuration.

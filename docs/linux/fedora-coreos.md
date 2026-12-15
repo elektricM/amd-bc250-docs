@@ -62,9 +62,9 @@ See [BIOS Flashing Guide](../bios/flashing.md).
 
 This will ensure the C-States and P-States settings will persist across CoreOS upgrades.  Run these as the root user.
 
-1. Obtain the two .aml files from the [bc250-acpi-fix github repository](https://github.com/bc250-collective/bc250-acpi-fix).
-``` 
-git clone https://github.com/bc250-collective/bc250-acpi-fix.git
+1. Obtain the .aml files (`SSDT-CPU.aml`, `SSDT-PST.aml`, `SSDT-STUBS.aml`) from the [e-tho/bc250-acpi-fix releases](https://github.com/e-tho/bc250-acpi-fix/releases). The older bc250-collective repository is archived and points to e-tho. See the [ACPI fix page](../system/governor.md#acpi-fix-installation) for details.
+```
+git clone https://github.com/e-tho/bc250-acpi-fix.git
 ```
 2. Make the dracut directory containing the AML files
 ```
@@ -192,14 +192,14 @@ systemctl daemon-reload
 systemctl enable gpu-unlock.service
 systemctl restart gpu-unlock.service
 ```
-### Enable 14.75GB Allocation of VRAM
+### Enable about 14.4 GiB Allocation of VRAM
 
-This will allow you to allocate 14.75GB of RAM to the GPU for services like LLMs.  Additional [VRAM Configuration](../bios/vram.md) settings are available, please review the linked docs for additional information.  As a reminder: in order to get the below allocation to work, you need to set the [BIOS VRAM to 512MB Dynamic Allocation](../bios/flashing.md).
+This will allow you to allocate about 14.4 GiB of RAM (the `gttsize=14750` cap; see [the pages_limit math](../bios/vram.md#raising-the-dynamic-vram-limit)) to the GPU for services like LLMs.  Additional [VRAM Configuration](../bios/vram.md) settings are available, please review the linked docs for additional information.  As a reminder: in order to get the below allocation to work, you need to set the [BIOS VRAM to 512MB Dynamic Allocation](../bios/flashing.md).
 
 1. Create the modprobe config with the following
 ```
 cat <<EOF > /etc/modprobe.d/bc250-vram.conf
-options ttm pages_limit=3776000 page_pool_size=3776000
+options ttm pages_limit=3959290 page_pool_size=3959290
 options amdgpu gttsize=14750
 EOF
 ```
@@ -218,7 +218,7 @@ This allows for some CPU speed-ups.
 
 1.  Configure kernel commandline settings
 ```
-rpm-ostree kargs --replace="mitigations=auto,nosmt=off"
+sudo rpm-ostree kargs --append-if-missing="mitigations=off"
 ```
 2. reboot
 ```

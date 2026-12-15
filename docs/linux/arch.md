@@ -7,7 +7,7 @@ Both Arch Linux and Manjaro work excellently on the BC-250. Arch provides maximu
 **Status:** Both fully working
 **Difficulty:** Arch (Advanced), Manjaro (Intermediate)
 **Mesa:** 25.1+ in official repos with upstream BC-250 support. Mesa 26 (development/git) available and confirmed working on Debian sid and Ubuntu 26.04 daily as of Jan 2026.
-**Kernel:** Kernel 6.18.18 LTS (current LTS, recommended) and 6.19.x stable both work well. 6.17.11+ also confirmed stable. Avoid 6.17.8–6.17.10 and 6.15.0–6.15.6 (known broken).
+**Kernel:** use the latest 6.18.x LTS or the newest stable series, see [Recommended kernels](kernel.md#recommended-kernels). Avoid 6.17.8-6.17.10 and 6.15.0-6.15.6 (known broken).
 
 ---
 
@@ -69,10 +69,8 @@ See [BIOS Flashing Guide](../bios/flashing.md).
 **Key BC-250 Specific Requirements:**
 
 1. **Kernel Selection**
-   - **Recommended:** Kernel 6.18.18 LTS (current LTS) or `linux-lts` package
-   - **Also works:** 6.17.11+ confirmed stable
-   - **AVOID:** Kernel 6.15.0-6.15.6, 6.17.8–6.17.10 (GPU initialization failures)
-   - LTS kernels (6.12-6.14) remain supported for stability
+   - **Recommended:** the latest 6.18.x LTS (`linux-lts` if it tracks 6.18) or the newest stable series, see [Recommended kernels](kernel.md#recommended-kernels)
+   - **AVOID:** Kernel 6.15.0-6.15.6, 6.17.8-6.17.10 (GPU initialization failures)
 
 2. **Boot Parameters**
    - If black screen during installation, add `nomodeset` to kernel parameters
@@ -182,7 +180,7 @@ sudo ./bc520-manjaro.sh
      ```bash
      options amdgpu sg_display=0
      ```
-   - Only required for kernels < 6.10, harmless to keep on modern kernels
+   - Only required for kernels older than 6.10 (below the 6.12 minimum), so new installs should not set it; harmless if kept
 
 4. **Temperature Sensors**
    - Loads nct6683 module
@@ -229,7 +227,7 @@ GRUB_CMDLINE_LINUX_DEFAULT="quiet"
 ```
 
 !!!info "amdgpu.sg_display=0"
-    This parameter is only needed for kernels older than 6.10. On modern kernels (6.16+) it can be omitted.
+    This parameter is only needed for kernels older than 6.10. On 6.10 and newer it can be omitted, see [amdgpu.sg_display](kernel.md#amdgpusg_display).
 
 Update GRUB:
 ```bash
@@ -384,7 +382,7 @@ sudo pacman -S protonup-qt
 **Solution 2: Check kernel**
 ```bash
 uname -r
-# If 6.15.0-6.15.6 or 6.17.8–6.17.10, install working kernel (6.18.18 LTS or 6.17.11+)
+# If 6.15.0-6.15.6 or 6.17.8–6.17.10, install a working kernel, see [Recommended kernels](kernel.md#recommended-kernels)
 ```
 
 ### GPU Not Detected / llvmpipe
@@ -419,8 +417,8 @@ dmesg | grep amdgpu
 
 **Solution:**
 ```bash
-# Option 1: Install confirmed stable kernel (6.18.18 LTS or 6.17.11+)
-sudo pacman -S linux  # Check version is 6.17.11+ or 6.18.x
+# Option 1: Install a recommended kernel (see kernel.md#recommended-kernels)
+sudo pacman -S linux  # Check the version against the Recommended kernels table
 # Or
 # Option 2: Install LTS for guaranteed stability
 sudo pacman -S linux-lts linux-lts-headers
