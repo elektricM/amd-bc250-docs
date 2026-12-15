@@ -86,19 +86,7 @@ See [BIOS Flashing Guide](../bios/flashing.md) for details.
 
 ### Governor Installation
 
-```bash
-# Add COPR repository
-sudo dnf copr enable filippor/bazzite
-
-# Install governor (SMU variant — recommended, no kernel patch needed)
-rpm-ostree install cyan-skillfish-governor-smu
-
-# Reboot to apply
-systemctl reboot
-
-# Enable service after reboot
-sudo systemctl enable --now cyan-skillfish-governor-smu.service
-```
+Install the SMU governor with the Bazzite tab of [Post-install setup](post-install.md#2-install-the-gpu-governor): layer `cyan-skillfish-governor-smu` from the `filippor/bazzite` COPR with rpm-ostree, reboot, then enable the service.
 
 !!!info "TT Governor Alternative"
     The `cyan-skillfish-governor-tt` is also available via the same COPR, but it relies on the kernel frequency range patch, and current Bazzite kernels do not carry it (see [below](#prebuilt-bc-250-images-optional)). On Bazzite, use the SMU variant.
@@ -155,12 +143,7 @@ Raising the governor's frequency ceiling raises power draw and temperatures. Che
 
 ### Disable CPU Mitigations (Optional)
 
-For additional gaming performance, disable CPU security mitigations:
-
-```bash
-rpm-ostree kargs --append-if-missing="mitigations=off"
-systemctl reboot
-```
+For additional gaming performance, disable CPU security mitigations with the Bazzite tab of [Post-install setup](post-install.md#3-set-kernel-parameters) (`rpm-ostree kargs --append-if-missing="mitigations=off"`, then reboot).
 
 !!!warning "Security Trade-off"
     This disables Spectre/Meltdown mitigations for improved performance (+18 FPS in some games). Only recommended for dedicated gaming systems. See [Kernel Configuration](kernel.md#performance-parameters-optional) for details.
@@ -175,22 +158,7 @@ The [ACPI fix](../system/governor.md#acpi-fix-installation) enables CPU idle sta
 
 ### Temperature Sensors
 
-For **read-only monitoring** (temperatures, voltages, fan speeds):
-
-```bash
-echo 'nct6683' | sudo tee /etc/modules-load.d/nct6683.conf
-echo 'options nct6683 force=true' | sudo tee /etc/modprobe.d/sensors.conf
-systemctl reboot
-```
-
-For **PWM fan control**, use the `nct6687` module instead — see the [Sensors Guide](../system/sensors.md) for full instructions.
-
-Verify:
-
-```bash
-sensors
-# Should show nct6686-isa-0a20 with temperatures and fan speeds
-```
+Follow the Bazzite tab of [Post-install setup](post-install.md#5-set-up-sensors). Then `sensors` should show `nct6686-isa-0a20` with temperatures and fan speeds.
 
 ### CoolerControl (Optional)
 

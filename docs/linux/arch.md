@@ -202,111 +202,25 @@ sudo ./bc520-manjaro.sh
 
 ## Kernel Parameters
 
-After running the script, update GRUB with additional parameters.
-
-```bash
-sudo nano /etc/default/grub
-```
-
-Find `GRUB_CMDLINE_LINUX_DEFAULT` and update:
-
-**Basic:**
-```
-GRUB_CMDLINE_LINUX_DEFAULT="quiet"
-```
-
-**With performance boost:**
-```
-GRUB_CMDLINE_LINUX_DEFAULT="quiet mitigations=off"
-```
-
-**Remove nomodeset** (if added during install):
-```
-# WRONG:
-GRUB_CMDLINE_LINUX_DEFAULT="quiet nomodeset"
-
-# CORRECT:
-GRUB_CMDLINE_LINUX_DEFAULT="quiet"
-```
-
-!!!info "amdgpu.sg_display=0"
-    This parameter is only needed for kernels older than 6.10. On 6.10 and newer it can be omitted, see [amdgpu.sg_display](kernel.md#amdgpusg_display).
-
-Update GRUB:
-```bash
-sudo grub-mkconfig -o /boot/grub/grub.cfg
-sudo reboot
-```
+After running the script, follow [Post-install setup](post-install.md#3-set-kernel-parameters) (CachyOS / Arch tab): remove `nomodeset`, set the optional parameters in `/etc/default/grub`, and run `sudo grub-mkconfig -o /boot/grub/grub.cfg`. See also [amdgpu.sg_display](kernel.md#amdgpusg_display).
 
 ---
 
 ## Verification
 
-### Check Mesa Version
-
-```bash
-glxinfo | grep "OpenGL version"
-# Expected: Mesa 25.1.X+ (Mesa 26 also confirmed working)
-```
-
-### Check Vulkan Driver
-
-```bash
-vulkaninfo | grep "driverName"
-# Expected: driverName = radv
-```
-
-### Check GPU
-
-```bash
-lspci | grep VGA
-# Expected: AMD/ATI Device
-
-vulkaninfo | grep deviceName
-# Expected: AMD Radeon Graphics (RADV GFX1013)
-```
-
-### Install Utilities
+Run the checks in [Post-install setup](post-install.md#7-verify-the-setup) (Mesa, Vulkan driver, GPU name, governor, frequency, sensors). To install the utilities used by those checks:
 
 ```bash
 sudo pacman -S mesa-utils vulkan-tools fastfetch nvtop htop
-
-# Test
-fastfetch  # Shows system info with GPU
-nvtop      # Real-time GPU monitoring
 ```
 
-**If you see llvmpipe:**
-- Mesa drivers not working
-- Check Mesa version (must be 25.1+)
-- Check kernel parameters applied
-- Check dmesg: `dmesg | grep amdgpu`
+If you see `llvmpipe`, check `dmesg | grep amdgpu` and the [troubleshooting section below](#gpu-not-detected-llvmpipe).
 
 ---
 
 ## GPU Governor
 
-### Verify Governor Running
-
-```bash
-# Use whichever governor you installed:
-systemctl status cyan-skillfish-governor-smu  # SMU variant (recommended)
-systemctl status cyan-skillfish-governor-tt   # TT variant (alternative)
-systemctl status oberon-governor              # legacy (migrate to SMU)
-```
-
-### Check Frequency Scaling
-
-```bash
-cat /sys/class/drm/card0/device/pp_dpm_sclk
-
-# Example output:
-# 0: 1000MHz
-# 1: 1500MHz *
-# 2: 2000MHz
-```
-
-The `*` moves between frequencies based on load.
+Install and verify the governor with [Post-install setup](post-install.md#2-install-the-gpu-governor). If you still run the legacy `oberon-governor`, check it with `systemctl status oberon-governor` and migrate to the SMU variant.
 
 ### Known Issue: Governor Not Working on Boot
 
@@ -327,48 +241,20 @@ sudo systemctl restart cyan-skillfish-governor-smu  # or cyan-skillfish-governor
 
 ### Temperature Sensors
 
-```bash
-sensors
-
-# Expected output:
-# nct6686-isa-0a20
-# With nct6687: CPU: +XX°C, System: +XX°C, Pump Fan: XXXX RPM
-# With nct6683: VIN0-16, fan1-fan5, AMD TSI, Thermistors
-```
-
-**If not showing:**
-```bash
-lsmod | grep -E 'nct6683|nct6687'
-# Load the appropriate module (see sensors guide for nct6687 PWM option)
-dmesg | grep nct6683
-```
+Set up the `nct6683` module with [Post-install setup](post-install.md#5-set-up-sensors), then run `sensors`. Expected output is `nct6686-isa-0a20`: with nct6687 you get CPU, System and Pump Fan readings, with nct6683 you get VIN0-16, fan1-fan5, AMD TSI and thermistors. If nothing shows, check `lsmod | grep -E 'nct6683|nct6687'` and `dmesg | grep nct6683`.
 
 ### Fan Control (Optional)
 
-Load the nct6683 sensor module for temperature and fan monitoring:
+Set up the sensor module first, see [Post-install setup](post-install.md#5-set-up-sensors).
 
 ```bash
-echo 'nct6683' | sudo tee /etc/modules-load.d/nct6683.conf
-echo 'options nct6683 force=true' | sudo tee /etc/modprobe.d/sensors.conf
-sudo mkinitcpio -P
-sudo reboot
-
 # Install CoolerControl for GUI
 yay -S coolercontrol
 ```
 
 ### Gaming Tools
 
-```bash
-# Steam and Proton
-sudo pacman -S steam
-
-# Performance overlays and optimization
-sudo pacman -S mangohud goverlay gamemode gamescope
-
-# Proton GE manager
-sudo pacman -S protonup-qt
-```
+Steam, MangoHud, Goverlay, GameMode, Gamescope and the Proton GE manager (`protonup-qt`) are covered in [Post-install setup](post-install.md#6-gaming-tools-and-mangohud).
 
 ---
 

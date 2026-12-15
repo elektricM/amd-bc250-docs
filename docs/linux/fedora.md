@@ -105,96 +105,9 @@ sudo dnf upgrade --refresh
 sudo dnf install -y git cmake make gcc-c++ libdrm-devel lm_sensors
 ```
 
-### Step 3: Verify Mesa Version
+### Step 3: Continue with the shared post-install steps
 
-```bash
-# Check Mesa version
-dnf list mesa-\*
-
-# Should show 25.1+ for Fedora 43
-# Fedora 43 ships Mesa 25.x — no additional setup needed
-```
-
-### Step 4: Install GPU Governor
-
-**Option 1: COPR (Recommended)**
-
-```bash
-# Use filippor/bazzite COPR with cyan-skillfish-governor-smu
-sudo dnf copr enable filippor/bazzite
-sudo dnf install cyan-skillfish-governor-smu
-sudo systemctl enable --now cyan-skillfish-governor-smu
-```
-
-!!!info "Governor Package"
-    The `filippor/bazzite` COPR provides both `cyan-skillfish-governor-smu` (recommended, no kernel patch needed) and `cyan-skillfish-governor-tt` (alternative, requires kernel patch). Confirmed stable as of Mar 2026.
-
-### Step 5: Configure Sensors
-
-For **read-only monitoring** (temperatures, voltages, fan speeds):
-
-```bash
-echo 'nct6683' | sudo tee /etc/modules-load.d/99-sensors.conf
-echo 'options nct6683 force=true' | sudo tee /etc/modprobe.d/options-sensors.conf
-sudo dracut --regenerate-all --force
-```
-
-For **PWM fan control** (recommended), use `nct6687` instead — see the [Sensors Guide](../system/sensors.md) for full setup instructions.
-
-### Step 6: Remove nomodeset and Configure GRUB
-
-```bash
-# Edit GRUB configuration
-sudo nano /etc/default/grub
-
-# Find: GRUB_CMDLINE_LINUX_DEFAULT="nomodeset quiet"
-# Change to: GRUB_CMDLINE_LINUX_DEFAULT="quiet"
-
-# Optional: Add mitigations=off for performance boost
-# GRUB_CMDLINE_LINUX_DEFAULT="quiet mitigations=off"
-
-# Note: amdgpu.sg_display=0 is not needed on kernels 6.10 and newer
-
-# Save (Ctrl+O, Enter, Ctrl+X)
-
-# Update GRUB
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-```
-
-!!!info "Kernel Parameters Explained"
-    - `quiet` - Reduces boot messages
-    - `mitigations=off` - Disables CPU security mitigations (+18 FPS in Cyberpunk 2077)
-    - `amdgpu.sg_display=0` - Only needed for kernels older than 6.10, so not needed on any supported kernel
-
-### Step 7: Reboot
-
-```bash
-sudo reboot
-```
-
-After reboot, you should have full resolution and GPU acceleration.
-
-## Verification
-
-### Check GPU is Working
-
-```bash
-# Check Mesa version
-glxinfo | grep "OpenGL version"
-# Should show: Mesa 25.1.X
-
-# Check GPU detected
-vulkaninfo | grep deviceName
-# Should show: AMD Radeon Graphics (RADV GFX1013)
-
-# Check governor running
-systemctl status cyan-skillfish-governor-smu
-# Should show: active (running)
-
-# Check sensors
-sensors
-# Should show GPU temp, fan speeds, etc.
-```
+Fedora 43 ships Mesa 25.x, so no extra Mesa setup is needed. Then follow [Post-install setup](post-install.md): verify Mesa, install the governor (COPR `filippor/bazzite`), remove `nomodeset` and set kernel parameters (GRUB with `grub2-mkconfig`), install the ACPI tables, set up sensors and run the verification checks. Reboot when you are done.
 
 ## Install Gaming Software
 
@@ -221,15 +134,7 @@ sudo dnf install protonup-qt
 
 ### Gaming Tools
 
-```bash
-# Install useful gaming tools
-sudo dnf install mangohud goverlay gamemode gamescope
-
-# MangoHud: FPS overlay
-# Goverlay: MangoHud configurator
-# Gamemode: CPU governor optimization
-# Gamescope: Compositor for better frame pacing
-```
+MangoHud, Goverlay, GameMode and Gamescope are covered in [Post-install setup](post-install.md#6-gaming-tools-and-mangohud).
 
 ## Optional: Hold Kernel Version
 
