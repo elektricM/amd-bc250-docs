@@ -6,6 +6,8 @@ description: "AMD BC-250 game compatibility: community-tested games on Linux wit
 
 Community-tested games with performance data and known issues for the BC-250.
 
+Looking for PS5 games? See [Running PS5 games on the BC-250](ps5-games.md). This page covers PC games on Linux.
+
 ## Performance Overview
 
 The BC-250 delivers solid 1080p gaming performance, comparable to an RX 6600 or GTX 1660 Ti.

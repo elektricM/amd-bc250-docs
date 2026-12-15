@@ -1,5 +1,5 @@
 ---
-description: "AMD BC-250 FAQ. Is it worth buying, can it run Windows, which Linux distro to pick, why the screen is black, how much VRAM it has, local AI and LLMs, and whether it can run GTA 6."
+description: "AMD BC-250 FAQ. Is it worth buying, can it run Windows, which Linux distro to pick, why the screen is black, how much VRAM it has, local AI and LLMs, and whether it can run PS5 games or GTA 6."
 ---
 
 # BC-250 FAQ
@@ -30,13 +30,15 @@ The board has a single pool of shared GDDR6 memory (see [Specifications](../hard
 
 Community members run local models on it with Ollama and Vulkan. The [home page](../index.md) points to the [akandr/bc250](https://github.com/akandr/bc250) project for that use case. This site focuses on the Linux, driver and BIOS setup that any such workload depends on, starting with [Quick Start](../getting-started/quick-start.md) and [RADV Driver](../drivers/radv.md).
 
+## Can the BC-250 run PS5 games?
+
+Community projects say yes, experimentally. KytyPS5-Native and a BC-250 fork of it run some PS5 games on the BC-250 under Linux, but they need a patched kernel and system changes, and this site has not tested them. Only use game files you legally obtained. See [Running PS5 games on the BC-250](../gaming/ps5-games.md).
+
 ## Can the BC-250 run GTA 6?
 
-No. GTA VI was released on 19 November 2026 for PlayStation 5 and Xbox Series X|S. Rockstar and Take-Two have not announced a PC version, according to [PCGamesN](https://www.pcgamesn.com/gta-6-release-date), which says only that more announcements will follow "in due time".
+There is no official way. GTA VI was released on 19 November 2026 for PlayStation 5 and Xbox Series X|S. Rockstar and Take-Two have not announced a PC version, according to [PCGamesN](https://www.pcgamesn.com/gta-6-release-date), which says only that more announcements will follow "in due time".
 
-The BC-250 is a PC board built around a cut-down PS5-style chip, but it is not a PS5 and it cannot run PS5 games. This site has no test results for GTA VI.
-
-This answer will be updated if a PC version is announced.
+Press reported a modder's screenshot of GTA VI at up to about 35 FPS on a BC-250, without saying how. Neither KytyPS5 project lists GTA VI as compatible, and this site has not tested it. Details: [GTA VI on the BC-250](../gaming/ps5-games.md#gta-vi).
 
 ## Where do I ask for help?
 

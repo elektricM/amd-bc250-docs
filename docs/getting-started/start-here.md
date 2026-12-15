@@ -8,7 +8,7 @@ This page is for people who have heard about the AMD BC-250 (or just bought one)
 
 ## What is the BC-250?
 
-The BC-250 is a small motherboard built around a cut-down PlayStation 5 APU, originally sold for cryptocurrency mining. It has no case, no power supply and no cooler, so you have to supply those yourself. With a modded BIOS and Linux it works as a gaming and desktop PC. It cannot run PS5 games, and Windows has no GPU driver for it (see the [FAQ](../reference/faq.md)).
+The BC-250 is a small motherboard built around a cut-down PlayStation 5 APU, originally sold for cryptocurrency mining. It has no case, no power supply and no cooler, so you have to supply those yourself. With a modded BIOS and Linux it works as a gaming and desktop PC. PS5 games run only through experimental community projects (see [PS5 games](../gaming/ps5-games.md)), and Windows has no GPU driver for it (see the [FAQ](../reference/faq.md)).
 
 For the full background, read the [Introduction](introduction.md).
 
@@ -36,7 +36,7 @@ Follow these in order.
 1. **Flash the modded BIOS.** Flashing rewrites the firmware on the board, so follow the guide exactly, and read the recovery page before you start. This unlocks adjustable VRAM and the hidden chipset settings. Read the [BIOS Flashing Guide](../bios/flashing.md). If something goes wrong, use [Recovery](../bios/recovery.md).
 2. **Choose an operating system.** The [Distribution Guide](../linux/distributions.md) compares the options. The beginner-oriented picks there are [Fedora](../linux/fedora.md) and [Bazzite](../linux/bazzite.md); [CachyOS](../linux/cachyos.md) is covered for people who want more tuning.
 3. **Post-install setup.** Follow the [Post-install setup](../linux/post-install.md) page, which lists each command with where to type it, and the [Quick Start](quick-start.md) checklist for the GPU governor, drivers and kernel notes, then check [VRAM Configuration](../bios/vram.md).
-4. **Play games.** See [Game Compatibility](../gaming/compatibility.md) for tested titles, Proton notes and launch options.
+4. **Play games.** See [Game Compatibility](../gaming/compatibility.md) for tested titles, Proton notes and launch options. Curious about PS5 games? See [Running PS5 games](../gaming/ps5-games.md) (experimental).
 
 ## When something goes wrong
 

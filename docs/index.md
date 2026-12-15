@@ -64,9 +64,9 @@ The AMD BC250 is a compact motherboard built around AMD's "Cyan Skillfish" APU, 
 
     ---
 
-    Game compatibility database, performance tips, benchmarks, and FSR setup.
+    Game compatibility database, performance tips, benchmarks, FSR setup, and experimental PS5 game emulation.
 
-    [:octicons-arrow-right-24: Gaming Guide](gaming/compatibility.md)
+    [:octicons-arrow-right-24: Gaming Guide](gaming/compatibility.md) · [:octicons-arrow-right-24: PS5 games](gaming/ps5-games.md)
 
 -   :material-wrench:{ .lg .middle } __Troubleshooting__
 
