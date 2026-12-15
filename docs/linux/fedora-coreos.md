@@ -64,7 +64,11 @@ This will ensure the C-States and P-States settings will persist across CoreOS u
 
 1. Obtain the .aml files (`SSDT-CPU.aml`, `SSDT-PST.aml`, `SSDT-STUBS.aml`) from the [e-tho/bc250-acpi-fix releases](https://github.com/e-tho/bc250-acpi-fix/releases). The older bc250-collective repository is archived and points to e-tho. See the [ACPI fix page](../system/governor.md#acpi-fix-installation) for details.
 ```
-git clone https://github.com/e-tho/bc250-acpi-fix.git
+mkdir bc250-acpi-fix && cd bc250-acpi-fix
+for f in SSDT-CPU.aml SSDT-PST.aml SSDT-STUBS.aml; do
+  curl -LO "https://github.com/e-tho/bc250-acpi-fix/releases/latest/download/$f"
+done
+cd ..
 ```
 2. Make the dracut directory containing the AML files
 ```
@@ -91,10 +95,9 @@ systemctl reboot
 ```
 7. Verify the ACPI Table Overrides are applied
 ```
-root@localhost:~# dmesg | grep SSDT-.ST
-[    0.005283] ACPI: SSDT ACPI table found in initrd [kernel/firmware/acpi/SSDT-CST.aml][0x30e]
-[    0.005286] ACPI: SSDT ACPI table found in initrd [kernel/firmware/acpi/SSDT-PST.aml][0x39e]
+root@localhost:~# dmesg | grep -i SSDT
 ```
+All three tables (`SSDT-CPU.aml`, `SSDT-PST.aml`, `SSDT-STUBS.aml`) should appear as found in the initrd. The exact addresses and sizes depend on the release.
 
 ### Enable Cyan Skillfish Governor
 

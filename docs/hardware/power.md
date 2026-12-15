@@ -54,7 +54,7 @@ A 300 W PSU works for stock 24 CU gaming and for capped 40 CU (1500 MHz) compute
 ## Recommended PSU Options
 
 !!!danger "Avoid Low-Wattage PSUs"
-    Dell D220P-01 and D250AD-00 PSUs are **NOT RECOMMENDED** despite appearing cheap. At 220W/250W, they are insufficient for the BC-250's peak loads and have been reported to "cut out or even break" under gaming loads. Minimum 300W on the 12V rail is required for reliable operation.
+    Dell D220P-01 and D250AD-00 PSUs are **NOT RECOMMENDED** despite appearing cheap. At 220W/250W, they are insufficient for the BC-250's peak loads and have been reported to "cut out or even break" under gaming loads. 300W or more on the 12V rail is recommended for reliable operation (250W is the absolute minimum).
 
 ### Option 1: Mean Well LOP-300-12
 

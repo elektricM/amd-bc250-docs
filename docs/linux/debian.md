@@ -6,7 +6,7 @@ Debian and PikaOS offer stable, low-power options for the BC-250. While requirin
 
 **Status:** Works well with some effort
 **Difficulty:** Intermediate to Advanced
-**Base:** Debian Testing/Sid required (not Stable)
+**Base:** Debian 13 (trixie) with trixie-backports, or Testing/Sid
 **Power Usage:** Lowest among tested distros
 
 ---
@@ -22,7 +22,7 @@ Debian and PikaOS offer stable, low-power options for the BC-250. While requirin
 - Large package repository
 
 **Considerations:**
-- Requires Testing or Sid (Stable too old)
+- Requires Debian 13 (trixie) with trixie-backports, or Testing/Sid (older stable releases are too old)
 - Debian 13 stable ships Mesa 25.0.7 (too old); use trixie-backports for Mesa 25.1+ (see [Mesa](mesa.md#debian-13-trixie))
 - More manual configuration needed
 - Kernel selection critical
@@ -75,16 +75,16 @@ See [BIOS Flashing Guide](../bios/flashing.md).
 
 ### Prerequisites
 
-- Debian Testing or Sid ISO (not Stable)
+- Debian 13 (trixie) ISO with trixie-backports, or a Testing/Sid ISO
 - USB drive (4GB+)
 - Ethernet connection recommended
 - Passive DP-to-HDMI adapter
 
 ### Installation Steps
 
-1. **Download Debian Testing ISO**
+1. **Download the Debian ISO**
    - Get from [debian.org](https://www.debian.org/devel/debian-installer/)
-   - Choose "testing" installer
+   - Choose the Debian 13 (trixie) stable installer, or the "testing" installer
 
 2. **Create Bootable USB**
    - Use balenaEtcher or dd
@@ -128,7 +128,7 @@ glxinfo | grep "OpenGL version"
 ```
 
 !!!warning "Mesa 25.1+ Availability on Debian"
-    Debian 13 stable and Linux Mint releases based on older Debian/Ubuntu may not have Mesa 25.1+ in the standard repositories. Use trixie-backports on Debian 13. On Debian 12 (bookworm) backports only reaches Mesa 25.0.7, so move to a trixie base or compile from source. See [Mesa](mesa.md#debian-13-trixie).
+    Debian 13 stable and Linux Mint releases based on older Debian/Ubuntu may not have Mesa 25.1+ in the standard repositories. Use trixie-backports on Debian 13. On older Debian/Ubuntu bases, use a newer base or compile from source. See [Mesa](mesa.md#debian-13-trixie).
 
 ---
 
