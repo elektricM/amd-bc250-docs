@@ -147,6 +147,9 @@ After installation, run the automated setup script to configure BC-250 specifics
 ### Automated Setup Script (Recommended)
 
 **For Arch:**
+
+This is a community script. A second one, [pnbarbeito/bc250-arch](https://github.com/pnbarbeito/bc250-arch), is listed on the [distributions page](distributions.md) (legacy, installs oberon-governor). Neither is maintained by this project, read the script before running it.
+
 ```bash
 git clone https://github.com/eabarriosTGC/BC250--ARCH.git
 cd BC250--ARCH

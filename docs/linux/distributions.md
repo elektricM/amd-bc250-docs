@@ -34,7 +34,7 @@ Several community projects bundle the common post-install steps (governor, overc
 
 **Status:** Highly recommended, most tested
 - **Desktop:** GNOME or KDE Plasma
-- **Kernel:** 6.18.18 LTS (current LTS, recommended), 6.17.11+ working (Dec 2025+)
+- **Kernel:** latest 6.18.x LTS or newer stable, see [Recommended kernels](kernel.md#recommended-kernels)
 - **Mesa:** 25.x in mainline repos (Fedora 43)
 
 ### Pros
@@ -47,7 +47,7 @@ Several community projects bundle the common post-install steps (governor, overc
 
 ### Cons
 
-- Kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 break BC-250 (use 6.18.18 LTS or 6.17.11+)
+- Kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 break BC-250 (see [Recommended kernels](kernel.md#recommended-kernels))
 - Some users report MTG Arena crashes specifically on Fedora
 - Auto-updates can break things if not careful
 
@@ -135,7 +135,7 @@ systemctl reboot
 
 - May need Arch migration if standard ISO fails
 - SMU governor now available via AUR packages without requiring a pre-patched kernel
-- Kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 cause panics (use 6.18.18 LTS or 6.17.11+)
+- Kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 cause panics (see [Recommended kernels](kernel.md#recommended-kernels))
 - More complex setup
 
 !!!success "SMU Governor Alternative"
@@ -146,7 +146,7 @@ systemctl reboot
 **Option 1: Arch + Migration (Recommended)**
 
 1. Install Arch Linux following the [Arch Installation Guide](https://wiki.archlinux.org/title/Installation_guide)
-2. Use `linux-lts` kernel (6.12.x - 6.14.x or 6.18.18 LTS)
+2. Use `linux-lts` kernel (see [Recommended kernels](kernel.md#recommended-kernels))
 3. Boot with `nomodeset` if needed (remove after driver installation)
 4. Use CachyOS migration script from their documentation
 5. Install CachyOS LTS kernel during migration
@@ -171,7 +171,7 @@ grep -rl 'linux-cachyos' ./ | xargs sed -i 's/linux\-cachyos/linux\-cachyos\-lts
 
 **Status:** Works well, requires manual configuration
 - **Desktop:** Your choice
-- **Kernel:** 6.12-6.14 LTS recommended
+- **Kernel:** see [Recommended kernels](kernel.md#recommended-kernels)
 - **Mesa:** 25.1+ from official repos
 
 ### Pros
@@ -194,7 +194,7 @@ grep -rl 'linux-cachyos' ./ | xargs sed -i 's/linux\-cachyos/linux\-cachyos\-lts
 **Option 1: Automated Script**
 
 ```bash
-# Clone and run bc250-arch script
+# Clone and run the pnbarbeito/bc250-arch script (legacy community script, installs oberon-governor)
 git clone https://github.com/pnbarbeito/bc250-arch
 cd bc250-arch
 ./install.sh
@@ -216,8 +216,8 @@ pacman -S base-devel cmake git mesa vulkan-radeon
 ### Overview
 
 **Status:** Very stable, requires some manual work
-- **Kernel:** 6.12-6.14 (Xanmod recommended)
-- **Mesa:** 25.1.3+ from experimental repos
+- **Kernel:** Debian 13 default 6.12.78 or newer, or Xanmod, see [Recommended kernels](kernel.md#recommended-kernels)
+- **Mesa:** 25.1+ from trixie-backports (Debian 13 stable has 25.0.7), see [Mesa](mesa.md#debian-13-trixie)
 - **Desktop:** GNOME or KDE Plasma
 
 ### Pros
@@ -232,7 +232,7 @@ pacman -S base-devel cmake git mesa vulkan-radeon
 
 - Requires manual compilation of some components
 - Fewer gaming-specific optimizations
-- Mesa from experimental repositories
+- Mesa from trixie-backports on Debian 13
 - Qt 6.83+ required for Plasma to work properly
 
 ### PikaOS (Debian-based Gaming Distro)
@@ -294,7 +294,7 @@ See the [Detailed Alpine Setup Guide](alpine.md).
 **Status:** Works out-of-box
 - **Base:** Arch Linux (user-friendly)
 - **Desktop:** KDE Plasma or GNOME (GNOME more stable)
-- **Kernel:** 6.14+
+- **Kernel:** see [Recommended kernels](kernel.md#recommended-kernels)
 
 ### Pros
 
@@ -320,7 +320,7 @@ See the [Detailed Alpine Setup Guide](alpine.md).
 ### Ubuntu
 
 **Status:** Works with updated Mesa
-- **Mesa:** 25.1.5 available via PPAs. Ubuntu 26.04 daily server ISO includes Mesa 25+ and kernel 6.17/6.18 with out-of-box BC-250 support.
+- **Mesa:** 25.1+ available via PPAs. Ubuntu 26.04 daily server ISO includes Mesa 25+ and kernel 6.17/6.18 with out-of-box BC-250 support.
 - **Kernel:** 6.18.x LTS recommended
 - **Desktop:** GNOME by default
 
@@ -336,7 +336,7 @@ See the [Detailed Alpine Setup Guide](alpine.md).
 
 **Setup:**
 ```bash
-# Add PPA for Mesa 25.1.5+
+# Add PPA for a recent Mesa (25.1.0 is the minimum)
 sudo add-apt-repository ppa:kisak/kisak-mesa
 sudo apt update && sudo apt upgrade
 
@@ -365,7 +365,7 @@ sudo apt update && sudo apt upgrade
 ### Kernel Compatibility
 
 !!!danger "Avoid Broken Kernel Versions"
-    Kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 cause kernel panics and GPU initialization failures on BC-250. **Use 6.18.18 LTS (recommended) or 6.17.11+ for best performance.**
+    Kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 cause kernel panics and GPU initialization failures on BC-250. **Use the latest 6.18.x LTS or a newer stable series, see [Recommended kernels](kernel.md#recommended-kernels).**
 
 !!!warning "GPU Stability Testing"
     CLI stress tests (Furmark, etc.) may not catch GPU instability reliably. BC-250 design causes full system crashes at unstable voltages without artifacting first. Users attempting frequency tuning need this warning to prevent data loss. Incremental tuning with small voltage steps is required; always save work frequently when testing.
@@ -460,7 +460,7 @@ sudo apt update && sudo apt upgrade
 ### Debian
 
 - **Issue:** Requires manual Mesa compilation
-- **Solution:** Use experimental repos or wait for stable update
+- **Solution:** Use trixie-backports (Debian 13 stable has Mesa 25.0.7)
 
 ## Switching Distributions
 
