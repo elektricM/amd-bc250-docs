@@ -1,12 +1,6 @@
-# Boot Troubleshooting Guide
+# Boot Troubleshooting
 
-Complete guide to diagnosing and fixing boot issues on the BC-250. This covers everything from black screens during installation to kernel panics and bootloader problems.
-
----
-
-## Quick fixes
-
-Find your symptom, then jump to the fix.
+Find your symptom, then jump to the fix. Commands run in a terminal unless noted.
 
 - **Black screen while the installer boots:** add `nomodeset` to the installer boot line. See [Black screen when booting installer](#problem-black-screen-when-booting-installer).
 - **Installed fine, but black screen or "No Signal" after reboot:** boot once with `nomodeset`, install Mesa, then remove it. See [No display after installation](#no-display-after-installation).
@@ -15,30 +9,10 @@ Find your symptom, then jump to the fix.
 - **Worked yesterday, broken after an update:** you may have a broken kernel. See [Kernel panic on boot](#kernel-panic-on-boot).
 - **Board looks dead after a BIOS flash:** clear CMOS (see [VRAM allocation not applied](#2-vram-allocation-not-applied)).
 - **No response at all with an NVMe SSD installed:** see [Hardware power issues](#hardware-power-issues).
-- **Still have a black screen after installing drivers:** you probably left `nomodeset` on. See [Removing nomodeset](#removing-nomodeset-after-driver-installation).
+- **Switches itself off after a few seconds:** see [Overheating auto-shutoff](stability.md#overheating-auto-shutoff).
+- **Black screen after installing drivers:** you probably left `nomodeset` on. See [Removing nomodeset](#removing-nomodeset-after-driver-installation).
 
----
-
-## Quick Diagnosis Flowchart
-
-**Start here to identify your issue:**
-
-1. **Does the board power on?** (Fan spins, LED lights up)
-   - **NO** → See [Hardware Issues](#hardware-power-issues)
-   - **YES, but it switches itself off after a few seconds** → See [Overheating Auto-Shutoff](stability.md#overheating-auto-shutoff)
-   - **YES** → Continue to #2
-
-2. **Can you see BIOS menu?** (Press Del during boot)
-   - **NO** → See [Hardware Issues](#hardware-power-issues)
-   - **YES** → Continue to #3
-
-3. **What happens when you try to boot?**
-   - **Black screen during installer** → [No Display During Installation](#no-display-during-installation)
-   - **Black screen after installation** → [No Display After Installation](#no-display-after-installation)
-   - **Boots to black screen, no OS** → [Black Screen After GRUB](#black-screen-after-grub)
-   - **System hangs/freezes during boot** → [Boot Hangs](#boot-hangs-or-freezes)
-   - **Kernel panic or error messages** → [Kernel Panics](#kernel-panic-on-boot)
-   - **GRUB not appearing** → [GRUB/Bootloader Issues](#grubbootloader-problems)
+If the board does not power on, or you cannot reach the BIOS (press **Del** during boot), go to [Hardware power issues](#hardware-power-issues).
 
 ---
 
@@ -46,51 +20,33 @@ Find your symptom, then jump to the fix.
 
 ### Problem: Black Screen When Booting Installer
 
-**Symptoms:**
-- USB boots, but screen goes black
-- No installer appears
-- Monitor shows "No Signal"
-- Works in BIOS but not in installer
+The USB boots, then the screen goes black or the monitor shows "No Signal" (BIOS still works). The installer has no working BC-250 GPU driver, so the kernel's display setup (KMS) fails.
 
-**Cause:**
-Installer doesn't have BC-250 GPU drivers. The Linux framebuffer (KMS) attempts to initialize the GPU and fails, resulting in no display.
+**Fix: boot the installer with `nomodeset`.**
 
-**Solution: Use nomodeset Parameter**
-
-!!!tip "Fedora: Use Basic Graphics Mode"
-    In Fedora installer boot menu:
-
-    1. Select **"Troubleshooting"**
-    2. Choose **"Install in Basic Graphics Mode"**
-
-    This enables `nomodeset` automatically.
+!!!tip "Fedora"
+    In the installer boot menu choose **Troubleshooting**, then **Install in Basic Graphics Mode**. This sets `nomodeset` for you.
 
 #### Manual Method (Any Distro)
 
-1. At GRUB boot menu, press **e** to edit boot entry
-2. Find the line starting with `linux` or `linuxefi`
-3. Go to the end of that line
-4. Add a space, then type: `nomodeset`
-5. Press **Ctrl+X** or **F10** to boot
+1. At the GRUB menu, press **e** to edit the boot entry.
+2. Find the line starting with `linux` or `linuxefi` and go to its end.
+3. Add a space and `nomodeset`.
+4. Press **Ctrl+X** or **F10** to boot.
 
-**Example:**
 ```bash
 # Before:
 linux /vmlinuz root=live:CDLABEL=Fedora quiet
-
 # After:
 linux /vmlinuz root=live:CDLABEL=Fedora quiet nomodeset
 ```
 
 #### What nomodeset Does { #nomodeset }
 
-- **Disables kernel mode setting (KMS)** - Prevents kernel from initializing GPU
-- **Forces fallback to VESA/UEFI framebuffer** - Uses basic display mode
-- **Allows display without GPU drivers** - Works with any GPU
-- **Enables installation to proceed** - You can complete the install
+It stops the kernel from initialising the GPU and falls back to a basic UEFI/VESA framebuffer. You get a picture without drivers, but no GPU acceleration.
 
-!!!warning "MUST Remove After Driver Installation"
-    Once Mesa drivers are installed, `nomodeset` MUST be removed or GPU acceleration won't work. See [Removing nomodeset](#removing-nomodeset-after-driver-installation).
+!!!warning "Remove it after installing drivers"
+    With `nomodeset` left on, Mesa cannot use the GPU. See [Removing nomodeset](#removing-nomodeset-after-driver-installation).
 
 ---
 
@@ -98,49 +54,23 @@ linux /vmlinuz root=live:CDLABEL=Fedora quiet nomodeset
 
 ### Problem: Installation Complete But No Display on Boot
 
-**Symptoms:**
-- Installation completed successfully
-- System boots (fan spins, LED lights up, disk activity)
-- Display shows "No Signal" or stays black
-- Can't reach login screen
-
-**Cause:**
-Same issue as installer - GPU drivers not yet installed. The system attempts to initialize graphics and fails.
-
-**Solution Options:**
+The system boots (fan, LED, disk activity) but the display shows "No Signal" or stays black. Same cause as the installer: no GPU driver yet.
 
 #### Option 1: Boot with nomodeset (Recommended)
 
-1. Power on and **immediately** watch for GRUB menu (appears for 5 seconds)
-2. When GRUB appears, press **e** to edit
-3. Find the line with `linux` (usually starts with `linux /boot/vmlinuz`)
-4. Add `nomodeset` to the end of that line
-5. Press **Ctrl+X** to boot
-
-If GRUB doesn't appear:
-- Try holding **Shift** (BIOS) or **Esc** (UEFI) during boot
-- Or tap the key repeatedly right after BIOS screen
-
-6. Once booted, install drivers (see distribution guides)
-7. Remove `nomodeset` permanently (see below)
+1. Power on and watch for the GRUB menu (it shows for about 5 seconds). If it never appears, see [GRUB not appearing](#grub-not-appearing).
+2. Press **e**, find the line starting with `linux`, add `nomodeset` at the end.
+3. Press **Ctrl+X** to boot.
+4. Install Mesa (see [Mesa](../linux/mesa.md) and the [distribution guides](../linux/distributions.md)).
+5. [Remove `nomodeset`](#removing-nomodeset-after-driver-installation).
 
 #### Option 2: Recovery Mode
 
-Some distributions offer recovery/safe mode with basic graphics:
+Some distributions offer a recovery entry with basic graphics: GRUB **Advanced options**, then the entry marked "(recovery mode)", then "Resume normal boot". Install the drivers once booted.
 
-1. Select "Advanced options" in GRUB
-2. Choose kernel with "(recovery mode)" suffix
-3. Select "Resume normal boot" with networking
-4. Install drivers once booted
-5. Reboot normally
+#### Option 3: Install Drivers Before the First Reboot
 
-#### Option 3: Reinstall with Drivers Pre-Downloaded
-
-1. Boot installer again with `nomodeset`
-2. Install OS
-3. Before reboot, chroot into installed system
-4. Install Mesa 25.1+ while still in installer
-5. Reboot without `nomodeset`
+Boot the installer with `nomodeset`, install the OS, then before rebooting chroot into the new system (steps in [Recovery procedures](#recovery-procedures)) and install Mesa 25.1 or newer.
 
 ---
 
@@ -148,42 +78,18 @@ Some distributions offer recovery/safe mode with basic graphics:
 
 ### Problem: GRUB Shows, Select Entry, Then Black Screen
 
-**Symptoms:**
-- GRUB menu appears and works
-- Select a boot entry
-- Screen goes black and nothing happens
-- System seems frozen
+The kernel loads but cannot start the display, usually because Mesa or the kernel is missing or wrong.
 
-**Cause:**
-Kernel is loading but can't initialize display due to missing/incompatible drivers.
-
-**Immediate Fix:**
-
-1. Reboot and get to GRUB menu
-2. Highlight your boot entry
-3. Press **e** to edit
-4. Add `nomodeset` to kernel line
-5. Press **Ctrl+X** to boot
-
-**Long-term Fix:**
-
-After booting with nomodeset:
+1. Reboot, highlight your entry in GRUB and press **e**.
+2. Add `nomodeset` to the `linux` line and press **Ctrl+X**.
+3. Once booted, check the drivers and kernel:
 
 ```bash
-# Check if drivers installed
-glxinfo | grep "OpenGL version"
-# Should show Mesa 25.1+
-
-# If not installed, install drivers first
-# (See distribution-specific guides)
-
-# Then verify kernel version
-uname -r
-# Minimum 6.12. Recommended: newest stable (7.3.x) or latest 6.18.x LTS (6.18.20 or newer)
-# Full table: ../linux/kernel.md#recommended-kernels
+glxinfo | grep "OpenGL version"    # needs Mesa 25.1 or newer
+uname -r                           # kernel version
 ```
 
-If `uname -r` shows 6.15.0-6.15.6 or 6.17.8-6.17.10, install a working kernel: see [Broken kernel versions](stability.md#broken-kernel-versions).
+The kernel minimum is 6.12. For what to run, see [Recommended kernels](../linux/kernel.md#recommended-kernels). If `uname -r` shows 6.15.0-6.15.6 or 6.17.8-6.17.10, install a working kernel: see [Broken kernel versions](stability.md#broken-kernel-versions). If Mesa is too old or missing, see [Mesa](../linux/mesa.md).
 
 ---
 
@@ -191,97 +97,56 @@ If `uname -r` shows 6.15.0-6.15.6 or 6.17.8-6.17.10, install a working kernel: s
 
 ### Problem: System Starts Booting But Hangs
 
-**Symptoms:**
-- Boot process starts (text scrolling or logo)
-- Stops at specific point
-- No error message, just frozen
-- Doesn't reach login screen
-
-**Common Causes & Solutions:**
+Boot starts (text or logo), stops at one point with no error, and never reaches the login screen.
 
 #### 1. IOMMU Conflicts { #iommu-conflicts }
 
-**Diagnosis:**
-System hangs after "AMD-Vi" messages in boot log.
+If the hang comes after "AMD-Vi" messages in the boot log, disable IOMMU in the BIOS:
 
-**Solution:**
-Disable IOMMU in BIOS:
-
-1. Reboot and press **Del** to enter BIOS
-2. Navigate to **Advanced** or **Chipset Configuration**
-3. Find **IOMMU** or **AMD IOMMU** (full path: Advanced → AMD CBS → NBIO → IOMMU)
-4. Set to **Disabled**
-5. Save and exit (F10)
+1. Reboot and press **Del** to enter the BIOS.
+2. Go to Advanced, AMD CBS, NBIO, **IOMMU** (the name varies by BIOS).
+3. Set it to **Disabled**, then save and exit (**F10**).
 
 Verify after boot:
+
 ```bash
 dmesg | grep -i iommu
 # Should show: "AMD-Vi: AMD IOMMU disabled"
 ```
 
-!!! danger "IOMMU is Broken on BC-250"
-    IOMMU is broken on BC-250 and causes display issues, black screens, and system instability. **ALWAYS keep it disabled**. Even for virtualization, IOMMU does not work reliably on this board.
+!!! danger "Keep IOMMU disabled"
+    IOMMU is broken on the BC-250 and causes display issues, black screens and instability. This includes virtualization: it does not work reliably on this board.
 
 #### 2. VRAM Allocation Not Applied
 
-**Diagnosis:**
-You set 512MB dynamic VRAM in BIOS but settings didn't stick.
+If you set 512MB dynamic VRAM in the BIOS and it did not stick, or the board seems dead after a BIOS flash, clear CMOS. BIOS settings do not persist after flashing unless CMOS is cleared. Almost every "bricked after flash" report is this.
 
-**Cause:**
-BIOS settings don't persist after flashing unless CMOS is cleared.
+**Method A: remove the battery**
 
-**Solution:**
-Clear CMOS:
+1. Power off and unplug the power cable.
+2. Remove the CR2032 CMOS battery and wait 60 seconds (or press the power button 5 times).
+3. Put the battery back, power on, enter the BIOS and set VRAM again.
 
-**Method A: Remove Battery**
-1. Power off completely
-2. Unplug power cable
-3. Remove CR2032 CMOS battery
-4. Wait 60 seconds (or press power button 5 times)
-5. Replace battery
-6. Power on, enter BIOS
-7. Reconfigure VRAM allocation
-8. Save and exit
+**Method B: CMOS jumper**
 
-**Method B: CMOS Jumper**
-1. Power off and unplug
-2. Locate CLR_CMOS jumper on board
-3. Move jumper to clear position (see board pinout)
-4. Wait 10 seconds
-5. Return jumper to normal position
-6. Power on and reconfigure BIOS
+1. Power off and unplug.
+2. Find the CLR_CMOS jumper (see the board pinout), move it to the clear position and wait 10 seconds.
+3. Move it back, power on and reconfigure the BIOS.
 
-!!!success "This Fixes Most 'Bricked After Flash' Issues"
-    If your board seems dead after BIOS flash, 90% chance clearing CMOS fixes it.
+If it still does not POST, see [BIOS Recovery](../bios/recovery.md).
 
 #### 3. Insufficient RAM (ZRAM Conflict)
 
-The system hangs when loading the desktop or applications. ZRAM (compressed swap) conflicts with the 512MB dynamic VRAM allocation. Disable ZRAM, shrink it, or switch to a fixed VRAM split: see [ZRAM conflicts with dynamic VRAM](stability.md#zram-conflicts).
+If it hangs when loading the desktop or apps: ZRAM (compressed swap) conflicts with 512MB dynamic VRAM. Disable or shrink ZRAM, or use a fixed VRAM split. See [ZRAM conflicts with dynamic VRAM](stability.md#zram-conflicts).
 
 #### 4. Boot Timeout Issues
 
-**Diagnosis:**
-System hangs for 90+ seconds then continues.
+If boot hangs for 90 seconds or more and then continues, a service is timing out (network wait, failing unit, missing swap partition). After it boots:
 
-**Possible causes:**
-- Waiting for network timeout
-- systemd service failing
-- Missing swap partition
-
-**Solution:**
-Check boot logs:
 ```bash
-# After successful boot
-journalctl -b | grep -i "time"
-journalctl -b | grep -i "fail"
-
-# Look for timed out services
 systemctl --failed
-```
-
-Disable problematic services:
-```bash
-sudo systemctl disable <service-name>
+journalctl -b | grep -i "timed out"
+sudo systemctl disable <service-name>   # replace with the failing unit
 ```
 
 ---
@@ -290,303 +155,130 @@ sudo systemctl disable <service-name>
 
 ### Problem: Kernel Panic Error Message
 
-**Symptoms:**
-- Boot process starts
-- Kernel panic message appears
-- Often mentions "unable to mount root"
-- System halts completely
-
-**Common Causes:**
+The boot starts, a kernel panic appears (often "unable to mount root") and the system halts.
 
 #### 1. Wrong Kernel Version
 
-**Error messages:**
-- "Kernel panic - not syncing: VFS: Unable to mount root fs"
-- "amdgpu initialization failed"
-- GPU-related crash messages
+Typical messages: "Kernel panic - not syncing: VFS: Unable to mount root fs", "amdgpu initialization failed".
 
-**Solution:**
-Boot older kernel:
-
-1. At GRUB menu, select **"Advanced options"**
-2. Choose an older installed kernel that is not in the broken ranges (see [Recommended kernels](../linux/kernel.md#recommended-kernels))
-3. If system boots successfully, set as default:
+1. At GRUB choose **Advanced options** and boot an older kernel that is not in the broken ranges (see [Recommended kernels](../linux/kernel.md#recommended-kernels)).
+2. If it boots, make it the default or remove the broken one:
 
 ```bash
-# List all installed kernels
+# Fedora: list kernels, set the default
 sudo grubby --info=ALL
+sudo grubby --set-default /boot/vmlinuz-6.18.*   # use a version listed above
 
-# Set older kernel as default
-sudo grubby --set-default /boot/vmlinuz-6.18.*
-
-# Or remove broken kernel
-sudo dnf remove kernel-6.15.5\* kernel-6.17.8\*  # Fedora (example versions)
-sudo apt remove linux-image-6.15.5\* linux-image-6.17.8\*  # Debian/Ubuntu
+# Remove a broken kernel (example versions; use the ones you have)
+sudo dnf remove kernel-6.15.5\* kernel-6.17.8\*              # Fedora
+sudo apt remove linux-image-6.15.5\* linux-image-6.17.8\*    # Debian/Ubuntu
 ```
 
 #### 2. Corrupted initramfs
 
-**Error messages:**
-- "Failed to execute /init"
-- "Unable to find root device"
-- "No init found"
-
-**Solution:**
-Regenerate initramfs:
-
-1. Boot from USB installer
-2. Chroot into installed system:
+Typical messages: "Failed to execute /init", "Unable to find root device", "No init found". Regenerate the initramfs from a live USB, using the chroot steps in [Recovery procedures](#recovery-procedures), then run the command for your distribution:
 
 ```bash
-# Mount root partition
-sudo mount /dev/nvme0n1p2 /mnt  # Adjust device name
-sudo mount /dev/nvme0n1p1 /mnt/boot/efi  # If separate boot
-
-# Chroot
-sudo arch-chroot /mnt  # Arch-based
-# Or on Debian/Ubuntu:
-for i in /dev /dev/pts /proc /sys /run; do sudo mount -B $i /mnt$i; done
-sudo chroot /mnt
-
-# Regenerate initramfs
-# Fedora/RHEL:
-sudo dracut -f
-
-# Debian/Ubuntu:
-sudo update-initramfs -u -k all
-
-# Arch:
-sudo mkinitcpio -P
-
-# Exit chroot and reboot
-exit
-sudo umount -R /mnt
-sudo reboot
+sudo dracut -f                    # Fedora/RHEL
+sudo update-initramfs -u -k all   # Debian/Ubuntu
+sudo mkinitcpio -P                # Arch
 ```
 
 #### 3. Missing Drivers in initramfs
 
-**Solution:**
-Ensure amdgpu driver in initramfs:
+Make sure `amdgpu` is included, then regenerate the initramfs (commands above):
 
 ```bash
-# Fedora/RHEL - edit /etc/dracut.conf.d/amdgpu.conf
+# Fedora/RHEL: /etc/dracut.conf.d/amdgpu.conf
 add_drivers+=" amdgpu "
 
-# Debian/Ubuntu - edit /etc/initramfs-tools/modules
+# Debian/Ubuntu: add a line to /etc/initramfs-tools/modules
 amdgpu
 
-# Arch - edit /etc/mkinitcpio.conf
+# Arch: in /etc/mkinitcpio.conf
 MODULES=(amdgpu)
-
-# Regenerate initramfs (commands above)
 ```
 
 ---
 
 ## GRUB/Bootloader Problems
 
+Disk names below (`/dev/nvme0n1`) are examples. Run `lsblk` to see yours.
+
 ### GRUB Not Appearing
 
-**Symptoms:**
-- System boots directly to black screen
-- No boot menu shown
-- Can't select options or edit entries
-
-**Solution:**
-
-#### Show GRUB Menu
-
-Edit GRUB configuration to always show menu:
+If the board goes straight to a black screen with no boot menu, GRUB's menu is hidden. Tap **Esc** (UEFI) or hold **Shift** (BIOS) during boot to force it once. To make it permanent, boot a live USB with `nomodeset`, chroot into the system and edit the file:
 
 ```bash
-# Boot from live USB with nomodeset
-# Mount system partition and chroot (see above)
-
 sudo nano /etc/default/grub
-
-# Find and change:
+# Change:
 GRUB_TIMEOUT_STYLE=hidden
 GRUB_TIMEOUT=0
-
 # To:
 GRUB_TIMEOUT_STYLE=menu
 GRUB_TIMEOUT=10
-
-# Update GRUB
-# Fedora:
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-
-# Debian/Ubuntu:
-sudo update-grub
-
-# Arch:
-sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
-#### Force GRUB to Show
+Then regenerate the config:
 
-Temporary methods:
-- Hold **Shift** during boot (BIOS systems)
-- Tap **Esc** repeatedly during boot (UEFI systems)
-- Interrupt boot by power cycling during GRUB load
+```bash
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg   # Fedora
+sudo update-grub                              # Debian/Ubuntu
+sudo grub-mkconfig -o /boot/grub/grub.cfg     # Arch
+```
 
 ### GRUB Command Line or Rescue Mode
 
-**Symptoms:**
-- Boot drops to `grub>` prompt
-- Or `grub rescue>` prompt
-- No boot entries shown
-
-**Cause:**
-GRUB can't find its configuration or boot files.
-
-**Solution from grub> prompt:**
+If boot drops to a `grub>` or `grub rescue>` prompt, GRUB cannot find its files. Find the partition that holds `/boot` and load the normal menu:
 
 ```bash
-# List partitions
-grub> ls
-(hd0) (hd0,gpt1) (hd0,gpt2)
-
-# Find root partition (try each)
-grub> ls (hd0,gpt2)/boot
-# If you see vmlinuz files, that's your boot partition
-
-# Set root
+grub> ls                          # lists (hd0) (hd0,gpt1) (hd0,gpt2)
+grub> ls (hd0,gpt2)/boot          # try each; vmlinuz files mean this is it
 grub> set root=(hd0,gpt2)
 grub> set prefix=(hd0,gpt2)/boot/grub
-
-# Load config
 grub> insmod normal
 grub> normal
 ```
 
-**Solution from grub rescue> prompt:**
+On `grub rescue>` the same commands apply, then type `boot`. After it boots, reinstall GRUB:
 
 ```bash
-grub rescue> set prefix=(hd0,gpt2)/boot/grub
-grub rescue> set root=(hd0,gpt2)
-grub rescue> insmod normal
-grub rescue> normal
-grub rescue> boot
-```
-
-After successful boot, reinstall GRUB:
-
-```bash
-# Fedora:
-sudo grub2-install /dev/nvme0n1
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-
-# Debian/Ubuntu:
-sudo grub-install /dev/nvme0n1
-sudo update-grub
-
-# Arch:
-sudo grub-install --target=x86_64-efi --efi-directory=/boot/efi
-sudo grub-mkconfig -o /boot/grub/grub.cfg
+sudo grub2-install /dev/nvme0n1 && sudo grub2-mkconfig -o /boot/grub2/grub.cfg   # Fedora
+sudo grub-install /dev/nvme0n1 && sudo update-grub                               # Debian/Ubuntu
+sudo grub-install --target=x86_64-efi --efi-directory=/boot/efi \
+  && sudo grub-mkconfig -o /boot/grub/grub.cfg                                   # Arch
 ```
 
 ### systemd-boot Issues
 
-For distributions using systemd-boot instead of GRUB:
-
-**Problem:**
-No boot entries or entries don't work.
-
-**Solution:**
+If you use systemd-boot and have no entries, boot a live USB, mount the system, chroot in (see [Recovery procedures](#recovery-procedures)) and run:
 
 ```bash
-# Boot from live USB
-sudo mount /dev/nvme0n1p2 /mnt
-sudo mount /dev/nvme0n1p1 /mnt/boot
-
-# Reinstall systemd-boot
-bootctl --path=/mnt/boot install
-
-# Regenerate entries
-sudo arch-chroot /mnt  # Or appropriate chroot command
+bootctl install
 bootctl update
-exit
-
-# Reboot
 ```
 
 ---
 
 ## Removing nomodeset After Driver Installation
 
-Once drivers are installed, you MUST remove `nomodeset` for GPU acceleration to work.
+Once Mesa is installed, remove `nomodeset` or GPU acceleration will not work.
 
-### Permanent Removal
+With GRUB (Fedora, Debian/Ubuntu, Arch), edit the file, delete `nomodeset` from the `GRUB_CMDLINE_LINUX_DEFAULT` line, regenerate the config (commands in [GRUB not appearing](#grub-not-appearing)) and reboot:
 
-**Fedora/RHEL:**
-```bash
-# Edit GRUB config
-sudo nano /etc/default/grub
-
-# Find line:
-GRUB_CMDLINE_LINUX_DEFAULT="quiet nomodeset"
-
-# Remove 'nomodeset':
-GRUB_CMDLINE_LINUX_DEFAULT="quiet"
-
-# Update GRUB
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-
-# Reboot
-sudo reboot
-```
-
-**Debian/Ubuntu:**
 ```bash
 sudo nano /etc/default/grub
-
-# Remove 'nomodeset' from:
-GRUB_CMDLINE_LINUX_DEFAULT="quiet splash nomodeset"
-
-# Update
-sudo update-grub
-sudo reboot
+# GRUB_CMDLINE_LINUX_DEFAULT="quiet nomodeset"  ->  "quiet"
 ```
 
-**Arch:**
+With systemd-boot, remove it from the `options` line of your entry in `/boot/loader/entries/` (for example `sudo nano /boot/loader/entries/arch.conf`) and reboot. For other kernel parameters see [Applying kernel parameters](../linux/kernel.md#applying-kernel-parameters).
+
+Verify after reboot:
+
 ```bash
-sudo nano /etc/default/grub
-
-# Remove 'nomodeset'
-
-# Update
-sudo grub-mkconfig -o /boot/grub/grub.cfg
-sudo reboot
-```
-
-**systemd-boot:**
-```bash
-sudo nano /boot/loader/entries/arch.conf
-
-# Remove 'nomodeset' from options line
-options root=UUID=xxx rw nomodeset  # Before
-options root=UUID=xxx rw            # After
-
-# Save and reboot
-```
-
-### Verify Removal
-
-After reboot:
-```bash
-# Check kernel command line
-cat /proc/cmdline
-# Should NOT contain 'nomodeset'
-
-# Check GPU acceleration working
-glxinfo | grep "direct rendering"
-# Should show: "direct rendering: Yes"
-
-# Check Vulkan
-vulkaninfo --summary | grep deviceName
-# Should show: AMD Radeon Graphics (RADV GFX1013)
+cat /proc/cmdline                         # must NOT contain nomodeset
+glxinfo | grep "direct rendering"         # direct rendering: Yes
+vulkaninfo --summary | grep deviceName    # AMD Radeon Graphics (RADV GFX1013)
 ```
 
 ---
@@ -599,73 +291,23 @@ Four BIOS settings affect booting: IOMMU must be disabled (see [IOMMU conflicts]
 
 ## Hardware Power Issues { #hardware-power-issues }
 
-If the board powers on (fan spins, LED lights) but nothing boots and the BIOS is unreachable, work through [Board powers on but won't boot](../hardware/power.md#board-powers-on-but-wont-boot). It covers the 8-pin connector, PSU wattage, the CMOS battery, short circuits and an NVMe SSD with leftover Windows partitions (which can stop the board from responding at all).
+If the board powers on (fan spins, LED lights) but nothing boots and the BIOS is unreachable, work through [Board powers on but won't boot](../hardware/power.md#board-powers-on-but-wont-boot). It covers the 8-pin connector, PSU wattage, the CMOS battery, short circuits and an NVMe SSD with leftover Windows partitions (which can stop the board from responding at all; wipe the SSD's partitions).
 
 ---
 
 ## Diagnostic Commands
 
-### Check Boot Process
+Run these after a successful boot (use `journalctl -b -1` for the previous, failed one).
 
 ```bash
-# View current boot
-journalctl -b
-
-# Previous boot (if current boot fails)
-journalctl -b -1
-
-# Kernel messages
-dmesg | less
-
-# Boot time analysis
-systemd-analyze blame
-
-# Critical errors only
-journalctl -p 3 -b
-```
-
-### Check GPU Initialization
-
-```bash
-# GPU detected?
-lspci | grep VGA
-# Should show: AMD/ATI Device [1002:13fe]
-
-# Driver loaded?
-lsmod | grep amdgpu
-
-# GPU initialization errors
-dmesg | grep -i amdgpu | grep -i error
-
-# Firmware loading
-dmesg | grep -i firmware
-```
-
-### Check Display Connection
-
-```bash
-# Displays detected
-xrandr --listproviders
-# Should show: Provider 0: AMD Radeon Graphics
-
-# DRM devices
-ls -la /sys/class/drm/
-# Should show card0, card0-DP-1
-
-# Current display mode
-xrandr
-```
-
-### Check Kernel Command Line
-
-```bash
-# Current boot parameters
-cat /proc/cmdline
-
-# Should show parameters like:
-# BOOT_IMAGE=/vmlinuz root=UUID=xxx rw quiet
-
-# Should NOT contain 'nomodeset' after drivers installed
+journalctl -b -p 3            # errors from this boot
+dmesg | grep -i amdgpu        # GPU driver messages
+dmesg | grep -i firmware      # firmware loading
+lspci | grep VGA              # should show AMD/ATI Device [1002:13fe]
+lsmod | grep amdgpu           # driver loaded?
+ls /sys/class/drm/            # should list card0 and a connector such as card0-DP-1
+cat /proc/cmdline             # current kernel parameters
+systemd-analyze blame         # slow boot steps
 ```
 
 ---
@@ -674,47 +316,23 @@ cat /proc/cmdline
 
 ### Complete Boot Failure Recovery
 
-If system completely fails to boot after changes:
+Use this if the system fails to boot after a change. Boot a live USB of the same distribution (with `nomodeset` if needed), then:
 
-**Step 1: Boot Live USB**
-- Use same distro as installed
-- Boot with `nomodeset` if needed
-
-**Step 2: Chroot Into System**
 ```bash
-# Mount root partition
+# Replace with your root and boot partitions (see lsblk)
 sudo mount /dev/nvme0n1p2 /mnt
+sudo mount /dev/nvme0n1p1 /mnt/boot        # only if /boot is a separate partition
 
-# Mount boot if separate partition
-sudo mount /dev/nvme0n1p1 /mnt/boot
-
-# Mount system directories
-for i in /dev /dev/pts /proc /sys /run; do
-    sudo mount -B $i /mnt$i
-done
-
-# Chroot
-sudo chroot /mnt
+for i in /dev /dev/pts /proc /sys /run; do sudo mount -B $i /mnt$i; done
+sudo chroot /mnt                           # on Arch: sudo arch-chroot /mnt
 ```
 
-**Step 3: Fix Configuration**
+Inside the chroot, fix the cause: put `nomodeset` back temporarily in `/etc/default/grub` and regenerate the config, or reinstall GRUB (see [GRUB command line](#grub-command-line-or-rescue-mode)), or install Mesa 25.1 or newer and regenerate the initramfs ([Corrupted initramfs](#2-corrupted-initramfs)). Then:
+
 ```bash
-# Restore GRUB defaults
-sudo nano /etc/default/grub
-# Add nomodeset back temporarily
-
-# Regenerate config
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-
-# Or reinstall GRUB entirely
-sudo grub2-install /dev/nvme0n1
-```
-
-**Step 4: Install/Reinstall Drivers**
-```bash
-# Install Mesa 25.1+ (see distro guides)
-# Regenerate initramfs
-# Exit chroot and reboot
+exit
+sudo umount -R /mnt
+sudo reboot
 ```
 
 ### BIOS Recovery
@@ -723,80 +341,19 @@ If the BIOS itself looks corrupted (it will not POST after a flash), follow the 
 
 ---
 
-## Common Boot Issues Summary
+## Extra Kernel Parameters for Debugging
 
-| Symptom | Most Likely Cause | Quick Fix |
-|---------|-------------------|-----------|
-| No response with NVMe installed | Windows partitions on SSD | Wipe SSD partitions |
-| Black screen during install | No drivers | Add `nomodeset` |
-| Black screen after install | Drivers not installed | Boot with `nomodeset`, install Mesa |
-| Boots but no GRUB | GRUB timeout 0 | Hold Shift during boot |
-| Kernel panic on boot | Wrong kernel version | Boot a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels) |
-| Hangs at boot | IOMMU enabled | Disable IOMMU in BIOS |
-| GRUB shows, then black | Missing/wrong drivers | Add `nomodeset`, install Mesa 25.1+ |
-| Works after BIOS flash, then fails | CMOS not cleared | Clear CMOS battery |
-| Works, then breaks after update | Kernel 6.15.0-6.15.6 or 6.17.8-6.17.10 installed | Install a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels) |
+Add these at the GRUB `e` edit screen for one boot (they are not saved):
 
----
-
-## Advanced: Boot with Custom Parameters
-
-For testing or troubleshooting, add these parameters at GRUB:
-
-```bash
-# Basic display
-nomodeset
-
-# Disable AMD GPU completely (use CPU graphics)
-modprobe.blacklist=amdgpu
-
-# More verbose boot messages
-quiet → remove this
-loglevel=7
-
-# Single user mode (root shell)
-systemd.unit=rescue.target
-
-# Emergency mode (minimal system)
-systemd.unit=emergency.target
-
-# Disable specific hardware
-amdgpu.sg_display=0    # Scatter-gather display (pre-6.10)
-iommu=off              # Disable IOMMU
-acpi=off               # Disable ACPI (not recommended)
-
-# Debug specific subsystem
-amdgpu.debug=0xffff    # AMD GPU debug output
-drm.debug=0x1f         # DRM debug output
+```text
+nomodeset                    # no GPU driver, basic display
+modprobe.blacklist=amdgpu    # do not load the AMD GPU driver
+loglevel=7                   # verbose kernel messages (also remove "quiet")
+systemd.unit=rescue.target   # single-user root shell
+systemd.unit=emergency.target  # minimal emergency shell
+iommu=off                    # IOMMU off (the BIOS setting is the real fix)
 ```
 
 ---
 
-## FAQ
-
-**Q: I can access BIOS but OS won't boot at all. What do?**
-A: Add `nomodeset` to kernel parameters at GRUB. This is the #1 solution for BC-250 boot issues.
-
-**Q: System worked yesterday, today won't boot. Nothing changed.**
-A: Check if system updated kernel. Run `uname -r` from live USB after mounting system drive. If 6.15.0-6.15.6 or 6.17.8-6.17.10, that's the problem.
-
-**Q: Installed drivers but still have black screen?**
-A: Did you remove `nomodeset` after installing drivers? It must be removed from GRUB config.
-
-**Q: How do I know if my kernel is the problem?**
-A: The minimum is kernel 6.12. Kernels 6.15.0-6.15.6 and 6.17.8-6.17.10 break GPU drivers. For the current recommendation (newest stable, or the latest 6.18.x LTS at 6.18.20 or newer) see [Recommended kernels](../linux/kernel.md#recommended-kernels).
-
-**Q: BIOS seems dead after flashing. Bricked?**
-A: 90% chance you just need to clear CMOS. Remove battery for 60 seconds. Almost never truly bricked.
-
-**Q: Can I prevent these boot issues?**
-A: Yes! Avoid kernel 6.15.0-6.15.6 and 6.17.8-6.17.10. Pick a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels). Keep Mesa 25.1+, disable IOMMU in BIOS, always clear CMOS after BIOS flash.
-
----
-
-**Related Guides:**
-- [Display Issues](display.md) - Display-specific troubleshooting
-- [Linux Installation](../linux/distributions.md) - Distribution setup guides
-- [BIOS Flashing](../bios/flashing.md) - How to flash custom BIOS
-- [Mesa Installation](../linux/mesa.md) - Installing Mesa drivers
-- [BIOS Recovery](../bios/recovery.md) - Unbricking procedures
+**Related:** [Display issues](display.md), [Linux installation](../linux/distributions.md), [BIOS flashing](../bios/flashing.md), [Mesa](../linux/mesa.md), [BIOS recovery](../bios/recovery.md)
