@@ -6,36 +6,22 @@ The Linux kernel version and configuration is critical for BC-250 stability and 
 
 ### Recommended Kernels
 
-**Best Compatibility:**
-- **6.18.18 LTS** - RECOMMENDED (current LTS, 5-10% faster than 6.17)
-- **6.19.x** - Current stable (6.19.8), works well
-- **6.17.11+** - Kernel fix applied, works well
-- **6.16.x** - All versions work well
-- **6.15.7 - 6.17.7** - Full BC-250 support
+Minimum kernel is 6.12. Never pin a point release: say "latest 6.18.x", not a specific number. "6.18.18" is not a floor (it is in the DisplayPort audio large-error group, 6.18.20 is the floor). Status below is current as of 2026-12-15 against kernel.org (mainline 7.4-rc7, stable 7.3.9, longterm 6.18.68, 6.12.122, 6.6.165, 6.1.195).
 
-**Stable Fallback:**
-- **6.12.x LTS** - Older but reliable
-- **6.13.x** - Stable
-- **6.14.x LTS** - Well-tested
+| Series | Status | Reason | Source |
+|---|---|---|---|
+| 7.3.x (newest stable, 7.3.9) | **Recommended** (non-LTS, moves every few months) | Has both DP-audio fixes; no BC-250 problems recorded in this repo | kernel.org releases.json; [audio page](../troubleshooting/audio.md#which-kernels-are-affected) |
+| 7.2.x, 7.1.10 and newer 7.1.x | OK | Both DP-audio fixes. Upstream EOL, so only if the distro ships it | audio page; ChangeLog-7.1.10 |
+| 6.18 LTS, **6.18.20 and newer** (latest 6.18.68) | **Recommended LTS** | Longterm, 5-10% faster than 6.17 (repo claim), DP audio has only the 0.19% drift (about 7 s per hour) | ChangeLog-6.18.20 contains "fix dcn 2.01 check" |
+| 6.19.10 to 6.19.14, 7.0.x, 7.1.0 to 7.1.9 | OK | Small DP-audio drift only. 6.19 and 7.0 are EOL | audio page |
+| 6.12 LTS, **6.12.78 and newer** (latest 6.12.122) | OK (fallback, Debian 13 default) | Small drift only | ChangeLog-6.12.78 contains the fix |
+| 6.18.0 to 6.18.19, 6.19 before 6.19.10, 6.12 before 6.12.78, 6.13 to 6.17 (except the broken ranges) | OK for games, **avoid if you use DisplayPort audio** | About 17.7% slow or silent DP audio | audio page; ChangeLog-6.18.19 and 6.12.77 lack the fix |
+| 6.15.0 to 6.15.6, 6.17.8 to 6.17.10 | **Avoid** | GPU init fails, kernel panics (repo and Discord reports, no upstream source; 6.17.11 reported fixed) | [Broken Kernels](#broken-kernels) |
+| 6.10 and 6.11 | Works, not recommended | Needs `amdgpu.sg_display=0` on 6.9 and older only; no DP-audio fix | [sg_display](#amdgpusg_display) |
+| 6.6, 6.1 and older | Avoid | Below the minimum (6.12) and large DP-audio error | audio page |
+| 7.4-rc, linux-next | Do not use | Untested on BC-250 | kernel.org |
 
-**Current Kernel Landscape (March 2026):**
-- **7.0-rc4** - Mainline (not recommended for production use)
-- **6.19.8** - Current stable (works well)
-- **6.18.18** - Current LTS — **RECOMMENDED**
-- **6.18.3** - Confirmed working (CachyOS, Debian sid, Ubuntu xanmod)
-- **6.18.0** - Confirmed working (CachyOS - 5-10% performance improvement over 6.17)
-- 6.17.11+ - Confirmed working (Fedora, Dec 2025)
-- 6.16.x (Fedora 43)
-- 6.15.11-1-lts (Arch Linux)
-
-!!!success "Current Recommendation"
-    Use kernel **6.18.18 LTS** or **6.19.x stable** for the best BC-250 experience. Both work well. Kernels **6.17.11+** are also fine.
-
-!!!info "DisplayPort audio depends on the kernel too"
-    DisplayPort audio plays about 18% slow or not at all on kernels older than 6.12.78, 6.18.20, 6.19.10 or 7.0, including every 6.13 to 6.17 release, and drifts slightly out of sync until 7.1.10 or 7.2. See the [DisplayPort audio page](../troubleshooting/audio.md#which-kernels-are-affected).
-
-!!!warning "7.0-rc: Mainline — Do Not Use in Production"
-    Kernel 7.0-rc4 is the current mainline release candidate. Not tested on BC-250 and not recommended for daily use.
+If DisplayPort-to-HDMI adapter audio matters, prefer 7.2 or newer. Distribution pages link here instead of repeating version numbers.
 
 ### Broken Kernels
 
@@ -72,10 +58,9 @@ GRUB_CMDLINE_LINUX_DEFAULT="quiet"
 **Parameter Explanations:**
 
 - `quiet` - Reduces boot messages (optional)
-- `amdgpu.sg_display=0` - **Only needed for kernels < 6.10** (disables scatter-gather display). On kernel 6.10+ (including current Fedora 43 kernel 6.19.x), this parameter is not needed and can be omitted.
+#### amdgpu.sg_display
 
-!!!info "amdgpu.sg_display"
-    This parameter is only required for kernels older than 6.10. Modern distros running 6.16+ do not need it. The modprobe option `options amdgpu sg_display=0` achieves the same thing and is still safe to keep as a fallback.
+`amdgpu.sg_display=0` disables scatter-gather display. It is only needed on kernels older than 6.10. On 6.10 and newer remove it (it is harmless if left). Since the minimum kernel is 6.12, new installs should not set it. The modprobe form `options amdgpu sg_display=0` is equivalent.
 
 ### Performance Parameters (Optional)
 
@@ -87,7 +72,7 @@ Disabling CPU security mitigations provides a noticeable performance boost for g
 - **Security trade-off:** Disables CPU vulnerability mitigations
 
 !!!warning "Security vs Performance"
-    `mitigations=off` improves performance but reduces security. Only use on dedicated gaming systems, not for systems handling sensitive data.
+    `mitigations=off` improves performance but disables all CPU vulnerability mitigations. Only use it on dedicated gaming systems, not for systems handling sensitive data. Do not confuse it with `mitigations=auto,nosmt`, which keeps mitigations on and disables SMT.
 
 **Fedora/Arch/Debian (GRUB-based):**
 ```bash
@@ -115,7 +100,7 @@ systemctl reboot
 
 ### Memory Allocation Parameters (Advanced)
 
-For maximum GPU memory access (14.5-14.75GB):
+For maximum GPU memory access (about 14.4 GiB, the `gttsize=14750` cap; see [Raising the dynamic VRAM limit](../bios/vram.md#raising-the-dynamic-vram-limit) for the math):
 
 ```bash
 # Add to kernel parameters
@@ -241,7 +226,7 @@ For detailed setup instructions, see the [GPU Governor Setup guide](../system/go
 # Display kernel version
 uname -r
 
-# Example output: 6.18.18-200.fc43.x86_64
+# Example output: 6.18.x-200.fc43.x86_64
 ```
 
 ### Installing Specific Kernel Version
@@ -252,10 +237,10 @@ uname -r
 dnf list kernel --showduplicates
 
 # Install specific version
-sudo dnf install kernel-6.18.18-200
+sudo dnf install kernel-6.18.x-200
 
 # Set as default in GRUB if needed
-sudo grub2-set-default "Fedora Linux (6.18.18-200)"
+sudo grub2-set-default "Fedora Linux (6.18.x-200)"
 ```
 
 **Arch Linux:**
@@ -299,10 +284,10 @@ IgnorePkg = linux
 **Debian:**
 ```bash
 # Hold kernel package
-sudo apt-mark hold linux-image-6.18.18-amd64
+sudo apt-mark hold linux-image-6.18.x-amd64
 
 # Unhold
-sudo apt-mark unhold linux-image-6.18.18-amd64
+sudo apt-mark unhold linux-image-6.18.x-amd64
 ```
 
 ### Removing Broken Kernel
@@ -331,14 +316,14 @@ sudo pacman -R linux  # if on broken version
 # Install known-good kernel
 sudo pacman -S linux-lts  # 6.12 or 6.14 LTS
 # or
-sudo pacman -S linux  # check version is 6.17.11+ or 6.18.x
+sudo pacman -S linux  # check the version against [Recommended Kernels](#recommended-kernels)
 ```
 
 ## Kernel Patches for BC-250
 
 ### GPU Frequency Range Patch
 
-**Purpose:** Enables extended frequency range (350 MHz - 2230 MHz) instead of default (1000-2000 MHz)
+**Purpose:** Enables extended frequency range (350 MHz - 2230 MHz, the range of this kernel patch, not of the governor defaults) instead of the stock kernel limit (1000-2000 MHz)
 
 **Distributions with Patch Included:**
 - PikaOS (pre-applied)
@@ -475,22 +460,7 @@ glxinfo | grep "OpenGL renderer"
 
 ## Kernel Version Matrix
 
-| Kernel Version | Status | Notes |
-|---------------|--------|-------|
-| 6.10.x | ⚠️ Works | `amdgpu.sg_display=0` required |
-| 6.11.x | ✅ Good | Mesa 25.1+ required |
-| 6.12.x LTS | ✅ Good | Stable fallback |
-| 6.13.x | ✅ Good | Stable |
-| 6.14.x LTS | ✅ Good | Well-tested |
-| 6.15.0-6.15.6 | ❌ **Broken** | GPU init fails |
-| 6.15.7-6.15.x | ✅ **Recommended** | Kernel support fixed |
-| 6.16.x | ✅ **Recommended** | Full compatibility |
-| 6.17.0-6.17.7 | ✅ **Recommended** | Good support |
-| 6.17.8-6.17.10 | ❌ **Broken** | GPU driver broken |
-| 6.17.11+ | ✅ **Recommended** | Kernel fix applied |
-| 6.18.x LTS | ✅ **Best** | 6.18.18 is current LTS, 5-10% faster than 6.17 |
-| 6.19.x | ✅ **Good** | Current stable (6.19.8 confirmed working on Fedora 43, March 2026) |
-| 7.0-rc | 🔬 **Mainline** | Not tested on BC-250, do not use in production |
+See [Recommended Kernels](#recommended-kernels) at the top of this page. It is the single maintained table.
 
 ## See Also
 
