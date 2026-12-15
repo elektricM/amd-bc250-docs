@@ -44,7 +44,7 @@ Fast answers to common questions. For detailed information, see the full documen
 
 ### Kernel Requirements
 
-- **Use:** Kernel 6.18.18 LTS (recommended), 6.17.11+, or 6.12.x-6.14.x LTS (stable)
+- **Use:** the latest 6.18.x LTS or the newest stable series, minimum 6.12, see [Recommended kernels](../linux/kernel.md#recommended-kernels)
 - **Avoid:** Kernel 6.15.0-6.15.6, 6.17.8-6.17.10 (GPU fails)
 - **Boot parameter:** `nomodeset` during install, remove after drivers installed
 
@@ -54,11 +54,11 @@ Fast answers to common questions. For detailed information, see the full documen
 # Standard in /etc/default/grub GRUB_CMDLINE_LINUX_DEFAULT:
 quiet
 
-# Optional performance boost (+18 FPS in some games):
+# Optional performance boost (+18 FPS in some games), disables CPU security mitigations:
 mitigations=off
 
-# For older kernels < 6.10 only (not needed on 6.10+):
-amdgpu.sg_display=0
+# amdgpu.sg_display=0 is only for kernels older than 6.10 and is not needed on the 6.12 minimum
+
 ```
 
 ---
@@ -69,9 +69,9 @@ amdgpu.sg_display=0
 
 | State | Consumption |
 |-------|-------------|
-| Idle | 50-80W |
-| Light gaming | 100-150W |
-| Heavy gaming | 150-200W |
+| Idle | 65-85W with governor (85-105W without) |
+| Medium gaming (1080p) | 120-150W |
+| Heavy gaming | 160-200W |
 | Maximum (RT) | Up to 235W |
 
 ### Temperature Targets
@@ -85,12 +85,12 @@ amdgpu.sg_display=0
 
 ### Recommended Fans
 
-1. **Arctic P12 Max** - 6.9 mmH2O, best value
+1. **Arctic P12 Max** - 4.35 mmH2O, best value
 2. **Noctua NF-A12x25** - Quieter, premium
-3. **Arctic P14 Max** - 140mm option
+3. **Arctic P14 PWM PST** - 140mm option (2.40 mmH2O)
 
 !!!warning "High Static Pressure Required"
-    You NEED fans with 3+ mmH2O static pressure. Regular case fans won't work.
+    Use a high static pressure fan (P12 class). Regular case fans won't work.
 
 [Cooling guide →](../hardware/cooling.md)
 
@@ -117,8 +117,8 @@ amdgpu.sg_display=0
 
 | Component | Minimum | Recommended |
 |-----------|---------|-------------|
-| Mesa | 25.1.0 | 25.3.x+ (25.3.6 on Fedora 43) |
-| Kernel | 6.12.x | 6.18.18 LTS or 6.19.x stable |
+| Mesa | 25.1.0 | Current stable, 25.3 or newer ([details](../linux/mesa.md#version-requirements)) |
+| Kernel | 6.12.x | Latest 6.18.x LTS or newest stable, see [Recommended kernels](../linux/kernel.md#recommended-kernels) |
 | Governor | Any | cyan-skillfish-governor-smu (recommended) |
 
 [Linux setup guide →](../linux/distributions.md)
@@ -130,7 +130,7 @@ amdgpu.sg_display=0
 ### 512MB Dynamic (Recommended)
 
 - Automatically allocates between CPU/GPU
-- ~10-15GB CPU RAM, up to 12GB VRAM when needed
+- Default (no kernel parameter): about 8.25 GB total GPU-addressable; with the `gttsize`/`ttm.pages_limit` override about 14.4 GiB, see [VRAM](../bios/vram.md#raising-the-dynamic-vram-limit)
 - Best for most users
 
 ### Fixed Allocations
@@ -287,10 +287,7 @@ For most games:
 RADV_DEBUG=nohiz %command%
 ```
 
-For games with visual glitches (Mesa < 25.1 only — `nocompute` is automatic on 25.1+):
-```
-RADV_DEBUG=nohiz %command%
-```
+For games with visual glitches, `RADV_DEBUG=nohiz` (above) is the only variable to try. `nocompute` is not needed on Mesa 25.1+.
 
 ### Expected FPS (1080p)
 
@@ -342,7 +339,7 @@ RADV_DEBUG=nohiz %command%
 1. VRAM allocation (try 10GB/6GB fixed if using 512MB dynamic with ZRAM)
 2. Disable ZRAM: `sudo systemctl disable zram-swap`
 3. Update Mesa to latest
-4. Check kernel version (use 6.18.18 LTS, 6.17.11+, or 6.12-6.14 LTS)
+4. Check kernel version (see [Recommended kernels](../linux/kernel.md#recommended-kernels))
 
 ### High Temperatures
 
@@ -350,7 +347,7 @@ RADV_DEBUG=nohiz %command%
 1. Check fans spinning: `sensors`
 2. Straighten heatsink fins
 3. Replace thermal paste
-4. Verify high static pressure fans (3+ mmH2O)
+4. Verify you use high static pressure fans (P12 class)
 
 [Full troubleshooting →](../troubleshooting/display.md)
 
