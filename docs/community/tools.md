@@ -42,15 +42,24 @@ These tools change CPU and GPU settings from Linux. Only use them if you have re
 | [GabriWar/bc250-core-cu-unlock](https://github.com/GabriWar/bc250-core-cu-unlock) | Unlocks 8 CPU cores (from 6) and 40 GPU compute units (from 24) from Linux with one SMU mailbox command, no BIOS flash. | August 2026 | [8 core unlock](../system/8core-unlock.md), [40 CU unlock](../system/40cu-unlock.md) |
 | [cachenetics/project-ariel](https://github.com/cachenetics/project-ariel) | Open-source reverse-engineering effort and tuning suite (terminal interface and command line) covering SMU mailboxes, GDDR6 memory timings and clock and power limits. Needs a Rust toolchain to build and root access. | October 2026 | [8 core unlock](../system/8core-unlock.md) |
 | [e-tho/bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix) | ACPI table overrides that give the CPU idle states and frequency scaling on Linux. The README says it works on stock 6-core and unlocked 8-core boards with all stock BIOS versions, and warns that modded BIOSes may already include their own fixes. | October 2026 | [ACPI fix installation](../system/governor.md#acpi-fix-installation) |
+| [rw-r-r-0644/bc250-core-unlock](https://github.com/rw-r-r-0644/bc250-core-unlock) | Python script that enables the 2 disabled CPU cores from Linux. Lost on every cold boot. | September 2026 | [8 core unlock](../system/8core-unlock.md#other-tools-people-use) |
 
 ## BIOS
 
 | Project | What it does | Last active | In these docs |
 |---|---|---|---|
 | [Forbidden-Darkness/AMD-BC-250-UEFI-v2.2-Firmware-Menu-Script](https://github.com/Forbidden-Darkness/AMD-BC-250-UEFI-v2.2-Firmware-Menu-Script) | Menu script and firmware archive for a USB drive. The README describes it as a configuration and firmware menu with 8 unlocked cores, ACPI fixes, individual toggles and custom boot logos. It has a video with the deployment steps. | October 2026 | [Flashing](../bios/flashing.md) |
+| [RescueMei/BC250-DXEv3-BIOSMOD](https://github.com/RescueMei/BC250-DXEv3-BIOSMOD) | Patch that turns the P3.00 chipset-menu BIOS into a mod with core unlock, SMU patch and ACPI drivers. Flashing risk applies. | November 2026 | [8 core unlock](../system/8core-unlock.md#other-tools-people-use) |
 
 ## Setup scripts
 
 | Project | What it does | Last active | In these docs |
 |---|---|---|---|
 | [redbeard1083/bc250-toolkit](https://github.com/redbeard1083/bc250-toolkit) | Setup script for CachyOS (governors, swap, ZSWAP, overclock settings, optional unlocks). The README says all functions need the Limine bootloader and that Grub support is untested. | November 2026 | [CachyOS](../linux/cachyos.md) |
+
+## Kernels and PS5 games
+
+| Project | What it does | Last active | In these docs |
+|---|---|---|---|
+| [MastaG/linux-cachyos-bc250](https://github.com/MastaG/linux-cachyos-bc250) | Package repository with patched CachyOS kernels and Mesa for the BC-250. Its setup tells pacman to accept unsigned packages from it. | December 2026 | [CachyOS](../linux/cachyos.md#patched-bc-250-kernel-and-mesa-community) |
+| [superkeka/KytyPS5-Native](https://github.com/superkeka/KytyPS5-Native) | Runs PS5 games on the BC-250 under Linux. Games can hang the GPU and take the board down. | December 2026 | [PS5 games](../gaming/ps5-games.md) |

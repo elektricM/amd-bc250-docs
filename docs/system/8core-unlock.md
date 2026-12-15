@@ -71,6 +71,22 @@ The `MeiMeiDXE-T-v2` mod contains `Bc250CoreUnlockDxe`, which performs the same 
 !!!warning "This is a P3.00-based mod"
     It is built on P3.00 and flashes the boot block. If you are running P5.00 or a different mod, this is a downgrade and you will lose whatever that mod unlocked. Have a [hardware programmer and a verified backup](../bios/recovery.md) before flashing. If you only want to try the cores out, use Method 1 first — it cannot brick anything.
 
+### Other tools people use
+
+**[rw-r-r-0644/bc250-core-unlock](https://github.com/rw-r-r-0644/bc250-core-unlock)** is the original Linux script that the other tools build on. Open a terminal in the folder with the script and run:
+
+```bash
+sudo su                                       # become root
+systemctl stop cyan-skillfish-governor-smu    # stop the governor first
+chmod +x ./bc250-unlock-cores.py
+./bc250-unlock-cores.py
+reboot
+```
+
+It survives `reboot` but not a power-off, so repeat it after every cold boot. Its README says to run `mprime` or `stress-ng` for a few hours and check `dmesg` for machine-check errors (MCE) before you rely on the cores. It can only enable both extra cores at once, so if one is defective this tool cannot help you. It refuses a core mask other than `0x77` unless you add `-f`; do not add `-f` unless you accept that the board may have had a bad core deliberately skipped.
+
+**[RescueMei/BC250-DXEv3-BIOSMOD](https://github.com/RescueMei/BC250-DXEv3-BIOSMOD)** is a BIOS mod, so the same warnings as Method 2 apply: it patches the P3.00 chipset-menu ROM, you flash it yourself, and a bad flash needs a [hardware programmer](../bios/recovery.md) to undo. Its README says not every core combination can be enabled: both CCXs must have the same number of cores, and CCX0 needs at least one.
+
 ## Are The Extra Cores Healthy?
 
 **On the board tested, yes — completely.** This looks like market segmentation rather than defect harvesting.
