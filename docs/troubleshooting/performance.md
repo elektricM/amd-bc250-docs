@@ -443,7 +443,7 @@ Add to kernel command line:
 amdgpu.gttsize=14750 ttm.pages_limit=3959290 ttm.page_pool_size=3959290
 ```
 
-This allows the GPU to allocate up to about 14.4 GiB (`gttsize=14750` is the effective cap). Limit usage to 14.25-14.5GB in applications to avoid crashes. The unit, formula and the one-line recipe are in [Raising the Dynamic VRAM Limit](../bios/vram.md#raising-the-dynamic-vram-limit).
+This allows the GPU to allocate up to about 14.4 GiB (`gttsize=14750` is the effective cap). Limit usage to about 14 GB in applications to avoid crashes. The unit, formula and the one-line recipe are in [Raising the Dynamic VRAM Limit](../bios/vram.md#raising-the-dynamic-vram-limit).
 
 ---
 

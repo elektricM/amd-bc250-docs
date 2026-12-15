@@ -630,7 +630,7 @@ If experiencing general instability, follow this process:
 
 **Phase 2: If Baseline Stable**
 - Enable governor frequency scaling
-- Start at 1000-2000MHz range, 750-1000mV
+- Start at a 1000-2000MHz `[frequency-range]`
 - Test each increment for 30 minutes
 - Gradually increase max frequency
 
@@ -719,7 +719,7 @@ journalctl -f | grep -i "error\|fail\|crash\|amdgpu"
 
 **Signs of actual hardware failure**:
 1. Instability persists with all BIOS/kernel combinations
-2. Board crashes even at stock 1500MHz @ 900mV
+2. Board crashes even at a locked 1500MHz
 3. Artifacts appear even at low temperatures and safe voltages
 4. Memory errors in memtest86+
 5. Random shutoffs with known-good PSU
@@ -772,14 +772,14 @@ Keep notes of:
 
 ### Conservative (Maximum Stability)
 - Kernel: 6.12.78 or newer 6.12 LTS (fallback), or see [Recommended kernels](../linux/kernel.md#recommended-kernels)
-- Governor: 1500MHz @ 900mV (locked)
+- Governor: `[frequency-range]` `min = max = 1500` (locked)
 - VRAM: 512MB dynamic
 - ZRAM: Disabled
 - Expected temps: 65-75°C gaming
 
 ### Balanced (Recommended)
 - Kernel: latest 6.18.x LTS (6.18.20 or newer) or the newest stable, see [Recommended kernels](../linux/kernel.md#recommended-kernels)
-- Governor: 1000-2000MHz, 750-1000mV
+- Governor: `[frequency-range]` `min = 1000`, `max = 2000`
 - VRAM: 512MB dynamic
 - ZRAM: Disabled or 4GB max
 - Expected temps: 70-80°C gaming

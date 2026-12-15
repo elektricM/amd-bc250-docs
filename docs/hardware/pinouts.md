@@ -81,7 +81,7 @@ LPC is clocked relative to `PCICLK` at 33MHz.
 
 ### J2 (JTAG Debug)
 
-Unpopulated 20-pin 1.27mm pitch footprint on the bottom of the board. This is an AMD HDT+ 20-pin debug connector (J2 footprint, unpopulated, 1.27mm pitch) for JTAG debugging.
+Unpopulated 20-pin 1.27mm pitch footprint (J2) on the bottom of the board. This is the AMD HDT+ debug connector, used for JTAG debugging.
 
 ```
  VDDIO -- [  1   2 ] -- TCK

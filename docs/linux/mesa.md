@@ -10,7 +10,7 @@ Mesa provides the OpenGL and Vulkan drivers (RADV) required for BC-250 GPU suppo
 
 - BC-250 (Cyan Skillfish / gfx1013) support is upstream, no manual patching needed
 - Earlier versions will not work
-- No BC-250 fix is tied to 25.1.3 or 25.1.5, so there is no higher floor than 25.1.0
+- No upstream release note ties a BC-250 fix to 25.1.3 or 25.1.5, so there is no higher floor than 25.1.0
 
 ### Recommended Version
 

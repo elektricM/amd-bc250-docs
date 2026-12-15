@@ -33,7 +33,7 @@ Check your kernel with `uname -r` and find it below. Checked against the kernel.
 
 The longterm branches may still pick up the second fix; if they do, it will appear in their changelog as "drm/amd: Disable DP audio spread spectrum for Cyan Skillfish".
 
-What common systems shipped as of 27 September 2026 (a dated snapshot, not rechecked since; distribution kernels move every week, so the version from `uname -r` is what counts). The overall kernel recommendation is in [Recommended kernels](../linux/kernel.md#recommended-kernels):
+What common systems shipped as of the last docs update (a snapshot, not rechecked since; distribution kernels move every week, so the version from `uname -r` is what counts). The overall kernel recommendation is in [Recommended kernels](../linux/kernel.md#recommended-kernels):
 
 | System | Kernel | DP audio |
 |---|---|---|
