@@ -302,15 +302,14 @@ sudo dnf remove kernel-6.15.5\*
 # Or for 6.17.8-6.17.10 range
 sudo dnf remove kernel-6.17.9\*
 
-# Upgrade to latest kernel
+# Upgrade to the latest kernel (recommended on Fedora)
 sudo dnf upgrade kernel
-
-# Or install LTS for stability
-# Replace KVER with the current 6.18.x build from the recommended kernels table
-# (example format: 6.18.68-200.fc43, check it with: dnf list kernel --showduplicates)
-KVER=6.18.68-200.fc43
-sudo dnf install kernel-$KVER
 ```
+
+Fedora ships the current stable kernel series, not a longterm one. Its
+last 6.18 build was 6.18.16, which still has the DP audio bug, so stay
+on the current Fedora kernel rather than pinning 6.18. See
+[Recommended kernels](kernel.md#recommended-kernels).
 
 ### MTG Arena Crashes on Fedora
 

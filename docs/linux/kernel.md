@@ -6,13 +6,15 @@ The Linux kernel version and configuration is critical for BC-250 stability and 
 
 ### Recommended Kernels
 
-Minimum kernel is 6.12. Never pin a point release: say "latest 6.18.x", not a specific number. "6.18.18" is not a floor (it is in the DisplayPort audio large-error group, 6.18.20 is the floor). Status below is current as of 2026-12-15 against kernel.org (mainline 7.4-rc7, stable 7.3.9, longterm 6.18.68, 6.12.122, 6.6.165, 6.1.195).
+The minimum supported kernel is 6.12. Within a series, use the latest point release rather than pinning an old one: for 6.18 that means 6.18.20 or newer, because earlier 6.18 releases have the DisplayPort audio bug. Checked on 2026-12-15 against kernel.org (mainline 7.4-rc7, stable 7.3.9, longterm 6.18.68, 6.12.122, 6.6.165, 6.1.195).
+
+Fedora ships the current stable series (7.3.x at the time of checking) and Bazzite ships its own recent kernel, neither uses 6.18 LTS, so on those systems keep the distribution kernel up to date.
 
 | Series | Status | Reason | Source |
 |---|---|---|---|
 | 7.3.x (newest stable, 7.3.9) | **Recommended** (non-LTS, moves every few months) | Has both DP-audio fixes; no BC-250 problems recorded in this repo | kernel.org releases.json; [audio page](../troubleshooting/audio.md#which-kernels-are-affected) |
 | 7.2.x, 7.1.10 and newer 7.1.x | OK | Both DP-audio fixes. Upstream EOL, so only if the distro ships it | audio page; ChangeLog-7.1.10 |
-| 6.18 LTS, **6.18.20 and newer** (latest 6.18.68) | **Recommended LTS** | Longterm, 5-10% faster than 6.17 (repo claim), DP audio has only the 0.19% drift (about 7 s per hour) | ChangeLog-6.18.20 contains "fix dcn 2.01 check" |
+| 6.18 LTS, **6.18.20 and newer** (latest 6.18.68) | **Recommended LTS** | Longterm, reported 5-10% faster than 6.17, DP audio has only the 0.19% drift (about 7 s per hour) | ChangeLog-6.18.20 contains "fix dcn 2.01 check" |
 | 6.19.10 to 6.19.14, 7.0.x, 7.1.0 to 7.1.9 | OK | Small DP-audio drift only. 6.19 and 7.0 are EOL | audio page |
 | 6.12 LTS, **6.12.78 and newer** (latest 6.12.122) | OK (fallback, Debian 13 default) | Small drift only | ChangeLog-6.12.78 contains the fix |
 | 6.18.0 to 6.18.19, 6.19 before 6.19.10, 6.12 before 6.12.78, 6.13 to 6.17 (except the broken ranges) | OK for games, **avoid if you use DisplayPort audio** | About 17.7% slow or silent DP audio | audio page; ChangeLog-6.18.19 and 6.12.77 lack the fix |
@@ -237,10 +239,11 @@ uname -r
 # List available kernels
 dnf list kernel --showduplicates
 
-# Pick a build from the list above. Replace the value below with the
-# current 6.18.x build from the recommended kernels table (example
-# format: 6.18.68-200.fc43, check it exists in the list first)
-KVER=6.18.68-200.fc43
+# Pick a build from the list above (example value, use one that
+# appears in your list). Fedora ships the current stable series, not
+# the 6.18 longterm series: its last 6.18 build was 6.18.16, which has
+# the DP audio bug, so do not pin 6.18 on Fedora.
+KVER=7.3.9-200.fc44
 
 # Install specific version
 sudo dnf install kernel-$KVER
