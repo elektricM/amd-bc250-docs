@@ -55,8 +55,4 @@ From the akandr README (section 4.1: llama.cpp b9265, Mesa RADV 25.3.4, Fedora 4
 | gpt-oss 20B (llama.cpp) | MXFP4 | 66.1 | not listed |
 | qwen3.5 35B-A3B (llama.cpp) | IQ2_M | 59.5 | 12.3 GiB |
 
-Mixture-of-experts models (names like "35B-A3B" or "20B") only use a few billion parameters per token, so they run much faster than their size suggests. The same README reports that the 35B-A3B model ran at 25.1 tok/s through Ollama versus 59.5 tok/s through llama.cpp directly. After the [40 CU unlock](40cu-unlock.md) it reports a median 1.32x generation speedup (11 models, same build).
-
-## Optional: a tuned fork
-
-[TechMakesArt/llama.cpp-bc250](https://github.com/TechMakesArt/llama.cpp-bc250) is a snapshot fork of llama.cpp with BC-250 tuning. Its README states it is not actively maintained, and reports for Qwen 3.5 9B Q4_K_M (Ubuntu 24.04, kernel 6.8.0, Mesa 26.0.3): 37.00 tok/s with stock llama.cpp and 54.99 tok/s with the fork. It builds the same way as above. Prefer upstream llama.cpp unless you want that fork.
+Mixture-of-experts models (names like "35B-A3B") only use a few billion parameters per token, so they run faster than their size suggests. The same README reports a median 1.32x generation speedup after the [40 CU unlock](40cu-unlock.md).

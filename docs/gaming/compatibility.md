@@ -151,11 +151,9 @@ Makes the game see a discrete GPU so it uses the full VRAM budget, see [WINE_HID
 **Status:** Playable
 **Expected:** 60 FPS with some settings adjustments
 
-## Streaming to another screen (Sunshine and Moonlight)
+## Streaming (Sunshine and Moonlight)
 
-You can play on a TV or laptop by running [Sunshine](https://docs.lizardbyte.dev/projects/sunshine/) on the BC-250 and [Moonlight](https://moonlight-stream.org/) on the other device. The BC-250 has no hardware video encoder: the [bc250-buddy](https://github.com/samedayhurt/bc250-buddy) README says there are no VA-API encode entries, and the [MastaG/linux-cachyos-bc250](https://github.com/MastaG/linux-cachyos-bc250) README says its attempt to enable the video block froze the machine. Sunshine must therefore encode on the CPU, which the game also uses.
-
-In Sunshine's web page (Configuration) set the encoder to `software`; on automatic it can give a black stream (bc250-buddy README). That README describes 1080p at 60 fps as fine on the 6 CPU cores and 4K as not realistic, and lists steps for Bazzite, including its own [STREAMING.md](https://github.com/samedayhurt/bc250-buddy/blob/main/STREAMING.md).
+[Sunshine](https://docs.lizardbyte.dev/projects/sunshine/) on the BC-250 and [Moonlight](https://moonlight-stream.org/) on another device let you play on a second screen. The BC-250 has no usable hardware video encoder: the [MastaG/linux-cachyos-bc250](https://github.com/MastaG/linux-cachyos-bc250) README says its attempt to enable the video block froze the machine. Sunshine therefore encodes on the CPU, which the game also needs. In Sunshine's web page, set the encoder to software if you get a black stream.
 
 ## Emulation
 
