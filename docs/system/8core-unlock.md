@@ -94,20 +94,11 @@ The repo ships `test-cores.sh` to run this sweep on your own board. As with the 
 
 ## Performance
 
-### Where The New Cores Land
-
-Firmware does not slot the new cores into the CPU numbers matching their mask bits. It enumerates them last:
-
-| Silicon | Linux CPUs | SMT siblings |
-|---|---|---|
-| The original six cores (enabled under `0x77`) | 0-5 | 8-13 |
-| The newly unlocked pair (mask bits 3 and 7) | 6-7 | 14-15 |
-
-SMT siblings pair CPU `N` with CPU `N+8`, so the stock configuration lives on exactly the CPU set `0-5,8-13`. That set is what makes a fair benchmark possible on a single boot.
+Which Linux CPU numbers belong to the newly unlocked cores is not documented here yet. Core mapping evidence is welcome, ideally the `lscpu -e` output before and after the unlock.
 
 ### A Clock-Matched A/B On One Boot
 
-Pinning to the stock CPU set reproduces the 6-core machine without reverting anything: same silicon, same clocks, same boot. An unpinned `--cpu 12` run would not be a fair baseline, because the scheduler would spread the 12 workers over all eight cores.
+Pinning to the CPU set `0-5,8-13` is meant to reproduce the 6-core machine without reverting anything: same silicon, same clocks, same boot (the reporter's choice of set; check it against your own `lscpu -e` output). An unpinned `--cpu 12` run would not be a fair baseline, because the scheduler would spread the 12 workers over all eight cores.
 
 ```bash
 taskset -c 0-5,8-13 stress-ng --cpu 12 --cpu-method all --verify --metrics-brief -t 60   # stock six cores
@@ -132,7 +123,7 @@ Tested by: @Weijtmans. BC-250, Bazzite (Fedora Atomic 43), kernel 6.17.7-ba29, b
 | 6 cores, CPU OC at 3800 MHz | 53,610 |
 | **8 cores, stock clocks** | **68,039** |
 
-That is **+26.9%** with the 6-core baseline overclocked and the 8-core run at stock clocks, so treat it as indicative rather than clock-matched. It is still a useful second data point from a second board and a different workload.
+That is **+26.9%** with the 6-core baseline overclocked and the 8-core run at stock clocks, so treat it as indicative rather than clock-matched. It is still a useful second data point from a different workload.
 
 Scaling is best in threaded workloads. Anything memory-bound is still limited by the 450 MHz FCLK, which this does not change.
 
