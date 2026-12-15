@@ -4,92 +4,45 @@ description: "How to flash the modded BIOS on the AMD BC-250 to unlock dynamic V
 
 # BIOS Flashing Guide
 
-Flashing the modded BIOS is the recommended way to unlock the BC-250's full potential. It primarily enables **dynamic VRAM allocation** and grants access to **advanced chipset settings** that are hidden in the stock configuration.
+The modded BIOS enables **dynamic VRAM allocation**, custom VRAM splits beyond the stock 8GB/8GB and 12GB/4GB options, and the hidden **Chipset menu**. The MeiMeiDXE build also enables all 8 CPU cores ([8 Core CPU Unlock](../system/8core-unlock.md)). Overclocking and fan control do not need it.
 
 !!!tip "Not always required"
-    If your only goal is changing VRAM size, you can do that from Linux on the stock P3.00 / P5.00 BIOS using [bc250_memcfg](https://github.com/fanoush/bc250_memcfg). See [VRAM Configuration](vram.md#changing-the-vram-split) for details. Flashing is only needed if you want the unlocked chipset menus or features beyond VRAM sizing.
+    If you only want to change the VRAM size, do it from Linux on the stock P3.00 / P5.00 BIOS with [bc250_memcfg](https://github.com/fanoush/bc250_memcfg). See [VRAM Configuration](vram.md#changing-the-vram-split).
 
 !!!danger "Hardware Safety: GPU Power Connector"
-    Ensure the 8-pin PCIe power connector is wired correctly BEFORE attempting to flash.
-    - Verify pinout matches your PSU diagram (12V vs GND positions)
+    Make sure the 8-pin PCIe power connector is wired correctly BEFORE you flash.
+    - Verify the pinout matches your PSU diagram (12V vs GND positions)
     - Reversed polarity can permanently damage the board
-    - If unsure, verify with community Discord before powering on
+    - If unsure, ask on the community Discord before powering on
 
-!!!danger "Critical: Clear CMOS"
-    Clearing CMOS after flashing resets to default settings and ensures VRAM allocation settings apply correctly. While some users report successful flashes without clearing, it is strongly recommended as best practice.
+!!!danger "Clear CMOS after flashing"
+    Clearing CMOS resets the settings and makes sure the VRAM allocation applies. Some people report flashes that worked without it, but do it anyway.
 
-## Why Flash the BIOS?
+### Which BIOS
 
-While the stock BIOS includes standard features like fan control, the modded BIOS specifically unlocks:
-
-- **Dynamic VRAM allocation** (512MB setting that auto-allocates between CPU/GPU)
-- **Custom VRAM splits** beyond the stock 8GB/8GB and 12GB/4GB options
-- **Chipset menu** access for advanced configuration options
-- **All 8 CPU cores** (MeiMeiDXE only) — see [8 Core CPU Unlock](../system/8core-unlock.md)
-
-*Note: Actual overclocking is generally not performed via the BIOS on this platform, and fan control is available on both stock and modded versions.*
-
-### Available Modded Versions
-
-There are two main versions of the modded BIOS floating around the community:
-
-*   **P3.00 Chipset Menu (Recommended):** This is the community standard. It is the most stable and tested version. It successfully unlocks VRAM allocation and chipset settings without introducing unnecessary instability.
-*   **P3.00 MeiMeiDXE-T-v2:** P3.00 with the chipset menu **plus a `Bc250CoreUnlockDxe` driver that enables all 8 CPU cores** at every boot. From [Forbidden-Darkness](https://github.com/Forbidden-Darkness/AMD-BC-250-UEFI-v2.2-Firmware-Menu-Script). Only worth flashing if you want the core unlock permanent — you can try the cores out first from Linux with no flash at all, see [8 Core CPU Unlock](../system/8core-unlock.md). Note it flashes the boot block, so treat it as the highest-risk option here.
-*   **P5.00_clv:** Based on a newer stock code base. It specifically unlocks **Everything**—every hidden menu and setting available. This includes experimental options like ReBAR (Resizable BAR). However, because it exposes critical debug and chipset settings, it is very easy to brick the board if you change the wrong thing. **Stick to P3.00 unless you are an advanced user who knows exactly what they are doing.**
+*   **P3.00 Chipset Menu (recommended):** the community standard and the most tested. Unlocks VRAM allocation and the chipset menu without extra instability.
+*   **P3.00 MeiMeiDXE-T-v2:** P3.00 with the chipset menu plus a `Bc250CoreUnlockDxe` driver that enables all 8 CPU cores at every boot ([Forbidden-Darkness](https://github.com/Forbidden-Darkness/AMD-BC-250-UEFI-v2.2-Firmware-Menu-Script)). You can try the cores from Linux without flashing, see [8 Core CPU Unlock](../system/8core-unlock.md). It flashes the boot block, so it is the highest-risk option here.
+*   **P5.00_clv:** newer base, unlocks every hidden menu (including ReBAR). Very easy to brick by changing the wrong setting. Stick to P3.00 unless you are an advanced user.
 
 !!!warning "P5.00_clv availability"
-    As of this writing, `P5.00_clv` is not published in any public repository we know of (GitHub, GitLab, archive.org, community wikis). It only circulates as a Discord attachment, which means there is no canonical hash anyone can hand you for verification. If you want to run it, the safest approach is to ask in the BC-250 Discord for at least two people running it independently, get a copy from each, and confirm both copies have the same SHA256 before flashing. If you only need VRAM unlock or chipset settings, `BC250_3.00_CHIPSETMENU.ROM` covers it and has multiple verified public sources (see below).
+    `P5.00_clv` is not in any public repository we know of. It only circulates as a Discord attachment, so there is no canonical hash. If you want it anyway, get a copy from at least two people independently and confirm both have the same SHA256 before flashing. `BC250_3.00_CHIPSETMENU.ROM` has several public sources (see below).
 
 ---
 
 ## Flashing Methods
 
-There are three ways to flash the BIOS:
-
-### Method 1: USB Flashing (Recommended)
-
-**Pros:**
-- No special hardware needed
-- Fast
-- Works on most boards
-
-**Cons:**
-- Requires working board
-- Small risk of bricking (recoverable with hardware method)
-- MUST clear CMOS afterward
-
-### Method 2: Hardware Programmer
-
-**Pros:**
-- Can recover from failed USB flash
-- Most reliable method
-- Can backup original BIOS
-
-**Cons:**
-- Requires CH341A/CH347 programmer
-- More technical
-- Slower process
-
-### Method 3: flashrom from Linux (Advanced)
-
-**Pros:**
-- No USB stick, no EFI shell, no programmer: backup and flash from the running OS
-- Cannot touch the wrong chip: `-p internal` only reaches the main BIOS flash
-- Only the blocks that change are erased and written, so a boot block that is identical in both images is never touched
-
-**Cons:**
-- Advanced users only, you are writing the chip the board is running from
-- Needs a pre-flight checklist and a region diff to be done safely
-- Not the community-standard route
+- **USB (EFI shell, recommended):** no special hardware, fast. Needs a working board, and a failed flash can only be recovered with a programmer.
+- **Hardware programmer (CH341A/CH347/Pi Pico):** the only way to recover a board that will not POST, and the way to back up the original BIOS. Needs wiring.
+- **flashrom from Linux (advanced):** no USB stick or programmer, you back up and flash from the running OS. You are writing the chip the board runs from.
 
 !!!tip "Recommendation"
-    While USB flashing is convenient, owning a CH347 programmer before you start is highly recommended as a safety net. If USB flashing fails, the board is unusable until you use a hardware programmer.
+    Own a CH347 programmer before you start. If a USB flash fails, the board is unusable until you have one.
 
 ---
 
 ## Method 1: USB Flashing (EFI Shell Method)
 
-This is the standard way to flash the BC-250. It uses the internal EFI Shell rather than a Windows application.
+This is the standard way to flash the BC-250. It uses the board's built-in EFI Shell.
 
 ### Prerequisites
 *   **USB Stick:** formatted to **FAT32** (Max 32GB recommended).
@@ -112,7 +65,7 @@ You need two things: the **Flashing Tools** (EFI shell utilities) and the **Modd
 
 ### Verified BIOS Sources and SHA256 Hashes { #bios-files }
 
-If you want to verify a file before flashing (and you really should), here are the BIOS files that are publicly hosted on at least one community repo, with hashes confirmed across multiple independent sources where available. Always run `sha256sum your_file.rom` and compare before doing anything to your board.
+These BIOS files are publicly hosted on at least one community repo, with hashes confirmed across independent sources where listed. Run `sha256sum your_file.rom` in a terminal and compare before you flash.
 
 | File | Type | SHA256 | Sources |
 |------|------|--------|---------|
@@ -122,14 +75,11 @@ If you want to verify a file before flashing (and you really should), here are t
 | `BC250_2.00.bin` | Stock P2.00 (16 MB) | `ee6150dfed33bd05ea46063a352549416fdf3f45fa0e5edac2a68ef78d71083c` | [kenavru](https://github.com/kenavru/BC-250) |
 | `P5.00_clv` | Modded P5.00 (unlock everything) | not published anywhere we can find | Discord only, no public hash |
 
-A few notes:
+Notes:
 
-- The Modded P3.00 file shows up under different names in different repos (`BC250_3.00_CHIPSETMENU.ROM`, `BC250CHIPSETMENU.ROM`, `Robin3.00`). They all hash to the same value above, so don't worry about the naming.
-- `Robin5.00` is the **stock** P5.00, not the modded P5.00_clv. They are different files.
-- If your dump from `AfuEfix64` matches one of these hashes, you have a known-good copy. If it doesn't, your board may be running a different stock revision or a custom mod, and you should treat anything you flash with extra care.
-
-!!!tip "Quick reference for what to flash"
-    For 99% of users, the answer is `BC250_3.00_CHIPSETMENU.ROM` (hash above). It unlocks VRAM allocation and the chipset menu, which is what people actually want from a modded BIOS.
+- The modded P3.00 appears under different names in different repos (`BC250_3.00_CHIPSETMENU.ROM`, `BC250CHIPSETMENU.ROM`, `Robin3.00`). They all have the same hash.
+- `Robin5.00` is the **stock** P5.00, not the modded P5.00_clv.
+- If your own dump from `AfuEfix64` matches one of these hashes, you have a known-good copy. If not, your board may run a different stock revision or a custom mod, so be extra careful.
 
 ### Step 2: Prepare the USB Stick
 
@@ -201,15 +151,7 @@ Once the flashing process finishes and the system attempts to reboot:
 
 ### Step 7: BIOS Configuration
 
-1.  Power on and spam **Del** to enter BIOS.
-2.  Verify CMOS was cleared. The time/clock should be wrong. If not repeat Step 6 (The Critical CMOS Clear).
-3.  Navigate to: **Chipset** → **GFX Configuration**.
-4.  Set **Integrated Graphics Controller** to **Forced**.
-5.  Set **UMA Mode** to **UMA_SPECIFIED**.
-6.  Set **UMA Frame Buffer Size** to **512MB** (Recommended) or your preferred fixed size.
-7.  Navigate to: **Advanced** → **CPU Configuration**.
-8.  Set **IOMMU** to **Disabled**.
-9.  Press **F10** to Save and Exit.
+Power on, press **Del** repeatedly to enter the BIOS, and check that the clock was reset (if not, repeat Step 6). Then apply the [Essential BIOS Settings](#essential-bios-settings) and press **F10** to save and exit.
 
 ---
 
@@ -217,7 +159,7 @@ Once the flashing process finishes and the system attempts to reboot:
 
 This method writes directly to the SPI flash chip, bypassing the CPU. It is the **only** way to unbrick a board that will not POST.
 
-**Credits:** Massive thanks to **Segfault** for the reverse engineering, pinout documentation, and maintaining the repository of modified firmware images.
+**Credits:** Segfault, for the reverse engineering, pinout documentation and the repository of modified firmware images.
 
 ### Critical Warnings
 
@@ -226,14 +168,14 @@ This method writes directly to the SPI flash chip, bypassing the CPU. It is the 
     *   The BC-250 BIOS chip operates at **3.3V**. Using 5V logic can fry the chip or the connected chipset.
 2.  **Identify the Correct Chip (Don't Brick the SuperIO):**
     *   The board has *two* flash chips. Flashing the wrong one will brick the SuperIO controller (fan control/sensors).
-    *   **✅ TARGET:** `BIOS_A1` (16MB capacity). Usually Winbond or Macronix.
-    *   **❌ AVOID:** `SIO1_R` (512KB capacity). This is a small Macronix chip nearby. **Do not touch this.**
+    *   **Target:** `BIOS_A1` (16MB capacity). Usually Winbond or Macronix.
+    *   **Avoid:** `SIO1_R` (512KB capacity). This is a small Macronix chip nearby. **Do not touch this.**
 
 ### 1. Tools & Hardware
 
 *   **Programmer:**
-    *   **WCH CH347** (Recommended - Native 3.3V, fast).
-    *   **Raspberry Pi Pico** (Excellent 3.3V alternative using `serprog` firmware).
+    *   **WCH CH347** (recommended, native 3.3V, fast).
+    *   **Raspberry Pi Pico** (3.3V alternative using `serprog` firmware).
     *   *Avoid standard CH341A unless you have verified 3.3V logic levels.*
 *   **Connection:** Female-to-Female DuPont wires (for J4004 header) or an SOP8 Test Clip.
 
@@ -296,13 +238,7 @@ The board features a 2.54mm header specifically for flashing. This is safer than
 
 ### 4. Post-Flash Configuration
 
-1.  Enter BIOS → **Chipset** → **GFX Configuration**.
-2.  Set **Integrated Graphics Controller** to **Forced**.
-3.  Set **UMA Mode** to **UMA_SPECIFIED**.
-4.  Set **UMA Frame Buffer Size** to **512M**.
-5.  Navigate to: **Advanced** → **CPU Configuration**.
-6.  Set **IOMMU** to **Disabled**.
-
+Apply the [Essential BIOS Settings](#essential-bios-settings).
 
 !!!warning "Safety Notice"
     The modded BIOS exposes many settings that are untested. Changing random voltages, timings, or unknown chipset options can permanently damage the board. **If you don't know what it does, do not touch it.**
@@ -396,188 +332,79 @@ sudo flashrom -p internal -c "<your chip>" -w bios-backup-1.rom
 
 ### Essential BIOS Settings { #essential-bios-settings }
 
-After flashing, configure these critical settings:
+Enter the BIOS with **Del** and set:
 
-| Setting | Location | Recommended Value |
-|---------|----------|-------------------|
-| UMA Frame Buffer Size | Chipset → UMA | 512MB |
-| IOMMU | Advanced → IOMMU | Disabled |
-| Boot Mode | Boot → Boot Mode | UEFI |
+| Setting | Location | Value |
+|---------|----------|-------|
+| Integrated Graphics Controller | Chipset → GFX Configuration | Forced |
+| UMA Mode | Chipset → GFX Configuration | UMA_SPECIFIED |
+| UMA Frame Buffer Size | Chipset → GFX Configuration | 512MB (dynamic, recommended) or a fixed size |
+| IOMMU | Advanced → CPU Configuration | Disabled |
 
-The table lists IOMMU as Disabled. Steps to disable it, and how to verify it, are in the [IOMMU boot fix](../troubleshooting/boot.md#iommu-conflicts).
-
-### VRAM Allocation Options
-
-**512MB (Dynamic) - Recommended:**
-- Automatically allocates between CPU and GPU
-- Best for general use
-
-**Fixed Allocations:**
-- 10GB RAM / 6GB VRAM - Good for AAA games
-- 8GB RAM / 8GB VRAM - Balanced
-- 12GB RAM / 4GB VRAM - Light gaming, more system RAM
-
-[Detailed VRAM guide →](vram.md)
+Steps to disable IOMMU and verify it are in the [IOMMU boot fix](../troubleshooting/boot.md#iommu-conflicts). For fixed splits and what they mean, see the [VRAM guide](vram.md).
 
 ---
 
 ## Troubleshooting
 
-### USB Flash Failed / No Response
+### USB flash does nothing or the stick is not booted
 
-**Symptoms:**
+Check that the stick is FAT32, the file is named exactly `Robin5.00` and sits in the root (not in a folder), then try another stick or USB port.
 
-- USB boot doesn't start
+### Flash hangs
 
-**Solutions:**
+- **Before the utility starts:** you can reboot safely.
+- **During the flash:** do **NOT** reboot. Wait 15 minutes.
 
-1. Verify USB is FAT32 formatted
-2. Check file is named exactly `Robin5.00`
-3. Try different USB stick
-4. Ensure file is in root directory (not in folder)
-5. Try different USB port
+### Board won't boot after flash (no display, fan spins, nothing happens)
 
-### Flash Hangs
-
-**Symptoms:**
-- Progress bar freezes or system becomes unresponsive.
-
-**Solutions:**
-
-*   **Hangs before utility starts:** You can reboot safely.
-*   **Hangs during flash:** Do **NOT** reboot. Wait 15 minutes.
-
-### Board Won't Boot After Flash
-
-**Symptoms:**
-
-- No display
-- Power on but nothing happens
-- Fan spins but no boot
-
-**Solutions:**
-
-1. **Clear CMOS again** (most common fix)
-2. Check power connections (8-pin firmly seated)
-3. Try hardware programmer recovery
+1. **Clear CMOS again** (most common fix).
+2. Check the 8-pin power connector is firmly seated.
+3. Recover with a hardware programmer: see [Method 2](#method-2-hardware-programmer-recovery-backup) and the [Recovery Guide](recovery.md). Order a CH347 while you check the basics (power, CMOS, another display adapter).
 
 ### BIOS Settings Don't Stick { #bios-settings-dont-stick }
 
-**Symptoms:**
+If you set 512MB but the system still shows an 8GB/8GB split, or settings reset after reboot, the CMOS clear was not done properly. This is almost always the cause.
 
-- Set 512MB but system still shows 8GB/8GB split
-- Settings reset after reboot
-- Changes don't apply
+1. Remove the CMOS battery for 60 seconds.
+2. With the battery removed, press the power button 5 times (discharges capacitors).
+3. Reinsert the battery.
+4. Boot and reconfigure (see [Essential BIOS Settings](#essential-bios-settings)).
 
-**Solution:**
-Clear CMOS properly. This is almost always the cause.
+You can use the CLR_CMOS jumper instead of the battery, see [Method 1: Clear CMOS](recovery.md#method-1-clear-cmos-try-first).
 
-1. Remove CMOS battery for 60 seconds
-2. With battery removed, press power button 5 times (discharges capacitors)
-3. Reinsert battery
-4. Boot and reconfigure (see [Essential BIOS Settings](#essential-bios-settings))
-
-You can also use the CLR_CMOS jumper instead of the battery, see [Method 1: Clear CMOS](recovery.md#method-1-clear-cmos-try-first).
-
-To verify the settings stuck, reboot straight into the BIOS and check that 512MB is still selected. If it reverted, repeat the CMOS clear. Then confirm in the OS by running these commands in a terminal:
+To check, reboot into the BIOS and confirm 512MB is still selected, then in a terminal in the OS:
 
 ```bash
-# Shows total RAM; with a 512MB VRAM setting it should be close to 15.5GB
-free -h
-
-# VRAM allocation
-glxinfo | grep "Video memory"
-# or
-vulkaninfo | grep -i memory
+free -h                              # total RAM
+vulkaninfo | grep -i memory          # or: glxinfo | grep "Video memory"
 ```
 
-### Display Shows But BIOS Menu Won't Appear
+### Display works but the BIOS menu won't appear
 
-**Symptoms:**
+Try a different display cable or adapter (a direct DisplayPort connection is best), press **Del** right when powering on, and check the monitor input.
 
-- Board boots to black screen
-- No BIOS logo
-- Can't access BIOS setup
+### Flashed the wrong file
 
-**Solutions:**
-
-1. Try different display cable/adapter
-2. Spam **Del** key earlier (right when powering on)
-3. Check monitor is set to correct input
-
-### Accidentally Flashed Wrong File
-
-**Recovery:**
-
-1. If board still boots: Flash correct file via USB
-2. If board doesn't boot: Use hardware programmer with backup BIOS
-
----
-
-## BIOS Recovery
-
-### If USB Flash Bricked the Board
-
-1. Order CH347 programmer
-2. While waiting, verify it's actually bricked:
-   - Check all power connections
-   - Try clearing CMOS again
-   - Test with different display adapter
-3. When programmer arrives, follow hardware method above
-4. Flash known-good BIOS file
-
-Join Discord server (link in GitHub) for assistance.
+If the board still boots, flash the correct file via USB. If not, use a hardware programmer with your backup BIOS.
 
 ---
 
 ## Verification
 
-After successful flash and configuration:
+In a terminal after flashing:
 
 ```bash
-# Check VRAM allocation in Linux
-cat /proc/meminfo | grep -i mem
-# Should show ~10-12GB depending on your split
-
-# Check GPU detected
-lspci | grep VGA
-# Should show AMD Radeon Graphics
-
-# Verify BIOS version
-sudo dmidecode -t bios
-# Should show P5.00 or your modded version
+lspci | grep VGA         # should show AMD Radeon Graphics
+sudo dmidecode -t bios   # shows the BIOS version string
 ```
-
----
 
 ## FAQ
 
-**Q: Can I flash without clearing CMOS?**
+**Can I revert to the stock BIOS?** Yes, flash your backup or a stock file from the table above.
 
-A: Technically yes, but you may have weird issues. Clearing CMOS is recommended.
+**What if power fails during a USB flash?** The board may be bricked and need a hardware programmer.
 
-**Q: Will this void my warranty?**
+**Can I flash from Linux?** Yes, see [Method 3](#method-3-flashing-from-linux-with-flashrom-advanced). The USB method needs to boot the BC-250 itself; a hardware programmer works from any machine running flashrom.
 
-A: These boards are sold "as-is" with no warranty anyway.
-
-**Q: Can I revert to stock BIOS?**
-
-A: Yes, flash your backup or download stock BIOS and flash it.
-
-**Q: Do I need to reflash when updating Linux?**
-
-A: No, BIOS is independent of OS.
-
-**Q: What if power fails during USB flash?**
-
-A: The board may be bricked, and may require a hardware flash to recover.
-
-**Q: Can I flash from Linux?**
-
-A: The USB method requires booting the BC-250 itself. Hardware programmer works from any OS running flashrom.
-
----
-
-**Next Steps:**
-- [VRAM Configuration Guide](vram.md)
-- [Recovery Guide](recovery.md)
+**Next:** [VRAM Configuration Guide](vram.md), [Recovery Guide](recovery.md)
