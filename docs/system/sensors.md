@@ -377,43 +377,13 @@ The Super I/O chip exposes up to 8 fan channels in software (fan1-fan8), but onl
 - The main cooling fan typically reads as **Pump Fan** (fan2 in `nct6687` output, or fan2 in `nct6683` output)
 - Other channels show 0 RPM if not connected
 
-### BIOS Fan Control Settings
+### BIOS Fan Modes and Manual PWM Control
 
-The BC-250 BIOS has three fan control modes:
-
-1. **Default** - Tries to keep board at maximum safe temperature with minimum fan speed (NOT RECOMMENDED - runs too hot)
-2. **Full Speed** - Fans run at 100% constantly (recommended for testing and maximum cooling)
-3. **Customize** - Set custom temperature/fan speed curves in BIOS
-
-**Recommendation:** Use "Full Speed" mode for initial testing and gaming. Once stable, you can use software fan control (CoolerControl) for quieter operation.
-
-### Manual Fan Control via PWM
-
-!!!warning "Requires nct6687 Module"
-    PWM fan control requires the `nct6687` module. The in-kernel `nct6683` module provides read-only access and cannot set PWM values.
-
-Check available PWM controls:
-
-```bash
-ls /sys/class/hwmon/hwmon*/pwm*
-```
-
-Set fan speed manually (value 0-255, where 255 = 100%):
-
-```bash
-# Find the hwmon for nct6686
-HWMON=$(grep -l nct6686 /sys/class/hwmon/hwmon*/name | head -1 | xargs dirname)
-
-# Set PWM (0=off, 127=50%, 255=100%)
-echo 80 | sudo tee $HWMON/pwm2
-```
-
-!!!info "PWM Resets on Reboot"
-    PWM values set manually are not persistent across reboots. Use CoolerControl or a systemd service to set fan speed at boot.
+The BIOS fan modes (Default, Full Speed, Customize) and manual PWM control through sysfs are covered in [Fan Control](../hardware/cooling.md#fan-control) on the cooling page. In short: use Full Speed for testing and gaming, and note that manual PWM needs the `nct6687` module (the in-kernel `nct6683` is read-only) and does not persist across reboots.
 
 ---
 
-## CoolerControl - GUI for Sensor Monitoring and Fan Curves
+## CoolerControl - GUI for Sensor Monitoring and Fan Curves { #coolercontrol }
 
 CoolerControl is a GUI application that provides:
 
@@ -469,6 +439,8 @@ Or:
 paru -S coolercontrol
 ```
 
+On Fedora you can also install it from the `codifryed/CoolerControl` COPR (`sudo dnf copr enable codifryed/CoolerControl`, `sudo dnf install coolercontrol`, `sudo systemctl enable --now coolercontrold`). The web UI is then at `https://localhost:11987`.
+
 ### Using CoolerControl
 
 1. Launch CoolerControl from your application menu or terminal
@@ -476,6 +448,8 @@ paru -S coolercontrol
 3. Click on a fan to create a custom curve
 4. Select a temperature sensor to base the curve on (e.g., GPU edge temp)
 5. Drag curve points to set fan speed at different temperatures
+
+For the BC-250, select the nct6686 device and build the curve on `pwm2` (Pump Fan header) using k10temp Tctl as the source. Do not combine CoolerControl with the BIOS Customize fan mode, they fight for control.
 
 **Example fan curve:**
 - 40°C: 30% fan speed

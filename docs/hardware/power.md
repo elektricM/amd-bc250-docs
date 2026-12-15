@@ -235,6 +235,34 @@ For ATX PSUs, the 24-pin connector includes a power-on signal.
 
 ## Power Supply Issues and Troubleshooting
 
+### Board Powers On But Won't Boot { #board-powers-on-but-wont-boot }
+
+**Symptoms:**
+
+- Fan spins and the LED lights up
+- No display, no boot activity
+- No BIOS access
+
+**Checks:**
+
+1. **8-pin power:** firmly seated, no bent pins, and the PSU rail provides 12V (test with a multimeter if possible). PSU sizing is covered in [PSU Safety and Requirements](#psu-requirements). A Dell 220W brick is not sufficient under load.
+2. **CMOS battery:** try booting with the battery installed. Some boards will not POST without it. Use a fresh CR2032.
+3. **Short circuit:** inspect the board for metal debris, mounting standoffs touching traces, and bent capacitors touching the heatsink.
+4. **NVMe SSD with Windows partitions:** an SSD that previously had Windows installed can stop the board from booting completely (no BIOS, no display, nothing), and it works fine without the SSD installed.
+
+**Fix for the NVMe case:**
+
+1. Remove the SSD from the BC-250.
+2. Connect it to another computer via a USB adapter.
+3. Wipe all partitions, especially the Windows EFI and recovery partitions.
+4. Reinstall it in the BC-250.
+
+```bash
+# On another Linux system, wipe the drive:
+sudo wipefs -a /dev/sdX  # Replace sdX with your SSD
+# Or use GParted to delete all partitions
+```
+
 ### System Crashes Under Load
 
 **Symptoms:**

@@ -210,6 +210,37 @@ glxinfo | grep "OpenGL renderer"
 3. Check GPU temperature
 4. Try different monitor input
 
+### Dead Display Port { #dead-display-port }
+
+**Symptoms:**
+- Never had display working
+- Tried the fixes in [Display troubleshooting](../troubleshooting/display.md)
+- Multiple adapters don't work
+
+**Diagnosis:**
+
+1. **Verify board powers on:**
+   - Fan spins
+   - LED lights
+   - Gets warm
+
+2. **Test on different monitor**
+
+3. **Try all four display port lanes:**
+   - Some DP ports are actually DP++ (dual mode)
+   - Try different orientation/pins
+
+**If truly dead:**
+
+This is rare but possible. Board may have damaged DP controller.
+
+**Options:**
+- Return to seller (if recently purchased)
+- Use board for headless compute
+- Hardware repair (advanced)
+
+For the software-side checks first, see [Display troubleshooting](../troubleshooting/display.md).
+
 ### HDMI 2.1 / 4K @120Hz Issues
 
 **Limitation:** DP to HDMI adapters often limited to HDMI 2.0

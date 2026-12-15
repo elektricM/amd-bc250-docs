@@ -4,6 +4,20 @@ Display problems are the #1 issue new BC-250 users encounter. This guide covers 
 
 ---
 
+## Quick fixes
+
+- **Black screen while the installer boots:** use `nomodeset`. See [Black screen when booting installer](#problem-black-screen-when-booting-installer).
+- **Installed fine, black screen on first boot:** boot with `nomodeset`, install drivers. See [No display after installation](#no-display-after-installation).
+- **BIOS shows up, OS does not:** see [Display works in BIOS, fails in OS](#display-works-in-bios-fails-in-os).
+- **Nothing at all after a BIOS flash:** clear CMOS first. See [No display after BIOS flash](#no-display-after-bios-flash).
+- **Screen goes black at random:** see [Intermittent black screens](#intermittent-black-screens).
+- **Black screen after the monitor idles:** see [Black screen after idle](#problem-black-screen-after-idle-nothing-wakes-it).
+- **Flickering or artifacts:** see [Display flickering](#display-flickering-artifacts).
+- **Works with one adapter but not another:** see [Active vs passive adapters](#special-case-active-vs-passive-adapters) and [IOMMU](#iommu-related-display-issues).
+- **No display after a kernel update:** see [Kernel-specific display issues](#kernel-specific-display-issues).
+
+---
+
 ## Quick Diagnosis
 
 **Symptoms checklist:**
@@ -46,18 +60,7 @@ Same as installer - no GPU drivers yet.
 
 **Solution:**
 
-**Option 1: Boot with nomodeset (temporary fix)**
-
-1. At GRUB boot menu (shows briefly), press **e**
-2. Find `linux` line
-3. Add `nomodeset` at end
-4. Press **Ctrl+X** to boot
-5. Install drivers (see [driver installation guide](../linux/distributions.md))
-6. Remove nomodeset from GRUB permanently
-
-**Option 2: Install drivers from recovery mode**
-
-Some distros offer recovery/safe mode that includes basic display drivers.
+Boot once with `nomodeset` to get a picture (steps: [No display after installation](boot.md#no-display-after-installation)), then install drivers (see the [driver installation guide](../linux/distributions.md)). Some distros also offer a recovery mode with basic display drivers.
 
 **Permanent fix:**
 
@@ -73,13 +76,9 @@ sudo dnf install mesa-vulkan-drivers mesa-dri-drivers
 sudo dnf copr enable filippor/bazzite
 sudo dnf install cyan-skillfish-governor-smu
 sudo systemctl enable --now cyan-skillfish-governor-smu.service
-
-# Then remove nomodeset:
-sudo nano /etc/default/grub
-# Remove 'nomodeset' from GRUB_CMDLINE_LINUX_DEFAULT
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-sudo reboot
 ```
+
+Then remove `nomodeset`: see [Removing nomodeset](boot.md#removing-nomodeset-after-driver-installation).
 
 ---
 
@@ -96,7 +95,7 @@ sudo reboot
 OS tries to initialize GPU with KMS, fails because drivers missing or incompatible.
 
 **Solution:**
-Add nomodeset to kernel parameters (same as above sections).
+Add `nomodeset` to the kernel parameters (see [nomodeset](boot.md#nomodeset)).
 
 **If drivers ARE installed:**
 
@@ -105,18 +104,7 @@ Check kernel version:
 uname -r
 ```
 
-If kernel is 6.15.0-6.15.6 or 6.17.8-6.17.10:
-```bash
-# Install working kernel
-# Fedora:
-sudo dnf install kernel-6.18.*  # latest 6.18.x LTS, 6.18.20 or newer
-
-# Update GRUB to use working kernel as default
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-```
-
-!!!danger "Broken Kernel Versions"
-    Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 have driver incompatibility with BC-250. Boot the latest 6.18.x LTS (6.18.20 or newer) or the newest stable kernel instead. See [Recommended kernels](../linux/kernel.md#recommended-kernels).
+If the kernel is 6.15.0-6.15.6 or 6.17.8-6.17.10, see [Broken kernel versions](stability.md#broken-kernel-versions).
 
 ---
 
@@ -361,32 +349,7 @@ Reduce frequency or increase voltage in governor config.
 
 ### Problem: Display Fails with Certain Adapters
 
-**Symptoms:**
-- Works with some display adapters, not others
-- Random "no signal" issues
-- Display works initially then fails
-
-**Cause:**
-IOMMU is broken on BC-250 and **MUST be disabled**. It causes display failures, black screens, and system instability.
-
-**Solution:**
-
-Disable IOMMU in BIOS:
-
-1. Enter BIOS setup (Del during boot)
-2. Navigate to Advanced or Chipset menu
-3. Find "IOMMU" or "AMD IOMMU"
-4. Set to **Disabled**
-5. Save and exit
-
-Verify disabled in OS:
-```bash
-dmesg | grep -i iommu
-# Should show "AMD-Vi: AMD IOMMU disabled"
-```
-
-!!! danger "IOMMU is Broken on BC-250"
-    IOMMU is broken on BC-250 and causes display issues, black screens, and system instability. **ALWAYS keep it disabled**. Even for virtualization, IOMMU does not work reliably on this board.
+**Symptoms:** works with some display adapters and not others, random "no signal", or a display that works at first and then fails. IOMMU is broken on the BC-250 and must be disabled. The BIOS steps and the check from the OS are in [IOMMU conflicts](boot.md#iommu-conflicts).
 
 ---
 
@@ -394,28 +357,7 @@ dmesg | grep -i iommu
 
 ### Broken Kernel Versions - No Display
 
-**Problem:**
-- Upgraded kernel to 6.15.0-6.15.6 or 6.17.8-6.17.10
-- Now no display after boot
-
-**Cause:**
-Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 have driver incompatibility with BC-250. See [Recommended kernels](../linux/kernel.md#recommended-kernels) for the kernel to use instead.
-
-**Solution:**
-
-Boot working kernel:
-1. At GRUB, select "Advanced options"
-2. Select a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels)
-3. Boot
-
-Make working kernel default:
-```bash
-# Fedora:
-sudo grubby --set-default /boot/vmlinuz-6.18.*  # latest 6.18.x LTS
-
-# Or remove broken kernel entirely
-sudo dnf remove kernel-6.15.5\* kernel-6.17.8\*  # example versions
-```
+If the display disappeared after upgrading to kernel 6.15.0-6.15.6 or 6.17.8-6.17.10, boot an older kernel from the GRUB "Advanced options" menu and install a working one. See [Broken kernel versions](stability.md#broken-kernel-versions).
 
 ### Kernel 6.10+ and sg_display Parameter
 
@@ -435,32 +377,7 @@ sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 
 ### Dead Display Port
 
-**Symptoms:**
-- Never had display working
-- Tried everything above
-- Multiple adapters don't work
-
-**Diagnosis:**
-
-1. **Verify board powers on:**
-   - Fan spins
-   - LED lights
-   - Gets warm
-
-2. **Test on different monitor**
-
-3. **Try all four display port lanes:**
-   - Some DP ports are actually DP++ (dual mode)
-   - Try different orientation/pins
-
-**If truly dead:**
-
-This is rare but possible. Board may have damaged DP controller.
-
-**Options:**
-- Return to seller (if recently purchased)
-- Use board for headless compute
-- Hardware repair (advanced)
+If you never had a display, multiple adapters fail, and everything above has been tried, the DisplayPort may be dead. See [Dead Display Port](../hardware/display.md#dead-display-port) for the checks and options.
 
 ---
 

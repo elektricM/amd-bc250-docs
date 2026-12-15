@@ -4,6 +4,19 @@ This guide covers common performance issues and their solutions for the BC-250.
 
 ---
 
+## Quick fixes
+
+- **GPU stuck at 1500MHz, low FPS:** you need a GPU governor. See [GPU locked at 1500MHz](#gpu-locked-at-1500mhz).
+- **GPU never goes above 2000MHz:** see [GPU frequency not scaling above 2000MHz](#gpu-frequency-not-scaling-above-2000mhz).
+- **Everything is slow, `llvmpipe` in the renderer string:** the GPU driver is not in use. See [Software rendering (llvmpipe)](#software-rendering-llvmpipe-instead-of-gpu).
+- **Slow or crashing after a kernel update:** see [Broken kernel version](#issue-broken-kernel-version).
+- **Fast at first, then slows down after 5-15 minutes:** see [Thermal throttling](#thermal-throttling).
+- **Game crashes with "out of memory":** see [VRAM allocation issues](#vram-allocation-issues).
+- **Stutter, uneven frame times, choppy video:** see [Stuttering and frame pacing](#stuttering-and-frame-pacing).
+- **Overlay shows 655% GPU usage:** see [Performance monitoring tools](#performance-monitoring-tools).
+
+---
+
 ## Quick Diagnostics
 
 Before troubleshooting specific issues, run these commands to check your system status:
@@ -211,14 +224,7 @@ dmesg | grep amdgpu
 # Look for errors
 ```
 
-Common fix - make sure `nomodeset` is removed from the kernel parameters. `amdgpu.sg_display=0` is only needed on kernels older than 6.10, so leave it out on 6.12 and newer.
-```bash
-# Edit /etc/default/grub and remove nomodeset from GRUB_CMDLINE_LINUX_DEFAULT
-
-# Regenerate grub config
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg  # Fedora
-sudo grub-mkconfig -o /boot/grub/grub.cfg    # Arch
-```
+Common fix - make sure `nomodeset` is removed from the kernel parameters (see [Removing nomodeset](boot.md#removing-nomodeset-after-driver-installation)). `amdgpu.sg_display=0` is only needed on kernels older than 6.10, so leave it out on 6.12 and newer.
 
 ---
 
@@ -238,46 +244,9 @@ watch -n 1 cat /sys/class/drm/card0/device/pp_dpm_sclk
 ### Issue: Governor Not Installed
 See "GPU Locked at 1500MHz" section above.
 
-### Issue: Broken Kernel Version
+### Issue: Broken Kernel Version { #issue-broken-kernel-version }
 
-**Symptoms:**
-- Previously working setup suddenly has poor performance after kernel update
-- Random GPU crashes under load
-- System freezes during gaming
-- Running kernel 6.15.0-6.15.6 or 6.17.8-6.17.10
-
-**Solution:**
-
-**Install Working Kernel**
-
-!!! danger "AVOID BROKEN KERNEL VERSIONS"
-    Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 break GPU driver support. Boot the latest 6.18.x LTS (6.18.20 or newer) or the newest stable kernel instead. See [Recommended kernels](../linux/kernel.md#recommended-kernels).
-
-**Arch/Manjaro:**
-```bash
-# Option 1: newest stable kernel, check it is not in a broken range
-sudo pacman -S linux
-# Option 2: LTS kernel (check linux-lts is 6.18.20 or newer)
-sudo pacman -S linux-lts linux-lts-headers
-# Set as default in bootloader
-```
-
-**CachyOS:**
-```bash
-# Check version first
-paru -S linux-cachyos  # Ensure it is not in a broken range, see Recommended kernels
-# Or for LTS stability:
-paru -S linux-cachyos-lts linux-cachyos-lts-headers
-```
-
-**Fedora:**
-```bash
-# Check current kernel
-uname -r
-
-# Install older kernel from koji if needed
-# Or wait for kernel fixes
-```
+**Symptoms:** a previously working setup gets slow or crashes after a kernel update, random GPU crashes under load, or freezes during gaming while running kernel 6.15.0-6.15.6 or 6.17.8-6.17.10. See [Broken kernel versions](stability.md#broken-kernel-versions) for the fix.
 
 ### Issue: IOMMU Causing Crashes
 
@@ -286,15 +255,7 @@ uname -r
 - Weird performance issues
 - System hangs
 
-!!! danger "IOMMU is Broken on BC-250"
-    IOMMU **MUST be disabled** in BIOS. It is broken on BC-250 and causes crashes, display failures, and instability.
-
-**Solution:**
-
-Disable IOMMU in BIOS (required), or add kernel parameter as backup:
-```bash
-amd_iommu=off
-```
+IOMMU is broken on the BC-250 and must be disabled in BIOS (see [IOMMU conflicts](boot.md#iommu-conflicts)). The kernel parameter `amd_iommu=off` works as a backup.
 
 ### Issue: Game-Specific Optimizations
 
@@ -312,56 +273,9 @@ gamescope -W 1920 -H 1080 -f -- %command%
 
 ---
 
-## Thermal Throttling
+## Thermal Throttling { #thermal-throttling }
 
-**Symptoms:**
-- Performance starts good then degrades after 5-15 minutes
-- Temperatures above 85-90C
-- GPU frequency drops under sustained load
-
-**Check Temperatures:**
-```bash
-watch -n 1 sensors
-```
-
-Safe operating temperatures:
-- **70-85C:** Normal under load
-- **85-90C:** High but acceptable
-- **90C+:** Thermal throttling likely
-
-**Solutions:**
-
-### 1. Improve Cooling
-
-**Arctic P12 Max recommended** (high static pressure: 4.35 mmH2O)
-
-Alternative good options:
-- Noctua NF-A12x25 (2.34 mmH2O)
-- Arctic P14 PWM PST (2.40 mmH2O)
-
-Fan configuration:
-```bash
-# Set fans to full speed in BIOS (for testing)
-# Or use fan control software
-```
-
-### 2. Repaste / Replace Thermal Pads
-
-- **APU die:** Use quality thermal paste (Arctic MX-4, Noctua NT-H1) or PTM7950 phase-change pad
-- **Memory/VRM:** 2mm thermal pads (verify thickness first)
-- Ensure heatsink is properly secured
-
-### 3. Undervolt GPU
-
-If thermal throttling persists, try undervolting:
-
-```bash
-# Example: 2000MHz at 940mV instead of 1000mV
-echo vc 0 2000 940 > /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
-echo c > /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
-```
-
-Test stability with benchmarks. If stable, update governor config.
+If performance starts good and degrades after 5-15 minutes, temperatures sit above 85-90C, or the GPU frequency drops under sustained load, the board is throttling. Check temperatures with `watch -n 1 sensors`, then follow [High Temps (>85°C) During Gaming](../hardware/cooling.md#high-temps-85c-during-gaming) for fan, paste, pad and undervolt fixes. Target temperatures are in [Temperature Targets](../hardware/cooling.md#temperature-targets).
 
 ---
 
@@ -398,11 +312,7 @@ Boot into BIOS and change VRAM allocation:
 
 **Solution 2: Disable ZRAM**
 
-```bash
-# Disable ZRAM
-sudo systemctl stop zram-swap
-sudo systemctl disable zram-swap
-```
+See [ZRAM conflicts with dynamic VRAM](stability.md#zram-conflicts) for the commands.
 
 **Solution 3: Replace ZRAM with zswap (Better for RAM-Hungry Games)**
 
@@ -538,15 +448,7 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg    # Arch
 
 ### Remove nomodeset
 
-!!! danger "Critical: Remove nomodeset After Driver Installation"
-    `nomodeset` is ONLY for installation. It disables GPU acceleration. Remove it after Mesa is installed.
-
-Check if present:
-```bash
-cat /etc/default/grub | grep nomodeset
-```
-
-If found, remove it and regenerate grub config.
+`nomodeset` is only for installation. It disables GPU acceleration, so remove it once Mesa is installed (check with `grep nomodeset /etc/default/grub`). See [Removing nomodeset](boot.md#removing-nomodeset-after-driver-installation).
 
 ---
 
@@ -586,13 +488,7 @@ radeontop
 watch -n 1 sensors
 ```
 
-**CoolerControl (GUI):**
-```bash
-# Fedora/Bazzite
-ujust install-coolercontrol
-
-# Provides fan control and sensor monitoring
-```
+**CoolerControl (GUI):** fan control and sensor monitoring, see [CoolerControl](../system/sensors.md#coolercontrol).
 
 ### Benchmarking
 

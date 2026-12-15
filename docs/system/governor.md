@@ -426,7 +426,7 @@ cat /sys/class/drm/card0/device/pp_dpm_sclk
 ### Monitoring Tools
 
 **CoolerControl (GUI):**
-On Bazzite run `ujust install-coolercontrol`. For Fedora, Arch and others see the install steps on the [sensors page](sensors.md#installation-on-fedora).
+Install steps for Bazzite, Fedora and Arch are in [CoolerControl](sensors.md#coolercontrol).
 
 Shows real-time GPU frequency, voltage, and temperature.
 

@@ -294,6 +294,20 @@ There is no single voltage for 2230 MHz, it depends on the individual chip. Star
 
 - **2400 MHz @ 1125 mV** — per NexGen3D testing with liquid cooling setup
 
+## Memory Timing Risks { #memory-timing-risks }
+
+Unstable RAM settings can permanently corrupt the BIOS. Users in the Russian BC-250 chat report that unstable RAM settings frequently result in BIOS corruption that requires a reflash.
+
+!!!danger "Memory Timing Risks"
+    **P3.00 BIOS** typically triggers a watchdog reset on bad memory timings. The most rewarding timing to tune is tREF; other UDIMM timings yield minimal gains. The BC-250's GDDR6 ICs are bottom-binned Micron parts with limited overclocking headroom.
+
+If you must change RAM timings or frequency:
+
+1. Have a hardware flasher ready (CH341A or Raspberry Pi Pico).
+2. Back up the working BIOS first.
+3. Test one parameter at a time and keep notes of working configurations.
+4. If the board will not boot, a CMOS clear may not be enough (it often does not help with corruption). Reflash a known-good BIOS (P3.00 modded recommended), see the [BIOS recovery guide](recovery.md).
+
 ## Manual Overclocking
 
 ### Method 1: Via sysfs (Temporary)

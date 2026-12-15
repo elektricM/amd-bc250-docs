@@ -4,6 +4,18 @@ This guide addresses system crashes, freezes, random reboots, and instability is
 
 ---
 
+## Quick fixes
+
+- **Whole system freezes or reboots during games:** check the kernel first ([Broken kernel versions](#broken-kernel-versions)), then temperatures and the PSU. See [GPU-related system crashes](#gpu-related-system-crashes).
+- **Games crash or run out of memory with 512MB dynamic VRAM:** see [ZRAM conflicts](#zram-conflicts).
+- **Freezes after a few minutes or switches itself off:** see [Thermal-related freezes](#thermal-related-freezes) and [Overheating auto-shutoff](#overheating-auto-shutoff).
+- **Random reboots under load:** see [Power supply issues](#power-supply-issues).
+- **Crashes after overclocking or undervolting:** see [Overclocking instability](#overclocking-instability) and [Voltage-related instability](#voltage-related-instability).
+- **Weird crashes with a correct setup:** make sure IOMMU is disabled ([IOMMU instability](#iommu-instability)) and CMOS was cleared ([BIOS settings not persisting](#bios-settings-not-persisting)).
+- **Freezes or black screen when sleeping or waking:** see [Power state and sleep issues](#power-state-and-sleep-issues).
+
+---
+
 ## Quick Diagnostic Checklist
 
 Before diving into specific issues, check these common causes:
@@ -236,7 +248,7 @@ If it still shuts off on a schedule with the heatsink confirmed seated and the f
 
 ## Kernel Panics
 
-### Broken Kernel Versions - GPU Driver Failures
+### Broken Kernel Versions - GPU Driver Failures { #broken-kernel-versions }
 
 **Symptoms**: Kernel panics, GPU errors in dmesg, system crashes under GPU load on 6.15.0-6.15.6 or 6.17.8-6.17.10
 
@@ -339,7 +351,7 @@ Some boards experience voltage drops under load causing instability:
 
 ---
 
-## ZRAM Conflicts with Dynamic VRAM
+## ZRAM Conflicts with Dynamic VRAM { #zram-conflicts }
 
 ### The Issue
 
@@ -355,6 +367,10 @@ Some boards experience voltage drops under load causing instability:
 # Systemd-based distros
 sudo systemctl stop zram-swap
 sudo systemctl disable zram-swap
+
+# Fedora-style zram-generator setups
+sudo swapoff /dev/zram0
+sudo systemctl disable systemd-zram-setup@zram0.service
 
 # Or remove package
 sudo dnf remove zram  # Fedora
@@ -374,7 +390,7 @@ sudo pacman -R zram-generator  # Arch
 # If you must use both, limit ZRAM
 # Edit /etc/systemd/zram-generator.conf
 [zram0]
-zram-size = 4096  # 4GB instead of 8GB
+zram-size = 4096  # 4GB instead of 8GB (or: ram / 4 instead of ram / 2)
 ```
 
 **Quote from successful fix**:
@@ -411,17 +427,9 @@ zram-size = 4096  # 4GB instead of 8GB
    - Should show ~15-15.5GB total RAM with 512MB dynamic VRAM
    - If showing only 10-12GB, BIOS setting not applied
 
-2. **Clear CMOS after BIOS flash** (Critical step)
-   - Power off completely
-   - Locate CMOS jumper or remove battery for 30 seconds
-   - Restore jumper/battery
-   - Boot to BIOS and reconfigure settings
-   - Quote: "For anyone wondering, I would just like to reiterate the importance of clearing cmos after flashing the bios. I've just spent half a day diagnosing black screen issue, which ended up being caused by the non-clearance of cmos"
+2. **Clear CMOS after BIOS flash** (critical step), then reconfigure the BIOS and check that 512MB is still selected after a reboot. It may take 2-3 attempts. See [BIOS Settings Don't Stick](../bios/flashing.md#bios-settings-dont-stick).
 
-3. **Double-check BIOS settings after reboot**
-   - Settings may appear to save but not actually apply
-   - Reboot and verify in BIOS that 512MB is still selected
-   - May require 2-3 CMOS clears to "stick"
+3. **Double-check BIOS settings after reboot**: settings may appear to save but not actually apply.
 
 4. **Enable proper swap**
    - If not using ZRAM, create traditional swap:
@@ -438,19 +446,7 @@ zram-size = 4096  # 4GB instead of 8GB
 
 ### RAM Timing/Frequency Issues
 
-**Warning**: Unstable RAM settings can permanently corrupt BIOS
-
-**Quote**:
-> "Its not actually 450, its like 1750, but you can modify it. I wouldn't recommend it though, ppl over in the russian BC250 chat reported that unstable ram settings would frequently result in BIOS corruption, requiring the BIOS to be reflashed"
-
-!!!danger "Memory Timing Risks"
-    **P3.00 BIOS** typically triggers a watchdog reset on bad memory timings. The most rewarding timing to tune is tREF; other UDIMM timings yield minimal gains. The BC-250's GDDR6 ICs are bottom-binned Micron parts with limited overclocking headroom.
-
-**If you must overclock RAM**:
-1. Have hardware flasher ready (CH341A or Raspberry Pi Pico)
-2. Back up working BIOS first
-3. Test incrementally
-4. If system fails to boot, CMOS clear may not be enough - reflash required
+Unstable RAM timings or frequency can corrupt the BIOS and force a reflash. Read [Memory Timing Risks](../bios/overclocking.md#memory-timing-risks) before changing them.
 
 ---
 
@@ -496,79 +492,15 @@ zram-size = 4096  # 4GB instead of 8GB
 
 ### IOMMU Instability
 
-**Critical**: IOMMU is broken on BC-250 and causes crashes
-
-**Quote**:
-> "Make sure IOMMU is disabled in bios. Having it enabled can cause weird crashes and problems like this"
-
-**How to disable**:
-1. Enter BIOS
-2. Navigate to Advanced → NB Configuration
-3. Find IOMMU option
-4. Set to **Disabled**
-5. Save and exit
-
-**If IOMMU option not visible**: Flash modded BIOS to unlock advanced settings
+IOMMU is broken on the BC-250 and causes weird crashes, so keep it disabled. Steps and verification: [IOMMU conflicts](boot.md#iommu-conflicts). If the IOMMU option is not visible, flash the modded BIOS to unlock advanced settings.
 
 ### BIOS Settings Not Persisting
 
-**Symptoms**:
-- Settings appear to save but revert on reboot
-- System unstable despite "correct" BIOS configuration
-- VRAM allocation not actually applied
-
-**Root cause**: CMOS needs clearing after USB BIOS flash
-
-**Complete fix procedure**:
-
-1. **Clear CMOS properly**
-   - Shut down completely (not just reboot)
-   - Disconnect power
-   - Locate CLR_CMOS jumper near BIOS chip
-   - Short pins for 10 seconds OR remove CR2032 battery for 30 seconds
-   - Restore jumper/battery
-   - Reconnect power
-
-2. **Reconfigure BIOS**
-   - Boot to BIOS (usually Delete key)
-   - Set UMA Frame Buffer Size: 512MB (Auto)
-   - Disable IOMMU
-   - Set fan profile (Full Speed recommended for testing)
-   - Disable unused features
-   - Save and exit
-
-3. **Verify settings stuck**
-   - Immediately reboot to BIOS
-   - Check that 512MB is still selected
-   - If reverted, repeat CMOS clear
-   - May take 2-3 attempts
-
-4. **Confirm in OS**
-   ```bash
-   # Check total RAM (should be ~15.5GB with 512MB VRAM)
-   free -h
-
-   # Check VRAM allocation
-   glxinfo | grep "Video memory"
-   # or
-   vulkaninfo | grep -i memory
-   ```
+**Symptoms**: settings appear to save but revert on reboot, VRAM allocation is not actually applied, or the system is unstable despite a "correct" configuration. The cause is almost always that CMOS was not cleared after a USB BIOS flash. See [BIOS Settings Don't Stick](../bios/flashing.md#bios-settings-dont-stick) for the CMOS clear, the reconfiguration list and how to verify the settings stuck.
 
 ### BIOS Corruption from Unstable Settings
 
-**Symptoms**: Board won't boot after changing RAM timings or voltages
-
-**Prevention**:
-- Never change RAM timing/frequency without hardware flasher available
-- Test overclock changes one parameter at a time
-- Keep notes of working configurations
-
-**Recovery**:
-1. Try CMOS clear (may not work for corruption)
-2. If CMOS clear fails, hardware reflash required:
-   - Use CH341A programmer or Raspberry Pi Pico
-   - Flash known-good BIOS (P3.00 modded recommended)
-   - See BIOS recovery guide for detailed steps
+**Symptoms**: the board will not boot after changing RAM timings or voltages. Try a CMOS clear first. If that fails, a hardware reflash is required (CH341A or Raspberry Pi Pico, see the [BIOS recovery guide](../bios/recovery.md)). Prevention advice is in [Memory Timing Risks](../bios/overclocking.md#memory-timing-risks).
 
 ---
 

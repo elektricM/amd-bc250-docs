@@ -394,7 +394,7 @@ sudo flashrom -p internal -c "<your chip>" -w bios-backup-1.rom
 
 ## Post-Flash Configuration
 
-### Essential BIOS Settings
+### Essential BIOS Settings { #essential-bios-settings }
 
 After flashing, configure these critical settings:
 
@@ -403,6 +403,10 @@ After flashing, configure these critical settings:
 | UMA Frame Buffer Size | Chipset → UMA | 512MB |
 | IOMMU | Advanced → IOMMU | Disabled |
 | Boot Mode | Boot → Boot Mode | UEFI |
+| Secure Boot | Boot / Security | Disabled (custom and patched kernels will not boot with it on) |
+| CSM (Compatibility Support Module) | Boot | Disabled (pure UEFI; CSM can cause boot order and DisplayPort initialization problems) |
+
+IOMMU is broken on the BC-250 and must stay disabled, even for virtualization. Steps to disable it, and how to verify it, are in the [IOMMU boot fix](../troubleshooting/boot.md#iommu-conflicts).
 
 ### VRAM Allocation Options
 
@@ -459,7 +463,7 @@ After flashing, configure these critical settings:
 2. Check power connections (8-pin firmly seated)
 3. Try hardware programmer recovery
 
-### BIOS Settings Don't Stick
+### BIOS Settings Don't Stick { #bios-settings-dont-stick }
 
 **Symptoms:**
 
@@ -473,7 +477,19 @@ Clear CMOS properly. This is almost always the cause.
 1. Remove CMOS battery for 60 seconds
 2. With battery removed, press power button 5 times (discharges capacitors)
 3. Reinsert battery
-4. Boot and reconfigure
+4. Boot and reconfigure (UMA Frame Buffer Size 512MB, IOMMU disabled, fan profile Full Speed while testing)
+
+To verify the settings stuck, reboot straight into the BIOS and check that 512MB is still selected. If it reverted, repeat the CMOS clear (it can take 2-3 attempts). Then confirm in the OS:
+
+```bash
+# Total RAM should be ~15.5GB with 512MB VRAM
+free -h
+
+# VRAM allocation
+glxinfo | grep "Video memory"
+# or
+vulkaninfo | grep -i memory
+```
 
 ### Display Shows But BIOS Menu Won't Appear
 

@@ -372,30 +372,7 @@ sensors
 
 ### CoolerControl (GUI Fan Curves)
 
-CoolerControl provides a GUI for creating custom fan curves.
-
-**Installation:**
-
-```bash
-# Bazzite
-ujust install-coolercontrol
-
-# Fedora
-sudo dnf copr enable codifryed/CoolerControl
-sudo dnf install coolercontrol
-sudo systemctl enable --now coolercontrold
-
-# Arch
-yay -S coolercontrol
-```
-
-Web UI available at `https://localhost:11987` after installation.
-
-**Configuration:**
-1. Open CoolerControl web UI or launch the GUI app
-2. Select the nct6686 device (BC-250's SuperIO chip)
-3. Create custom curve on pwm2 (Pump Fan header) using k10temp Tctl as source
-4. Apply and test
+CoolerControl provides a GUI for custom fan curves. Install steps (Bazzite, Fedora, Arch) and the BC-250 curve setup (nct6686 device, `pwm2`, k10temp Tctl as source) are in [CoolerControl](../system/sensors.md#coolercontrol).
 
 ### Systemd Fan Curve (Lightweight Alternative)
 
@@ -433,6 +410,7 @@ sudo chmod +x /usr/local/bin/bc250-fancurve
 The BIOS offers three fan modes:
 
 **1. Default Mode:**
+- Tries to keep the board at maximum safe temperature with minimum fan speed
 - Targets high temperatures
 - Fans run at 40% minimum
 - Not recommended (inadequate cooling)
@@ -474,7 +452,7 @@ echo 255 | sudo tee $HWMON/pwm2
     PWM fan control requires the `nct6687` module. The in-kernel `nct6683` module is read-only.
 
 !!!info "Fan Header Mapping"
-    The main cooling fan is typically connected to the **Pump Fan** header, which is `fan2`/`pwm2` in sysfs. `CPU Fan` (fan1) and `System Fan` headers (fan3+) are usually unused.
+    The board has two physical fan headers: **J1** (primary, CPU_FAN1 in the pin map) and **J4003** (secondary). The Super I/O chip exposes up to 8 fan channels in software (fan1-fan8), but only connected headers show RPM, the others read 0. The main cooling fan is typically connected to the **Pump Fan** header, which is `fan2`/`pwm2` in sysfs. `CPU Fan` (fan1) and `System Fan` headers (fan3+) are usually unused.
 
 ## Cooling Solutions by Budget
 
@@ -509,7 +487,12 @@ echo 255 | sudo tee $HWMON/pwm2
 
 ## Troubleshooting Cooling Issues
 
-### High Temps (>85°C) During Gaming
+### High Temps (>85°C) During Gaming { #high-temps-85c-during-gaming }
+
+**Symptoms:**
+- Performance starts good, then degrades after 5-15 minutes
+- GPU frequency drops under sustained load (thermal throttling)
+- Temperatures above 85-90°C
 
 **Causes:**
 - Insufficient fan speed
@@ -524,6 +507,14 @@ echo 255 | sudo tee $HWMON/pwm2
 3. Replace thermal paste
 4. Remove case panels for testing
 5. Ensure room temperature <25°C
+6. Undervolt the GPU if throttling persists (example: 2000MHz at 940mV instead of 1000mV), then test stability with benchmarks and update the governor config if stable:
+
+```bash
+echo vc 0 2000 940 > /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
+echo c > /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
+```
+
+Recommended fans (Arctic P12 Max, Noctua NF-A12x25, Arctic P14 PWM) are compared in [Recommended Cooling Solutions](#recommended-cooling-solutions).
 
 ### System Crashes After 30 Minutes
 

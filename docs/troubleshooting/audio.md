@@ -9,6 +9,16 @@ This is also the real story behind ["active DP-HDMI adapters break audio"](displ
 
 ---
 
+## Quick fixes
+
+- **No sound, or sound plays slow and low-pitched, over DisplayPort or a DP-HDMI adapter:** update the kernel (7.2 or newer, or 7.1.10 or newer). See [The fix: update the kernel](#the-fix-update-the-kernel).
+- **Not sure whether your kernel is affected:** see [Which kernels are affected](#which-kernels-are-affected).
+- **Audio drifts out of sync with the picture, or video stutters:** same cause, same fix. See [Symptoms](#symptoms).
+- **Cannot update the kernel yet:** see [Workaround for older kernels](#workaround-for-older-kernels).
+- **Want to confirm it is this bug and not something else:** run the two-minute checks in [Diagnosis](#diagnosis).
+
+---
+
 ## Symptoms
 
 - No audio at all. Most often through an active DP-HDMI adapter or a strict TV/AVR chain that refuses to lock to the off-spec stream

@@ -4,6 +4,21 @@ Complete guide to diagnosing and fixing boot issues on the BC-250. This covers e
 
 ---
 
+## Quick fixes
+
+Find your symptom, then jump to the fix.
+
+- **Black screen while the installer boots:** add `nomodeset` to the installer boot line. See [Black screen when booting installer](#problem-black-screen-when-booting-installer).
+- **Installed fine, but black screen or "No Signal" after reboot:** boot once with `nomodeset`, install Mesa, then remove it. See [No display after installation](#no-display-after-installation).
+- **GRUB works, then the screen goes black:** see [Black screen after GRUB](#black-screen-after-grub).
+- **Hangs during boot or at the desktop:** check IOMMU first, then CMOS, then ZRAM. See [Boot hangs or freezes](#boot-hangs-or-freezes).
+- **Worked yesterday, broken after an update:** you may have a broken kernel. See [Kernel panic on boot](#kernel-panic-on-boot).
+- **Board looks dead after a BIOS flash:** clear CMOS (see [VRAM allocation not applied](#2-vram-allocation-not-applied)).
+- **No response at all with an NVMe SSD installed:** see [Hardware power issues](#hardware-power-issues).
+- **Still have a black screen after installing drivers:** you probably left `nomodeset` on. See [Removing nomodeset](#removing-nomodeset-after-driver-installation).
+
+---
+
 ## Quick Diagnosis Flowchart
 
 **Start here to identify your issue:**
@@ -67,7 +82,7 @@ linux /vmlinuz root=live:CDLABEL=Fedora quiet
 linux /vmlinuz root=live:CDLABEL=Fedora quiet nomodeset
 ```
 
-#### What nomodeset Does
+#### What nomodeset Does { #nomodeset }
 
 - **Disables kernel mode setting (KMS)** - Prevents kernel from initializing GPU
 - **Forces fallback to VESA/UEFI framebuffer** - Uses basic display mode
@@ -165,24 +180,10 @@ glxinfo | grep "OpenGL version"
 # Then verify kernel version
 uname -r
 # Minimum 6.12. Recommended: newest stable (7.3.x) or latest 6.18.x LTS (6.18.20 or newer)
-# AVOID 6.15.0-6.15.6 and 6.17.8-6.17.10
 # Full table: ../linux/kernel.md#recommended-kernels
 ```
 
-If kernel is 6.15.0-6.15.6 or 6.17.8-6.17.10:
-```bash
-# Fedora - install working kernel
-sudo dnf install kernel-6.18.*  # latest 6.18.x LTS, 6.18.20 or newer
-
-# List available kernels
-sudo grubby --info=ALL
-
-# Set working kernel as default
-sudo grubby --set-default /boot/vmlinuz-6.18.*
-```
-
-!!!danger "Broken Kernel Versions"
-    Kernel versions 6.15.0-6.15.6 and 6.17.8-6.17.10 have driver incompatibility with Cyan Skillfish GPUs. Boot the latest 6.18.x LTS (6.18.20 or newer) or the newest stable kernel instead. See [Recommended kernels](../linux/kernel.md#recommended-kernels).
+If `uname -r` shows 6.15.0-6.15.6 or 6.17.8-6.17.10, install a working kernel: see [Broken kernel versions](stability.md#broken-kernel-versions).
 
 ---
 
@@ -198,7 +199,7 @@ sudo grubby --set-default /boot/vmlinuz-6.18.*
 
 **Common Causes & Solutions:**
 
-#### 1. IOMMU Conflicts
+#### 1. IOMMU Conflicts { #iommu-conflicts }
 
 **Diagnosis:**
 System hangs after "AMD-Vi" messages in boot log.
@@ -255,30 +256,7 @@ Clear CMOS:
 
 #### 3. Insufficient RAM (ZRAM Conflict)
 
-**Diagnosis:**
-System hangs when loading desktop or applications.
-
-**Cause:**
-ZRAM (compressed swap) conflicting with 512MB dynamic VRAM allocation.
-
-**Solution:**
-Disable ZRAM:
-
-```bash
-# Temporarily disable
-sudo swapoff /dev/zram0
-
-# Permanently disable
-sudo systemctl disable systemd-zram-setup@zram0.service
-
-# Or reduce ZRAM size
-# Edit /etc/systemd/zram-generator.conf
-[zram0]
-zram-size = ram / 4  # Instead of ram / 2
-```
-
-**Alternative:**
-Switch from 512MB dynamic to fixed allocation (10GB RAM / 6GB VRAM) in BIOS.
+The system hangs when loading the desktop or applications. ZRAM (compressed swap) conflicts with the 512MB dynamic VRAM allocation. Disable ZRAM, shrink it, or switch to a fixed VRAM split: see [ZRAM conflicts with dynamic VRAM](stability.md#zram-conflicts).
 
 #### 4. Boot Timeout Issues
 
@@ -613,105 +591,15 @@ vulkaninfo --summary | grep deviceName
 
 ---
 
-## BIOS Settings That Affect Boot
+## BIOS Settings That Affect Boot { #bios-settings-that-affect-boot }
 
-Certain BIOS settings can cause boot problems:
-
-### IOMMU (AMD-Vi)
-
-**Recommendation:** **MUST BE DISABLED** (IOMMU is broken on BC-250)
-
-**Location:** Advanced → AMD CBS → NBIO → IOMMU
-
-**Why disable:**
-- **IOMMU is broken on BC-250**
-- Causes display failures, black screens, and crashes
-- Does not work reliably even for virtualization/GPU passthrough
-
-### VRAM Allocation
-
-**Recommendation:** **512MB (Dynamic)** for most users
-
-**Location:** Advanced → Chipset → UMA Frame Buffer Size
-
-**Important:**
-- Settings don't stick without CMOS clear after flash
-- Fixed allocations (4GB, 6GB, 8GB) more stable for some use cases
-- Dynamic 512MB can conflict with ZRAM
-
-### Secure Boot
-
-**Recommendation:** **DISABLED**
-
-**Why:**
-- Custom kernels won't boot with Secure Boot
-- Patched kernels (frequency range mod) need it off
-- Most Linux distros work better with it disabled
-
-### CSM (Compatibility Support Module)
-
-**Recommendation:** **DISABLED** (pure UEFI mode)
-
-**Why:**
-- Modern Linux distros prefer UEFI
-- CSM can cause boot order issues
-- DisplayPort initialization better in UEFI mode
+Four BIOS settings affect booting: IOMMU must be disabled (see [IOMMU conflicts](#iommu-conflicts)), VRAM should be 512MB dynamic for most users (see the [VRAM guide](../bios/vram.md)), and Secure Boot and CSM should both be disabled. The recommended values and menu locations are listed in [Essential BIOS Settings](../bios/flashing.md#essential-bios-settings).
 
 ---
 
-## Hardware Power Issues
+## Hardware Power Issues { #hardware-power-issues }
 
-### Board Powers On But Won't Boot
-
-**Symptoms:**
-- Fan spins
-- LED lights up
-- No display, no boot activity
-- No BIOS access
-
-**Checks:**
-
-#### 1. Verify 8-Pin Power Connected
-- Must be firmly seated
-- Check for bent pins
-- Ensure PSU rail providing 12V
-- Test with multimeter if possible
-
-#### 2. Minimum Power Requirements
-- 300W PSU minimum
-- 400W+ recommended for stability
-- Dell 220W bricks NOT sufficient under load
-- Use ATX PSU or server PSU (HP/Dell 750W+)
-
-#### 3. CMOS Battery
-- Try booting WITH battery installed
-- Some boards won't POST without CMOS battery
-- Use fresh CR2032
-
-#### 4. Short Circuit Check
-- Inspect board for metal debris
-- Check mounting standoffs not shorting traces
-- Look for bent capacitors touching heatsink
-
-#### 5. NVMe SSD with Windows Partitions
-If your NVMe SSD previously had Windows installed, it may completely prevent the board from booting.
-
-**Symptoms:**
-- Board shows no response at all
-- No BIOS, no display, nothing
-- Works fine without the SSD installed
-
-**Solution:**
-1. Remove the SSD from the BC-250
-2. Connect it to another computer via USB adapter
-3. Wipe all partitions (especially Windows EFI and recovery partitions)
-4. Reinstall in BC-250
-
-```bash
-# On another Linux system, wipe the drive:
-sudo wipefs -a /dev/sdX  # Replace sdX with your SSD
-# Or use GParted to delete all partitions
-```
+If the board powers on (fan spins, LED lights) but nothing boots and the BIOS is unreachable, work through [Board powers on but won't boot](../hardware/power.md#board-powers-on-but-wont-boot). It covers the 8-pin connector, PSU wattage, the CMOS battery, short circuits and an NVMe SSD with leftover Windows partitions (which can stop the board from responding at all).
 
 ---
 
@@ -831,25 +719,7 @@ sudo grub2-install /dev/nvme0n1
 
 ### BIOS Recovery
 
-If BIOS appears corrupted:
-
-**Method 1: Reflash via USB**
-1. Create bootable USB with BIOS files
-2. Boot to USB (should happen automatically)
-3. Wait for flash process (LED blinks)
-4. Power off when complete
-5. Clear CMOS
-6. Boot and reconfigure
-
-**Method 2: Hardware Programmer**
-If USB method fails:
-
-1. Get CH341A programmer (~$5 on AliExpress)
-2. Locate SPI flash chip on board (W25Q64)
-3. Use programmer to flash known-good BIOS
-4. See BIOS recovery guide for detailed steps
-
-[BIOS Recovery Guide →](../bios/recovery.md)
+If the BIOS itself looks corrupted (it will not POST after a flash), follow the [BIOS Recovery Guide](../bios/recovery.md): clear CMOS first, then reflash over USB, then use a hardware programmer.
 
 ---
 

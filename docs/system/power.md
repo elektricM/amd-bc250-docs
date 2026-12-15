@@ -318,14 +318,7 @@ cat /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
 
 **4. GUI Tools**
 
-**CoolerControl** (Desktop):
-```bash
-# Bazzite/Fedora
-ujust install-coolercontrol
-
-# After reboot
-coolercontrol
-```
+**CoolerControl** (Desktop): install steps are in [CoolerControl](sensors.md#coolercontrol).
 
 **Mangohud** (In-Game Overlay):
 Install the distro package (or the Flatpak layer if Steam itself is a Flatpak), see [MangoHud](sensors.md#mangohud). Then set the Steam launch option:
