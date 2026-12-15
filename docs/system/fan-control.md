@@ -8,12 +8,12 @@ PWM **write** access requires the out-of-tree `nct6687` driver. If it is not set
 
 ## How the fan header maps to Linux
 
-The NCT6686D Super I/O chip exposes up to 8 fan channels, but only one header is populated on the board:
+The NCT6686D Super I/O chip exposes up to 8 fan channels, but the board has two fan connectors:
 
 | Header | Linux (nct6687) | hwmon node | Notes |
 |---|---|---|---|
-| CPU_FAN1 (J1) | **Pump Fan** (fan2) | `pwm2` / `fan2_input` | The only usable header; 4-pin PWM |
-| J4003 | — | — | Rack fan distribution header, see [Pinouts](../hardware/pinouts.md) |
+| CPU_FAN1 (J1) | **Pump Fan** (fan2) | `pwm2` / `fan2_input` | Main cooling fan; 4-pin PWM |
+| J4003 | Fans 1, 3, 4, 5 (BIOS fans 5, 2, 3, 4) | `pwm1`, `pwm3`, `pwm4`, `pwm5` | Five-fan rack header (its first fan pins mirror CPU_FAN1), see [Pinouts](../hardware/pinouts.md#j4003-multi-fan-header) |
 
 The hwmon device shows up as `nct6686` (driver module `nct6687`):
 
@@ -54,13 +54,13 @@ echo 100 | sudo tee "$HWMON/pwm4"         # ~40% duty
 
 ## Manual PWM control
 
-Quick check that the whole chain works — set the CPU_FAN1 fan to ~50%:
+Quick check that the whole chain works: set the CPU_FAN1 fan to about 50%:
 
 ```bash
 HWMON=$(grep -l nct6686 /sys/class/hwmon/hwmon*/name | head -1 | xargs dirname)
 
 echo 1 | sudo tee "$HWMON/pwm2_enable"    # manual mode
-echo 128 | sudo tee "$HWMON/pwm2"         # 128/255 = 50%
+echo 127 | sudo tee "$HWMON/pwm2"         # 127/255 = about 50%
 sleep 2
 cat "$HWMON/fan2_input"                   # RPM should drop noticeably
 ```
@@ -70,8 +70,10 @@ Reference values for a typical 4-wire fan:
 | PWM | RPM |
 |---|---|
 | 255 | ~4300 |
-| 128 | ~2600 |
+| 127 | ~2600 |
 | 64 | ~1640 |
+
+Other useful values: `0` is off, `200` is about 80%, `255` is 100%. Only channels with a fan connected report RPM; the others read 0. `CPU Fan` (fan1) and the `System Fan` channels (fan3+) are usually unused apart from J4003.
 
 !!!warning "PWM does not survive a reboot"
     Neither the manual duty cycle nor manual mode persists across reboots (the BIOS regains control every boot). For a permanent setup, use a fan curve daemon — see below.
@@ -119,7 +121,48 @@ A hard safety net forces 100 % above 95 °C regardless of the curve. To tune the
 
 ## CoolerControl (GUI alternative)
 
-If a GUI with drag-and-drop curves is preferred, [CoolerControl](https://coolercontrol.org) works with the `nct6687` hwmon device — see [Sensors & Monitoring](sensors.md#coolercontrol-gui-for-sensor-monitoring-and-fan-curves) for installation. The bc250fc daemon and CoolerControl should not run at the same time; pick one.
+If a GUI with drag-and-drop curves is preferred, [CoolerControl](https://coolercontrol.org) works with the `nct6687` hwmon device (see [Sensors & Monitoring](sensors.md#coolercontrol) for installation). The bc250fc daemon and CoolerControl should not run at the same time; pick one.
+
+## BIOS fan modes
+
+The BIOS offers three fan modes:
+
+- **Default:** tries to hold the board at the highest safe temperature with the lowest fan speed. Fans run at 40% minimum. Not recommended, cooling is inadequate.
+- **Full Speed:** fans at 100% constantly. Simplest and safest, noisy but effective.
+- **Customize:** temperature thresholds with a fan speed at each one. More granular than Default, but can conflict with OS-level control.
+
+!!!warning "BIOS vs OS control"
+    Do not use BIOS Customize mode and CoolerControl (or the bc250fc daemon) at the same time. They fight for control.
+
+## Minimal systemd curve (no toolkit)
+
+A bare script is enough if the bc250fc installer is not wanted. This one reads one temperature file and writes `pwm2` every 3 seconds (wrap it in a systemd service to start it at boot):
+
+```bash
+sudo tee /usr/local/bin/bc250-fancurve << 'SCRIPT'
+#!/bin/bash
+HWMON_PWM=/sys/class/hwmon/hwmon1/pwm2
+HWMON_ENABLE=/sys/class/hwmon/hwmon1/pwm2_enable
+TEMP_INPUT=/sys/class/hwmon/hwmon3/temp1_input
+echo 1 > $HWMON_ENABLE
+while true; do
+    TEMP=$(($(cat $TEMP_INPUT) / 1000))
+    if [ $TEMP -le 40 ]; then PWM=60
+    elif [ $TEMP -le 50 ]; then PWM=80
+    elif [ $TEMP -le 60 ]; then PWM=120
+    elif [ $TEMP -le 70 ]; then PWM=160
+    elif [ $TEMP -le 80 ]; then PWM=200
+    elif [ $TEMP -le 85 ]; then PWM=230
+    else PWM=255; fi
+    echo $PWM > $HWMON_PWM
+    sleep 3
+done
+SCRIPT
+sudo chmod +x /usr/local/bin/bc250-fancurve
+```
+
+!!!note "hwmon numbering"
+    hwmon paths change between kernels and reboots. Check `cat /sys/class/hwmon/hwmon*/name` for the `nct6686` chip (fan control) and for the chip that provides the temperature you want (`k10temp` for the CPU, `amdgpu` for the GPU) before using fixed paths.
 
 ## BIOS vs software control
 

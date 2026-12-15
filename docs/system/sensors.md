@@ -360,7 +360,7 @@ The asterisk (*) indicates the current active clock speed.
 
 ## Fan Speed Monitoring and Control
 
-Fan speeds, PWM control and fan curves have their own page: [Fan Control](fan-control.md). The basics:
+Fan speeds, PWM control and fan curves have their own page: [Fan Control](fan-control.md). The basics are below.
 
 ### Viewing Fan Speeds
 
