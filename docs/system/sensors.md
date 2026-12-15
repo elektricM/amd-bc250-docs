@@ -170,7 +170,7 @@ sudo cp ./"$(uname -r)"/nct6687.ko /var/lib/nct6687/
 sudo systemctl enable nct6687-load.service
 ```
 
-Remember to rebuild and recopy the `.ko` after each kernel update. If you'd rather not wire this up by hand, the [NeOdYmS/bazzite-bc250-toolkit](https://github.com/NeOdYmS/bazzite-bc250-toolkit) project automates this nct6683 to nct6687 switch on BC-250 Bazzite.
+Remember to rebuild and recopy the `.ko` after each kernel update.
 
 ---
 

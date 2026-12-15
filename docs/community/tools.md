@@ -54,5 +54,3 @@ These tools change CPU and GPU settings from Linux. Only use them if you have re
 | Project | What it does | Last active | In these docs |
 |---|---|---|---|
 | [redbeard1083/bc250-toolkit](https://github.com/redbeard1083/bc250-toolkit) | Setup script for CachyOS (governors, swap, ZSWAP, overclock settings, optional unlocks). The README says all functions need the Limine bootloader and that Grub support is untested. | November 2026 | [CachyOS](../linux/cachyos.md) |
-| [NeOdYmS/bazzite-bc250-toolkit](https://github.com/NeOdYmS/bazzite-bc250-toolkit) | Post-install, test-first setup toolkit for Bazzite. The README calls it unofficial and experimental, and warns that it can change kernel arguments, layer packages and change governor settings. | October 2026 | [Bazzite](../linux/bazzite.md) |
-| [samedayhurt/bc250-buddy](https://github.com/samedayhurt/bc250-buddy) | Scripted Bazzite setup for the BC-250, with confirmation for each step and revert scripts. | September 2026 | [Bazzite](../linux/bazzite.md) |
