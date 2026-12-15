@@ -14,7 +14,7 @@ Mesa provides the OpenGL and Vulkan drivers (RADV) required for BC-250 GPU suppo
 
 ### Recommended Version
 
-**Current stable from your distribution, 25.3 or newer.** As of 2026-12-15 the newest Mesa release on docs.mesa3d.org is 26.3.2.
+**Use Mesa 26.2.1 or newer if your distribution offers it.** The [26.2.1 release notes](https://docs.mesa3d.org/relnotes/26.2.1.html) list "ac/gpu_info: fix detecting AMD BC250 as RDNA1", so Mesa 26.2.0 can misdetect the board and should be avoided. Older series (25.3.6 and 26.1.x) predate that regression and are fine. As of 2026-12-15 the newest Mesa release is 26.3.2.
 
 - Mesa 25.3.6 was confirmed working on Fedora 43 (March 2026)
 - Check what your distribution ships with `apt policy mesa-vulkan-drivers`, `dnf info mesa-vulkan-drivers` or `pacman -Si vulkan-radeon`
