@@ -61,7 +61,7 @@ The system boots (fan, LED, disk activity) but the display shows "No Signal" or 
 1. Power on and watch for the GRUB menu (it shows for about 5 seconds). If it never appears, see [GRUB not appearing](#grub-not-appearing).
 2. Press **e**, find the line starting with `linux`, add `nomodeset` at the end.
 3. Press **Ctrl+X** to boot.
-4. Install Mesa (see [Mesa](../linux/mesa.md) and the [distribution guides](../linux/distributions.md)).
+4. Install Mesa (per-distribution commands in [Mesa](../linux/mesa.md#installation-by-distribution), then reboot). If you have not typed commands in a terminal before, see [Linux basics](../linux/basics.md).
 5. [Remove `nomodeset`](#removing-nomodeset-after-driver-installation).
 
 #### Option 2: Recovery Mode
@@ -271,7 +271,7 @@ sudo nano /etc/default/grub
 # GRUB_CMDLINE_LINUX_DEFAULT="quiet nomodeset"  ->  "quiet"
 ```
 
-With systemd-boot, remove it from the `options` line of your entry in `/boot/loader/entries/` (for example `sudo nano /boot/loader/entries/arch.conf`) and reboot. For other kernel parameters see [Applying kernel parameters](../linux/kernel.md#applying-kernel-parameters).
+On Fedora, run `sudo grubby --update-kernel=ALL --remove-args="nomodeset"` and reboot. On Bazzite, run `sudo rpm-ostree kargs --delete=nomodeset` and reboot (Bazzite does not read `/etc/default/grub`). With systemd-boot, remove it from the `options` line of your entry in `/boot/loader/entries/` (for example `sudo nano /boot/loader/entries/arch.conf`) and reboot. For CachyOS with Limine and for other kernel parameters see [Add a kernel parameter](../linux/basics.md#add-a-kernel-parameter) and [Applying kernel parameters](../linux/kernel.md#applying-kernel-parameters).
 
 Verify after reboot:
 
@@ -355,5 +355,7 @@ iommu=off                    # IOMMU off (the BIOS setting is the real fix)
 ```
 
 ---
+
+To read what went wrong during a boot (`journalctl -b -p err`, `journalctl -b -1`, `sudo dmesg`), see [Read logs](../linux/basics.md#read-logs).
 
 **Related:** [Display issues](display.md), [Linux installation](../linux/distributions.md), [BIOS flashing](../bios/flashing.md), [Mesa](../linux/mesa.md), [BIOS recovery](../bios/recovery.md)

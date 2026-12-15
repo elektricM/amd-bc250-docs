@@ -27,7 +27,29 @@ glxinfo | grep "OpenGL version"     # ends with "Mesa 25.x" or newer
 vulkaninfo | grep "driverName"      # should say: driverName = radv
 ```
 
-`glxinfo` comes from `mesa-utils` and `vulkaninfo` from `vulkan-tools`. Install them with your package manager if the command is not found.
+`glxinfo` comes from `mesa-utils` (`mesa-demos` on Fedora) and `vulkaninfo` from `vulkan-tools`. Install them if the command is not found (run in a terminal, see [Linux basics](basics.md#install-a-package)):
+
+=== "Fedora"
+
+    ```bash
+    sudo dnf install vulkan-tools mesa-demos
+    ```
+
+=== "Bazzite"
+
+    Prefer not to layer packages on an image-based system, but these two are small diagnostic tools: `rpm-ostree install vulkan-tools mesa-demos`, then reboot.
+
+=== "Arch / CachyOS"
+
+    ```bash
+    sudo pacman -S vulkan-tools mesa-utils
+    ```
+
+=== "Debian / Ubuntu"
+
+    ```bash
+    sudo apt install vulkan-tools mesa-utils
+    ```
 
 ## Installation by Distribution
 
@@ -38,6 +60,7 @@ Mesa is already new enough in the official repositories:
 ```bash
 sudo dnf upgrade --refresh
 dnf list mesa-\*
+sudo reboot
 ```
 
 !!!warning "Fedora 42 is End of Life"
@@ -48,6 +71,7 @@ dnf list mesa-\*
 ```bash
 sudo pacman -Syu mesa vulkan-radeon
 pacman -Q mesa
+sudo reboot
 ```
 
 ### Debian
@@ -87,6 +111,8 @@ rpm-ostree upgrade
 ```
 
 ## Verifying Installation
+
+After the reboot, run these in a terminal:
 
 ```bash
 glxinfo | grep "OpenGL renderer"

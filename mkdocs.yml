@@ -137,6 +137,7 @@ nav:
     - Recovery: bios/recovery.md
 
   - Linux Setup:
+    - Linux Basics: linux/basics.md
     - Distribution Guide: linux/distributions.md
     - Post-install Setup: linux/post-install.md
     - Fedora Setup: linux/fedora.md

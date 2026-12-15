@@ -170,7 +170,7 @@ This allows the GPU to allocate up to about 14.4 GiB (`gttsize=14750` is the eff
 The FPS counter shows 60+ but the game feels choppy, or the frame time graph shows spikes. Run the game through Gamescope for steadier frame pacing. Set it as the Steam launch option:
 
 ```bash
-sudo dnf install gamescope    # Fedora (Arch: sudo pacman -S gamescope)
+sudo dnf install gamescope    # Fedora (Arch: sudo pacman -S gamescope, Debian/Ubuntu: sudo apt install gamescope)
 
 gamescope -W 1920 -H 1080 -f -- %command%             # Steam launch option
 gamescope -W 1920 -H 1080 -r 60 -f -- %command%       # with a 60 FPS limit
@@ -201,7 +201,7 @@ Tested by: @Weijtmans. BC-250, Bazzite (Fedora Atomic 43), kernel 6.17.7-ba29.
 
 ### Remove nomodeset
 
-`nomodeset` is only for installation. It disables GPU acceleration, so remove it once Mesa is installed (check with `grep nomodeset /etc/default/grub`). See [Removing nomodeset](boot.md#removing-nomodeset-after-driver-installation).
+`nomodeset` is only for installation. It disables GPU acceleration, so remove it once Mesa is installed (check with `cat /proc/cmdline`, it must not contain `nomodeset`). See [Removing nomodeset](boot.md#removing-nomodeset-after-driver-installation).
 
 ---
 
@@ -225,7 +225,7 @@ Tested by: @Weijtmans. BC-250, Bazzite (Fedora Atomic 43), kernel 6.17.7-ba29.
 
     With the governor stopped the bytes at offset 0x1C read `ffff`; with it running they read `0000` at idle. Source: [`src/gpu_usage_fix.rs`](https://github.com/filippor/cyan-skillfish-governor/blob/smu/src/gpu_usage_fix.rs) on the `smu` branch.
 
-**Other tools:** `radeontop` (terminal, install it with your package manager), `watch -n 1 sensors` (temperatures), [CoolerControl](../system/sensors.md#coolercontrol) (GUI fan control and sensors), `vkmark` (Vulkan benchmark).
+**Other tools:** `radeontop` (terminal; install commands per distribution in [Sensors](../system/sensors.md#nvtop-and-radeontop)), `watch -n 1 sensors` (temperatures), [CoolerControl](../system/sensors.md#coolercontrol) (GUI fan control and sensors), `vkmark` (Vulkan benchmark).
 
 ### Testing GPU Load on a Headless BC-250
 
@@ -235,7 +235,7 @@ Tested by: @Weijtmans. BC-250, Bazzite (Fedora Atomic 43), kernel 6.17.7-ba29.
 Load the GPU for real with one of these:
 
 ```bash
-vkmark                                # Vulkan rendering benchmark (works offscreen)
+vkmark                                # Vulkan rendering benchmark (works offscreen; install the vkmark package, see [Linux basics](../linux/basics.md#install-a-package))
 clpeak                                # compute
 llama-bench -m model.gguf -ngl 99     # real-world Vulkan workload
 ```

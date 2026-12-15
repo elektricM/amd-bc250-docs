@@ -17,7 +17,7 @@ BC-250 support arrived in Mesa 25.1.0, and some newer releases have their own pr
 
 ## Check that RADV is active
 
-Run these in a terminal (`vulkaninfo` is in the `vulkan-tools` package, `glxinfo` in `mesa-utils`):
+Run these in a terminal (`vulkaninfo` is in the `vulkan-tools` package, `glxinfo` in `mesa-utils`, or `mesa-demos` on Fedora; install commands per distribution: [Mesa](../linux/mesa.md#checking-mesa-version)):
 
 ```bash
 vulkaninfo | grep -E "driverName|deviceName"
@@ -79,8 +79,9 @@ sudo systemctl set-default graphical.target && sudo reboot
 
 1. Check the Mesa version: `glxinfo | grep "OpenGL version"`
 2. Install the RADV package: `sudo dnf install mesa-vulkan-drivers` (Fedora), `sudo pacman -S vulkan-radeon` (Arch), `sudo apt install mesa-vulkan-drivers` (Debian, Ubuntu)
-3. Check the kernel module: `lsmod | grep amdgpu`
-4. Look for errors: `dmesg | grep -i amdgpu`
+3. Check the kernel module: `lsmod | grep amdgpu`. If nothing prints, the GPU driver did not load; reboot once, and if it persists check the kernel version ([Kernel](../linux/kernel.md#recommended-kernels))
+4. Look for errors: `sudo dmesg | grep -i amdgpu` (how to read logs: [Linux basics](../linux/basics.md#read-logs))
+5. After installing or changing packages, reboot and run the check at the top of this page again
 
 More in [Mesa troubleshooting](../linux/mesa.md#troubleshooting).
 

@@ -160,6 +160,8 @@ nomodeset
 
 ## Applying Kernel Parameters
 
+Fedora (`grubby`), Bazzite (`rpm-ostree kargs`) and CachyOS (systemd-boot or Limine) have their own steps, plus how to check and undo a change: see [Linux basics](basics.md#add-a-kernel-parameter).
+
 ### Fedora/RHEL
 
 ```bash

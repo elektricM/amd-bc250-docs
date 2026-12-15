@@ -46,7 +46,7 @@ Short answers with links to the full pages. Commands run in a terminal.
 
 ### Kernel parameters
 
-Edit `GRUB_CMDLINE_LINUX_DEFAULT` in `/etc/default/grub` (see [GRUB](#grub-configuration) below). The standard value is `quiet`. `mitigations=off` is optional, disables CPU security mitigations and speeds up some games. `amdgpu.sg_display=0` is only for kernels older than 6.10. More in [Kernel](../linux/kernel.md#required-kernel-parameters).
+Edit `GRUB_CMDLINE_LINUX_DEFAULT` in `/etc/default/grub` (see [GRUB](#grub-configuration) below; Bazzite, Fedora and CachyOS differ, see [Linux basics](../linux/basics.md#add-a-kernel-parameter)). The standard value is `quiet`. `mitigations=off` is optional, disables CPU security mitigations and speeds up some games. `amdgpu.sg_display=0` is only for kernels older than 6.10. More in [Kernel](../linux/kernel.md#required-kernel-parameters).
 
 ---
 
@@ -173,8 +173,12 @@ journalctl -u cyan-skillfish-governor-smu -f    # logs
 sudo nano /etc/default/grub                     # edit boot parameters
 sudo grub2-mkconfig -o /boot/grub2/grub.cfg     # Fedora/RHEL
 sudo update-grub                                # Debian/Ubuntu
+sudo grub-mkconfig -o /boot/grub/grub.cfg       # Arch
 sudo reboot
+cat /proc/cmdline                               # after reboot: is the parameter there?
 ```
+
+Fedora can use `sudo grubby --update-kernel=ALL --args="<parameter>"` instead, Bazzite uses `sudo rpm-ostree kargs --append=<parameter>` (it ignores `/etc/default/grub`), and CachyOS may use systemd-boot or Limine. Per-distribution steps and how to undo them: [Linux basics](../linux/basics.md#add-a-kernel-parameter).
 
 ---
 

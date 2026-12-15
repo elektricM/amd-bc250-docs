@@ -155,7 +155,9 @@ sudo grubby --set-default /boot/vmlinuz-6.18.*
 paru -S linux-cachyos-lts linux-cachyos-lts-headers
 ```
 
-To check for GPU errors, run `dmesg | grep -i "amdgpu\|gpu\|drm"`. "GPU reset failed" points to a kernel version problem. If it will not boot at all, see [Kernel panic on boot](boot.md#kernel-panic-on-boot).
+Reboot into the new kernel and confirm it with `uname -r`; if the boot menu still picks the old one, choose the new entry in the GRUB menu ([how](../linux/basics.md#pick-an-older-kernel-or-roll-back)). **Debian/Ubuntu:** kernel choice follows the distribution, so check the available version first (`apt policy linux-image-amd64`) and see [Kernel](../linux/kernel.md#recommended-kernels). **Bazzite:** if an update broke things, run `rpm-ostree rollback` and reboot.
+
+To check for GPU errors, run `sudo dmesg | grep -i "amdgpu\|gpu\|drm"` (more log commands: [Read logs](../linux/basics.md#read-logs)). "GPU reset failed" points to a kernel version problem. If it will not boot at all, see [Kernel panic on boot](boot.md#kernel-panic-on-boot).
 
 ### ACPI Errors on Boot
 

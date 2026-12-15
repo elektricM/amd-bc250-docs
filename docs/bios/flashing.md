@@ -380,6 +380,8 @@ free -h                              # total RAM
 vulkaninfo | grep -i memory          # or: glxinfo | grep "Video memory"
 ```
 
+If a command is not found, install `vulkan-tools` (or `mesa-utils`, `mesa-demos` on Fedora), see [Linux basics](../linux/basics.md#install-a-package).
+
 ### Display works but the BIOS menu won't appear
 
 Try a different display cable or adapter (a direct DisplayPort connection is best), press **Del** right when powering on, and check the monitor input.

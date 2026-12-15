@@ -40,6 +40,10 @@ Not officially: GTA VI came out on 19 November 2026 for PlayStation 5 and Xbox S
 
 Unofficially, yes, experimentally: the PS5 version runs in the community KytyPS5-Native project on the BC-250. As of mid-December 2026 testers reach gameplay and report multi-hour sessions, but crashes are still being fixed, and a GPU reset can hang the board. It needs a patched kernel and your own legally obtained copy of the game. This site has not tested it. Details and current status: [GTA VI on the BC-250](../gaming/ps5-games.md#gta-vi).
 
+## I am new to Linux. Where do I learn the basics?
+
+[Linux basics for BC-250 owners](../linux/basics.md) covers opening a terminal, `sudo`, editing files with nano, installing packages and setting kernel parameters on each distribution, reading logs, and rolling back a kernel.
+
 ## Where do I ask for help?
 
 Check [Troubleshooting](../troubleshooting/boot.md) and the [Glossary](glossary.md) first, then ask in the [GitHub Discussions](https://github.com/elektricM/amd-bc250-docs/discussions).

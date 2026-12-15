@@ -15,7 +15,7 @@ RADV_DEBUG=nohiz %command%
 
 **Per terminal session:** run `export RADV_DEBUG=nohiz`, then start the program from the same terminal.
 
-**System-wide:** open the file in a terminal with `sudo nano /etc/environment`, add one `NAME=value` line per variable (no `export`), save with Ctrl+O and Enter, exit with Ctrl+X, then log out and back in. Prefer per-game settings when possible.
+**System-wide:** open the file in a terminal with `sudo nano /etc/environment`, add one `NAME=value` line per variable (no `export`), save with Ctrl+O and Enter, exit with Ctrl+X, then log out and back in. Prefer per-game settings when possible. See [Linux basics](../linux/basics.md#edit-a-file-with-nano) if you have not used nano before.
 
 ## RADV (Vulkan driver)
 
@@ -104,7 +104,10 @@ Then regenerate the GRUB config and reboot:
 ```bash
 sudo grub2-mkconfig -o /boot/grub2/grub.cfg   # Fedora/RHEL
 sudo update-grub                              # Debian/Ubuntu
+sudo grub-mkconfig -o /boot/grub/grub.cfg     # Arch
 ```
+
+Fedora (`sudo grubby --update-kernel=ALL --args="mitigations=off"`), Bazzite (`sudo rpm-ostree kargs --append=mitigations=off`) and CachyOS with systemd-boot or Limine use other commands: see [Add a kernel parameter](../linux/basics.md#add-a-kernel-parameter). Check after the reboot with `cat /proc/cmdline`.
 
 ## Proton and Wine
 

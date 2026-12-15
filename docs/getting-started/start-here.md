@@ -35,8 +35,9 @@ Follow these in order.
 
 1. **Flash the modded BIOS.** Flashing rewrites the firmware on the board, so follow the guide exactly, and read the recovery page before you start. This unlocks adjustable VRAM and the hidden chipset settings. Read the [BIOS Flashing Guide](../bios/flashing.md). If something goes wrong, use [Recovery](../bios/recovery.md).
 2. **Choose an operating system.** The [Distribution Guide](../linux/distributions.md) compares the options. The beginner-oriented picks there are [Fedora](../linux/fedora.md) and [Bazzite](../linux/bazzite.md); [CachyOS](../linux/cachyos.md) is covered for people who want more tuning.
-3. **Post-install setup.** Follow the [Post-install setup](../linux/post-install.md) page, which lists each command with where to type it, and the [Quick Start](quick-start.md) checklist for the GPU governor, drivers and kernel notes, then check [VRAM Configuration](../bios/vram.md).
-4. **Play games.** See [Game Compatibility](../gaming/compatibility.md) for tested titles, Proton notes and launch options. Curious about PS5 games? See [Running PS5 games](../gaming/ps5-games.md) (experimental).
+3. **Linux basics.** New to Linux? [Linux basics for BC-250 owners](../linux/basics.md) explains the terminal, `sudo`, nano, installing packages, kernel parameters and logs, which the other pages assume.
+4. **Post-install setup.** Follow the [Post-install setup](../linux/post-install.md) page, which lists each command with where to type it, and the [Quick Start](quick-start.md) checklist for the GPU governor, drivers and kernel notes, then check [VRAM Configuration](../bios/vram.md).
+5. **Play games.** See [Game Compatibility](../gaming/compatibility.md) for tested titles, Proton notes and launch options. Curious about PS5 games? See [Running PS5 games](../gaming/ps5-games.md) (experimental).
 
 ## When something goes wrong
 
