@@ -1,3 +1,7 @@
+---
+description: "Which Linux distribution to run on the AMD BC-250: Fedora, Bazzite, CachyOS, Arch, Debian and Alpine compared, with pros, cons and setup notes."
+---
+
 # Linux Distribution Recommendations
 
 Choosing the right Linux distribution for your BC-250 is important for a smooth experience. This guide covers tested distributions with their pros, cons, and suitability.

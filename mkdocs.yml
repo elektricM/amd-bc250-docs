@@ -1,5 +1,5 @@
 site_name: AMD BC250 Documentation
-site_description: Comprehensive documentation for the AMD BC250 board - Linux setup, BIOS configuration, troubleshooting, and community projects
+site_description: "AMD BC-250 documentation and setup guide: run the PS5-derived APU board for Linux gaming with Bazzite, Fedora or CachyOS. BIOS flashing, drivers, cooling, troubleshooting and a case catalogue."
 site_author: BC250 Community
 site_url: https://elektricM.github.io/amd-bc250-docs/
 
@@ -97,7 +97,10 @@ markdown_extensions:
       repo_url_shorthand: true
   - pymdownx.mark
   - pymdownx.smartsymbols
-  - pymdownx.snippets
+  - pymdownx.snippets:
+      base_path: [includes]
+      auto_append:
+        - abbreviations.md
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -115,6 +118,7 @@ nav:
   - Contribute: contribute.md
 
   - Getting Started:
+    - New? Start Here: getting-started/start-here.md
     - Introduction: getting-started/introduction.md
     - Quick Start: getting-started/quick-start.md
     - Prerequisites: getting-started/prerequisites.md
@@ -171,6 +175,8 @@ nav:
 
   - Reference:
     - Quick Reference: reference/quick-reference.md
+    - FAQ: reference/faq.md
+    - Glossary: reference/glossary.md
 
 # Extra
 extra:
@@ -178,7 +184,7 @@ extra:
     - icon: fontawesome/brands/github
       link: https://github.com/elektricM/amd-bc250-docs
     - icon: fontawesome/brands/discord
-      link: https://discord.com/invite/uDvkhNpxRQ
+      link: https://discord.gg/8eZfFWhczz
 
   version:
     provider: mike
