@@ -248,43 +248,25 @@ Then follow [Post-install setup](post-install.md).
 ## SkillFishOS (Built for This Board)
 
 !!!info "Community-maintained, not verified by the docs maintainers"
-    SkillFishOS is developed by [@MTSistemi](https://github.com/MTSistemi), who also contributed this section. It is a young project (first release June 2026) that moves fast and is not maintained here. This guide has not verified the images or packages, so read what it turns on before you install it.
+    SkillFishOS is a separate project by [@MTSistemi](https://github.com/MTSistemi). It is not maintained here and this guide has not tested it. Everything below is taken from the project's own README and release notes, so read those before you install it.
 
-### Overview
+**What the project says it is** ([README](https://github.com/MTSistemi/SkillFishOS)):
 
-**Status:** Debian sid base, board-specific parts shipped as packages
-- **Base:** Debian sid (unstable, rolling)
-- **Desktop:** KDE Plasma
-- **Kernel:** own `linux-tkg` build (7.2.6 at the time of writing) with the BC-250 patches: the 350-2230 MHz GPU clock range and an opt-in 40 CU unlock
-- **Mesa:** own `skillfish-mesa-gfx1013` build, used system-wide on the BC-250
-- **Installer:** Calamares, with optional LUKS full-disk encryption
+- Based on Debian sid (unstable, rolling), with the KDE Plasma desktop, licensed GPL-3.0
+- Two editions: **BC-250** and **Generic x86-64**
+- Its own `linux-tkg` kernel with BC-250 patches (GPU clock range 350-2230 MHz, and an opt-in 40 CU unlock)
+- Btrfs with Snapper snapshots, so you can roll back from the GRUB menu
+- Board-specific packages come from the project's own signed apt repository. The kernel is the exception: `skillfishos-kernel` is a small package that downloads the kernel `.deb` from the project's GitHub Releases
 
-Unlike the other entries on this page, this is not a general distribution you then tune for the BC-250. The board-specific pieces (Mesa, GPU governor, `nct6687` fan control, the tuning tools) are packages in the project's own signed apt repository and update with `apt upgrade`. The kernel is the exception: `skillfishos-kernel` is a small wrapper whose install script downloads the kernel `.deb` from the project's GitHub Releases, so the kernel is fetched over HTTPS but is not covered by the repository signature.
-
-### Pros
-
-- Patched kernel, gfx1013 Mesa build, GPU governor and fan control come installed, with no post-install script and nothing to compile
-- Board-specific updates arrive through apt with the rest of the system
-- Btrfs with Snapper snapshots around apt runs, for rolling back a bad update
-- Open source (GPL-3.0), with an active issue tracker
-
-### Cons
-
-- Debian sid base: rolling, and sid breakage is inherited. In September 2026 a KDE rebuild in sid made Discover offer to remove Plasma ([MTSistemi/SkillFishOS#87](https://github.com/MTSistemi/SkillFishOS/issues/87)) and an LLVM change broke the project's Mesa build ([#97](https://github.com/MTSistemi/SkillFishOS/issues/97)); both were fixed within a day
-- Built around the BC-250, so it is the wrong choice if you want one image across mixed hardware (a separate Generic x86-64 edition exists, but the board is the focus)
-- Small project with one main developer and a much smaller user base than Fedora or Bazzite, so fewer people have hit your problem before you
-- Ships with `mitigations=off` on the kernel command line (see [`mitigations=off`](../drivers/environment.md#mitigationsoff))
+Unlike the other entries on this page, it is not a general distribution that you tune for the BC-250 afterwards. The tuning is part of the image.
 
 !!!warning "The 8-core unlock reboots the board by itself"
-    SkillFishOS includes the [8-core CPU unlock](../system/8core-unlock.md). It is off on a fresh install and is switched on from the Tuner. Once on, it rewrites the core mask on every cold boot and then warm-reboots the board once on its own. Read the 8-core page before you turn it on, in particular the warning about tools that reboot for you.
-
-### Setup
-
-1. Download the **BC-250** edition ISO and its `.sha256` file from the project's [SourceForge files](https://sourceforge.net/projects/skillfishos/files/), and check it with `sha256sum -c` before writing it to USB.
-2. Install with Calamares and reboot. The kernel, graphics driver, governor and fan control are already installed.
+    SkillFishOS includes the [8-core CPU unlock](../system/8core-unlock.md). According to the project's [26.06.4 release notes](https://github.com/MTSistemi/SkillFishOS/blob/main/RELEASE-NOTES-26.06.4.md) it is off by default and is switched on from the Tuner, and once on it causes one extra reboot on every cold start. Read the 8-core page before you turn it on.
 
 !!!warning "Installed from an image older than 26.06.4?"
-    Images up to 26.06.3 were cloned from the developer's own board and carried files that must be unique to each machine: a ZeroTier identity with the service enabled, a DKMS module-signing key, and the Remote Manager's TLS key and session secret. 26.06 to 26.06.2 also applied the developer's own CPU overclock profile at every boot. `apt upgrade` does not replace any of these. The project's [26.06.4 release notes](https://github.com/MTSistemi/SkillFishOS/blob/main/RELEASE-NOTES-26.06.4.md) and [changelog](https://github.com/MTSistemi/SkillFishOS/blob/main/CHANGELOG.md) describe what happened and what to remove.
+    The project's [26.06.4 release notes](https://github.com/MTSistemi/SkillFishOS/blob/main/RELEASE-NOTES-26.06.4.md) explain that older images were built by cloning the developer's own board and carried files that belong to that one machine. Read those notes and the project's [changelog](https://github.com/MTSistemi/SkillFishOS/blob/main/CHANGELOG.md) to see what to remove.
+
+**Getting it:** download the **BC-250** edition ISO from the project's [SourceForge files](https://sourceforge.net/projects/skillfishos/files/). If a checksum file is next to the ISO, check it before writing the ISO to a USB stick.
 
 - Project site and documentation: <https://www.skillfishos.com>
 - Source: [MTSistemi/SkillFishOS](https://github.com/MTSistemi/SkillFishOS)

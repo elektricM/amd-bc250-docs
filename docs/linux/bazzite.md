@@ -125,11 +125,11 @@ systemctl status cyan-skillfish-governor-smu  # Verify running
 
 ### Alternative: coenraadhuman images with more fixes built in
 
-[coenraadhuman/latest-bazzite-amd-bc-250-patched-images](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images) is a fork of the 62fixolab images that aims to work out of the box. It is also built from the official Bazzite `stable` image with no custom kernel, and signed with cosign. On top of the SMU governor it bakes in the fixes from this guide that you would otherwise apply by hand: the [`nct6687` sensors](../system/sensors.md), the `e-tho/bc250-acpi-fix` CPU tables, sleep turned off, a [VRAM split](../bios/vram.md) set to 6 GB without flashing the BIOS, `ttm.pages_limit`, a hardware watchdog, zswap with a swap file instead of ZRAM, and HDMI-CEC through DisplayPort adapters that pass it through. Each fix has a `ujust bc250-*` command to turn it off, and `ujust bc250-check` shows their state.
+[coenraadhuman/latest-bazzite-amd-bc-250-patched-images](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images) is a separate community project (its README says it is not a fork) that aims to work out of the box. It is also built from the official Bazzite `stable` image with no custom kernel, and signed with cosign. On top of the SMU governor it bakes in the fixes from this guide that you would otherwise apply by hand: the [`nct6687` sensors](../system/sensors.md), the `e-tho/bc250-acpi-fix` CPU tables, sleep turned off, a [VRAM split](../bios/vram.md) set to 6 GB without flashing the BIOS, `ttm.pages_limit`, a hardware watchdog, zswap with a swap file instead of ZRAM, and HDMI-CEC through DisplayPort adapters that pass it through. Each fix has a `ujust bc250-*` command to turn it off, and `ujust bc250-check` shows their state.
 
-Differences from the 62fixolab images worth knowing before you pick:
+Things to know before you pick it:
 
-- Only the Bazzite `stable` channel is built, with no `testing`, `unstable` or `-40cu` images.
+- Only the Bazzite `stable` channel is built.
 - There are six images: `deck`, `deck-gnome`, `kde`, `gnome`, `dx` and `dx-gnome`.
 - The first boot sets the VRAM split and adds kernel arguments, then reboots once by itself.
 - If you applied the sensor or ACPI fixes by hand, undo them before rebasing, because duplicate ACPI tables fail to load. The project's [install notes](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images/blob/main/docs/install.md) list what to remove.
@@ -138,7 +138,7 @@ Differences from the 62fixolab images worth knowing before you pick:
     The images add `mitigations=off` and `amd_iommu=off` to the kernel command line. See [`mitigations=off`](../drivers/environment.md#mitigationsoff) for what the first one does, and read the project's [included fixes](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images/blob/main/docs/fixes.md) page before rebasing.
 
 !!!info "Community-maintained, not verified by the docs maintainers"
-    Like 62fixolab's, this is a one-person community project, not part of Bazzite. This guide has not verified the images, so read the project's notes before rebasing.
+    This is a community project, not part of Bazzite. Everything above comes from the project's own README. This guide has not tested the images, so read the project's notes before rebasing.
 
 The first rebase uses an unverified image because the signing policy ships inside the image; switch to the signed reference after the automatic reboot. Replace `deck-gnome` with the variant matching the desktop you already run:
 
