@@ -360,6 +360,8 @@ The asterisk (*) indicates the current active clock speed.
 
 ## Fan Speed Monitoring and Control
 
+Fan speeds, PWM control and fan curves have their own page: [Fan Control](fan-control.md). The basics:
+
 ### Viewing Fan Speeds
 
 From `sensors` output, look for the `nct6686-isa-0a20` section:
@@ -379,7 +381,7 @@ The Super I/O chip exposes up to 8 fan channels in software (fan1-fan8), but onl
 
 ### BIOS Fan Modes and Manual PWM Control
 
-The BIOS fan modes (Default, Full Speed, Customize) and manual PWM control through sysfs are covered in [Fan Control](../hardware/cooling.md#fan-control) on the cooling page. In short: use Full Speed for testing and gaming, and note that manual PWM needs the `nct6687` module (the in-kernel `nct6683` is read-only) and does not persist across reboots.
+BIOS fan modes (Default, Full Speed, Customize), manual PWM control and persistent fan curves are covered on the [Fan Control](fan-control.md) page.
 
 ---
 
