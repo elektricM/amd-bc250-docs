@@ -108,7 +108,7 @@ sudo systemctl enable --now cyan-skillfish-governor-smu.service
 
 ### Voltage Configuration
 
-The SMU governor reads `/etc/cyan-skillfish-governor-smu/config.toml`. The format, the frequency range and the voltage curve are explained on the [GPU Governor](../system/governor.md#cyan-skillfish-governor-smu-config-recommended) page; restart the service after editing it.
+The SMU governor reads `/etc/cyan-skillfish-governor-smu/config.toml`. The format, the frequency range and the voltage curve are explained on the [GPU Governor](../system/governor.md#cyan-skillfish-governor-smu-config) page; restart the service after editing it.
 
 ---
 
