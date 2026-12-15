@@ -180,11 +180,8 @@ Makes the game see a discrete GPU so it uses the full VRAM budget, see [WINE_HID
 |------|------------|-----|-------|
 | Cyberpunk 2077 | 1080p | 50-60 | RT lighting only, FSR quality |
 | Control | 1080p | 40 | Full RT |
-| Portal 2 RTX | 720p | 40 | Software RT (reported to need Mesa 25.2 or newer, unverified) |
+| Portal 2 RTX | 720p | 40 | Software RT |
 | Half-Life 2 RTX | 720p | 20-30 | Very demanding |
-
-!!!info "Real Hardware RT"
-    BC-250 uses real RDNA 2 hardware RT, not software emulation (reported with Mesa 25.2 or newer, unverified).
 
 ## FSR (FidelityFX Super Resolution)
 
@@ -229,10 +226,12 @@ Makes the game see a discrete GPU so it uses the full VRAM budget, see [WINE_HID
 
 **Issue:** Intermittent GPU page faults, usually about 50 s after launch. The game drops to `CrashReportClient`, or the whole board hangs and needs a power cycle. In `journalctl -k -b` (or `-b -1` after a hang) look for an amdgpu `[gfxhub] page fault` with `Process GameThread`, thread `vkd3d_queue`, `Faulty UTCL2 client ID: TCP (0x8)` and `GCVM_L2_PROTECTION_FAULT_STATUS: 0x00641041` (or `0x00741041`). The Proton log contains `VK_ERROR_DEVICE_LOST`.
 **Cause:** vkd3d-proton descriptor-table change. Proton Experimental `experimental-11.0-20261105c` ships vkd3d-proton [563eb6ca](https://github.com/HansKristian-Work/vkd3d-proton/commit/563eb6caaa8fb1386cbc629e7527c6522f5bfde8), which includes [03a508fb](https://github.com/HansKristian-Work/vkd3d-proton/commit/03a508fb) ("Clear descriptor table offsets to 0 on heap rebind"). Upstream made it opt-in in [1a46e2f7](https://github.com/HansKristian-Work/vkd3d-proton/commit/1a46e2f7).
-**Status:** Upstream vkd3d-proton master did not fault in testing; waiting for Proton Experimental to ship it. Stable Proton 11.0 (exact build not recorded) did not fault in 3 runs, but the title screen ignored input.
+**Status:** Upstream vkd3d-proton master did not fault in testing; waiting for Proton Experimental to ship it.
 **Workaround:** Swap the [vkd3d-proton v3.1](https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.1) DLLs into a copy of Proton Experimental.
 
 ??? note "Steps: custom Proton Experimental with vkd3d-proton 3.1"
+    Run these commands in a terminal on the BC-250. They do not touch your installed Proton: they make a separate copy (a few GB of disk space) and change only the copy, so the stock Proton Experimental stays as the backup. To undo, delete the folder `~/.local/share/Steam/compatibilitytools.d/ExpV31` and restart Steam. The paths assume the normal Steam install (not the Flatpak version) and that Proton Experimental is installed.
+
     Check whether your Proton Experimental already includes the upstream change (checked on `experimental-11.0-20261105c`, where it is not yet fixed):
     ```bash
     grep -q clear_table_offsets_on_rebind \
@@ -275,7 +274,7 @@ Makes the game see a discrete GPU so it uses the full VRAM budget, see [WINE_HID
 
     If the fault hangs the whole board instead of crashing the game, see [Black Screen on GPU Reset](../troubleshooting/stability.md#black-screen-on-gpu-reset-governor-running).
 
-*Source: own testing, Nov 2026. BC-250 on Bazzite (kernel 7.2.15, Mesa 26.2.6, cyan-skillfish-governor-smu, 8-core/40-CU unlocked). Stock Proton Experimental: 11 launches (some with diagnostic env vars) gave 5 GPU faults, 1 hard hang, 1 early exit and 4 runs still alive after 150-430 s. ExpV31 had 5/5 clean 5-minute runs. vkd3d-proton master (2576c0b4) was also 5/5 clean, and 2/2 hung with `VKD3D_CONFIG=clear_table_offsets_on_rebind`, which re-enables the regressed behavior.*
+*Source: tested by @gojomoso1, Nov 2026. BC-250 on Bazzite (kernel 7.2.15, Mesa 26.2.6, cyan-skillfish-governor-smu, 8-core/40-CU unlocked). Stock Proton Experimental: 11 launches (some with diagnostic env vars) gave 5 GPU faults, 1 hard hang, 1 early exit and 4 runs still alive after 150-430 s. ExpV31 had 5/5 clean 5-minute runs. vkd3d-proton master (2576c0b4) was also 5/5 clean, and 2/2 hung with `VKD3D_CONFIG=clear_table_offsets_on_rebind`, which re-enables the regressed behavior.*
 
 ## Proton Compatibility
 
