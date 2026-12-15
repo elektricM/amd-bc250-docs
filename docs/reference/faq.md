@@ -36,9 +36,9 @@ Community projects say yes, experimentally. KytyPS5-Native and a BC-250 fork of 
 
 ## Can the BC-250 run GTA 6?
 
-There is no official way. GTA VI was released on 19 November 2026 for PlayStation 5 and Xbox Series X|S. Rockstar and Take-Two have not announced a PC version, according to [PCGamesN](https://www.pcgamesn.com/gta-6-release-date), which says only that more announcements will follow "in due time".
+Not officially: GTA VI came out on 19 November 2026 for PlayStation 5 and Xbox Series X|S, and Rockstar and Take-Two have not announced a PC version, according to [PCGamesN](https://www.pcgamesn.com/gta-6-release-date).
 
-Press reported a modder's screenshot of GTA VI at up to about 35 FPS on a BC-250, without saying how. Neither KytyPS5 project lists GTA VI as compatible, and this site has not tested it. Details: [GTA VI on the BC-250](../gaming/ps5-games.md#gta-vi).
+Unofficially, yes, experimentally: the PS5 version runs in the community KytyPS5-Native project on the BC-250. As of mid-December 2026 testers reach gameplay and report multi-hour sessions, but crashes are still being fixed, and a GPU reset can hang the board. It needs a patched kernel and your own legally obtained copy of the game. This site has not tested it. Details and current status: [GTA VI on the BC-250](../gaming/ps5-games.md#gta-vi).
 
 ## Where do I ask for help?
 

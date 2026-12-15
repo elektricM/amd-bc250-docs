@@ -64,6 +64,14 @@ The project says this tool does not install a kernel, flash firmware or set an o
 
 GTA VI was released on 19 November 2026 for PS5 and Xbox Series X|S. No PC version has been announced (see the [FAQ](../reference/faq.md#can-the-bc-250-run-gta-6)).
 
-Late November 2026 press coverage reported a modder's screenshot of GTA VI running at up to about 35 FPS on a BC-250, without disclosing the method: [TweakTown](https://www.tweaktown.com/news/114945/modder-runs-gta-6-at-up-to-35-fps-on-amds-cut-down-bc-250-ps5-crypto-mining-board/index.html), [VideoCardz](https://videocardz.com/newz/gta-vi-comes-full-circle-now-running-on-ps5-based-crypto-mining-hardware) and [Gizmochina](https://www.gizmochina.com/2026/11/29/120-ps5-based-mining-hardware-runs-gta-6-smoother-than-ps5/).
+GTA VI (PS5 title ID PPSA38500, game version 01.002.001) runs in KytyPS5-Native on the BC-250, but it is not stable yet. What the projects' own issue trackers show, as of 15 December 2026:
 
-Neither KytyPS5 project lists GTA VI in its compatibility documentation, and this site has not tested it. Treat GTA VI on the BC-250 as unconfirmed.
+- Testers reach gameplay on BC-250 boards. One logged a clean session of 3 h 26 min on the 13 December build ([MastaG/KytyPS5-Native#15](https://github.com/MastaG/KytyPS5-Native/issues/15)).
+- On 15 December the maintainer of that repository wrote that their own 40-CU board has run the game for many hours in the densest part of the city without a stall, and that those settings are now the game's defaults in the current package (same issue). Their advice is to test with the defaults, not with your own tweaks.
+- Crashes are still reported: the game stops after a graphics stall anywhere from under a minute to over half an hour in ([MastaG/KytyPS5-Native#11](https://github.com/MastaG/KytyPS5-Native/issues/11), [superkeka/KytyPS5-Native#43](https://github.com/superkeka/KytyPS5-Native/issues/43)), and there are open audio and boot issues on the [BC-250 fork](https://github.com/dmorazasanchez/KytyPS5-Native---BC-250-HelixSR-/issues).
+- On stock kernels such as Bazzite's, the developers documented a workaround for one crash ([MastaG/KytyPS5-Native#22](https://github.com/MastaG/KytyPS5-Native/issues/22)). The tested setup is the patched BC-250 kernel.
+
+!!! danger "A GPU reset can hang the board"
+    When a stall turns into a full GPU reset, the BC-250 can hang, and in one report the next boot also failed while the graphics driver was starting. The developers are working on a recovery method ([linux-cachyos-bc250#24](https://github.com/MastaG/linux-cachyos-bc250/issues/24)). Keep a second working boot entry and expect to power the board off and on.
+
+This site has not tested GTA VI. The status changes every few days: check the issue trackers linked above for the current state.
