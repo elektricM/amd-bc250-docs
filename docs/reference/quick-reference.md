@@ -1,161 +1,116 @@
 # Quick Reference Guide
 
-Fast answers to common questions. For detailed information, see the full documentation pages.
-
----
+Short answers with links to the full pages. Commands run in a terminal.
 
 ## Quick Start Checklist
 
-### Hardware Setup
+**Hardware:**
 
-- [ ] BC-250 board
-- [ ] 300W+ 12V PSU with PCIe 8-pin
-- [ ] High static pressure 120mm fan (Arctic P12/P14)
-- [ ] DisplayPort cable or passive DP-HDMI adapter
-- [ ] USB stick (FAT32) for BIOS flash
-- [ ] M.2 NVMe SSD (optional but recommended)
-- [ ] USB WiFi adapter (board has no wireless)
+- BC-250 board
+- 300W+ 12V PSU with PCIe 8-pin
+- High static pressure 120mm fan (Arctic P12/P14)
+- DisplayPort cable or passive DP-HDMI adapter
+- USB stick (FAT32) for the BIOS flash
+- M.2 NVMe SSD (optional but recommended)
+- USB WiFi adapter (the board has no wireless)
 
-### Software Setup
+**Software:**
 
-1. **Flash BIOS** - Get modded BIOS from [GitLab](https://gitlab.com/TuxThePenguin0/bc250-bios/)
-2. **Set VRAM to 512MB** in BIOS after flashing
-3. **Clear CMOS** (critical after USB flash)
-4. **Install Fedora/Bazzite** with "Basic Graphics Mode"
-5. **Run setup script** to install Mesa 25.1+ and governor
-6. **Remove nomodeset** from GRUB after drivers installed
-7. **Test a game!**
+1. Flash the modded BIOS ([TuxThePenguin0 GitLab](https://gitlab.com/TuxThePenguin0/bc250-bios/), steps in [BIOS Flashing](../bios/flashing.md)).
+2. Set the UMA Frame Buffer Size to 512MB and disable IOMMU in the BIOS.
+3. Clear CMOS (critical after a USB flash).
+4. Install Fedora or Bazzite, using "Basic Graphics Mode" (`nomodeset`) if the installer shows no display.
+5. Install Mesa 25.1 or newer ([Mesa](../linux/mesa.md#version-requirements)) and a GPU governor (below).
+6. Remove `nomodeset` from GRUB once the drivers are installed.
 
-[Full quick start guide →](../getting-started/quick-start.md)
+[Full quick start guide](../getting-started/quick-start.md)
 
 ---
 
 ## Critical Settings
 
-### BIOS Configuration
+### BIOS
 
 | Setting | Value | Why |
 |---------|-------|-----|
 | UMA Frame Buffer Size | 512MB | Dynamic VRAM allocation |
-| IOMMU | **MUST be Disabled** | IOMMU is broken - causes display failures and crashes |
-| Fan Control | Customize | Stock is too aggressive or too quiet |
+| IOMMU | **Disabled** | Causes display failures and crashes |
 
-[BIOS guide →](../bios/flashing.md)
+[BIOS guide](../bios/flashing.md)
 
-### Kernel Requirements
+### Kernel
 
-- **Use:** the latest 6.18.x LTS or the newest stable series, minimum 6.12, see [Recommended kernels](../linux/kernel.md#recommended-kernels)
-- **Avoid:** Kernel 6.15.0-6.15.6, 6.17.8-6.17.10 (GPU fails)
-- **Boot parameter:** `nomodeset` during install, remove after drivers installed
+- **Use:** the latest 6.18.x LTS or the newest stable series, minimum 6.12, see [Recommended kernels](../linux/kernel.md#recommended-kernels).
+- **Avoid:** 6.15.0-6.15.6 and 6.17.8-6.17.10 (GPU fails to start).
+- **`nomodeset`:** only during install, remove it afterwards.
 
-### Kernel Parameters
+### Kernel parameters
 
-```bash
-# Standard in /etc/default/grub GRUB_CMDLINE_LINUX_DEFAULT:
-quiet
-
-# Optional performance boost (+18 FPS in some games), disables CPU security mitigations:
-mitigations=off
-
-# amdgpu.sg_display=0 is only for kernels older than 6.10 and is not needed on the 6.12 minimum
-
-```
+Edit `GRUB_CMDLINE_LINUX_DEFAULT` in `/etc/default/grub` (see [GRUB](#grub-configuration) below). The standard value is `quiet`. `mitigations=off` is optional, disables CPU security mitigations and speeds up some games. `amdgpu.sg_display=0` is only for kernels older than 6.10. More in [Kernel](../linux/kernel.md#required-kernel-parameters).
 
 ---
 
 ## Power & Cooling
 
-### Power Draw
-
-| State | Consumption |
-|-------|-------------|
+| State | Power |
+|-------|-------|
 | Idle | 65-85W with governor (85-105W without) |
 | Medium gaming (1080p) | 120-150W |
 | Heavy gaming | 160-200W |
-| Maximum (RT) | Up to 235W |
+| Maximum (RT) | up to 235W |
 
-### Temperature Targets
+| State | Temperature |
+|-------|-------------|
+| Idle | 40-60°C |
+| Gaming | 70-85°C |
+| Stress | 85-90°C, caution |
+| Critical | above 90°C, too hot |
 
-| State | Temperature | Status |
-|-------|-------------|--------|
-| Idle | 40-60°C | ✅ Good |
-| Gaming | 70-85°C | ✅ Good |
-| Stress | 85-90°C | ⚠️ Caution |
-| Critical | >90°C | ❌ Too hot |
+Fans: **Arctic P12 Max** (4.35 mmH2O, best value), **Noctua NF-A12x25** (quieter, premium), **Arctic P14 PWM PST** (140mm, 2.40 mmH2O).
 
-### Recommended Fans
+!!!warning "High static pressure required"
+    Regular case fans are not enough. Use a P12-class fan.
 
-1. **Arctic P12 Max** - 4.35 mmH2O, best value
-2. **Noctua NF-A12x25** - Quieter, premium
-3. **Arctic P14 PWM PST** - 140mm option (2.40 mmH2O)
-
-!!!warning "High Static Pressure Required"
-    Use a high static pressure fan (P12 class). Regular case fans won't work.
-
-[Cooling guide →](../hardware/cooling.md)
+[Cooling guide](../hardware/cooling.md)
 
 ---
 
-## Software Requirements
+## Operating System and Drivers
 
-### Operating System
-
-**Recommended:**
-- Fedora 43 Workstation (easiest)
-- Bazzite (best for gaming)
-- CachyOS (best performance, harder setup)
-
-**Also works:**
-- Manjaro, Arch, Debian (with effort)
-
-**Doesn't work:**
-- Windows (not covered, these docs are Linux only)
-
-**Note:** SteamOS now works after Mesa updates
-
-### Driver Versions
+- **Recommended:** Fedora 43 Workstation (easiest), Bazzite (gaming), CachyOS (performance, harder setup).
+- **Also works:** Manjaro, Arch, Debian, SteamOS (with effort).
+- These docs are Linux only.
 
 | Component | Minimum | Recommended |
 |-----------|---------|-------------|
-| Mesa | 25.1.0 | Current stable, 25.3 or newer ([details](../linux/mesa.md#version-requirements)) |
-| Kernel | 6.12.x | Latest 6.18.x LTS or newest stable, see [Recommended kernels](../linux/kernel.md#recommended-kernels) |
-| Governor | Any | cyan-skillfish-governor-smu (recommended) |
+| Mesa | 25.1.0 | see [Mesa](../linux/mesa.md#version-requirements) |
+| Kernel | 6.12 | see [Recommended kernels](../linux/kernel.md#recommended-kernels) |
+| Governor | any | cyan-skillfish-governor-smu |
 
-[Linux setup guide →](../linux/distributions.md)
-
----
-
-## VRAM Configuration
-
-### 512MB Dynamic (Recommended)
-
-- Automatically allocates between CPU/GPU
-- Default (no kernel parameter): about 8.25 GB total GPU-addressable; with the `gttsize`/`ttm.pages_limit` override about 14.4 GiB, see [VRAM](../bios/vram.md#raising-the-dynamic-vram-limit)
-- Best for most users
-
-### Fixed Allocations
-
-- **10GB/6GB** - Best for AAA gaming, fixes ZRAM conflicts
-- **8GB/8GB** - Balanced, good for AI/compute
-- **12GB/4GB** - Light gaming, maximum system RAM
-
-!!!info "ZRAM Conflict"
-    If RDR2 or Company of Heroes 3 crashes, switch from 512MB dynamic to 10GB/6GB fixed.
-
-[VRAM guide →](../bios/vram.md)
+[Linux setup guide](../linux/distributions.md)
 
 ---
 
-## Display Connection
+## VRAM
 
-### Working Solutions
+**512MB dynamic (recommended):** memory is shared between CPU and GPU automatically. By default about 8.25 GB is GPU-addressable; with the `gttsize`/`ttm.pages_limit` override about 14.4 GiB, see [VRAM](../bios/vram.md#raising-the-dynamic-vram-limit).
 
-| Method | Resolution | Audio | Notes |
-|--------|------------|-------|-------|
-| Native DP | Up to 4K60 | ✅ | Best option |
-| Passive DP-HDMI | Up to 1440p60 | ✅ | Most common |
-| Active DP-HDMI | 4K60+ | ✅ | Needs a current kernel for audio, like native DP |
-| USB DAC | N/A | ✅ | Workaround for audio |
+**Fixed splits (RAM/VRAM):** 10GB/6GB for AAA games, 8GB/8GB balanced and good for AI/compute, 12GB/4GB for light gaming.
+
+If RDR2 or Company of Heroes 3 crash on 512MB dynamic, switch to 10GB/6GB fixed.
+
+[VRAM guide](../bios/vram.md)
+
+---
+
+## Display
+
+| Method | Resolution | Audio |
+|--------|------------|-------|
+| Native DP | up to 4K60 | yes, best option |
+| Passive DP-HDMI | up to 1440p60 | yes, most common |
+| Active DP-HDMI | 4K60+ | yes |
+| USB DAC | n/a | yes, workaround |
 
 !!!info "DisplayPort audio needs a current kernel"
     On older kernels, audio over native DP and active adapters plays about 18% slow or not at all. Kernel 7.2 and newer fix it completely; 6.12.78+, 6.18.20+ and 7.0+ fix the large error. Passive adapters and USB audio are unaffected. See [DisplayPort Audio](../troubleshooting/audio.md).
@@ -164,9 +119,7 @@ mitigations=off
 
 ## GPU Governor
 
-The governor controls GPU frequency and voltage. **Required for gaming performance.**
-
-### Installation
+The governor controls GPU frequency and voltage. Without it the GPU is stuck at 1500 MHz.
 
 ```bash
 # Fedora:
@@ -185,210 +138,99 @@ yay -S cyan-skillfish-governor-smu
 sudo systemctl enable --now cyan-skillfish-governor-smu.service
 ```
 
-### Configuration
+Settings are in `/etc/cyan-skillfish-governor-smu/config.toml`; see [the config reference](../system/governor.md#cyan-skillfish-governor-smu-config). Never set a voltage below 700 mV (the GPU locks to 1500 MHz). Restart after changes: `sudo systemctl restart cyan-skillfish-governor-smu`.
 
-Edit `/etc/cyan-skillfish-governor-smu/config.toml`:
-
-```toml
-# Safe starting point:
-min_frequency = 1000  # MHz
-max_frequency = 2000  # MHz
-min_voltage = 700     # mV (hard minimum, don't go lower)
-max_voltage = 1050    # mV
-```
-
-Restart governor after changes:
+!!!note "GPU card number"
+    The BC-250 GPU is usually `card0`, but `card1` if another GPU is present. List them with `ls /sys/class/drm/ | grep "^card"`.
 
 ```bash
-sudo systemctl restart cyan-skillfish-governor-smu
+cat /sys/class/drm/card0/device/pp_dpm_sclk   # several frequencies, current one marked with *
 ```
 
-### Check GPU Frequency
-
-!!!note "GPU Card Number"
-    The BC-250 GPU is typically `card0`. On systems where another GPU (an iGPU) is also enumerated, it may be `card1`. Verify with: `ls /sys/class/drm/ | grep "^card"`.
-
-```bash
-cat /sys/class/drm/card0/device/pp_dpm_sclk
-# Should show multiple frequencies, current one marked with *
-```
-
-Without governor, GPU is stuck at 1500MHz = poor performance.
-
-[Governor guide →](../system/governor.md)
+[Governor guide](../system/governor.md)
 
 ---
 
 ## Common Commands
 
-### System Info
-
 ```bash
-# Check Mesa version
-glxinfo | grep "OpenGL version"
-
-# Check GPU
-lspci | grep VGA
+glxinfo | grep "OpenGL version"                 # Mesa version
+lspci | grep VGA                                # GPU detected?
 vulkaninfo | grep deviceName
-
-# Check RAM/VRAM split
-free -h
+free -h                                         # RAM
 cat /sys/class/drm/card0/device/mem_info_vram_total
+sensors                                         # temperatures
+nvtop                                           # GPU monitor
 
-# Check temperatures
-sensors
-
-# Monitor GPU
-nvtop
+systemctl status cyan-skillfish-governor-smu    # or ...-tt
+sudo systemctl restart cyan-skillfish-governor-smu
+journalctl -u cyan-skillfish-governor-smu -f    # logs
 ```
 
-### GRUB Configuration
+### GRUB configuration
 
 ```bash
-# Edit boot parameters
-sudo nano /etc/default/grub
-
-# Update GRUB (Fedora/RHEL):
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-
-# Update GRUB (Debian/Ubuntu):
-sudo update-grub
-
-# Reboot
+sudo nano /etc/default/grub                     # edit boot parameters
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg     # Fedora/RHEL
+sudo update-grub                                # Debian/Ubuntu
 sudo reboot
 ```
 
-### Governor Management
+---
 
-```bash
-# Check status (use whichever you installed)
-systemctl status cyan-skillfish-governor-smu
-# Or: systemctl status cyan-skillfish-governor-tt
+## Gaming
 
-# Start/stop
-sudo systemctl start cyan-skillfish-governor-smu
-sudo systemctl stop cyan-skillfish-governor-smu
-
-# Restart after config change
-sudo systemctl restart cyan-skillfish-governor-smu
-
-# View logs
-journalctl -u cyan-skillfish-governor-smu -f
-```
+For visual glitches, try `RADV_DEBUG=nohiz %command%` as a Steam launch option. See [Environment variables](../drivers/environment.md) and the [game compatibility list](../gaming/compatibility.md).
 
 ---
 
-## Gaming Performance
+## Quick Fixes
 
-### Launch Options (Steam)
+**No display:** at the GRUB menu press `e`, add `nomodeset` to the `linux` line, press Ctrl+X to boot.
 
-For most games:
-```
-RADV_DEBUG=nohiz %command%
-```
+**GPU not detected:**
 
-For games with visual glitches, `RADV_DEBUG=nohiz` (above) is the only variable to try. `nocompute` is not needed on Mesa 25.1+.
-
-### Expected FPS (1080p)
-
-| Game | Settings | FPS Range |
-|------|----------|-----------|
-| Cyberpunk 2077 | High, FSR | 60-90 |
-| Control | High, RT off | 60+ |
-| Control | Medium, RT on | 30-40 |
-| DMC 5 | High | 100+ |
-| CS2 | High | 120+ |
-| Elden Ring | High | 60 (capped) |
-
-[Game compatibility list →](../gaming/compatibility.md)
-
----
-
-## Troubleshooting Quick Fixes
-
-### No Display
-
-**Solution:** Boot with `nomodeset` parameter
-
-```bash
-# At GRUB, press 'e'
-# Add 'nomodeset' to linux line
-# Press Ctrl+X to boot
-```
-
-### GPU Not Detected
-
-**Check:**
-1. Mesa version ≥ 25.1: `glxinfo | grep Mesa`
-2. Kernel ≤ 6.14: `uname -r`
-3. nomodeset removed from GRUB
+1. Mesa 25.1 or newer: `glxinfo | grep Mesa`
+2. Kernel not in the broken ranges above: `uname -r`
+3. `nomodeset` removed from GRUB
 4. Governor running: `systemctl status cyan-skillfish-governor-smu`
 
-### BIOS Settings Don't Stick
+**BIOS settings don't stick:** clear CMOS properly. Power off and unplug, remove the CMOS battery for 60 seconds, press the power button 5 times with the battery out, put it back, boot and reconfigure. See [BIOS Settings Don't Stick](../bios/flashing.md#bios-settings-dont-stick).
 
-**Solution:** Clear CMOS properly
+**Game crashes:**
 
-1. Power off, unplug
-2. Remove CMOS battery for 60 seconds
-3. While battery out, press power button 5 times
-4. Replace battery, boot, reconfigure
-
-### Game Crashes
-
-**Check:**
-1. VRAM allocation (try 10GB/6GB fixed if using 512MB dynamic with ZRAM)
+1. If you use 512MB dynamic with ZRAM, try 10GB/6GB fixed.
 2. Disable ZRAM: `sudo systemctl disable zram-swap`
-3. Update Mesa to latest
-4. Check kernel version (see [Recommended kernels](../linux/kernel.md#recommended-kernels))
+3. Update Mesa.
+4. Check the kernel version.
 
-### High Temperatures
+**High temperatures:** check the fans spin (`sensors`), straighten bent heatsink fins, replace the thermal paste, use a P12-class fan.
 
-**Fix:**
-1. Check fans spinning: `sensors`
-2. Straighten heatsink fins
-3. Replace thermal paste
-4. Verify you use high static pressure fans (P12 class)
-
-[Full troubleshooting →](../troubleshooting/display.md)
+[Full troubleshooting](../troubleshooting/display.md)
 
 ---
 
 ## Important Warnings
 
 !!!danger "Critical Warnings"
-    1. **Always clear CMOS after USB BIOS flash**
-    2. **Disable IOMMU in BIOS** (IOMMU is broken - MUST disable)
-    3. **Use nomodeset during install, remove after drivers installed**
-    4. **Avoid kernel 6.15.0-6.15.6, 6.17.8-6.17.10** (GPU driver fails)
-    5. **700mV minimum voltage** (GPU locks to 1500MHz below this)
-    6. **DisplayPort audio needs a current kernel** — older kernels play it slow or not at all, over native DP and active adapters alike ([details](../troubleshooting/audio.md))
-    7. **ACPI fix recommended**: SSDT tables enable CPU C-States (idle power) and P-States (frequency scaling 800-3200 MHz). Confirmed working on kernel 6.19.8. ([bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix))
-    8. **No HW video encode/decode** — VCN firmware blocked by Sony, software decoding only
-    9. **Do NOT use Smokeless_UMAF** — may cause permanent damage to the board
+    1. **Always clear CMOS after a USB BIOS flash**
+    2. **Disable IOMMU in the BIOS**
+    3. **Use `nomodeset` during install only**, remove it after the drivers are installed
+    4. **Avoid kernel 6.15.0-6.15.6 and 6.17.8-6.17.10** (GPU driver fails)
+    5. **700mV minimum GPU voltage** (the GPU locks to 1500MHz below this)
+    6. **DisplayPort audio needs a current kernel**, see [details](../troubleshooting/audio.md)
+    7. **ACPI fix recommended:** SSDT tables enable CPU C-States (idle power) and P-States (frequency scaling 800-3200 MHz). Confirmed working on kernel 6.19.8. ([bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix))
+    8. **No hardware video encode/decode:** VCN firmware is blocked by Sony, software decoding only
+    9. **Do NOT use Smokeless_UMAF:** it may permanently damage the board
 
 ---
 
-## Key Community Resources
+## Resources
 
-### Official Documentation
-- **GitHub:** https://github.com/mothenjoyer69/bc250-documentation
-- **BIOS Repo:** https://gitlab.com/TuxThePenguin0/bc250-bios/
-- **Governor:** [Cyan Skillfish Governor SMU](https://github.com/filippor/cyan-skillfish-governor/tree/smu) (recommended)
+- [BIOS repo (TuxThePenguin0)](https://gitlab.com/TuxThePenguin0/bc250-bios/)
+- [Cyan Skillfish Governor SMU](https://github.com/filippor/cyan-skillfish-governor/tree/smu)
+- [mothenjoyer69/bc250-documentation](https://github.com/mothenjoyer69/bc250-documentation) (original community notes)
+- [TheRetroWeb board page](https://theretroweb.com/motherboards/s/amd-bc-250)
+- Discord: link in the GitHub repository
 
-### Community
-- **Discord:** Active community, link in GitHub
-- **TheRetroWeb:** https://theretroweb.com/motherboards/s/amd-bc-250
-
-### Key Contributors
-- mothenjoyer69 - Setup scripts
-- Average Data Hoarder - Modded BIOS
-- Magnap - Cyan Skillfish Governor
-- FilippoR - COPR packages, Bazzite integration
-
----
-
-**Need more detail?** See the full documentation sections:
-- [Getting Started](../getting-started/introduction.md)
-- [BIOS Flashing](../bios/flashing.md)
-- [Linux Setup](../linux/distributions.md)
-- [Troubleshooting](../troubleshooting/display.md)
+Sections: [Getting Started](../getting-started/introduction.md), [BIOS Flashing](../bios/flashing.md), [Linux Setup](../linux/distributions.md), [Troubleshooting](../troubleshooting/display.md)
