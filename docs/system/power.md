@@ -1,125 +1,22 @@
 # Power Management Guide
 
-Complete power management reference for the BC-250, covering consumption characteristics, PSU requirements, power tuning, and optimization strategies.
+Power draw, PSU choice and power tuning for the BC-250. All commands run in a terminal.
 
----
+## Power Draw and PSU
 
-## Power Consumption Overview
-
-### Measured Power Draw
-
-The BC-250's power consumption varies significantly based on workload and configuration. The measured figures are owned by [Measured Power Consumption](../hardware/power.md#measured-power-consumption); this table repeats them.
-
-| Scenario | Power Draw | Notes |
-|----------|------------|-------|
-| **Idle (No Governor)** | 85-105W | Stock configuration, no optimization |
-| **Idle (With Governor)** | 65-85W | GPU at its 1000 MHz minimum |
-| **Desktop Use** | 70-90W | Light browsing, system tasks |
-| **Gaming (Medium)** | 120-150W | 1080p, no ray tracing |
-| **Gaming (Heavy AAA)** | 160-200W | Demanding titles |
-| **Gaming (RT Enabled)** | 235W | Cyberpunk 2077, high settings + RT |
-| **Benchmark (Furmark)** | 250W | Stress test, not realistic workload |
-| **Full Load (Typical)** | 195W | Sustained heavy workload |
-
-**Component Breakdown** (from hardware testing):
-- CPU + GPU at idle: ~31W
-- RAM + Memory Controller: ~35W+
-- Other board components: ~27W
-- Total idle: ~93W (without optimization)
-
-### TDP Specifications
-
-**Official TDP:** 220W
-
-**Realistic Ranges:**
-- Normal gaming: 120-200W
-- Maximum practical: 235W
-- Theoretical maximum: 300W+ (requires extreme cooling, not recommended)
-
----
-
-## PSU Requirements
-
-### Minimum Requirements
-
-**Power Capacity:**
-- Recommended: 300W or more on the 12V rail
-- Absolute minimum: 250W on the 12V rail, with a single rail able to deliver at least 220W
-- 220W is marginal and trips protection, 180W does not work
-
-**Connector:**
-- PCIe 8-pin (6+2) connector required
-- 6-pin adapters are not recommended (the board can draw more than 150W)
-- Ground and sense pins important for stability
-
-The canonical requirements are in [PSU Requirements](../hardware/power.md#psu-requirements).
-
-### Calculating PSU Capacity
-
-```
-Watts = Volts × Amps
-Absolute minimum = 250W ÷ 12V = about 21A
-Recommended = 300W ÷ 12V = 25A
-```
-
-**Multi-Rail PSU Warning:** If your PSU has multiple 12V rails, ensure a single rail can provide the full wattage. A 300W PSU split across three 100W rails will NOT work.
-
-### Recommended PSU Options
-
-**Budget Options:**
-
-1. **FSP FSP500-30AS** (Flex ATX)
-   - 500W total, sufficient 12V rail
-   - Compact form factor
-   - ~$50-60 new, $10-30 on eBay
-   - Coil whine reported on some units
-
-2. **Mean Well LOP-300-12**
-   - 300W @ 12V (25A)
-   - Open frame design
-   - Requires custom cabling
-   - Silent operation
-
-**Standard ATX Options:**
-
-- Any quality 450W+ ATX PSU with single 12V rail
-- Seasonic, EVGA, Corsair, Be Quiet recommended
-- Ensure a single 12V rail provides 25A (300W)
-
-**Server PSU (Advanced):**
-- 1200W+ server PSUs available cheap
-- Require fan modification (very loud stock)
-- Breakout boards needed
-- Best for multi-board setups
-
-### PSU Safety Warnings
-
-**DO NOT use these adapters:**
-- SATA to 8-pin (SATA limited to 55W - fire hazard)
-- Molex to 8-pin (unless PSU explicitly rated for it)
-- Cheap no-name adapters from marketplace sellers
-
-**Signs of insufficient PSU:**
-- Random shutdowns under load
-- Fan speed fluctuations
-- Crashes during demanding games
-- OCP (overcurrent protection) trips
+- Measured draw (idle 65-85 W with a governor, about 235 W peak in games) and PSU sizing are in [Measured Power Consumption](../hardware/power.md#measured-power-consumption) and [PSU Requirements](../hardware/power.md#psu-requirements). Short version: a PSU with 300 W or more on a single 12 V rail (250 W absolute minimum) and a PCIe 8-pin connector.
+- Do not power the board through SATA-to-8-pin or Molex-to-8-pin adapters. SATA is limited to about 55 W, which is a fire hazard with a 220 W board.
+- Signs of an undersized PSU: random shutdowns under load, fan speed swings, crashes in demanding games, overcurrent protection trips. Recommended PSUs are listed on the [hardware power page](../hardware/power.md#recommended-psu-options).
 
 ---
 
 ## Power Limit Configuration
 
-### Using GPU Governor
+### Using the GPU Governor
 
-The governor is essential for power management and efficiency.
+The GPU governor is the main power control. The config file is `/etc/cyan-skillfish-governor-smu/config.toml`. The schema, the shipped defaults and every key are documented once on the [Governor page](governor.md#cyan-skillfish-governor-smu-config); this page does not repeat them.
 
-**Cyan Skillfish Governor SMU Configuration (recommended):**
-
-Default location: `/etc/cyan-skillfish-governor-smu/config.toml`
-
-The `smu` branch uses section-based TOML. The full schema, the shipped defaults (`[frequency-range]` 1000 to 1850 MHz, `[load-target]` upper 0.65 and lower 0.50, `[[safe-points]]` from 500 MHz/700 mV to 2000 MHz/960 mV) and every key are documented once in the [Governor page](governor.md#cyan-skillfish-governor-smu-config). Edit the values there; this page does not repeat the schema.
-
-To lower power draw, the simplest change is a lower `max` in `[frequency-range]` (the value below is an example, not a tested setting):
+To lower power draw, the simplest change is a lower `max` in `[frequency-range]` (this value is an example, not a tested setting):
 
 ```toml
 [frequency-range]
@@ -127,359 +24,98 @@ min = 1000
 max = 1500
 ```
 
-Apply changes:
+Edit with `sudo nano /etc/cyan-skillfish-governor-smu/config.toml`, then restart the service:
+
 ```bash
 sudo systemctl restart cyan-skillfish-governor-smu
 ```
 
-### Manual Power Limiting (Advanced)
+### Manual Frequency and Voltage (Advanced)
 
-**Set specific frequency and voltage:**
+Stop the governor first, otherwise it overwrites your values. A wrong value can crash the system, so test before putting it in the governor config:
 
 ```bash
-# Stop governor first
 sudo systemctl stop cyan-skillfish-governor-smu
-
-# Set custom values
-echo "vc 0 1800 950" > /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
-echo "c" > /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
-
-# Test for stability before setting governor config
+echo "vc 0 1800 950" | sudo tee /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
+echo "c" | sudo tee /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
 ```
 
 ---
 
 ## Undervolting for Power Savings
 
-### Benefits of Undervolting
+Lower voltage at the same clock means less power and heat, with no performance loss if the board stays stable. Edit the voltages of the `[[safe-points]]` entries in the governor config.
 
-- Reduced power consumption (10-30W savings possible)
-- Lower temperatures (5-10°C reduction)
-- Quieter operation (fans run slower)
-- No performance loss if done correctly
+Conservative starting point:
 
-### Safe Undervolting Process
-
-**Starting Point (Conservative):**
-
-| Frequency | Stock Voltage | Undervolt Target |
+| Frequency | Stock voltage | Undervolt target |
 |-----------|---------------|------------------|
 | 1000 MHz | 700 mV | 700 mV (no change) |
-| 1500 MHz | 900 mV | 850 mV (-50 mV) |
-| 2000 MHz | 1000 mV | 950 mV (-50 mV) |
+| 1500 MHz | 900 mV | 850 mV |
+| 2000 MHz | 1000 mV | 950 mV |
 
-**Testing Procedure:**
+Procedure:
 
-1. Configure governor with lower voltage
-2. Run stability test (gaming for 30+ minutes)
-3. Monitor for crashes, artifacts, black screens
-4. If stable, reduce voltage by another 25 mV
-5. If unstable, increase voltage by 25 mV
-6. Repeat until you find stable minimum
+1. Lower a point in the governor config and restart the service.
+2. Test for 30+ minutes with a game or a GPU benchmark such as `vkmark`, watching for crashes, artifacts and black screens.
+3. If stable, lower the voltage another 25 mV. If unstable, raise it 25 mV and keep that as your minimum.
 
-**Stability Test Commands:**
-
-```bash
-# Run vkmark for GPU stress
-vkmark
-
-# Or run demanding game
-steam steam://rungameid/1091500  # Cyberpunk 2077
-```
-
-**Example Undervolt Results (User Reported):**
-
-- 2000 MHz @ 950 mV: Stable, ~163W gaming (Cyberpunk)
-- 2230 MHz @ 1000 mV: Stable, ~200W gaming
-- 2230 MHz @ 1035 mV: Unstable on this board, required 1050+ mV (voltage is silicon-lottery dependent, start at 1050 mV, see [Air-Cooled Conservative](../bios/overclocking.md#air-cooled-conservative))
-
-### Determining Voltage Requirements
-
-**Trial and Error Method:**
-
-1. Start with frequency you want (e.g., 1800 MHz)
-2. Set voltage to 1000 mV (safe default)
-3. Test stability
-4. Lower voltage in 25 mV increments
-5. When crashes occur, increase 25 mV and mark as stable
-
-**Interpolation Method (Advanced):**
-
-If you know two stable points, you can interpolate:
-- 1000 MHz @ 700 mV = stable
-- 2000 MHz @ 1000 mV = stable
-- 1500 MHz @ 850 mV = likely safe (linear interpolation)
-
-**Note:** Voltage curves are NOT perfectly linear. Silicon lottery means every chip is different. Always test thoroughly.
+Voltage is not linear in frequency and every chip differs (silicon lottery), so test each point; do not guess one from its neighbours. Never go below 700 mV. For 2230 MHz, start at 1050 mV, see [Air-Cooled Conservative](../bios/overclocking.md#air-cooled-conservative).
 
 ### CPU Undervolting
 
-Everything above is for the GPU. The CPU is undervolted through the SMU with `bc250-detect` from [bc250_smu_oc](https://github.com/bc250-collective/bc250_smu_oc). Its README gives `bc250-detect --frequency 3500 --vid 1000 --keep` to stay at the stock 3.5 GHz with a 1000 mV core voltage limit, against about 1180 mV stock at that clock. Installation, limits, and why the GPU governor must be stopped first are on the [overclocking page](../bios/overclocking.md#cpu-overclocking-undervolting-smu-tool).
+The CPU is undervolted through the SMU with `bc250-detect` from [bc250_smu_oc](https://github.com/bc250-collective/bc250_smu_oc). Its README gives `bc250-detect --frequency 3500 --vid 1000 --keep` to stay at the stock 3.5 GHz with a 1000 mV core voltage limit, against about 1180 mV stock at that clock. Installation, limits, and why the GPU governor must be stopped first are on the [overclocking page](../bios/overclocking.md#cpu-overclocking-undervolting-smu-tool).
 
 ---
 
-## Idle Power Optimization
+## Idle Power
 
-### Reducing Idle Consumption
-
-**Step 1: Install Governor**
-
-Without governor: 85-105W idle
-With governor: 65-85W idle (GPU at its 1000 MHz minimum)
-
-```bash
-# Install cyan-skillfish-governor-smu (Fedora/Bazzite)
-sudo dnf copr enable filippor/bazzite
-sudo dnf install cyan-skillfish-governor-smu
-sudo systemctl enable --now cyan-skillfish-governor-smu
-```
-
-**Step 2: Optimize Governor Settings**
-
-The shipped default already idles the GPU at 1000 MHz (`[frequency-range] min = 1000`). Going lower than that is a custom setup: it needs a lower `min` and a matching low safe point. See the [Governor page](governor.md#cyan-skillfish-governor-smu-config) for the schema.
-
-**Step 3: CPU Power Management**
-
-!!!info "CPU Frequency Scaling — Requires ACPI Fix"
-    By default, the BC-250 does not expose CPU frequency scaling (no cpufreq interface). However, installing the [e-tho/bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix) tables (SSDT-PST) enables standard Linux cpufreq with 8 P-states from 800 MHz to 3200 MHz. With the ACPI fix installed:
+1. **Install the governor.** Idle drops from 85-105 W (GPU locked at 1500 MHz) to 65-85 W (GPU at its 1000 MHz minimum). See [Governor installation](governor.md#installation). The shipped default already idles at 1000 MHz; going lower needs a custom lower `min` and a matching low safe point.
+2. **Install the ACPI fix** for CPU idle states and frequency scaling. Without it the CPU has no cpufreq interface and `cpupower frequency-set` does nothing. Steps: [ACPI Fix Installation](governor.md#acpi-fix-installation) (works on stock 6-core and unlocked 8-core boards). Then pick a CPU governor:
 
     ```bash
-    # Set CPU governor (schedutil recommended for balanced power/performance)
     echo schedutil | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
-
-    # Available: conservative, ondemand, userspace, powersave, performance, schedutil
     ```
 
-    Without the ACPI fix, `cpupower frequency-set` will not work.
-
-    The e-tho tables work on stock 6-core and unlocked 8-core boards, see [ACPI Fix Installation](governor.md#acpi-fix-installation).
-
-### GPU Sleep States (Experimental)
-
-**Current Limitation:** GPU sleep states are governed by SMU (System Management Unit) firmware, which is locked in current BIOS versions.
-
-**Potential Future Improvement:**
-- Linux amdgpu driver supports SMU sleep messages for BIOS 3.00+
-- Requires reverse-engineering or BIOS update
-- Could potentially reduce idle below 50W
-
-Community members actively investigating this area.
+    Other choices: `conservative`, `ondemand`, `userspace`, `powersave`, `performance`.
 
 ---
 
-## Power Measurement and Monitoring
+## Measuring Power
 
-### Software Monitoring
-
-**1. Built-in Sensors**
-
-View all power and voltage sensors:
+**Software:** `sensors` shows GPU voltage (`vddgfx`), temperature (`edge`) and GPU power (`PPT`), see [Sensors and Monitoring](sensors.md).
 
 ```bash
-sensors
+watch -n 1 'sensors | grep -A 4 amdgpu'                                   # live GPU power and temperature
+cat /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage   # current voltage/frequency table
+cat /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_dpm_sclk         # clock levels, * is active
 ```
 
-Example output:
-```
-amdgpu-pci-0100
-Adapter: PCI adapter
-vddgfx:      906.00 mV    # GPU voltage
-vddnb:       824.00 mV    # Northbridge voltage
-edge:         +63.0°C     # GPU temperature
-PPT:          55.12 W     # Package Power Tracking (GPU power)
+For overlays and graphs see [CoolerControl](sensors.md#coolercontrol) and [MangoHud](sensors.md#mangohud).
 
-nct6686-isa-0a20
-Adapter: ISA adapter
-VIN0:             832.00 mV
-VIN1:               1.02 V
-VIN2:             976.00 mV
-VIN6:               1.39 V
-VIN7:             928.00 mV
-VIN16:            896.00 mV
-```
-
-**2. Watch Real-Time Power**
-
-```bash
-watch -n 1 'sensors | grep -A 4 amdgpu'
-```
-
-**3. GPU Frequency and Voltage Monitoring**
-
-Check current GPU state:
-
-```bash
-cat /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
-```
-
-**4. GUI Tools**
-
-**CoolerControl** (Desktop): install steps are in [CoolerControl](sensors.md#coolercontrol).
-
-**Mangohud** (In-Game Overlay):
-Install the distro package (or the Flatpak layer if Steam itself is a Flatpak), see [MangoHud](sensors.md#mangohud). Then set the Steam launch option:
-
-```
-mangohud %command%
-```
-
-### Hardware Monitoring
-
-**Kill-A-Watt or Smart Plug:**
-
-Best method for total system power measurement:
-
-1. **Sonoff S31 with Tasmota**: Smart plug with power metering
-2. **Kill-A-Watt P3**: Standard power meter
-3. **TP-Link Kasa Smart Plug**: App-based monitoring
-
-Measures actual wall power including PSU inefficiency.
-
-**Example Measurements:**
-- Idle: 85W (governor active)
-- Gaming: 150-200W
-- Cyberpunk RT: 235W peak
-- Furmark: 250-320W (stress test)
-
----
-
-## Governor Voltage/Frequency Curves
-
-### Understanding Voltage Curves
-
-The relationship between frequency and voltage is NOT linear:
-
-```
-Low frequencies (350-1000 MHz): Voltage can stay at 700 mV
-Mid frequencies (1000-1500 MHz): Voltage needs to increase slightly
-High frequencies (1500-2000 MHz): Voltage scales more steeply
-Max frequencies (2000-2300 MHz): Voltage requirements vary by silicon
-```
-
-### Example Safe Curves
-
-The curve is the `[[safe-points]]` array of tables, each with `frequency` (MHz) and `voltage` (mV). The shipped smu curve runs from 500 MHz/700 mV to 2000 MHz/960 mV, and the governor interpolates the voltage between points. See the [Governor page](governor.md#cyan-skillfish-governor-smu-config) for the exact default curve and how to raise the ceiling past 2000 MHz.
-
-A curve point above stock needs more voltage, and the right value depends on your silicon. For 2230 MHz, start at 1050 mV (voltage varies per board). See [Air-Cooled Conservative](../bios/overclocking.md#air-cooled-conservative).
-
-### Governor Behavior Comparison
-
-**Cyan Skillfish Governor SMU (recommended):**
-- Continuous adjustment between multiple frequency steps
-- Manages clocks through SMU firmware calls — no kernel patch needed
-- Same performance characteristics as TT variant
-- CPU usage: 0.9% idle, 1.3% under load
-
-**Cyan Skillfish Governor TT (alternative):**
-- Continuous adjustment between multiple frequency steps
-- Load target is configurable (`[load-target]`, see the [Governor page](governor.md#cyan-skillfish-governor-smu-config))
-- Response time: 20-24 ms to burst to max
-- CPU usage: 0.9% idle, 1.3% under load
-- Granular control, more responsive, thermal throttling aware
-
-**Which to Choose:**
-
-- **Cyan Skillfish SMU**: Recommended default — no kernel patches needed, bypasses kernel frequency/voltage limits via SMU firmware
-- **Cyan Skillfish TT**: Alternative — thermal throttling support, requires the kernel frequency range patch (not in current Bazzite kernels)
-- **Oberon**: Legacy option — migrate to SMU
+**Wall power:** `PPT` is GPU chip power only. For total draw including PSU losses use a smart plug with power metering (for example Tasmota-based) or a plug-in watt meter such as a Kill A Watt.
 
 ---
 
 ## Power-Related Stability Issues
 
-### Common Problems and Solutions
+**Random shutdowns under load** (power loss, no error message). Causes: PSU too small or tripping overcurrent protection, or voltage too low for the frequency. Lower `max` in `[frequency-range]`, raise the voltage of the top `[[safe-points]]` entry, or use a PSU of 300 W+ on a single 12 V rail.
 
-**1. Random Shutdowns Under Load**
+**Fan speed swings or fans slowing under load.** The PSU may not hold 12 V under load (12 V rail should deliver 20 A or more). Check the 8-pin connector seating, use a bigger PSU, or cut power with undervolting.
 
-**Symptoms:**
-- System cuts power during gaming
-- Crashes during benchmarks
-- No error messages, just power loss
+**Crashes, artifacts or black screen flashes.** Voltage too low for the set frequency, or an unstable undervolt. Raise the `voltage` of the affected `[[safe-points]]` entries in 25 mV steps until stable.
 
-**Causes:**
-- Insufficient PSU capacity
-- PSU overcurrent protection (OCP) triggered
-- Voltage too low for frequency
+**High idle power (above 100 W).** The governor is not running or the GPU is stuck at max:
 
-**Solutions:**
-1. Reduce `max` in `[frequency-range]` in `/etc/cyan-skillfish-governor-smu/config.toml`, or
-2. Increase the voltage of the top `[[safe-points]]` entry, or
-3. Upgrade to a PSU of 300W+ on a single 12V rail.
-
-**2. Fan Speed Fluctuations**
-
-**Symptoms:**
-- Fans slow down during heavy load
-- Fan speed changes unpredictably
-
-**Causes:**
-- PSU unable to maintain stable 12V under load
-- Voltage droop on 12V rail
-
-**Solutions:**
-- Verify PSU 12V rail capacity (should be 20A+)
-- Upgrade to higher wattage PSU
-- Check 8-pin connector seating
-- Reduce power consumption via undervolting
-
-**3. System Instability (Crashes/Artifacts)**
-
-**Symptoms:**
-- Random crashes during gaming
-- Screen artifacts, glitches
-- Black screen flashes
-
-**Causes:**
-- Voltage too low for set frequency
-- Unstable undervolt
-
-**Solutions:**
-Increase the `voltage` of the affected `[[safe-points]]` entries in `/etc/cyan-skillfish-governor-smu/config.toml` in 25 mV steps until stable.
-
-**4. High Idle Power (>100W)**
-
-**Symptoms:**
-- Board draws excessive power at desktop
-- No governor active or not working
-
-**Causes:**
-- Governor not installed or not running
-- GPU stuck at max frequency
-
-**Solutions:**
 ```bash
-# Check governor status
 systemctl status cyan-skillfish-governor-smu
-
-# If not running
 sudo systemctl enable --now cyan-skillfish-governor-smu
-
-# Verify GPU frequency scaling
-cat /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_dpm_sclk
-
-# Should show active lower states at idle
+cat /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_dpm_sclk   # should show lower levels at idle
 ```
 
-**5. Performance Throttling at Temperature**
+**Throttling after long sessions (above 85°C).** Improve cooling (see [Cooling Solutions](../hardware/cooling.md)), lower the maximum frequency, raise the fan speed or repaste. As a temporary workaround only, you can pin the clock so the governor does not ramp up and down:
 
-**Symptoms:**
-- Performance drops after extended gaming
-- Framerate becomes unstable after 30+ minutes
-
-**Causes:**
-- Thermal throttling (>85°C)
-- Governor reducing frequency due to temperature
-
-**Solutions:**
-- Improve cooling (see cooling guide)
-- Reduce max frequency slightly
-- Increase fan speed (BIOS or software)
-- Apply better thermal paste
-
-**Temporary workaround (not recommended long-term):**
 ```toml
-# Force governor to maintain frequency even when hot
-# /etc/cyan-skillfish-governor-smu/config.toml
 [frequency-range]
 min = 2000
 max = 2000
@@ -487,26 +123,11 @@ max = 2000
 
 ---
 
-## Advanced Power Tuning
+## Swap and ZRAM
 
-### TDP Modification (Experimental)
+The BC-250 has about 8 GB of usable system RAM (with 512 MB dynamic VRAM). ZRAM conflicts with the dynamic VRAM allocation and causes crashes in memory-hungry games (for example RDR2, Company of Heroes 3). The recommended setup is no ZRAM, a disk swap file, zswap with lz4 and `vm.swappiness=180`. With zswap, a swappiness above the default 60 makes the kernel compress and swap pages instead of dropping file caches. zswap eventually writes to the swap file, so avoid it on slow storage. Other ZRAM details: [ZRAM conflicts](../troubleshooting/stability.md#zram-conflicts).
 
-**Warning:** Not officially supported. May void warranty or damage hardware.
-
-**Theoretical Options:**
-- SMU firmware modification (requires reverse-engineering)
-- BIOS-level TDP limits (locked in current BIOS)
-- Software power capping via kernel modules
-
-**Current Status:** Community investigating, no reliable method yet.
-
-### Swap and ZRAM Optimization
-
-The BC-250 has only 8GB usable system RAM (with 512MB dynamic VRAM), so swap configuration matters for gaming stability.
-
-**Recommended: Disable ZRAM, enable zswap with lz4, create swap file**
-
-ZRAM compressed swap conflicts with 512MB dynamic VRAM allocation and causes crashes in memory-hungry games (RDR2, Company of Heroes 3). The recommended approach is to replace ZRAM with zswap and a disk-backed swap file.
+Approach based on [NexGen3D's SteamMachine script](https://github.com/NexGen-3D-Printing/SteamMachine).
 
 **Bazzite (rpm-ostree):**
 
@@ -514,25 +135,24 @@ ZRAM compressed swap conflicts with 512MB dynamic VRAM allocation and causes cra
 # 1. Disable zram
 echo "" | sudo tee /etc/systemd/zram-generator.conf
 
-# 2. Create 16-32GB swap file (see https://docs.bazzite.gg/Advanced/swapfile/)
+# 2. Create a 16-32 GB swap file (see https://docs.bazzite.gg/Advanced/swapfile/)
 sudo btrfs filesystem mkswapfile --size 16G /swap/swapfile
 sudo swapon /swap/swapfile
 echo '/swap/swapfile none swap defaults 0 0' | sudo tee -a /etc/fstab
 
-# 3. Enable lz4 compression in initramfs
+# 3. Enable lz4 compression in the initramfs
 rpm-ostree initramfs --enable \
   --arg=--add-drivers \
   --arg=lz4 \
   --arg=--add-drivers \
   --arg=lz4_compress
 
-# 4. Enable zswap and set swappiness
+# 4. Enable zswap
 rpm-ostree kargs --append-if-missing="zswap.enabled=1 zswap.max_pool_percent=25 zswap.compressor=lz4"
 
-# 5. Reboot, then set swappiness
+# 5. Reboot, then set swappiness (persistent)
 systemctl reboot
 echo 180 | sudo tee /proc/sys/vm/swappiness
-# Make permanent:
 echo 'vm.swappiness=180' | sudo tee -a /etc/sysctl.d/99-swap.conf
 ```
 
@@ -543,7 +163,7 @@ echo 'vm.swappiness=180' | sudo tee -a /etc/sysctl.d/99-swap.conf
 sudo systemctl stop zram-swap
 sudo systemctl disable zram-swap
 
-# 2. Create swap file
+# 2. Create a swap file
 sudo dd if=/dev/zero of=/swapfile bs=1G count=16
 sudo chmod 600 /swapfile
 sudo mkswap /swapfile
@@ -559,168 +179,23 @@ echo 'vm.swappiness=180' | sudo tee /etc/sysctl.d/99-swap.conf
 sudo sysctl -p /etc/sysctl.d/99-swap.conf
 ```
 
-**Why vm.swappiness=180:**
-With zswap enabled, a swappiness of 180 (above the default 60) tells the kernel to prefer compressing and swapping pages over dropping file caches. This improves memory management on low-RAM systems like the BC-250 by keeping more application data resident while swapping out less-used pages efficiently.
+Verify after a reboot:
 
-**Verify:**
 ```bash
-# Check zswap is active
-grep -r . /sys/module/zswap/parameters/
-
-# Check swap is enabled
-swapon --show
-
-# Check swappiness
-cat /proc/sys/vm/swappiness
+grep -r . /sys/module/zswap/parameters/   # zswap active
+swapon --show                             # swap file present
+cat /proc/sys/vm/swappiness               # 180
 ```
-
-!!!info "Source"
-    Swap optimization approach based on [NexGen3D's SteamMachine script](https://github.com/NexGen-3D-Printing/SteamMachine).
 
 ---
 
-### Memory Power Management
+## Recommended Settings
 
-**GDDR6 Memory Characteristics:**
+- **Balanced (gaming):** the shipped governor defaults (`[frequency-range]` 1000 to 1850 MHz, `[load-target]` 0.65/0.50, shipped `[[safe-points]]`).
+- **Low power:** lower `max` in `[frequency-range]` (for example 1500) so the GPU stays in the low part of the curve.
+- **Maximum performance:** raise `max` and add curve points above 2000 MHz to the shipped curve (do not replace it), as in the [governor tip](governor.md#cyan-skillfish-governor-smu-config). Start the 2230 MHz point at 1050 mV and tune per board.
 
-- Memory draws significant power (~35W+ at idle)
-- No dynamic memory clocking in current drivers
-- PS5 uses dynamic memory clocking (not available on BC-250)
+After any change, check idle power, the temperature under load (below 85°C) and stability over a 30+ minute game or benchmark.
 
-**Potential Future Improvements:**
-- Driver-level memory clock scaling
-- BIOS update to enable dynamic VRAM clocking
-- Could save 10-20W at idle if implemented
-
----
-
-## Power Management Best Practices
-
-### Recommended Configuration
-
-**For Gaming (Balance Performance/Power):**
-
-Use the shipped defaults (`[frequency-range]` 1000 to 1850 MHz, `[load-target]` 0.65/0.50, shipped `[[safe-points]]`) from the [Governor page](governor.md#cyan-skillfish-governor-smu-config).
-
-Expected results:
-- Idle: 70-85W
-- Gaming: 150-180W
-- Temperatures: 65-75°C
-
-**For Power Efficiency (Low Consumption):**
-
-Lower `max` in `[frequency-range]` (for example 1500) so the GPU stays in the low part of the curve. Expected results:
-- Gaming: 140-170W
-- Temperatures: 60-70°C
-
-**For Performance (Maximum FPS):**
-
-Raise the `max` of `[frequency-range]` and add curve points above 2000 MHz to the shipped curve (do not replace it), as in the governor page tip. Start the 2230 MHz point at 1050 mV and tune per board.
-
-Expected results:
-- Gaming: 200-235W
-- Temperatures: 75-85°C
-
-### Monitoring Checklist
-
-**After any power configuration change, verify:**
-
-1. Idle power draw (should be <85W with governor)
-2. Voltage scaling (check with `sensors`)
-3. Temperature under load (should be <85°C)
-4. System stability (30+ minute gaming test)
-5. No PSU issues (fan speed stable, no shutdowns)
-
-### Safety Guidelines
-
-**DO:**
-- Start with conservative voltages
-- Test stability thoroughly after changes
-- Monitor temperatures during stress tests
-- Keep max voltage under 1100 mV
-- Use quality PSU with sufficient capacity
-
-**DON'T:**
-- Set voltage above 1100 mV long-term
-- Run stress tests for hours at max power
-- Use inadequate cooling with high power configs
-- Ignore throttling or instability
-- Mix high voltage with high temperature (>85°C)
-
----
-
-## Troubleshooting Tools
-
-### Power Issue Diagnostics
-
-**Check Governor Status:**
-```bash
-systemctl status cyan-skillfish-governor-smu
-# or if using TT governor:
-# systemctl status cyan-skillfish-governor-smu
-```
-
-**Check Current Power State:**
-```bash
-# GPU voltage and frequency
-cat /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
-
-# Current GPU power
-sensors | grep PPT
-
-# GPU frequency states
-cat /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_dpm_sclk
-```
-
-**Monitor Real-Time:**
-```bash
-# Power and temperature
-watch -n 1 'sensors | grep -A 5 amdgpu'
-
-# System power (if using smart plug)
-# Check plug's web interface or app
-```
-
-**Stress Test:**
-```bash
-# Lightweight GPU load
-vkmark
-
-# Heavy stress test (monitor temperatures!)
-glmark2
-
-# Check power during test
-sensors | grep PPT
-```
-
-### Common Issues Quick Reference
-
-| Issue | Likely Cause | Fix |
-|-------|--------------|-----|
-| >100W idle | No governor | Install and enable governor |
-| Random shutdowns | Insufficient PSU | Upgrade PSU or reduce voltage |
-| High temps + high power | Undervolt needed | Reduce max voltage by 50 mV |
-| Fan speed drops | PSU voltage droop | Upgrade PSU capacity |
-| Unstable after undervolt | Voltage too low | Increase voltage by 25 mV |
-| Governor not working | Service not running | `systemctl enable --now cyan-skillfish-governor-smu` |
-
----
-
-## Additional Resources
-
-**Governor Projects:**
-- [Cyan Skillfish Governor SMU](https://github.com/filippor/cyan-skillfish-governor/tree/smu) (recommended)
-- [Oberon Governor](https://gitlab.com/mothenjoyer69/oberon-governor) (legacy)
-
-**Power Monitoring:**
-- [CoolerControl](https://gitlab.com/coolercontrol/coolercontrol)
-- [MangoHud](https://github.com/flightlessmango/MangoHud)
-
-**Community Resources:**
-- Discord Server: BC-250 Community
-- GitHub Documentation: [BC-250 Docs](https://github.com/mothenjoyer69/bc250-documentation)
-
----
-
-**Last Updated:** 2026-03-18
-**Contributors:** Community testing and reporting
+!!!warning "Safety limits"
+    Keep voltage under 1100 mV, do not run hours-long stress tests at maximum power, and do not combine high voltage with temperatures above 85°C. Fix cooling before chasing clocks.
