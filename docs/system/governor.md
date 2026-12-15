@@ -202,7 +202,7 @@ See [github.com/filippor/cyan-skillfish-governor](https://github.com/filippor/cy
 
 The `smu` branch uses a section-based TOML schema, not the older `safe-points = [...]` array. The block below is the shipped `default-config.toml` from the current `smu` branch, with every key annotated. **A fresh COPR, `.deb` or release-tarball install puts this file at `/etc/cyan-skillfish-governor-smu/config.toml`.** Package upgrades keep an existing file (it is marked `noreplace`), so an older install can lack newer keys, which then take their built-in defaults, and `scripts/install.sh` run from a source checkout installs the repo's own `config.toml`, which has different values. Either way, if your file has keys or values that an older guide did not mention, trust your file over the guide, and anything you have not consciously tuned is fine left as it is.
 
-**Defaults at a glance.** The shipped file sets `[load-target]` `upper = 0.65` and `lower = 0.50` (fractions, not percents) and `[frequency-range]` `min = 1000`, `max = 1850` MHz, with safe points from 500 MHz/700 mV to 2000 MHz/960 mV. If you omit these keys the daemon's built-in defaults apply (`upper` 0.95, `lower` = upper minus 0.15, the full hardware frequency range). The GPU idling at 1000 MHz comes from that default `min`; a 350 MHz deep idle needs a custom config (lower `min` plus a 350 MHz safe point). Overclock profiles of 2000 to 2300 MHz are user configuration, not defaults. The TT branch uses a different file (`/etc/cyan-skillfish-governor-tt/config.toml`), see the TT section below.
+**Defaults at a glance.** The shipped file sets `[load-target]` `upper = 0.65` and `lower = 0.50` (fractions, not percents) and `[frequency-range]` `min = 1000`, `max = 1850` MHz, with safe points from 500 MHz/700 mV to 2000 MHz/960 mV. If you omit these keys the daemon's built-in defaults apply (`upper` 0.95, `lower` = upper minus 0.15). Overclock profiles of 2000 to 2300 MHz are user configuration, not defaults. The TT branch uses a different file (`/etc/cyan-skillfish-governor-tt/config.toml`), see the TT section below.
 
 ```toml
 # Sampling and adjust periods, microseconds
@@ -743,7 +743,7 @@ The 3700, 3800 and 3900 MHz targets used here are one user's results on one boar
 bc250-detect --frequency 3900 --vid 1280 --keep --config /etc/bc250-overclock.conf
 
 # Install as systemd service
-bc250-apply --apply --install /etc/bc250-overclock.conf
+bc250-apply --install /etc/bc250-overclock.conf
 sudo systemctl enable bc250-smu-oc
 ```
 
@@ -767,9 +767,9 @@ The [e-tho/bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix) tables (rele
 
 ### Installation
 
-The tables are loaded from the initrd through ACPI table upgrade, which most distribution kernels enable. Download the release assets (`acpi_override.cpio`, `SSDT-CPU.aml`, `SSDT-PST.aml`, `SSDT-STUBS.aml`) from the [v1.1.1 release](https://github.com/e-tho/bc250-acpi-fix/releases/tag/v1.1.1), or build them from source with `make` (needs `acpica`). Remove any previously installed ACPI tables first, because duplicates fail to load.
+Run these commands in a terminal, in the folder where you saved the files. The tables are loaded from the initrd through ACPI table upgrade, which most distribution kernels enable. Download the release assets (`acpi_override.cpio`, `SSDT-CPU.aml`, `SSDT-PST.aml`, `SSDT-STUBS.aml`) from the [v1.1.1 release](https://github.com/e-tho/bc250-acpi-fix/releases/tag/v1.1.1), or build them from source with `make` (needs `acpica`). Remove any previously installed ACPI tables first, because duplicates fail to load. Pick only the one boot loader section below that matches your system; if unsure which you use, ask before continuing, since a wrong boot entry can stop the system from booting.
 
-**GRUB (Debian, Arch and most others).** Note `tee -a`, not `tee`:
+**GRUB (Debian, Ubuntu and other distributions that provide `update-grub`).** Note `tee -a`, not `tee`:
 
 ```bash
 sudo cp acpi_override.cpio /boot/

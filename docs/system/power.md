@@ -236,7 +236,7 @@ sudo systemctl enable --now cyan-skillfish-governor-smu
 
 **Step 2: Optimize Governor Settings**
 
-The shipped default already idles the GPU at 1000 MHz (`[frequency-range] min = 1000`). Going lower than that is a custom setup: it needs a lower `min` and a matching low safe point (a 350 MHz point, for example). See the [Governor page](governor.md#cyan-skillfish-governor-smu-config) for the schema.
+The shipped default already idles the GPU at 1000 MHz (`[frequency-range] min = 1000`). Going lower than that is a custom setup: it needs a lower `min` and a matching low safe point. See the [Governor page](governor.md#cyan-skillfish-governor-smu-config) for the schema.
 
 **Step 3: CPU Power Management**
 
@@ -253,10 +253,6 @@ The shipped default already idles the GPU at 1000 MHz (`[frequency-range] min = 
     Without the ACPI fix, `cpupower frequency-set` will not work.
 
     The e-tho tables work on stock 6-core and unlocked 8-core boards, see [ACPI Fix Installation](governor.md#acpi-fix-installation).
-
-**Best Case Scenario:**
-
-User report (unverified): 55W idle on Debian with governor, undervolting, and proper kernel configuration.
 
 ### GPU Sleep States (Experimental)
 
@@ -364,7 +360,7 @@ Max frequencies (2000-2300 MHz): Voltage requirements vary by silicon
 
 The curve is the `[[safe-points]]` array of tables, each with `frequency` (MHz) and `voltage` (mV). The shipped smu curve runs from 500 MHz/700 mV to 2000 MHz/960 mV, and the governor interpolates the voltage between points. See the [Governor page](governor.md#cyan-skillfish-governor-smu-config) for the exact default curve and how to raise the ceiling past 2000 MHz.
 
-A curve point above stock needs more voltage, and the right value depends on your silicon. For 2230 MHz, start at 1050 mV (typical working range 1000-1100 mV, one board was stable at 1035 mV, another needed 1050+). See [Air-Cooled Conservative](../bios/overclocking.md#air-cooled-conservative).
+A curve point above stock needs more voltage, and the right value depends on your silicon. For 2230 MHz, start at 1050 mV (voltage varies per board). See [Air-Cooled Conservative](../bios/overclocking.md#air-cooled-conservative).
 
 ### Governor Behavior Comparison
 

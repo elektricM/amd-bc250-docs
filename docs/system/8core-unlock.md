@@ -110,20 +110,9 @@ stress-ng --cpu 16 --cpu-method all --verify --metrics-brief -t 60              
 | Stock six cores (`taskset -c 0-5,8-13`) | 732,343 | 12,205 | baseline |
 | **All eight cores, 16 threads** | **1,002,698** | **16,711** | **+36.9%** |
 
-That is slightly above the +33.3% the core count alone predicts, which is within run-to-run variance for a 60 s sample. Both runs passed `--verify` with `failed: 0`, so the benchmark doubles as a wrong-results check on the newly unlocked cores.
+The core count alone predicts +33.3%. Both runs passed `--verify` with `failed: 0`, so the benchmark doubles as a wrong-results check on the newly unlocked cores.
 
 Tested by: @Weijtmans. BC-250, Bazzite (Fedora Atomic 43), kernel 6.17.7-ba29, both runs on one boot at identical clock settings.
-
-### 7-zip On The First Board
-
-7-zip multithreaded benchmark, from before the method above existed:
-
-| Config | 7-zip total MIPS |
-|---|---|
-| 6 cores, CPU OC at 3800 MHz | 53,610 |
-| **8 cores, stock clocks** | **68,039** |
-
-That is **+26.9%** with the 6-core baseline overclocked and the 8-core run at stock clocks, so treat it as indicative rather than clock-matched. It is still a useful second data point from a different workload.
 
 Scaling is best in threaded workloads. Anything memory-bound is still limited by the 450 MHz FCLK, which this does not change.
 

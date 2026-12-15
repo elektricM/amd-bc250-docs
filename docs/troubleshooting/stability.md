@@ -116,7 +116,7 @@ Before diving into specific issues, check these common causes:
 2. **Known frequency issues**
    - 1000MHz: "Sometimes wonky but give it more voltage or change loadline in BIOS"
    - 700mV: Hard minimum voltage cap — setting min voltage below 700mV locks GPU to 1500MHz
-   - 2230MHz+: no single voltage exists (silicon lottery). Start at 1050mV, typical working range 1000-1100mV (see [Air-Cooled Conservative](../bios/overclocking.md#air-cooled-conservative))
+   - 2230MHz+: no single voltage exists (silicon lottery). Start at 1050mV (see [Air-Cooled Conservative](../bios/overclocking.md#air-cooled-conservative))
 
 3. **Example stable configurations** (varies by silicon lottery):
    ```

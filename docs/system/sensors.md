@@ -441,7 +441,7 @@ Or:
 paru -S coolercontrol
 ```
 
-On Fedora you can also install it from the `codifryed/CoolerControl` COPR (`sudo dnf copr enable codifryed/CoolerControl`, `sudo dnf install coolercontrol`, `sudo systemctl enable --now coolercontrold`). The web UI is then at `https://localhost:11987`.
+On Fedora you can also install it from the `codifryed/CoolerControl` COPR (`sudo dnf copr enable codifryed/CoolerControl`, `sudo dnf install coolercontrol`, `sudo systemctl enable --now coolercontrold`). The web UI is then at `http://localhost:11987`.
 
 ### Using CoolerControl
 
