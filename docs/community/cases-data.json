@@ -1329,7 +1329,7 @@
     "psu_label": "Full ATX",
     "availability": "commercial",
     "section": "Full ATX",
-    "description": "3D-printed case with triple 120mm fan cooling and full ATX PSU. Sold as a paid download on Cults3D.",
+    "description": "3D-printed case with triple 120mm fan cooling and full ATX PSU. Reported by the submitter as a paid download on Cults3D.",
     "links": {
       "cults3d": "https://cults3d.com/en/3d-model/gadget/bc-250-atx-case"
     },
@@ -2525,7 +2525,7 @@
     "psu_label": "FlexATX",
     "availability": "commercial",
     "section": "FlexATX",
-    "description": "Simple, slim case with FlexATX (Mini ITX) PSU and PS5 Slim fan cooling. Internal ducting guides air through the stock heatsink, no modifications required. Sold as a paid download on Cults3D.",
+    "description": "Case for a FlexATX PSU with a PS5 Slim fan, per its title. The designer says it is simple and slim and that internal ducting guides air through the stock heatsink (listing could not be opened to confirm, so this is the designer's claim and untested here). Sold as a paid download on Cults3D.",
     "links": {
       "cults3d": "https://cults3d.com/en/3d-model/gadget/amd-bc-250-case-flexatx-miniitx-psu-ps5-slim-fan"
     },
