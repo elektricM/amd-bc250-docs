@@ -92,13 +92,9 @@ Several community projects bundle the common post-install steps (governor, overc
 
 ### Setup
 
-```bash
-# After installation, install governor:
-sudo dnf copr enable filippor/bazzite
-rpm-ostree install cyan-skillfish-governor-smu
-systemctl reboot
-sudo systemctl enable --now cyan-skillfish-governor-smu.service
+After installation, follow [Post-install setup](post-install.md) (governor, kernel parameters, ACPI tables, sensors).
 
+```bash
 # Pin working version after successful boot:
 rpm-ostree pin 0
 ```
@@ -208,8 +204,9 @@ Follow the [Arch Installation Guide](https://wiki.archlinux.org/title/Installati
 # Install required packages after base installation:
 pacman -S base-devel cmake git mesa vulkan-radeon
 
-# Install governor (see system/governor.md)
 ```
+
+Then follow [Post-install setup](post-install.md).
 
 ## Debian / PikaOS (Stable Choice)
 
@@ -340,7 +337,7 @@ See the [Detailed Alpine Setup Guide](alpine.md).
 sudo add-apt-repository ppa:kisak/kisak-mesa
 sudo apt update && sudo apt upgrade
 
-# Install governor (build from source)
+# Install governor (see post-install.md)
 ```
 
 ### SteamOS

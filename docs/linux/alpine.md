@@ -137,49 +137,7 @@ If you added `nomodeset` during installation, remove it from your bootloader con
 
 See [Environment Variables](../drivers/environment.md#mitigationsoff) for details on `mitigations=off`.
 
-#### Option A: extlinux (Alpine default)
-
-Most Alpine installs use `extlinux` by default. Edit:
-
-```bash
-sudo nano /etc/update-extlinux.conf
-```
-
-Use a performance-oriented default line such as:
-
-```bash
-default_kernel_opts="quiet mitigations=off"
-```
-
-Then rebuild boot files:
-
-```bash
-sudo mkinitfs
-sudo update-extlinux
-sudo reboot
-```
-
-#### Option B: GRUB (optional)
-
-If your Alpine install uses GRUB instead, make sure GRUB is already installed and configured first (`grub` plus `grub-efi` for UEFI or `grub-bios` for legacy BIOS). Then edit:
-
-```bash
-sudo nano /etc/default/grub
-```
-
-Use:
-
-```bash
-GRUB_CMDLINE_LINUX_DEFAULT="quiet mitigations=off"
-```
-
-Then rebuild boot files:
-
-```bash
-sudo mkinitfs
-sudo grub-mkconfig -o /boot/grub/grub.cfg
-sudo reboot
-```
+Set the kernel parameters and rebuild boot files with the Alpine tab of [Post-install setup](post-install.md#3-set-kernel-parameters). It covers both extlinux (`/etc/update-extlinux.conf`, then `mkinitfs` and `update-extlinux`) and GRUB. If your install uses GRUB, make sure `grub` plus `grub-efi` (UEFI) or `grub-bios` (legacy BIOS) is installed and configured first.
 
 ---
 

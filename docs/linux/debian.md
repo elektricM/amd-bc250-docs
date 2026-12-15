@@ -160,92 +160,25 @@ sudo apt install linux-xanmod-lts-x64v3
 
 ### 4. Configure Kernel Parameters
 
-```bash
-sudo nano /etc/default/grub
-
-# Find GRUB_CMDLINE_LINUX_DEFAULT and update:
-GRUB_CMDLINE_LINUX_DEFAULT="quiet"
-
-# Save and update GRUB
-sudo update-grub
-```
-
-Remove `nomodeset` if you added it during installation (after Mesa is installed).
+Remove `nomodeset` if you added it during installation (after Mesa is installed), then regenerate GRUB with `sudo update-grub`. See the Debian tab of [Post-install setup](post-install.md#3-set-kernel-parameters).
 
 ---
 
 ### 5. Install GPU Governor
 
-A GPU governor is required for proper GPU frequency scaling.
-
-**Option 1: Install cyan-skillfish-governor-smu from filippor's releases (recommended)**
-
-The SMU governor is distributed on [filippor's releases](https://github.com/filippor/cyan-skillfish-governor/releases) page, as a `.deb` since v0.4.10 and as a release tarball. It bypasses kernel patching entirely.
-
-```bash
-# Grab the latest cyan-skillfish-governor-smu_*_amd64.deb from the releases page, then:
-sudo apt install ./cyan-skillfish-governor-smu_*_amd64.deb   # also enables and starts the service
-```
-
-Or, with the tarball:
-
-```bash
-# Grab the latest cyan-skillfish-governor-smu-*-x86_64-linux.tar.gz from the releases page, then:
-tar -xf cyan-skillfish-governor-smu-*-x86_64-linux.tar.gz
-cd cyan-skillfish-governor-smu-*/
-sudo ./scripts/install.sh
-sudo systemctl enable --now cyan-skillfish-governor-smu.service
-```
-
-Verify:
-
-```bash
-systemctl status cyan-skillfish-governor-smu
-cat /sys/class/drm/card0/device/pp_dpm_sclk
-```
+Install `cyan-skillfish-governor-smu` from filippor's releases (`.deb` or tarball, recommended, no kernel patch needed) with the Debian tab of [Post-install setup](post-install.md#2-install-the-gpu-governor).
 
 ---
 
 ### 6. Configure Temperature Sensors
 
-```bash
-# Install lm-sensors
-sudo apt install lm-sensors
-```
-
-For **read-only monitoring** (temperatures, voltages, fan speeds):
-
-```bash
-echo 'nct6683' | sudo tee /etc/modules-load.d/nct6683.conf
-echo 'options nct6683 force=true' | sudo tee /etc/modprobe.d/sensors.conf
-sudo modprobe nct6683 force=true
-```
-
-For **PWM fan control**, use the `nct6687` module instead — see the [Sensors Guide](../system/sensors.md) for full instructions.
-
-Verify:
-
-```bash
-sensors
-# Should show nct6686-isa-0a20 with temperatures and fan speeds
-```
+Install `lm-sensors` and load `nct6683` with the Debian tab of [Post-install setup](post-install.md#5-set-up-sensors).
 
 ---
 
 ### 7. Install Gaming Tools
 
-```bash
-# Steam
-sudo dpkg --add-architecture i386
-sudo apt update
-sudo apt install steam
-
-# MangoHud
-sudo apt install mangohud
-
-# GameMode
-sudo apt install gamemode
-```
+Steam (with the i386 architecture enabled), MangoHud and GameMode: see the Debian tab of [Post-install setup](post-install.md#6-gaming-tools-and-mangohud).
 
 ---
 
@@ -292,50 +225,7 @@ PikaOS is a Debian-based gaming distro with BC-250 optimizations included.
 
 ## Verification
 
-### Check Installation
-
-```bash
-# Mesa version
-glxinfo | grep "OpenGL version"
-# Expected: Mesa 25.1.X+
-
-# Vulkan driver
-vulkaninfo | grep "driverName"
-# Expected: driverName = radv
-
-# GPU detection
-lspci | grep VGA
-# Expected: AMD/ATI device
-
-vulkaninfo | grep deviceName
-# Expected: AMD Radeon Graphics (RADV GFX1013)
-
-# Kernel version
-uname -r
-# Expected: see Recommended kernels (kernel.md#recommended-kernels)
-```
-
-### Check Governor
-
-```bash
-# Service status (use whichever you installed)
-systemctl status cyan-skillfish-governor-smu  # or cyan-skillfish-governor-tt
-
-# GPU frequency
-cat /sys/class/drm/card0/device/pp_dpm_sclk
-# Should show multiple frequencies with * moving
-```
-
-### Check Sensors
-
-```bash
-sensors
-
-# Expected:
-# nct6686-isa-0a20
-# GPU Temp: XX°C
-# Fan speeds
-```
+Run the checks in [Post-install setup](post-install.md#7-verify-the-setup). For the expected kernel version see [Recommended kernels](kernel.md#recommended-kernels).
 
 ---
 
@@ -456,19 +346,7 @@ sudo systemctl restart cyan-skillfish-governor-smu
 
 ### Disable Mitigations (Optional)
 
-For ~5-10% performance boost:
-
-```bash
-sudo nano /etc/default/grub
-
-# Add mitigations=off:
-GRUB_CMDLINE_LINUX_DEFAULT="quiet mitigations=off"
-
-sudo update-grub
-sudo reboot
-```
-
-**Warning:** Disables CPU security mitigations. Only use if you understand the implications.
+Setting `mitigations=off` gives a performance boost at the cost of CPU security mitigations. Only use it if you understand the implications. See the Debian tab of [Post-install setup](post-install.md#3-set-kernel-parameters).
 
 ### Install Performance Tools
 

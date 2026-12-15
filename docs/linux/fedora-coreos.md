@@ -217,16 +217,7 @@ systemctl reboot
 
 ### Turn off Spectre Mitigations
 
-This allows for some CPU speed-ups.
-
-1.  Configure kernel commandline settings
-```
-sudo rpm-ostree kargs --append-if-missing="mitigations=off"
-```
-2. reboot
-```
-systemctl reboot
-```
+Set `mitigations=off` with the Fedora CoreOS tab of [Post-install setup](post-install.md#3-set-kernel-parameters) (`rpm-ostree kargs`, then reboot). This allows for some CPU speed-ups, at the cost of CPU security mitigations.
 
 ---
 
