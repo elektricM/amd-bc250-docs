@@ -140,6 +140,14 @@ glxinfo | grep "OpenGL version"
 sudo apt install linux-image-6.12
 ```
 
+**Option 1b: newer kernel from trixie-backports**
+
+As of 2026-12-15 `trixie-backports` carries kernel 7.3.4 ([source](https://packages.debian.org/trixie-backports/linux-image-amd64)). Run this in a terminal, after adding the backports line from the Mesa step above. Debian keeps your older kernel installed, so you can pick it in the boot menu if the new one misbehaves.
+
+```bash
+sudo apt install -t trixie-backports linux-image-amd64
+```
+
 **Option 2: Xanmod (Better Performance)**
 
 ```bash

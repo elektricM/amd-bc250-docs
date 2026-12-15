@@ -107,7 +107,7 @@ sudo dnf install -y git cmake make gcc-c++ libdrm-devel lm_sensors
 
 ### Step 3: Continue with the shared post-install steps
 
-Fedora 43 ships Mesa 25.x, so no extra Mesa setup is needed. Then follow [Post-install setup](post-install.md): verify Mesa, install the governor (COPR `filippor/bazzite`), remove `nomodeset` and set kernel parameters (GRUB with `grub2-mkconfig`), install the ACPI tables, set up sensors and run the verification checks. Reboot when you are done.
+As of 2026-12-15 Fedora 43 ships kernel 7.3.6 and Mesa 25.3.6, Fedora 44 and 45 ship kernel 7.3.8 and Mesa 26.2.8 ([Bodhi](https://bodhi.fedoraproject.org/)). All are usable, so no extra Mesa setup is needed. Then follow [Post-install setup](post-install.md): verify Mesa, install the governor (COPR `filippor/bazzite`), remove `nomodeset` and set kernel parameters (GRUB with `grub2-mkconfig`), install the ACPI tables, set up sensors and run the verification checks. Reboot when you are done.
 
 !!!info "Governor Package"
     The `filippor/bazzite` COPR provides both `cyan-skillfish-governor-smu` (recommended, no kernel patch needed) and `cyan-skillfish-governor-tt` (alternative, requires kernel patch). Confirmed stable as of Mar 2026.

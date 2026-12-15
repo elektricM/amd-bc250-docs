@@ -6,7 +6,7 @@ Bazzite is a gaming-focused Linux distribution based on Fedora that provides an 
 
 **Status:** Recommended for gaming, works out-of-the-box
 **Base:** Fedora Atomic (OSTree-based)
-**Mesa Version:** 25.1+ included (stable `44.20260921` ships Mesa 26.2.2)
+**Mesa Version:** 25.1+ included (as of 2026-12-15 stable `45.20261207`, based on Fedora 45, ships kernel 7.3.6-ogc4.1 and Mesa 26.3.1-2, per its [release notes](https://github.com/ublue-os/bazzite/releases/tag/45.20261207))
 **Desktop Options:** GNOME, KDE, or Deck UI
 
 ---
@@ -237,6 +237,24 @@ systemctl reboot
 ---
 
 ## Known Issues & Solutions
+
+### Game Mode Crashes After Updating to Fedora 45
+
+**Symptom:** After Bazzite moved from Fedora 44 to Fedora 45 images, Game Mode freezes or restarts to the login screen when a game starts (one reporter used Cyberpunk 2077), while Desktop Mode still works. The log shows `Failed to pin framebuffer: -ENOMEM`. See [bazzite#6334](https://github.com/ublue-os/bazzite/issues/6334) (open).
+
+**What you can do:** Use Desktop Mode, or go back to the previous Bazzite version. In a terminal run `rpm-ostree rollback`, then `systemctl reboot`. This is how the reporters got a working system again. A second report, [bazzite#6359](https://github.com/ublue-os/bazzite/issues/6359) (open), describes Game Mode (gamescope) aborting on images from `45.20261111` while `45.20261105` still worked.
+
+### Computer Freezes When Running clinfo or OpenCL Programs
+
+**Symptom:** The whole board hangs and needs a power cycle when something uses OpenCL on the host, for example the `clinfo` command. Cause per the report: Bazzite's image registers a ROCm OpenCL driver and ROCm does not support the BC-250 GPU. See [bazzite#6343](https://github.com/ublue-os/bazzite/issues/6343) (closed).
+
+**Workaround:** Open a terminal and rename the driver file so it is ignored:
+
+```bash
+sudo mv /etc/OpenCL/vendors/amdocl64.icd /etc/OpenCL/vendors/amdocl64.icd.disabled
+```
+
+This only needs doing once. Bazzite merged an automatic fix for BC-250 boards ([bazzite#6555](https://github.com/ublue-os/bazzite/pull/6555), 2026-12-11), which will arrive in images built after that date; if you run `ls /etc/OpenCL/vendors/` and `amdocl64.icd.disabled` is already listed, nothing more is needed.
 
 ### Box Dead After Sitting Idle
 
