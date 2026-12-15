@@ -1,81 +1,45 @@
 # Environment Variables Guide
 
-This guide covers all environment variables for BC-250 graphics configuration, performance tuning, and debugging.
+Variables that matter on the BC-250. On a current Mesa you do not need any of them until a game shows a problem: add one at a time and keep only what helps. See [Mesa version requirements](../linux/mesa.md#version-requirements).
 
-## Critical Environment Variables
+!!!warning "RADV_DEBUG is an environment variable, NOT a kernel argument"
+    Do not put it in GRUB or any kernel parameter. Set it in Steam launch options, in a terminal before starting the program, or in `/etc/environment`.
 
-!!!warning "IMPORTANT: RADV_DEBUG is an ENVIRONMENT VARIABLE, NOT a kernel argument"
-    Do NOT add it to kernel parameters (grub, /etc/default/grub, etc.).
+## How to set a variable
 
-    Set RADV_DEBUG only via:
-    - Steam launch options: `RADV_DEBUG=nohiz %command%`
-    - Shell: `export RADV_DEBUG=nohiz` before launching
-    - /etc/environment (system-wide)
-    - Per-application wrappers
-
-### RADV_DEBUG=nocompute
-
-**Status:** DEPRECATED on Mesa 25.1+
-
-Mesa 25.1.0 itself disables the compute queue for the BC-250 (release note: "radv,radeonsi: disable compute queue for BC250"), so `nocompute` is no longer needed. This project requires Mesa 25.1 or newer, see [Mesa version requirements](../linux/mesa.md#version-requirements). On 25.1 and newer, use `RADV_DEBUG=nohiz` only if a specific symptom needs it.
-
-**What it did:**
-The BC-250's compute queue had hardware issues that caused graphical artifacts and rendering problems. This variable forced all workloads through the graphics queue instead.
-
-**When to use:**
-
-- Only needed on Mesa 25.0 or earlier
-- **Not needed on Mesa 25.1+** - compute queue issue is fixed
-
-Do not add it to Steam launch options or `/etc/environment` on a supported Mesa.
-
-### RADV_DEBUG=nohiz
-
-**Purpose:** Fixes additional graphical artifacts
-
-Some games show Z-buffer artifacts. This variable disables hierarchical Z-buffer optimization.
-
-**When to use:**
-
-- If you see visual artifacts or glitches in games
-- Can be combined with other RADV_DEBUG options
-
-**How to set:**
+**Per game (Steam):** right-click the game, Properties, General, Launch Options:
 
 ```bash
-# Combine multiple RADV_DEBUG flags with commas
 RADV_DEBUG=nohiz %command%
 ```
 
-## RADV (Vulkan Driver) Variables
+**Per terminal session:** run `export RADV_DEBUG=nohiz`, then start the program from the same terminal.
+
+**System-wide:** open the file in a terminal with `sudo nano /etc/environment`, add one `NAME=value` line per variable (no `export`), save with Ctrl+O and Enter, exit with Ctrl+X, then log out and back in. Prefer per-game settings when possible.
+
+## RADV (Vulkan driver)
+
+### RADV_DEBUG=nocompute
+
+**Deprecated, do not use on Mesa 25.1 or newer.** Mesa 25.1.0 itself disables the broken BC-250 compute queue (release note: "radv,radeonsi: disable compute queue for BC250"). It was only needed on Mesa 25.0 and older, which this project does not support. Remove it from Steam launch options or `/etc/environment` if an older guide told you to add it.
+
+### RADV_DEBUG=nohiz
+
+Disables the hierarchical Z buffer. Try it when a game shows Z-buffer style artifacts, flickering or black textures. Several flags combine with commas, for example `RADV_DEBUG=nohiz,<other-flag>`.
 
 ### VK_ICD_FILENAMES
 
-**Purpose:** Explicitly specify Vulkan driver location
-
-Required for hardware acceleration in some applications, particularly Steam Big Picture mode.
-
-**Usage:**
+Tells the Vulkan loader where the RADV driver description files are. Normally automatic. Needed in some cases such as hardware acceleration in Steam Big Picture mode, applications that cannot find the driver, and Flatpak apps (different path).
 
 ```bash
 export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json:/usr/share/vulkan/icd.d/radeon_icd.i686.json
 ```
 
-**When needed:**
-
-- Steam Big Picture hardware acceleration
-- Applications not finding Vulkan driver automatically
-- Flatpak applications (different path)
+Check that the files exist first with `ls /usr/share/vulkan/icd.d/`. The path can differ on your distribution.
 
 ### radv_enable_unified_heap_on_apu
 
-**Purpose:** Workaround for memory allocation issues
-
-Enables unified memory heap on APU systems. Helps with out-of-memory errors on some games.
-
-**Configuration:**
-
-Add to `/etc/drirc`:
+A Mesa setting (not an environment variable) that helps with out-of-memory errors and games that do not use all the memory. Create or edit `/etc/drirc` with `sudo nano /etc/drirc`:
 
 ```xml
 <driconf>
@@ -87,414 +51,90 @@ Add to `/etc/drirc`:
 </driconf>
 ```
 
-**When needed:**
+### MESA_LOADER_DRIVER_OVERRIDE=zink
 
-- Games crashing with memory errors
-- Applications not utilizing full VRAM
-- Mesa versions before full BC-250 memory support
-
-## AMD GPU Variables
-
-### AMD_LOG_LEVEL
-
-**Purpose:** Debugging AMD driver issues
-
-Controls verbosity of AMD GPU driver logging.
-
-**Values:**
-
-- `0` - Errors only
-- `1` - Warnings
-- `2` - Info
-- `3` - Verbose
-- `4` - Debug (very verbose)
-
-**Usage:**
+Runs OpenGL games on top of Vulkan (Zink). It adds some overhead but can help compatibility with some OpenGL applications. Test per game, not system-wide:
 
 ```bash
-AMD_LOG_LEVEL=4 ./application
+MESA_LOADER_DRIVER_OVERRIDE=zink %command%
 ```
 
-**When to use:**
+### AMD_VULKAN_ICD=RADV
 
-- Troubleshooting driver issues
-- Debugging ROCm/compute problems
-- Investigating crashes or hangs
+Only matters if AMD's separate AMDVLK driver is installed. It is simpler to remove AMDVLK, see [Mesa troubleshooting](../linux/mesa.md#troubleshooting).
 
-### HSA_OVERRIDE_GFX_VERSION
-
-**Purpose:** Override GPU architecture detection
-
-Forces applications to treat the BC-250 (gfx1013) as a different architecture.
-
-**Common values:**
-
-- `10.1.0` - Pretend to be gfx1010 (RDNA 1.0)
-- `10.3.0` - Pretend to be gfx1030 (RDNA 2.0)
-
-**Usage:**
-
-```bash
-HSA_OVERRIDE_GFX_VERSION=10.1.0 ./rocm-application
-```
-
-**When to use:**
-
-- ROCm applications that don't support gfx1013
-- Getting limited support in compute workloads
-- LLM inference with llama.cpp (limited success)
-
-**Warning:** This is a workaround and may cause instability or incorrect results.
-
-## LLM/Compute Variables
+## Memory and local AI
 
 ### GGML_VK_FORCE_MAX_ALLOCATION_SIZE
 
-**Purpose:** Limit Vulkan memory allocation size for llama.cpp
-
-Prevents out-of-memory errors by limiting single allocation size.
-
-**Value:**
+Limits the size of a single Vulkan allocation in llama.cpp to avoid out-of-memory errors with large models. Value in bytes:
 
 ```bash
-GGML_VK_FORCE_MAX_ALLOCATION_SIZE=2000000000  # 2GB in bytes
+GGML_VK_FORCE_MAX_ALLOCATION_SIZE=2000000000  # 2 GB
 ```
 
-**When to use:**
+See [Local AI](../system/local-ai.md) for the full llama.cpp setup. ROCm and HSA variables are not covered because ROCm does not support the BC-250 GPU.
 
-- Running llama.cpp with Vulkan backend
-- Out-of-memory errors with large models
-- Memory fragmentation issues
+### TTM module configuration
 
-**Performance:**
-
-- Enables 4-bit quantized 8B models at ~60 tokens/sec
-- Vulkan sees only ~10GB of 12GB VRAM split (limitation)
-
-### TTM Module Configuration
-
-**Purpose:** Control GPU shared memory management
-
-The TTM (Translation Table Manager) module manages shared memory between CPU and GPU.
-
-**Configuration:**
-
-Create `/etc/modprobe.d/ttm-mem-limit.conf`:
+Vulkan may see less GPU memory than you expect. The TTM limits control how much system memory the GPU can use. Create the file with `sudo nano /etc/modprobe.d/ttm-mem-limit.conf`:
 
 ```bash
 options ttm pages_limit=3959290 page_pool_size=3959290
 ```
 
-**What it does:**
+Then rebuild the initramfs and reboot (`sudo dracut --regenerate-all --force` on Fedora, `sudo mkinitcpio -P` on Arch, `sudo update-initramfs -u` on Debian and Ubuntu). The value is in 4 KiB pages: `pages_limit = GiB * 262144`. 3959290 pages is about 15.1 GiB, and `gttsize=14750` (MiB) is the effective cap. How to choose the value is in [Raising the dynamic VRAM limit](../bios/vram.md#raising-the-dynamic-vram-limit).
 
-- Sets available memory pages for GPU (value in 4KB pages)
-- Default may only allow 8GB even with 12GB VRAM split
-- Allows full RAM to be available for VRAM if necessary
+### FLATPAK_GL_DRIVERS
 
-**Calculate pages_limit:**
+Makes Flatpak apps use mesa-git. The full setup is in [Flatpak Mesa Override](../linux/mesa.md#flatpak-mesa-override).
 
-```bash
-# pages_limit = GiB * 262144 (pages are 4 KiB)
-# 3959290 pages is about 15.1 GiB; gttsize=14750 (MiB) is the effective cap
-# 12 GiB example: 3145728
-```
+## mitigations=off
 
-## Performance Variables
+A kernel boot parameter, not an environment variable. It turns off CPU security mitigations (Spectre, Meltdown and others). Only use it on a trusted, isolated system, It mainly helps emulation and CPU-bound games.
 
-### mitigations=off
-
-**Type:** Kernel boot parameter (not environment variable)
-
-Disables CPU security mitigations for better processor performance.
-
-**How to set:**
-
-Edit `/etc/default/grub`:
+Edit the GRUB file with `sudo nano /etc/default/grub` and add the parameter to the existing line:
 
 ```bash
 GRUB_CMDLINE_LINUX_DEFAULT="... mitigations=off"
 ```
 
-Then update GRUB:
+Then regenerate the GRUB config and reboot:
 
 ```bash
-# Fedora/RHEL
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-
-# Debian/Ubuntu
-sudo update-grub
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg   # Fedora/RHEL
+sudo update-grub                              # Debian/Ubuntu
 ```
 
-**Performance gain:**
-
-- 5-10% CPU performance improvement
-- Particularly helps with emulation and CPU-bound games
-
-**Security trade-off:**
-
-- Disables Spectre, Meltdown, and other vulnerability mitigations
-- Only use on trusted/isolated systems
-
-## Flatpak Variables
-
-### FLATPAK_GL_DRIVERS
-
-**Purpose:** Force Flatpak to use specific Mesa drivers
-
-Enables mesa-git drivers in Flatpak applications.
-
-**Setup:**
-
-```bash
-sudo mkdir -p /etc/systemd/system/service.d
-sudo bash -c 'echo -e "[Service]\nEnvironment=FLATPAK_GL_DRIVERS=mesa-git" > /etc/systemd/system/service.d/99-flatpak-mesa-git.conf'
-
-flatpak remote-add --if-not-exists flathub-beta https://flathub.org/beta-repo/flathub-beta.flatpakrepo
-flatpak install --system flathub-beta org.freedesktop.Platform.GL.mesa-git//24.08
-flatpak install --system flathub-beta org.freedesktop.Platform.GL32.mesa-git//24.08
-```
-
-## ROCm Variables (Limited Support)
-
-### GGML_HIP_UMA
-
-**Purpose:** Enable Unified Memory Architecture for HIP
-
-Used when compiling llama.cpp with ROCm support.
-
-**Usage:**
-
-```bash
-HIPCXX="$(hipconfig -l)/clang" HIP_PATH="$(hipconfig -R)" \
-cmake -S . -B build \
-  -DLLAMA_CURL=ON \
-  -DGGML_HIP=ON \
-  -DAMDGPU_TARGETS=gfx1013 \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_HIP_COMPILER_ROCM_ROOT=/usr \
-  -DGGML_HIP_UMA=ON
-```
-
-**Current status:**
-
-- ROCm support is very limited on BC-250
-- rocBLAS missing gfx1013 binaries (`TensileLibrary_lazy_gfx1013.dat`)
-- Workarounds produce gibberish output
-- Vulkan backend recommended instead
-
-## Setting Variables
-
-### Per-Game (Steam)
-
-Right-click game > Properties > Launch Options:
-
-```bash
-RADV_DEBUG=nohiz %command%
-RADV_DEBUG=nohiz DXVK_HUD=fps %command%
-```
-
-### System-Wide (All Applications)
-
-Edit `/etc/environment`:
-
-```bash
-RADV_DEBUG=nohiz
-VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json:/usr/share/vulkan/icd.d/radeon_icd.i686.json
-```
-
-### Per-Session (Terminal)
-
-```bash
-export RADV_DEBUG=nohiz
-export AMD_LOG_LEVEL=2
-./your-application
-```
-
-### systemd Service Files
-
-For services like game servers:
-
-```ini
-[Service]
-Environment="RADV_DEBUG=nohiz"
-Environment="VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json"
-```
-
-## Proton/Wine Variables
+## Proton and Wine
 
 ### DXVK_HUD
 
-**Purpose:** Display DXVK performance overlay
-
-```bash
-DXVK_HUD=fps,gpu,cpu %command%
-```
+Shows an FPS overlay: `DXVK_HUD=fps,gpu,cpu %command%`
 
 ### PROTON_LOG
 
-**Purpose:** Enable Proton debug logging
-
-```bash
-PROTON_LOG=1 %command%
-```
+Writes a Proton debug log: `PROTON_LOG=1 %command%`
 
 ### WINE_HIDE_APU
 
-**Purpose:** Make Proton report a discrete GPU to the game instead of an integrated one (APU)
-
-Proton has a `PROTON_HIDE_APU` option that sets `WINE_HIDE_APU=1` (see the `proton` launch script in the [Proton repository](https://github.com/ValveSoftware/Proton)). To try it, add this to the game's Steam launch options (right-click the game, Properties, General, Launch Options):
+Makes Proton report a discrete GPU to the game instead of an integrated one (APU). Proton has a `PROTON_HIDE_APU` option that sets `WINE_HIDE_APU=1` (see the `proton` launch script in the [Proton repository](https://github.com/ValveSoftware/Proton)). Add it to the game's launch options:
 
 ```bash
 WINE_HIDE_APU=1 %command%
 ```
 
-Try it only if a game complains about too little video memory or locks its texture settings even though `vulkaninfo` shows several GB of device-local memory. This guide has no named test report for it, so treat it as an experiment and remove it if it changes nothing.
+Try it only if a game complains about too little video memory or locks its texture settings even though `vulkaninfo` shows several GB of device-local memory. There is no named test report for it, so treat it as an experiment and remove it if it changes nothing.
 
 ### PROTON_USE_WINED3D
 
-**Purpose:** Use OpenGL instead of Vulkan
-
-Fallback if Vulkan has issues:
-
-```bash
-PROTON_USE_WINED3D=1 %command%
-```
-
-## Debugging Variables
-
-### RADV_PERFTEST
-
-**Purpose:** Enable experimental RADV features
-
-```bash
-RADV_PERFTEST=nggc,sam  # Example: NGG culling, Smart Access Memory
-```
-
-**Warning:** Experimental features may cause instability.
-
-### MESA_DEBUG
-
-**Purpose:** Mesa driver debugging
-
-```bash
-MESA_DEBUG=1  # Enable debug output
-```
-
-## OpenCL Variables
-
-### RUSTICL_ENABLE
-
-**Purpose:** Enable Rusticl OpenCL implementation
-
-```bash
-RUSTICL_ENABLE=radeonsi
-```
-
-**Note:** OpenCL support on BC-250 is limited. The GPU may not be recognized as a GPU device.
-
-## Complete Gaming Setup Example
-
-Recommended launch options for Steam games (Mesa 25.1+):
-
-```bash
-RADV_DEBUG=nohiz mangohud %command%
-```
-
-With additional debugging:
-
-```bash
-RADV_DEBUG=nohiz DXVK_HUD=fps,gpu MANGOHUD=1 %command%
-```
-
-## Environment Variable Precedence
-
-Variables are applied in this order (later overrides earlier):
-
-1. System-wide `/etc/environment`
-2. User profile `~/.profile` or `~/.bashrc`
-3. systemd service files
-4. Steam launch options
-5. Direct command line `VARIABLE=value ./app`
-
-## Verification
-
-Check if variables are set:
-
-```bash
-# Show all environment variables
-env | grep -i radv
-env | grep -i amd
-
-# Test Vulkan
-vulkaninfo | grep -i "device name"
-
-# Check if driver found
-glxinfo | grep -i "opengl renderer"
-```
-
-## Mesa 25.1+ Changes
-
-With Mesa 25.1 and later:
-
-- `RADV_DEBUG=nocompute` is not needed (compute queue disabled for BC-250 by Mesa itself)
-- Test without the variable first
-- Monitor [Mesa MR #33116](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/33116) status
+Uses OpenGL instead of Vulkan, as a fallback if Vulkan has issues: `PROTON_USE_WINED3D=1 %command%`
 
 ## Troubleshooting
 
-### Games not using GPU
+- Game not using the GPU: run `vulkaninfo | grep deviceName`, see [RADV troubleshooting](radv.md#troubleshooting).
+- Still getting artifacts: `RADV_DEBUG=nohiz %command%`
+- Memory errors: enable the unified heap setting above.
+- Check which variables are set in a terminal: `env | grep -i -E "radv|mesa|vk_"`
 
-Check:
-
-```bash
-VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json vulkaninfo
-```
-
-### Still getting artifacts
-
-Try:
-
-```bash
-RADV_DEBUG=nohiz %command%
-```
-
-### Memory errors
-
-Add to `/etc/drirc`:
-
-```xml
-<option name="radv_enable_unified_heap_on_apu" value="true" />
-```
-
-### ROCm not working
-
-ROCm support is experimental and very limited. Use Vulkan instead.
-
-## Related Configuration Files
-
-- `/etc/environment` - System-wide variables
-- `/etc/drirc` - Mesa driver configuration
-- `/etc/modprobe.d/` - Kernel module options
-- `~/.bashrc` - User environment variables
-- `~/.config/MangoHud/MangoHud.conf` - MangoHud settings
-
-## Summary Table
-
-| Variable | Purpose | Required | Value |
-|----------|---------|----------|-------|
-| `RADV_DEBUG=nocompute` | Fix compute queue | No (deprecated, Mesa 25.1+ handles it) | `nocompute` |
-| `RADV_DEBUG=nohiz` | Fix artifacts | Sometimes | `nohiz` |
-| `VK_ICD_FILENAMES` | Vulkan driver path | For Steam Big Picture | See above |
-| `AMD_LOG_LEVEL` | Debug logging | Debug only | `0-4` |
-| `HSA_OVERRIDE_GFX_VERSION` | ROCm compat | ROCm only | `10.1.0` |
-| `GGML_VK_FORCE_MAX_ALLOCATION_SIZE` | llama.cpp memory | LLM inference | `2000000000` |
-| `mitigations=off` | CPU performance | Optional | kernel param |
-
-## Best Practices
-
-1. On Mesa 25.1+, start with `RADV_DEBUG=nohiz` only (`nocompute` is no longer needed)
-2. Add variables only when needed for specific issues
-3. Test changes one variable at a time
-4. Document working configurations per game
-5. Remove `RADV_DEBUG=nocompute` if you still have it from an older guide, Mesa 25.1+ handles it automatically
-6. Use per-game settings in Steam rather than system-wide when possible
+Files these settings live in: `/etc/environment` (system-wide variables), `/etc/drirc` (Mesa driver settings), `/etc/modprobe.d/` (kernel module options).
