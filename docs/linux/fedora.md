@@ -109,6 +109,9 @@ sudo dnf install -y git cmake make gcc-c++ libdrm-devel lm_sensors
 
 Fedora 43 ships Mesa 25.x, so no extra Mesa setup is needed. Then follow [Post-install setup](post-install.md): verify Mesa, install the governor (COPR `filippor/bazzite`), remove `nomodeset` and set kernel parameters (GRUB with `grub2-mkconfig`), install the ACPI tables, set up sensors and run the verification checks. Reboot when you are done.
 
+!!!info "Governor Package"
+    The `filippor/bazzite` COPR provides both `cyan-skillfish-governor-smu` (recommended, no kernel patch needed) and `cyan-skillfish-governor-tt` (alternative, requires kernel patch). Confirmed stable as of Mar 2026.
+
 ## Install Gaming Software
 
 ### Steam

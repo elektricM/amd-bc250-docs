@@ -12,7 +12,7 @@ These steps apply after the first boot on any distribution. Do them in order. In
 
 ## 1. Verify Mesa
 
-The BC-250 needs Mesa 25.1 or newer, see [Mesa version requirements](mesa.md#version-requirements). Check which version you have:
+The BC-250 needs Mesa 25.1 or newer, see [Mesa version requirements](mesa.md#version-requirements). Check which version you have. If you see `llvmpipe` right after install, `nomodeset` is probably still set: remove it in [step 3](#3-set-kernel-parameters), reboot, then repeat this check.
 
 === "Fedora"
 

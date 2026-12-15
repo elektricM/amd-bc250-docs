@@ -209,7 +209,7 @@ Disable IOMMU in BIOS:
 
 1. Reboot and press **Del** to enter BIOS
 2. Navigate to **Advanced** or **Chipset Configuration**
-3. Find **IOMMU** or **AMD IOMMU**
+3. Find **IOMMU** or **AMD IOMMU** (full path: Advanced → AMD CBS → NBIO → IOMMU)
 4. Set to **Disabled**
 5. Save and exit (F10)
 

@@ -441,12 +441,15 @@ HWMON=$(grep -l nct6686 /sys/class/hwmon/hwmon*/name | head -1 | xargs dirname)
 # Main fan is on pwm2 (Pump Fan header)
 echo 1 | sudo tee $HWMON/pwm2_enable
 
-# Set fan to 80% speed (value 0-255)
+# Set fan to 80% speed (value 0-255: 0=off, 127=50%, 255=100%)
 echo 200 | sudo tee $HWMON/pwm2
 
 # Set to 100% (255 = full speed)
 echo 255 | sudo tee $HWMON/pwm2
 ```
+
+!!!info "PWM Resets on Reboot"
+    PWM values set manually are not persistent across reboots. Use CoolerControl or a systemd service to set fan speed at boot.
 
 !!!warning "Requires nct6687 Module"
     PWM fan control requires the `nct6687` module. The in-kernel `nct6683` module is read-only.

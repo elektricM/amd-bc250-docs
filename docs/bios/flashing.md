@@ -479,6 +479,8 @@ Clear CMOS properly. This is almost always the cause.
 3. Reinsert battery
 4. Boot and reconfigure (UMA Frame Buffer Size 512MB, IOMMU disabled, fan profile Full Speed while testing)
 
+You can also use the CLR_CMOS jumper instead of the battery, see [Method 1: Clear CMOS](recovery.md#method-1-clear-cmos-try-first).
+
 To verify the settings stuck, reboot straight into the BIOS and check that 512MB is still selected. If it reverted, repeat the CMOS clear (it can take 2-3 attempts). Then confirm in the OS:
 
 ```bash

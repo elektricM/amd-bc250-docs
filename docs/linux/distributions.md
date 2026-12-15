@@ -337,7 +337,7 @@ See the [Detailed Alpine Setup Guide](alpine.md).
 sudo add-apt-repository ppa:kisak/kisak-mesa
 sudo apt update && sudo apt upgrade
 
-# Install governor (see post-install.md)
+# Install governor (build from source)
 ```
 
 ### SteamOS

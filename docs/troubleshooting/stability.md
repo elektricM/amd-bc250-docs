@@ -278,7 +278,10 @@ If it still shuts off on a schedule with the heatsink confirmed seated and the f
    sudo grubby --set-default /boot/vmlinuz-6.18.*
    ```
 
-   **CachyOS**: Use LTS kernel option during installation
+   **CachyOS**: Use LTS kernel option during installation, or install it afterwards:
+   ```bash
+   paru -S linux-cachyos-lts linux-cachyos-lts-headers
+   ```
 
 2. **Check dmesg for GPU errors**
    ```bash

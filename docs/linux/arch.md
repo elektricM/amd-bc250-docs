@@ -214,6 +214,13 @@ Run the checks in [Post-install setup](post-install.md#7-verify-the-setup) (Mesa
 sudo pacman -S mesa-utils vulkan-tools fastfetch nvtop htop
 ```
 
+To check the GPU directly:
+
+```bash
+lspci | grep VGA
+# Expected: AMD/ATI Device
+```
+
 If you see `llvmpipe`, check `dmesg | grep amdgpu` and the [troubleshooting section below](#gpu-not-detected-llvmpipe).
 
 ---
