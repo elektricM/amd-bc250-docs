@@ -131,16 +131,22 @@ Differences from the 62fixolab images worth knowing before you pick:
 
 - Only the Bazzite `stable` channel is built, with no `testing`, `unstable` or `-40cu` images.
 - There are six images: `deck`, `deck-gnome`, `kde`, `gnome`, `dx` and `dx-gnome`.
-- The defaults are not neutral: the images add `mitigations=off` and `amd_iommu=off`, and the first boot sets the VRAM split and adds kernel arguments, then reboots once by itself. Read the project's [included fixes](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images/blob/main/docs/fixes.md) page first.
+- The first boot sets the VRAM split and adds kernel arguments, then reboots once by itself.
 - If you applied the sensor or ACPI fixes by hand, undo them before rebasing, because duplicate ACPI tables fail to load. The project's [install notes](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images/blob/main/docs/install.md) list what to remove.
 
-Like 62fixolab's, it is a one-person community project, not part of Bazzite. The first rebase uses an unverified image because the signing policy ships inside the image; switch to the signed reference after the automatic reboot. Replace `deck-gnome` with the variant matching the desktop you already run:
+!!!warning "The defaults are not neutral"
+    The images add `mitigations=off` and `amd_iommu=off` to the kernel command line. See [`mitigations=off`](../drivers/environment.md#mitigationsoff) for what the first one does, and read the project's [included fixes](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images/blob/main/docs/fixes.md) page before rebasing.
+
+!!!info "Community-maintained, not verified by the docs maintainers"
+    Like 62fixolab's, this is a one-person community project, not part of Bazzite. This guide has not verified the images, so read the project's notes before rebasing.
+
+The first rebase uses an unverified image because the signing policy ships inside the image; switch to the signed reference after the automatic reboot. Replace `deck-gnome` with the variant matching the desktop you already run:
 
 ```bash
 rpm-ostree rebase ostree-unverified-registry:ghcr.io/coenraadhuman/bazzite-bc250-patched-deck-gnome:latest
 systemctl reboot
 
-# After the first boot has rebooted once by itself
+# Wait for the automatic reboot after the first boot to finish, then switch to the signed image
 rpm-ostree rebase ostree-image-signed:docker://ghcr.io/coenraadhuman/bazzite-bc250-patched-deck-gnome:latest
 systemctl reboot
 ujust bc250-check
