@@ -138,6 +138,7 @@ nav:
 
   - Linux Setup:
     - Distribution Guide: linux/distributions.md
+    - Post-install Setup: linux/post-install.md
     - Fedora Setup: linux/fedora.md
     - Bazzite Setup: linux/bazzite.md
     - CachyOS Setup: linux/cachyos.md
