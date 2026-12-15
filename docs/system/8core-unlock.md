@@ -115,10 +115,10 @@ Scaling is best in threaded workloads. Anything memory-bound is still limited by
 
 ## ACPI Tables Must Be Updated Too
 
-!!!warning "The 6-core ACPI fix leaves 4 threads with no C-states"
-    If you use the community [ACPI fix](https://github.com/bc250-collective/bc250-acpi-fix), its tables are wrong for an 8-core machine and you should update them.
+!!!warning "Old 6-core tables leave 4 threads with no C-states"
+    The original community ACPI tables stop at 12 threads. If you installed them, replace them with the current tables from [e-tho/bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix).
 
-The firmware's DSDT already declares one processor object per **thread**, `\_PR.P000` to `\_PR.P00F`; `SSDT-CST.aml` and `SSDT-PST.aml` attach `_CST` and `_PSS` methods to them. The 6-core tables stop at `P00B` — 12 threads. Unlock all 8 cores and you have 16, so **CPUs 12-15 receive no cpuidle states at all**: they cannot enter any C-state and burn power at idle.
+The firmware's DSDT already declares one processor object per **thread**, `\_PR.P000` to `\_PR.P00F`; the SSDTs attach `_CST` and `_PSS` methods to them. The old 6-core tables stop at `P00B`, which is 12 threads. Unlock all 8 cores and you have 16, so **CPUs 12-15 receive no cpuidle states at all**: they cannot enter any C-state and burn power at idle.
 
 Measured on the tested board, before updating the tables:
 
@@ -130,25 +130,11 @@ cpu14: 0 idle states
 cpu15: 0 idle states
 ```
 
-The 8-core rebuild by **[mendesrr](https://github.com/mendesrr/bc250-acpi-fix-updated-8c)** extends both tables to `P00F`, covering all 16 threads. That repo's README has the install steps for Bazzite, SteamOS and CachyOS.
+The e-tho tables cover all 16 CPU definitions and work on both stock 6-core and unlocked 8-core boards, with the same files for BIOS 1.00, 2.00, 3.00 and 5.00. Install them with the steps on the [governor page](governor.md#acpi-fix-installation) (GRUB, systemd-boot or mkinitcpio). Modded BIOSes may already inject ACPI fixes; disable injection in the firmware setup to avoid conflicts.
 
-Replace the old tables where you installed them rather than adding the new ones alongside. If you used the cpio and `GRUB_EARLY_INITRD_LINUX_CUSTOM` method from the [governor page](governor.md#acpi-fix-installation), GRUB loads that cpio independently of mkinitcpio and the 6-core tables in it keep loading: either rebuild it from mendesrr's two files and regenerate the GRUB config, or delete it, remove its GRUB line and use the steps below.
+Replace the old tables where you installed them rather than adding the new ones alongside. Duplicates fail to load: a leftover cpio from the older method keeps loading through `GRUB_EARLY_INITRD_LINUX_CUSTOM` independently of mkinitcpio, and a stray `.aml` in `/etc/initcpio/acpi_override/` is picked up by the hook's `*.aml` glob. Remove the old files and their GRUB line first, and back up any `.aml` files outside that directory.
 
-On Arch/CachyOS the short version is:
-
-```bash
-sudo mkdir -p /etc/initcpio/acpi_override/
-cd /etc/initcpio/acpi_override/
-sudo wget https://github.com/mendesrr/bc250-acpi-fix-updated-8c/raw/refs/heads/main/SSDT-CST.aml \
-          https://github.com/mendesrr/bc250-acpi-fix-updated-8c/raw/refs/heads/main/SSDT-PST.aml
-sudo nano /etc/mkinitcpio.conf   # add acpi_override to HOOKS=(...), e.g. right after microcode
-sudo mkinitcpio -P
-sudo reboot
-```
-
-mkinitcpio only puts the tables in the early initramfs when `acpi_override` is listed in `HOOKS`; without it, `mkinitcpio -P` succeeds and leaves them out. Edit that line by hand. The `sed` one-liner in mendesrr's README for this step ends in `q`, and with `sed -i` that writes the file back only up to the `HOOKS=` line, deleting everything after it.
-
-Back up any existing `.aml` files **outside** `/etc/initcpio/acpi_override/` first. The `acpi_override` hook globs `*.aml` there, so a stray copy alongside the new ones would load two sets of tables.
+History: the [mendesrr/bc250-acpi-fix-updated-8c](https://github.com/mendesrr/bc250-acpi-fix-updated-8c) fork first extended the CST and PST tables to `P00F` for 8-core boards. It is superseded by the e-tho tables, which include that coverage.
 
 Check it worked:
 

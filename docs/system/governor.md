@@ -24,13 +24,10 @@ The GPU governor is essential for BC-250 performance, enabling dynamic frequency
 !!!success "Essential for Performance"
     The governor is not optional for good gaming performance. Without it, you're stuck at 1500 MHz.
 
-!!!success "ACPI Fix — Recommended"
-    The [bc250-collective/bc250-acpi-fix](https://github.com/bc250-collective/bc250-acpi-fix) provides SSDT tables for CPU C-State and P-State support:
+!!!success "ACPI Fix: Recommended"
+    [e-tho/bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix) provides ACPI tables that fix CPU idle states (C-states) and publish CPU frequency scaling (P-states, 800 MHz to 3.2 GHz) through standard Linux cpufreq governors. It works on stock 6-core and unlocked 8-core boards, with the same tables for BIOS 1.00, 2.00, 3.00 and 5.00.
 
-    - **SSDT-CST (C-States):** Enables C1/C2/C3 CPU idle states. Without this, CPU cores never enter sleep at idle.
-    - **SSDT-PST (P-States):** Enables CPU frequency scaling from 800 MHz to 3200 MHz via standard Linux cpufreq governors (schedutil, powersave, etc.). Confirmed working on kernel 6.19.8.
-
-    Both tables are loaded via initrd override — see the [ACPI fix installation section](#acpi-fix-installation) below. Not required for GPU governor operation, but significantly improves CPU idle power and enables CPU frequency scaling.
+    The tables are loaded from the initrd, see the [ACPI fix installation section](#acpi-fix-installation) below. Not required for GPU governor operation, but significantly improves CPU idle power and enables CPU frequency scaling.
 
 !!!danger "Minimum Voltage: 700mV"
     Never set minimum GPU voltage below 700mV. This locks the GPU to 1500MHz and defeats the purpose of the governor.
@@ -197,13 +194,15 @@ See [github.com/filippor/cyan-skillfish-governor](https://github.com/filippor/cy
 
 ## Configuration
 
-### Cyan-Skillfish Governor SMU Config (Recommended)
+### Cyan-Skillfish Governor SMU Config { #cyan-skillfish-governor-smu-config }
 
 **Config File:** `/etc/cyan-skillfish-governor-smu/config.toml`
 
 **Example Configuration:**
 
 The `smu` branch uses a section-based TOML schema, not the older `safe-points = [...]` array. The block below is the shipped `default-config.toml` from the current `smu` branch, with every key annotated. **A fresh COPR, `.deb` or release-tarball install puts this file at `/etc/cyan-skillfish-governor-smu/config.toml`.** Package upgrades keep an existing file (it is marked `noreplace`), so an older install can lack newer keys, which then take their built-in defaults, and `scripts/install.sh` run from a source checkout installs the repo's own `config.toml`, which has different values. Either way, if your file has keys or values that an older guide did not mention, trust your file over the guide, and anything you have not consciously tuned is fine left as it is.
+
+**Defaults at a glance.** The shipped file sets `[load-target]` `upper = 0.65` and `lower = 0.50` (fractions, not percents) and `[frequency-range]` `min = 1000`, `max = 1850` MHz, with safe points from 500 MHz/700 mV to 2000 MHz/960 mV. If you omit these keys the daemon's built-in defaults apply (`upper` 0.95, `lower` = upper minus 0.15, the full hardware frequency range). The GPU idling at 1000 MHz comes from that default `min`; a 350 MHz deep idle needs a custom config (lower `min` plus a 350 MHz safe point). Overclock profiles of 2000 to 2300 MHz are user configuration, not defaults. The TT branch uses a different file (`/etc/cyan-skillfish-governor-tt/config.toml`), see the TT section below.
 
 ```toml
 # Sampling and adjust periods, microseconds
@@ -427,14 +426,7 @@ cat /sys/class/drm/card0/device/pp_dpm_sclk
 ### Monitoring Tools
 
 **CoolerControl (GUI):**
-```bash
-# Fedora
-sudo dnf copr enable terra/terra
-sudo dnf install coolercontrol
-
-# Bazzite
-ujust install-coolercontrol
-```
+On Bazzite run `ujust install-coolercontrol`. For Fedora, Arch and others see the install steps on the [sensors page](sensors.md#installation-on-fedora).
 
 Shows real-time GPU frequency, voltage, and temperature.
 
@@ -445,14 +437,7 @@ watch -n 1 'cat /sys/class/drm/card0/device/pp_dpm_sclk'
 ```
 
 **MangoHud (In-Game Overlay):**
-```bash
-# Install MangoHud
-sudo dnf install mangohud  # Fedora
-sudo pacman -S mangohud    # Arch
-
-# Run game with overlay
-mangohud %command%  # Steam launch option
-```
+Install steps (distro package, or the Flatpak layer if Steam itself is a Flatpak) are in [MangoHud](sensors.md#mangohud). Then use `mangohud %command%` as the Steam launch option.
 
 ## Troubleshooting
 
@@ -561,18 +546,7 @@ cat /sys/class/drm/card0/device/pp_dpm_sclk
 
 ### Black Screen on GPU Reset (Governor Running)
 
-**Symptoms:**
-- GPU crashes during a game, screen goes black and never recovers
-- System appears to be running (fans spinning, SSH may work) but no display output
-- Hard reboot required
-
-**Cause:** When the GPU crashes while the governor is actively managing frequencies, the GPU reset mechanism can't complete properly. The governor continues trying to write to sysfs during the reset, preventing recovery.
-
-**Workaround:**
-- Disable governor before playing crash-prone games: `sudo systemctl stop cyan-skillfish-governor-smu`
-- Re-enable after: `sudo systemctl start cyan-skillfish-governor-smu`
-
-**Long-term fix:** Use stable voltage/frequency settings that don't cause GPU crashes in the first place. If a specific game consistently crashes the GPU, increase voltage or reduce max frequency.
+If the GPU crashes during a game while the governor is running, the screen can stay black and only a hard reboot recovers it, because the governor keeps writing to sysfs during the reset. Stop the governor before crash-prone games (`sudo systemctl stop cyan-skillfish-governor-smu`) and use stable voltage and frequency settings. Full workaround: [Black Screen on GPU Reset](../troubleshooting/stability.md#black-screen-on-gpu-reset-governor-running).
 
 ### System Crashes with Governor
 
@@ -742,25 +716,13 @@ The [bc250_smu_oc](https://github.com/bc250-collective/bc250_smu_oc) tool overcl
 !!!warning "Stop this governor while you tune"
     Install `stress` first, and stop `cyan-skillfish-governor-smu` before running `bc250-detect` or a manual `bc250-apply`: the governor and these tools drive the same SMU registers. The [overclocking page](../bios/overclocking.md#cpu-overclocking-undervolting-smu-tool) explains why and lists the tool's limits and warnings.
 
-### Installation
+### Installation and Flags
 
-```bash
-git clone https://github.com/bc250-collective/bc250_smu_oc.git
-cd bc250_smu_oc
-pip install --user .
-```
-
-### Testing Frequencies
-
-```bash
-# Test 3700 MHz (auto-tunes voltage)
-sudo bc250-detect -f 3700 -v 1231
-
-# Test with --keep to maintain OC after tool exits
-sudo bc250-detect -f 3900 -v 1280 -k
-```
+Install steps, the `bc250-detect` and `bc250-apply` flags, the limits and the warning about stopping the SMU governor first are documented once, in [CPU Overclocking & Undervolting (SMU Tool)](../bios/overclocking.md#cpu-overclocking-undervolting-smu-tool). Stop the governor before running the tools.
 
 ### Verified CPU Overclock Results (Fedora 43, kernel 6.19.8)
+
+The 3700, 3800 and 3900 MHz targets used here are one user's results on one board, not tested values for yours.
 
 | Frequency | Auto-Tuned Voltage | 7zip MIPS | Temp (full load) | vs Stock |
 |-----------|-------------------|-----------|------------------|----------|
@@ -778,10 +740,10 @@ sudo bc250-detect -f 3900 -v 1280 -k
 
 ```bash
 # Test and generate config
-sudo bc250-detect -f 3900 -v 1280 -k -c /etc/bc250-overclock.conf
+bc250-detect --frequency 3900 --vid 1280 --keep --config /etc/bc250-overclock.conf
 
 # Install as systemd service
-sudo bc250-apply -a -i /etc/bc250-overclock.conf
+bc250-apply --apply --install /etc/bc250-overclock.conf
 sudo systemctl enable bc250-smu-oc
 ```
 
@@ -792,95 +754,68 @@ The OC service raises the boost ceiling at boot. Combined with ACPI P-States and
 
 ## ACPI Fix Installation
 
-The [bc250-acpi-fix](https://github.com/bc250-collective/bc250-acpi-fix) provides SSDT tables that enable CPU C-States (idle sleep) and P-States (frequency scaling). Both are confirmed working on kernel 6.19.8.
+The [e-tho/bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix) tables (release v1.1.1) fix CPU idle states (C-states) and publish CPU frequency scaling (P-states). They work on stock 6-core and unlocked 8-core boards, cover all 16 CPU definitions the firmware declares, and are the same for BIOS 1.00, 2.00, 3.00 and 5.00. The older `bc250-collective/bc250-acpi-fix` repository is archived and points to e-tho. The 8-core page covers what changes after the [8-core unlock](8core-unlock.md#acpi-tables-must-be-updated-too).
 
-On a board with the [8-core unlock](8core-unlock.md), build the archive below from the 16-thread tables in [mendesrr/bc250-acpi-fix-updated-8c](https://github.com/mendesrr/bc250-acpi-fix-updated-8c) instead, since these cover only the first 12 threads.
+!!!warning "Modded BIOSes"
+    Modded BIOSes may already inject their own ACPI fixes. To avoid conflicts, disable ACPI injection in the firmware setup if available, or rely on the BIOS-provided tables only.
 
 ### What It Enables
 
-- **C-States (SSDT-CST):** CPU cores enter C1/C2/C3 sleep states at idle, reducing power consumption
-- **P-States (SSDT-PST):** CPU frequency scales from 800 MHz to 3200 MHz using standard Linux cpufreq governors (schedutil, powersave, performance, etc.)
+- **C-states (SSDT-CPU):** replaces the broken idle state table, so cores enter C1/C2 at idle and reduce power consumption
+- **P-states (SSDT-PST):** CPU frequency scales from 800 MHz to 3.2 GHz (eight steps) using standard Linux cpufreq governors (schedutil, powersave, performance, etc.)
+- **SSDT-STUBS:** defines methods the firmware calls but never declares, which removes ACPI errors at boot
 
 ### Installation
 
-**Step 1: Clone and build the initrd override**
+The tables are loaded from the initrd through ACPI table upgrade, which most distribution kernels enable. Download the release assets (`acpi_override.cpio`, `SSDT-CPU.aml`, `SSDT-PST.aml`, `SSDT-STUBS.aml`) from the [v1.1.1 release](https://github.com/e-tho/bc250-acpi-fix/releases/tag/v1.1.1), or build them from source with `make` (needs `acpica`). Remove any previously installed ACPI tables first, because duplicates fail to load.
+
+**GRUB (Debian, Arch and most others).** Note `tee -a`, not `tee`:
 
 ```bash
-git clone https://github.com/bc250-collective/bc250-acpi-fix.git
-cd bc250-acpi-fix
-
-# Create ACPI override cpio archive
-mkdir -p kernel/firmware/acpi
-cp SSDT-CST.aml SSDT-PST.aml kernel/firmware/acpi/
-find kernel | cpio -o -H newc > /tmp/acpi_override.cpio
-
-# Copy to /boot
-sudo cp /tmp/acpi_override.cpio /boot/acpi_override.cpio
+sudo cp acpi_override.cpio /boot/
+echo 'GRUB_EARLY_INITRD_LINUX_CUSTOM="acpi_override.cpio"' | sudo tee -a /etc/default/grub
+sudo update-grub
 ```
 
-**Step 2: Add to boot loader**
-
-On Fedora (BLS entries):
+**Fedora, Nobara, Bazzite and other Universal Blue images.** The path is relative to the GRUB config in `/boot/grub2/`:
 
 ```bash
-# Edit the BLS entry for your current kernel
-sudo nano /boot/loader/entries/$(cat /etc/machine-id)-$(uname -r).conf
-
-# Prepend /acpi_override.cpio to the initrd line:
-# Before: initrd /initramfs-6.19.8-200.fc43.x86_64.img
-# After:  initrd /acpi_override.cpio /initramfs-6.19.8-200.fc43.x86_64.img
+sudo cp acpi_override.cpio /boot/
+echo 'GRUB_EARLY_INITRD_LINUX_CUSTOM="../../acpi_override.cpio"' | sudo tee -a /etc/default/grub
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg   # Fedora
+ujust regenerate-grub                         # Bazzite
 ```
 
-On Arch/Debian (GRUB):
+**systemd-boot.** Copy `acpi_override.cpio` to the EFI system partition and add it as the first `initrd` line of your entry under `loader/entries/`, before the normal initramfs line. Some distributions discard added lines when they regenerate entries on kernel updates.
+
+**mkinitcpio (CachyOS, Arch):**
 
 ```bash
-# Add to /etc/default/grub:
-GRUB_EARLY_INITRD_LINUX_CUSTOM="acpi_override.cpio"
-
-# Regenerate GRUB
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg  # Fedora
-sudo grub-mkconfig -o /boot/grub/grub.cfg    # Arch
-sudo update-grub                              # Debian
+sudo mkdir -p /etc/initcpio/acpi_override
+sudo cp SSDT-*.aml /etc/initcpio/acpi_override/
+sudo nano /etc/mkinitcpio.conf   # add acpi_override to HOOKS=(...), e.g. right after microcode
+sudo mkinitcpio -P
 ```
 
-On Bazzite, Fedora Atomic and other rpm-ostree distros:
+Edit the `HOOKS` line by hand. The `sed -i` one-liner in the upstream README for this step ends in `q`, which with `sed -i` writes the file back only up to the `HOOKS=` line and deletes everything after it.
 
-The two variants above do not apply here. An ostree system has no `/boot/loader/entries/<machine-id>-<kernel>.conf` (its BLS entries are regenerated `ostree-*.conf` files, and hand edits do not survive the next deployment), which is why the Fedora command opens an empty file. Use the dracut override method already documented on the [Fedora CoreOS page](../linux/fedora-coreos.md#enable-acpi-c-states-and-p-states) instead. Only the `git clone` from Step 1 is needed; skip the cpio archive:
+On rpm-ostree systems that cannot use the GRUB method, the dracut override on the [Fedora CoreOS page](../linux/fedora-coreos.md#enable-acpi-c-states-and-p-states) is an alternative.
 
-```bash
-sudo mkdir -p /etc/dracut.conf.d/acpi/
-sudo cp bc250-acpi-fix/*.aml /etc/dracut.conf.d/acpi/
-sudo tee /etc/dracut.conf.d/99-acpi-override.conf <<'CONF'
-acpi_override="yes"
-acpi_table_dir="/etc/dracut.conf.d/acpi"
-CONF
-sudo rpm-ostree initramfs --enable
-sudo systemctl reboot
-```
-
-After the reboot, `sudo dmesg | grep SSDT` should report both tables found in the initrd, as shown on the CoreOS page. Plain `dmesg` is not permitted for regular users on Bazzite.
-
-**Step 3: Reboot and verify**
+**Reboot and verify:**
 
 ```bash
-sudo reboot
+sudo dmesg | grep -iE 'ACPI.*(SSDT|Table Upgrade)'   # all three tables should load
+cpupower idle-info                                   # POLL, C1 and C2
+cpupower frequency-info                              # eight steps, 800 MHz to 3.2 GHz
 
-# After reboot, check C-states:
-ls /sys/devices/system/cpu/cpu0/cpuidle/
-# Should show state0, state1, state2, state3
-
-# Check P-states:
-cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_available_frequencies
-# Should show: 3200000 2550000 2325000 1960000 1820000 1600000 1271000 800000
-
-# Set recommended CPU governor:
+# Set the recommended CPU governor:
 echo schedutil | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 ```
 
-!!!warning "Kernel Update Note"
-    When you update to a new kernel, the BLS entry for the new kernel won't include the ACPI override. You'll need to edit the new entry or automate this with a kernel-install hook.
+Plain `dmesg` is not permitted for regular users on Bazzite, hence `sudo`. Cores idle at 800 MHz and boost to around 3.5 GHz under load, above the 3.2 GHz the tables publish.
 
-    This does not apply to the rpm-ostree method: with `rpm-ostree initramfs --enable`, the initramfs is regenerated with the tables on every deployment, so the override persists across updates.
+!!!note "Kernel updates"
+    With `GRUB_EARLY_INITRD_LINUX_CUSTOM` or the mkinitcpio hook the override persists across kernel updates. With systemd-boot, check that your entry still has the extra `initrd` line after an update.
 
 ## Community Resources
 
