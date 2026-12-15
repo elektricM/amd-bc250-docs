@@ -1,0 +1,45 @@
+name: Tested config
+description: Share a working (or failing) configuration
+title: "[Config] "
+labels: ["documentation"]
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Board and cooling
+      placeholder: "board revision, PSU, cooler"
+    validations:
+      required: true
+  - type: input
+    id: bios
+    attributes:
+      label: BIOS
+      placeholder: "version, stock or modded"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and version
+    validations:
+      required: true
+  - type: input
+    id: kernel
+    attributes:
+      label: Kernel version
+  - type: input
+    id: mesa
+    attributes:
+      label: Mesa version
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings used
+      description: Governor, core and CU unlock, VRAM split, overclock, launch options.
+  - type: textarea
+    id: results
+    attributes:
+      label: Game and workload results
+      description: What you ran, what worked, what did not, and frame rates if you measured them.
+    validations:
+      required: true

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BC-250 case catalogue",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "name", "author", "psu_family", "psu_label", "availability", "section", "description", "links", "printables_id", "makerworld_id", "thumbnail", "is_remix"],
+    "properties": {
+      "id": {"type": "string", "minLength": 1},
+      "name": {"type": "string", "minLength": 1},
+      "author": {"type": ["string", "null"]},
+      "psu_family": {"enum": ["flexatx", "other", "lop", "atx", "lrs", "server-1f", "hp-server", "sfx", "ps3", "tfx", "led-driver"]},
+      "psu_label": {"type": "string"},
+      "availability": {"enum": ["public", "discord", "wip", "commercial", "unpublished", "request", "unknown"]},
+      "section": {"type": "string", "minLength": 1},
+      "description": {"type": "string"},
+      "links": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "printables": {"type": "string", "format": "uri"},
+          "makerworld": {"type": "string", "format": "uri"},
+          "thingiverse": {"type": "string", "format": "uri"},
+          "cults3d": {"type": "string", "format": "uri"},
+          "reddit": {"type": "string", "format": "uri"},
+          "discord": {"type": "string", "format": "uri"},
+          "github": {"type": "string", "format": "uri"},
+          "ebay": {"type": "string", "format": "uri"},
+          "etsy": {"type": "string", "format": "uri"},
+          "gdrive": {"type": "string", "format": "uri"}
+        }
+      },
+      "printables_id": {"type": ["string", "null"]},
+      "makerworld_id": {"type": ["string", "null"]},
+      "thumbnail": {"type": ["string", "null"]},
+      "is_remix": {"type": "boolean"}
+    }
+  }
+}

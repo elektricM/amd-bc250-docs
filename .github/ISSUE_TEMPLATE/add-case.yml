@@ -1,0 +1,78 @@
+name: Add a case
+description: Suggest a BC-250 case or enclosure for the catalogue
+title: "[Case] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for adding a design. Only submit designs you have seen yourself. The catalogue lives in `docs/community/cases-data.json`.
+  - type: input
+    id: name
+    attributes:
+      label: Name of the case
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link (Printables, MakerWorld, Thingiverse, GitHub, Reddit, shop page)
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author or designer
+  - type: dropdown
+    id: psu
+    attributes:
+      label: PSU type
+      options:
+        - FlexATX
+        - Full ATX
+        - SFX
+        - TFX
+        - MeanWell LOP
+        - MeanWell LRS or UHP
+        - Server PSU
+        - PS3 PSU
+        - Other
+        - Unknown
+    validations:
+      required: true
+  - type: input
+    id: fan
+    attributes:
+      label: Fan size
+      placeholder: "for example 2x 120 mm"
+  - type: dropdown
+    id: price
+    attributes:
+      label: Free or paid
+      options:
+        - Free
+        - Paid
+        - Unknown
+    validations:
+      required: true
+  - type: input
+    id: photo
+    attributes:
+      label: Photo URL
+      description: Direct link to an image of the finished case, if there is one.
+  - type: dropdown
+    id: tested
+    attributes:
+      label: Tested on a BC-250?
+      options:
+        - "Yes, I built it and ran a BC-250 in it"
+        - "No, I have not tested it"
+        - "I do not know"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything else that helps, such as print settings, thermals or known problems.

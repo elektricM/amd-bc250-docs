@@ -2499,5 +2499,22 @@
     "makerworld_id": "3021754",
     "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USb3004f964d1b81/design/7660006e5f95fde0.png?x-oss-process=image%2Fformat%2Cwebp",
     "is_remix": true
+  },
+  {
+    "id": "rlapchynski-bc250-enclosure-flatstock",
+    "name": "BC250 Enclosure (Flatstock Enclosure)",
+    "author": "rLapchynski",
+    "psu_family": "other",
+    "psu_label": "?",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "GitHub repo with STEP files for front, middle and rear brackets under a 'Flatstock Enclosure' folder, plus a 'Panel Drawings' folder. Repo has no README and no description. PSU type not stated in what was visible.",
+    "links": {
+      "github": "https://github.com/rLapchynski/bc250-enclosure"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false
   }
 ]

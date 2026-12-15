@@ -44,6 +44,31 @@ Anything that helps the next person fix a problem faster:
 - Copy proprietary BIOS files or copyrighted content.
 - Mix unrelated changes in one PR.
 
+## Add a case to the catalogue
+
+The [cases catalogue](https://elektricm.github.io/amd-bc250-docs/community/cases/) is generated from `docs/community/cases-data.json`. There are two ways to add a design.
+
+**Path 1: issue form (no Git needed).** Open a [new issue](https://github.com/elektricM/amd-bc250-docs/issues/new/choose) and pick "Add a case". Fill in the name, link, author, PSU type, fan size, free or paid, a photo URL and whether you tested it on a BC-250. A maintainer adds the entry.
+
+**Path 2: pull request.** Append an object to the array in `docs/community/cases-data.json`. The file is checked against `docs/community/cases-schema.json` in CI, and ids must be unique. Fields:
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | Unique, lowercase, hyphenated (for example `author-case-name`) |
+| `name` | string | Design name |
+| `author` | string or null | Designer, if known |
+| `psu_family` | string | `flexatx`, `atx`, `sfx`, `lop`, `lrs`, `server-1f`, `hp-server`, `ps3`, `tfx`, `led-driver` or `other` |
+| `psu_label` | string | Human readable PSU, or `?` if unknown |
+| `availability` | string | `public`, `discord`, `wip`, `commercial`, `unpublished`, `request` or `unknown` |
+| `section` | string | Group heading on the page, normally matching the PSU type |
+| `description` | string | What it is and anything you verified. Do not guess |
+| `links` | object | Any of `printables`, `makerworld`, `thingiverse`, `cults3d`, `reddit`, `discord`, `github`, `ebay`, `etsy`, `gdrive` |
+| `printables_id`, `makerworld_id` | string or null | Numeric id from the model URL, as a string |
+| `thumbnail` | string or null | Image URL |
+| `is_remix` | boolean | Whether it is a remix of another design |
+
+Only add designs you have seen yourself. Mark anything unverified as such in the description, and update the design count at the top of `docs/community/cases.md`.
+
 ## Documentation Structure
 
 ```
@@ -173,7 +198,7 @@ sudo dnf install mesa-vulkan-drivers
 
 **Links:**
 ```markdown
-[Relative link to another page](../bios/flashing.md)
+[From a page in docs/linux/ to docs/bios/flashing.md](../bios/flashing.md)
 [External link](https://example.com/)
 ```
 ```
@@ -259,7 +284,7 @@ Then add to `mkdocs.yml`:
 ## Questions?
 
 - **Documentation issues:** Open an issue on GitHub
-- **General BC250 discussion:** Join Discord (but please document solutions here!)
+- **General BC250 discussion:** Join the [Discord](https://discord.gg/8eZfFWhczz) (but please document solutions here!)
 - **Pull request help:** Ask in the PR comments
 
 ## License
