@@ -151,6 +151,10 @@ Makes the game see a discrete GPU so it uses the full VRAM budget, see [WINE_HID
 **Status:** Playable
 **Expected:** 60 FPS with some settings adjustments
 
+## Streaming (Sunshine and Moonlight)
+
+[Sunshine](https://docs.lizardbyte.dev/projects/sunshine/) on the BC-250 and [Moonlight](https://moonlight-stream.org/) on another device let you play on a second screen. The BC-250 has no usable hardware video encoder: the [MastaG/linux-cachyos-bc250](https://github.com/MastaG/linux-cachyos-bc250) README says its attempt to enable the video block froze the machine. Sunshine therefore encodes on the CPU, which the game also needs. In Sunshine's web page, set the encoder to software if you get a black stream.
+
 ## Emulation
 
 ### Ryujinx (Nintendo Switch)

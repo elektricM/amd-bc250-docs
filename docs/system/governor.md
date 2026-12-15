@@ -72,6 +72,9 @@ The GPU governor is essential for BC-250 performance, enabling dynamic frequency
 - Works on all distros without kernel patching
 - Community recommended default (Mar 2026+)
 
+!!!tip "Use the latest release"
+    Install the newest [cyan-skillfish-governor release](https://github.com/filippor/cyan-skillfish-governor/releases). Its v0.4.15 release notes (2026-11-04) include "Start the governor only after amdgpu registers the GPU", which matters if the service fails or does nothing right after boot on an older version.
+
 **COPR:** `filippor/bazzite`
 **Repository:** [github.com/filippor/cyan-skillfish-governor (smu branch)](https://github.com/filippor/cyan-skillfish-governor/tree/smu)
 

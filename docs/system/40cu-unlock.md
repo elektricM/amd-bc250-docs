@@ -278,6 +278,15 @@ sudo ./scripts/bc250-cu-health-test.sh start
 
 The mask uses the standard `amdgpu.disable_cu` parameter at WGP granularity (disabling CU 6 also disables CU 7, same WGP). Full details, examples, and the `cu_map.sh` visualisation in duggasco's [README](https://github.com/duggasco/bc250-40cu-unlock#selective-cu-masking).
 
+### Unlock only the healthy WGPs (MastaG kernels)
+
+The patched CachyOS kernels from [MastaG/linux-cachyos-bc250](https://github.com/MastaG/linux-cachyos-bc250) (see [Patched BC-250 kernels](../linux/kernel.md#patched-bc-250-kernels)) document two kernel parameters for this unlock, in its [PATCHES.md](https://github.com/MastaG/linux-cachyos-bc250/blob/main/docs/PATCHES.md):
+
+- `amdgpu.bc250_cc_write_mode=3` enables all 16 disabled compute units.
+- `amdgpu.bc250_cc_wgp_mask` enables only some of them. It takes four comma-separated values, one per shader array, each at most `0x1f` (one bit per WGP, a pair of CUs). The README's example is `amdgpu.bc250_cc_wgp_mask=0x1d,0x1f,0x0f,0x1f`. Entries left out are all-on, and the mask takes precedence over `bc250_cc_write_mode`. A value that does not parse, a fifth entry or a mask above `0x1f` leaves the board as fused and logs a warning.
+
+To check it took effect, run `sudo dmesg | grep bc250-wgp-mask`: it prints one line per shader array. The README's own validation, by the reporter of its issue #14 on a board with a defective WGP pair, ended with the driver reporting 36 active CUs. The same thermal warnings as above apply. Both parameters only exist on those kernels.
+
 ## Disabling and Reverting
 
 ```bash

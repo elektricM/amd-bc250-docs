@@ -7,7 +7,7 @@
     "psu_label": "LOP-300-12",
     "availability": "public",
     "section": "MeanWell LOP",
-    "description": "Snap-on 3D-printed sleeve adapter for the BC-250 with internal MeanWell LOP-300-12 PSU. Friction-fit design with heated inserts, minimal post-processing. STEP source available on GitHub.",
+    "description": "Snap-on 3D-printed sleeve adapter for the BC-250 with internal MeanWell LOP-300-12 PSU. Friction-fit design with heated inserts, minimal post-processing. STEP source available on GitHub. Shell case files (front and rear shells, handle, connector) are in a companion repo: https://github.com/onemorecap/bc-250-shell-case.",
     "links": {
       "printables": "https://www.printables.com/model/1228207",
       "makerworld": "https://makerworld.com/en/models/1206445",
@@ -2532,6 +2532,108 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://fbi.cults3d.com/uploaders/24285847/illustration-file/be7c8040-7fa1-4f99-a5be-9e01884b4ed4/IMG_3906.jpeg",
+    "is_remix": false
+  },
+  {
+    "id": "gh-hafriedlander-bc250-case",
+    "name": "BC250 Case (hafriedlander)",
+    "author": "hafriedlander",
+    "psu_family": "flexatx",
+    "psu_label": "MetalFish FlexATX 300W (500W untested)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Blower-cooled case with a single 150x35mm blower fan cooling the board from front and back, about 5.8 litres. Uses a MetalFish FlexATX PSU (220V countries only per the README). A CH32V003 PMU handles PS_ON and a front LED panel over USB. Needs a 350mm build plate to print. Repo pushed 2026-06-07, no licence file.",
+    "links": {
+      "github": "https://github.com/hafriedlander/bc250-case"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false
+  },
+  {
+    "id": "gh-jardon-bc250-case",
+    "name": "Asrock BC-250 Case (jardon)",
+    "author": "jardon",
+    "psu_family": "other",
+    "psu_label": "Apevia ITX-PFC500W (ITX PSU)",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Compact case with a 120x32mm PWM blower fan. OpenSCAD source with separate parts for panels, rails, corners, ducts and feet. BOM lists the Apevia ITX-PFC500W. Repo pushed 2026-08-25, no licence file.",
+    "links": {
+      "github": "https://github.com/jardon/bc250-case"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false
+  },
+  {
+    "id": "gh-ivanov-innokentii-bc250-case",
+    "name": "Modular BC-250 case for A1 mini",
+    "author": "ivanov-innokentii",
+    "psu_family": "other",
+    "psu_label": "Dell L240ES-00",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Modular case printed on a Bambu Lab A1 mini in PLA and PETG (README in Russian). Takes 60mm and 120mm fans, 15mm thick. STEP files v53 and v54. Licence CC BY-NC-SA 4.0 (non-commercial). Repo pushed 2026-06-15.",
+    "links": {
+      "github": "https://github.com/ivanov-innokentii/BC250-case"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false
+  },
+  {
+    "id": "gh-safwyls-bc250-atxcase",
+    "name": "BC-250 ATX Case",
+    "author": "safwyls",
+    "psu_family": "atx",
+    "psu_label": "Thermaltake 500W 80+ White ATX PSU",
+    "availability": "public",
+    "section": "ATX",
+    "description": "Case for an ATX PSU with a standard tower CPU cooler (Peerless Assassin 120 SE). Two 120mm Arctic P12 Pro intake fans, optional 16mm AV switch. The author reports about 70C in Furmark. Repo pushed 2026-05-13, no licence file.",
+    "links": {
+      "github": "https://github.com/safwyls/BC-250_ATXCase"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false
+  },
+  {
+    "id": "gh-dandancheeseandham-parametric-bc250case",
+    "name": "BC250 printable chassis (parametric, rev 10)",
+    "author": "dandancheeseandham",
+    "psu_family": "other",
+    "psu_label": "GameMax GMXRPG600 (150x87x160mm)",
+    "availability": "wip",
+    "section": "Other / Unknown PSU",
+    "description": "OpenSCAD parametric PETG chassis with two horizontal tower heatsinks and one 120x40mm fan. Compact frame 548x193x218mm. Rev 10 has printable 3mf files in exports/, but the README lists physical fit checks as still pending. Repo pushed 2026-12-13, no licence file.",
+    "links": {
+      "github": "https://github.com/dandancheeseandham/parametric-bc250case"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false
+  },
+  {
+    "id": "gh-captmicr0-bc250-case-led-psu",
+    "name": "BC-250 Case For LED PSU",
+    "author": "captmicr0",
+    "psu_family": "led-driver",
+    "psu_label": "12V 33A 400W LED power supply",
+    "availability": "public",
+    "section": "LED Driver",
+    "description": "Front and rear shell plus fan insert plate, PETG (G-code in repo). Two Noctua NF-A6x25 PWM fans. Uses a 12V LED driver PSU, not a PC PSU. Repo pushed 2026-04-03, no licence file.",
+    "links": {
+      "github": "https://github.com/captmicr0/BC-250-Case-For-LED-PSU"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
     "is_remix": false
   }
 ]
