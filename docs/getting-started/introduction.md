@@ -24,7 +24,7 @@ With proper Linux setup, the BC-250 delivers performance comparable to:
 - Frame generation support via FSR
 
 **Example Performance:**
-- Cyberpunk 2077: 60-90 FPS (1080p, high settings, FSR enabled)
+- Cyberpunk 2077: 70-90 FPS (1080p, high settings, FSR enabled, no ray tracing)
 - Control: 40 FPS with ray tracing
 - DMC 5: 100+ FPS (1080p, high settings)
 
@@ -32,7 +32,7 @@ With proper Linux setup, the BC-250 delivers performance comparable to:
 
 - LLM inference via llama.cpp (Vulkan): ~60 tokens/sec for 8B models
 - Stable Diffusion: ~1.1 it/s (512x512, SD1.5)
-- 10-12GB usable VRAM depending on configuration
+- 10-12GB usable VRAM with the 4/6/8GB BIOS splits or the default limit; with the 512MB split it is 8.25GB by default and about 14.4 GiB with the kernel override (see [VRAM](../bios/vram.md#raising-the-dynamic-vram-limit))
 
 ### Limitations
 
@@ -45,7 +45,7 @@ With proper Linux setup, the BC-250 delivers performance comparable to:
 - Audio over DisplayPort needs a current kernel; older kernels play it slow or not at all (see [DisplayPort audio](../troubleshooting/audio.md))
 - No built-in WiFi/Bluetooth (USB adapters work)
 - Reduced floating-point throughput versus desktop Zen 2: the instruction set is complete, AVX2 included, but the 256-bit FPU datapath is halved (see [CPU specifications](../hardware/specifications.md#cpu-specifications))
-- High idle power consumption (~50-80W without optimization)
+- High idle power consumption (about 65-85W with the governor, 85-105W without)
 
 !!!danger "Do NOT Use Smokeless_UMAF"
     Do not use Smokeless_UMAF on the BC-250 — it may cause **permanent damage** to the board.
@@ -99,7 +99,7 @@ Ready to get started? Check out:
 
 ## Board Versions
 
-Most BC-250 boards are functionally identical, but you may encounter different BIOS versions (P2.00, P3.00, P4.00, P5.00). All can be flashed to the community-modded BIOS for optimal performance.
+Most BC-250 boards are functionally identical, but you may encounter different BIOS versions (1.00, 2.00, 3.00 or 5.00). All can be flashed to the community-modded BIOS for optimal performance.
 
 Some boards have minor heatsink variations (number of connecting tabs on fin tops), but these don't significantly affect cooling performance.
 
@@ -109,4 +109,4 @@ Some boards have minor heatsink variations (number of connecting tabs on fin top
 
 - [GitHub Documentation](https://github.com/elektricM/amd-bc250-docs)
 - [BIOS Repository](https://gitlab.com/TuxThePenguin0/bc250-bios/)
-- Discord Server (1000+ members, link in GitHub)
+- Discord Server (active community, [invite](https://discord.gg/8eZfFWhczz))

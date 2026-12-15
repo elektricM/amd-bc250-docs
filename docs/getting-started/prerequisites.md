@@ -9,7 +9,7 @@ Before you start, make sure you have everything you need. Missing a critical com
 **AMD BC-250 Board**
 
 - Where to buy: AliExpress, eBay
-- What to look for: Any BIOS version is fine (P2.00, P3.00, P4.00, P5.00)
+- What to look for: Any BIOS version is fine (boards ship with 1.00, 2.00, 3.00 or 5.00)
 - Avoid: Boards without heatsink or obvious physical damage
 
 ### Power Supply
@@ -24,9 +24,9 @@ Minimum requirements:
 
 **Power draw by use case:**
 
-- Idle: 70-85W (with governor), 85-105W (without governor)
-- Light gaming: 100-150W
-- Heavy gaming: 150-200W
+- Idle: 65-85W (with governor), 85-105W (without governor)
+- Medium gaming (1080p): 120-150W
+- Heavy gaming: 160-200W
 - Maximum load (RT on): Up to 235W (can exceed 250W+ with GPU frequency patch)
 
 **Recommended PSUs:**
@@ -50,12 +50,12 @@ The stock heatsink is passive and designed for rack-mount chassis airflow. You M
 
 **Best fans (by community testing):**
 
-1. **Arctic P12 Max / P12 Pro** - Best value, 6.9 mmH2O static pressure (P12 Pro more readily available)
+1. **Arctic P12 Max / P12 Pro** - Best value, high static pressure (P12 Max 4.35 mmH2O, P12 Pro PST 6.9 mmH2O per Arctic spec sheets; P12 Pro more readily available)
 2. **Noctua NF-A12x25** - Premium option, quieter
-3. **Arctic P14 Max** - Larger option if you have space
+3. **Arctic P14 PWM PST** - Larger option if you have space
 
 !!!danger "Fan Requirements"
-    You NEED high static pressure fans (3+ mmH2O). Standard case fans won't push enough air through the dense fin array.
+    You NEED high static pressure fans (P12 class). Standard case fans won't push enough air through the dense fin array.
 
 **Heatsink modification:** Required for axial fans
 
@@ -110,12 +110,12 @@ The BC-250 requires Linux for GPU support. Windows has NO drivers.
 - CachyOS (best performance, harder setup)
 - Manjaro
 - Arch Linux (for advanced users)
-- Ubuntu (with Mesa 25.1.5+ PPA)
+- Ubuntu (with a Mesa 25.1+ PPA)
 - SteamOS (now has updated Mesa)
 
 **Avoid:**
 
-- Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 (GPU driver issues — fixed in 6.17.11+)
+- Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 (GPU driver issues, reported fixed in 6.17.11). Pick a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels)
 
 [Full distribution comparison →](../linux/distributions.md)
 
