@@ -1,745 +1,125 @@
 # RADV Driver Guide for BC-250
 
-This guide covers the Radeon Vulkan (RADV) driver, which is the primary graphics driver for BC-250 on Linux.
+RADV is the open-source Vulkan driver in Mesa and the only graphics driver for the BC-250 on Linux. These docs cover Linux only. Games use it directly through Vulkan (Steam/Proton uses it through DXVK), and OpenGL apps use Mesa's radeonsi driver or, optionally, Zink (OpenGL on top of Vulkan).
 
----
+AMDVLK and AMD's proprietary driver do not support this GPU, and neither does ROCm (see [Local AI](../system/local-ai.md)).
 
-## What is RADV?
+## The GPU as Linux sees it
 
-**RADV** (Radeon Vulkan) is the open-source Vulkan driver for AMD GPUs, developed as part of Mesa. It provides Vulkan API support for the BC-250's "Cyan Skillfish" GPU (GFX1013 architecture).
+- **Codename:** Cyan Skillfish, architecture GFX1013 (RDNA 1.5)
+- **Compute units:** 24 (a 40 CU unlock exists, see [40 CU unlock](../system/40cu-unlock.md))
+- **Memory:** 512 MB BIOS split plus dynamic GTT of up to about 14.4 GiB shared with the CPU, see [VRAM](../bios/vram.md#raising-the-dynamic-vram-limit)
+- **Vulkan name:** `AMD Radeon Graphics (RADV GFX1013)`
 
-### Why RADV for BC-250?
+## Mesa version and installation
 
-These docs cover Linux only. Windows is not supported here. On Linux, RADV is the graphics driver to use:
+BC-250 support arrived in Mesa 25.1.0, and some newer releases have their own problems. See [Mesa version requirements](../linux/mesa.md#version-requirements) for what to install and [Mesa installation by distribution](../linux/mesa.md#installation-by-distribution) for the commands. On Debian 13 use [trixie-backports](../linux/mesa.md#debian-13-trixie).
 
-- **Open-source** - Part of Mesa, actively maintained
-- **BC-250 specific support** - Added in Mesa 25.1.0
-- **Better than alternatives** - AMDVLK and proprietary drivers don't support this GPU
-- **Vulkan + Zink** - Handles both Vulkan games and OpenGL (via Zink translation)
+## Check that RADV is active
 
-### BC-250 GPU Architecture
-
-- **Codename:** Cyan Skillfish
-- **Architecture:** GFX1013 (RDNA 1.5)
-- **Compute Units:** 24 RDNA2 CUs
-- **Features:** Hardware ray tracing cores
-- **VRAM:** 512MB BIOS split plus dynamic GTT up to about 14.4 GiB (shared with CPU), see [VRAM](../bios/vram.md#raising-the-dynamic-vram-limit)
-- **Vulkan ID:** `RADV GFX1013`
-
-!!! note "RDNA 1.5 Hybrid"
-    The BC-250 uses a unique hybrid architecture combining Zen 2 CPU cores with cut-down PS5 GPU cores. It's not a standard AMD APU - it uses GDDR6 instead of DDR4/DDR5, and has hardware features not found in consumer APUs.
-
----
-
-## Mesa Version Requirements
-
-### Minimum: Mesa 25.1.0
-
-BC-250 support was added upstream in Mesa 25.1.0. **Do not use older versions** - they will not work properly or at all.
-
-### Recommended: current stable, 25.3 or newer
-
-Use the current stable Mesa from your distribution, 25.3 or newer. See [Mesa version requirements](../linux/mesa.md#version-requirements) for the minimum, the recommendation and the evidence.
-
-- **25.1.0** - Initial BC-250 support (the minimum)
-- **25.3.6** - Confirmed working (Fedora 43, March 2026)
-
-### What Changed in Mesa 25.1?
-
-Mesa 25.1 includes critical fixes for BC-250:
-
-1. **Compute queue fix** - Disables broken compute-only queue ([MR 33116](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/33116))
-2. **Unified heap on APU** - Memory management improvements
-3. **GFX1013 recognition** - Proper GPU identification
-4. **Artifact fixes** - Reduces visual glitches
-
-!!! warning "Mesa 25.0 and Older"
-    Mesa versions before 25.1 require custom patches and are no longer supported. All major distributions now have Mesa 25.1+ in their repositories.
-
----
-
-## Installation by Distribution
-
-### Fedora 43
-
-Mesa 25.1 is now in mainline Fedora repositories (as of Fedora 43):
+Run these in a terminal (`vulkaninfo` is in the `vulkan-tools` package, `glxinfo` in `mesa-utils`):
 
 ```bash
-# Update to latest Mesa
-sudo dnf update mesa-*
+vulkaninfo | grep -E "driverName|deviceName"
+# driverName = radv
+# deviceName = AMD Radeon Graphics (RADV GFX1013)
 
-# Verify version
-glxinfo | grep "OpenGL version"
-# Should show: Mesa 25.1.X or newer
-```
-
-!!!warning "Fedora 42 is End of Life"
-    Fedora 42 reached EOL. Upgrade to Fedora 43 for current Mesa packages.
-
-### Bazzite
-
-Bazzite includes Mesa 25.1+ by default:
-
-```bash
-# Check Mesa version
-rpm -qa | grep mesa
-
-# Update if needed
-rpm-ostree upgrade
-
-# For flatpak apps, install mesa-git (see Flatpak section below)
-```
-
-### Arch Linux / CachyOS
-
-Mesa 25.1+ is in the official Arch repositories:
-
-```bash
-# Install/update Mesa
-sudo pacman -S mesa vulkan-radeon lib32-vulkan-radeon
-
-# Verify installation
-pacman -Q mesa vulkan-radeon
-```
-
-**CachyOS** uses the same packages but may have additional optimizations:
-
-```bash
-# CachyOS may have mesa-git available
-sudo pacman -S mesa-git vulkan-radeon-git
-```
-
-### Debian / PikaOS
-
-**Debian 13 (trixie)** stable ships Mesa 25.0.7, which is too old. Use `trixie-backports` (see [Mesa on Debian](../linux/mesa.md#debian-13-trixie)), not experimental:
-
-```bash
-# Add trixie-backports
-echo "deb http://deb.debian.org/debian trixie-backports main contrib non-free non-free-firmware" | sudo tee /etc/apt/sources.list.d/backports.list
-
-# Install Mesa from backports
-sudo apt update
-sudo apt install -t trixie-backports mesa-vulkan-drivers libgl1-mesa-dri mesa-utils
-
-# Verify
-glxinfo | grep "OpenGL version"
-```
-
-**PikaOS** includes Mesa 25.1+ out of the box:
-
-```bash
-# Update system
-sudo apt update && sudo apt upgrade
-
-# Mesa 25.1 should be installed by default
-```
-
-### Manjaro
-
-Manjaro repositories include Mesa 25.1+:
-
-```bash
-# Update Mesa
-sudo pacman -Syu mesa
-
-# Install Vulkan drivers
-sudo pacman -S vulkan-radeon lib32-vulkan-radeon
-```
-
----
-
-## Verification Commands
-
-### Check Mesa Version
-
-```bash
-# OpenGL version string includes Mesa version
-glxinfo | grep "OpenGL version"
-# Expected: OpenGL version string: 4.6 (Compatibility Profile) Mesa 25.1.X
-
-# Alternative method
-vulkaninfo | grep "driverVersion"
-```
-
-### Check RADV is Active
-
-```bash
-# Should show RADV, not AMDVLK or llvmpipe
-vulkaninfo | grep "driverName"
-# Expected: driverName = radv
-
-# Check GPU name
-vulkaninfo | grep "deviceName"
-# Expected: deviceName = AMD Radeon Graphics (RADV GFX1013)
-```
-
-### Check Vulkan Capabilities
-
-```bash
-# Full Vulkan device info
-vulkaninfo | grep -A 20 "VkPhysicalDeviceProperties"
-
-# Should show:
-# - deviceType = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
-# - vendorID = 0x1002 (AMD)
-# - driverName = radv
-```
-
-### Verify GPU is Not Using Software Rendering
-
-```bash
-# Check for llvmpipe (software rendering)
-vulkaninfo | grep -i llvmpipe
-# Should return NOTHING - if llvmpipe appears, GPU is not working
-
-# Alternative check
 glxinfo | grep "OpenGL renderer"
-# Should show: AMD Radeon Graphics (gfx1013, LLVM...)
-# NOT: llvmpipe or software rasterizer
+# AMD Radeon Graphics (radv gfx1013 ...), NOT llvmpipe
 ```
 
----
+If you see `llvmpipe` (CPU software rendering) or no device, go to [Troubleshooting](#troubleshooting).
 
-## Performance Tuning
+## Tuning
 
-### Environment Variables
-
-These environment variables control RADV behavior and can fix issues or improve performance.
-
-#### Core RADV Variables
-
-```bash
-# Force RADV (not AMDVLK) - usually automatic
-export AMD_VULKAN_ICD=RADV
-
-# Disable hierarchical Z buffer (fixes some visual glitches)
-export RADV_DEBUG=nohiz
-
-# nocompute is not needed on Mesa 25.1+, see the environment variables page
-```
-
-!!! info "RADV_DEBUG=nocompute on Mesa 25.1+"
-    Mesa 25.1 includes [MR 33116](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/33116) which automatically disables the broken compute-only queue. You do not need `RADV_DEBUG=nocompute` on Mesa 25.1 and newer, see [environment variables](environment.md#radv_debugnocompute).
-
-#### Memory Management
-
-```bash
-# Enable unified heap on APU (recommended)
-# Add to /etc/drirc:
-<driconf>
-    <device>
-        <application name="Default">
-            <option name="radv_enable_unified_heap_on_apu" value="true" />
-        </application>
-    </device>
-</driconf>
-```
-
-This configuration improves memory management for the BC-250's shared CPU/GPU memory architecture.
-
-#### OpenGL via Zink
-
-For OpenGL applications, use Zink (OpenGL on Vulkan) for better performance:
-
-```bash
-# Force Zink for OpenGL
-export MESA_LOADER_DRIVER_OVERRIDE=zink
-
-# Or per-application
-MESA_LOADER_DRIVER_OVERRIDE=zink ./opengl_game
-```
-
-### Steam Launch Options
-
-Set environment variables per-game in Steam:
-
-```bash
-# Right-click game -> Properties -> Launch Options
-
-# Basic (recommended)
-RADV_DEBUG=nohiz %command%
-
-# With Zink for OpenGL games
-MESA_LOADER_DRIVER_OVERRIDE=zink %command%
-
-# All combined
-AMD_VULKAN_ICD=RADV RADV_DEBUG=nohiz %command%
-```
-
-### System-Wide Configuration
-
-For system-wide settings, add to `/etc/environment`:
-
-```bash
-# Edit /etc/environment
-sudo nano /etc/environment
-
-# Add these lines:
-AMD_VULKAN_ICD=RADV
-RADV_DEBUG=nohiz
-MESA_LOADER_DRIVER_OVERRIDE=zink
-```
-
-**Apply changes:**
-```bash
-# Log out and back in, or reboot
-sudo reboot
-```
-
-### Vulkan ICD Configuration
-
-Make sure RADV ICD files are used by Vulkan loader:
-
-```bash
-# Check ICD files exist
-ls /usr/share/vulkan/icd.d/
-# Should show: radeon_icd.x86_64.json, radeon_icd.i686.json
-
-# If needed, manually set ICD files
-export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json:/usr/share/vulkan/icd.d/radeon_icd.i686.json
-```
-
-This is rarely needed on modern distributions but may help with hardware acceleration in Steam Big Picture mode.
-
----
+Variables such as `RADV_DEBUG=nohiz`, Zink, the drirc unified heap setting and the Vulkan ICD path, and how to set them per game or system-wide, are on the [Environment Variables](environment.md) page. On a current Mesa you do not need to set anything until a game shows a problem.
 
 ## Known Issues with RADV on BC-250
 
 ### Visual Artifacts and Glitches
 
-**Symptoms:**
-- Texture corruption
-- Flickering
-- Visual glitches in games
-- Black textures
+Texture corruption, flickering, black textures or black squares. In order:
 
-**Solutions:**
+1. Update Mesa (see above). Many artifacts were fixed upstream.
+2. Add `RADV_DEBUG=nohiz` to the game's Steam launch options (disables the hierarchical Z buffer): `RADV_DEBUG=nohiz %command%`
+3. Enable the unified heap in drirc, see [environment variables](environment.md#radv_enable_unified_heap_on_apu).
+4. Try a [recommended kernel](../linux/kernel.md#recommended-kernels).
 
-1. **Update Mesa** (current stable, 25.3 or newer) - Many artifacts fixed in newer versions
-2. **Use `RADV_DEBUG=nohiz`** - Disables hierarchical Z buffer
-3. **Apply [MR 33962](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/33962)** - Additional artifact fixes (may need to compile Mesa yourself)
-4. **Enable unified heap** - Add drirc configuration (see Memory Management section)
+### Compute Queue
 
-```bash
-# Test with nohiz first
-RADV_DEBUG=nohiz ./game
-
-# If nohiz doesn't fix black squares, force ACO backend
-RADV_DEBUG=aco AMD_DEBUG=aco ./game
-```
-
-!!!tip "ACO Backend for Persistent Black Squares"
-    Some users on custom/patched kernels (e.g. Vietnam rebase, deck-patched) report that `RADV_DEBUG=nohiz` alone doesn't resolve black square artifacts. Forcing the ACO shader compiler backend with `RADV_DEBUG=aco AMD_DEBUG=aco` has been reported to eliminate these glitches entirely.
-
-### Compute Queue Issues
-
-**Symptoms:**
-- Games crash on launch
-- Applications hang when using compute shaders
-- "Out of memory" errors despite available VRAM
-
-**Solution:**
-
-The compute-only queue on BC-250 is broken. Mesa 25.1+ disables it automatically, so no environment variable is needed.
-
-**Background:** The BC-250's compute queue has hardware issues. Mesa 25.1 includes a workaround that detects GFX1013 and disables the compute-only queue by default.
+The BC-250 compute-only queue is broken (crashes at launch, hangs in compute shaders). Mesa 25.1 and newer disable it automatically for this board, so no variable is needed, see [environment variables](environment.md#radv_debugnocompute).
 
 ### Limited VRAM Visibility in Vulkan
 
-**Symptoms:**
-- Vulkan sees only ~10GB of 12GB VRAM split
-- Applications report less memory than configured in BIOS
+Vulkan may report less memory than the BIOS split (about 10 GB of a 12 GB GPU split, for example). ROCm sees the full amount. Raising the TTM limits lets the GPU use more system memory, see [Raising the dynamic VRAM limit](../bios/vram.md#raising-the-dynamic-vram-limit).
 
-**Explanation:**
+### No Video Encode/Decode Acceleration
 
-This is a known limitation with Vulkan on BC-250. ROCm can see the full VRAM, but RADV may report less:
+VA-API does not work: `vainfo` fails with `vaInitialize failed with error code -1`. The video block (VCN) firmware is blocked by Sony and this is unlikely to change. Use software decoding (mpv and VLC fall back automatically) and the x264 software encoder in OBS.
 
-- **BIOS configured:** 4GB CPU / 12GB GPU
-- **Vulkan reports:** ~10GB available
-- **ROCm reports:** Full 12GB
+### Ray Tracing
 
-**Workaround:**
+The BC-250 has RDNA 1.5 ray tracing hardware, which is slow. Turn ray tracing off in demanding games, or use a lower resolution.
 
-Increase TTM memory limits to expose more system memory to GPU:
+## Local AI
+
+The Vulkan backend of llama.cpp runs on RADV and is the supported way to run LLMs on this board. Setup, speeds and the `GGML_VK_FORCE_MAX_ALLOCATION_SIZE` variable are covered in [Local AI](../system/local-ai.md) and [environment variables](environment.md#ggml_vk_force_max_allocation_size). To free about 800 MB of RAM for a model, run the board without a desktop (reversible):
 
 ```bash
-# Add to /etc/modprobe.d/ttm-mem-limit.conf
-options ttm pages_limit=3959290 page_pool_size=3959290
-
-# Rebuild initramfs
-sudo dracut --regenerate-all --force  # Fedora
-sudo mkinitcpio -P                     # Arch
-sudo update-initramfs -u               # Debian/Ubuntu
-
-# Reboot
-```
-
-This allows the GPU to use system RAM as VRAM overflow, partially compensating for the limited visibility.
-
-### No Video Encoding/Decoding Hardware Acceleration
-
-**Symptoms:**
-- VA-API doesn't work
-- `vainfo` shows errors or no devices
-- Hardware video encoding fails
-
-**Explanation:**
-
-The BC-250's video encode/decode hardware (VCN) does not work because the required firmware is blocked by Sony. This is unlikely to change, as Sony controls the firmware release:
-
-```bash
-# vainfo will fail
-vainfo
-# Error: vaInitialize failed with error code -1 (unknown libva error)
-```
-
-**Workaround:**
-
-Use software encoding/decoding (CPU). Performance is acceptable for most use cases:
-
-```bash
-# For video playback, use software decoding
-# mpv, VLC, etc. will fall back automatically
-
-# For OBS recording, use software encoder (x264)
-```
-
-### Ray Tracing Performance
-
-**Symptoms:**
-- Ray traced games run slowly
-- RT cores not being utilized effectively
-
-**Explanation:**
-
-The BC-250 has hardware RT cores, but they're RDNA 1.5 generation (not as efficient as RDNA 2/3). Mesa's RT implementation is improving but not fully optimized for GFX1013:
-
-- Portal RTX: ~40 FPS at 720p (with RT)
-- Quake 2 RTX: Playable but slow
-- Modern RT games: Generally too demanding
-
-**Recommendations:**
-- Disable ray tracing in demanding games
-- Use lower resolutions (720p-900p) for RT games
-- Wait for Mesa improvements
-
----
-
-## Comparison with Other AMD Drivers
-
-### RADV vs AMDVLK
-
-| Feature | RADV | AMDVLK |
-|---------|------|--------|
-| **Open Source** | Yes (Mesa) | Yes (AMD) |
-| **BC-250 Support** | ✅ Yes (Mesa 25.1+) | ❌ No |
-| **Performance** | Better for most games | Good for some specific games |
-| **Updates** | Frequent (Mesa releases) | Less frequent |
-| **Compatibility** | Excellent | Limited for BC-250 |
-
-**Verdict:** RADV is the only choice for BC-250. AMDVLK does not support GFX1013.
-
-### RADV vs Proprietary AMD Drivers
-
-| Feature | RADV | AMD PRO |
-|---------|------|---------|
-| **BC-250 Support** | ✅ Yes | ❌ No |
-| **Gaming** | Excellent | Not applicable |
-| **OpenGL** | Via Zink | Native |
-| **Vulkan** | Native | Native |
-| **Linux Kernel** | Upstream AMDGPU | Same (amdgpu) |
-
-**Verdict:** AMD's proprietary driver (AMDGPU-PRO) does not support BC-250. Even the open-source amdgpu kernel module + proprietary userspace won't work. RADV is required.
-
-### RADV vs ROCm
-
-| Feature | RADV | ROCm |
-|---------|------|------|
-| **Purpose** | Gaming (Vulkan) | Compute (HIP/OpenCL) |
-| **BC-250 Support** | ✅ Full | ⚠️ Partial |
-| **Graphics** | Excellent | No |
-| **Compute** | Limited (Vulkan compute) | Full (when working) |
-| **AI/ML** | Via Vulkan backends | Native |
-
-**Verdict:** Use RADV for gaming, ROCm for compute workloads (if you can get it working - see LLM inference section).
-
-!!! warning "ROCm on BC-250 is Experimental"
-    ROCm support for GFX1013 is incomplete. rocBLAS is missing pre-compiled kernels for this architecture, requiring manual compilation or workarounds. For most users, stick with RADV + Vulkan compute backends (e.g., for llama.cpp).
-
----
-
-## Advanced Topics
-
-### Mesa Compilation from Source
-
-If you need bleeding-edge fixes or custom patches:
-
-#### Install Build Dependencies
-
-**Fedora:**
-```bash
-sudo dnf install meson ninja-build gcc g++ python3-mako \
-    libdrm-devel libxcb-devel libX11-devel libxshmfence-devel \
-    libXext-devel libXfixes-devel libXrandr-devel \
-    wayland-protocols-devel wayland-devel \
-    elfutils-devel llvm-devel cmake flex bison
-```
-
-**Arch:**
-```bash
-sudo pacman -S meson ninja gcc python-mako libdrm libxcb libx11 \
-    libxshmfence libxext libxfixes libxrandr \
-    wayland wayland-protocols elfutils llvm cmake flex bison
-```
-
-#### Compile Mesa
-
-```bash
-# Clone Mesa
-git clone https://gitlab.freedesktop.org/mesa/mesa.git
-cd mesa
-
-# Checkout stable branch or apply custom patches
-git checkout mesa-25.1
-
-# Apply custom patches if needed
-# git am /path/to/patch.patch
-
-# Configure build
-meson setup builddir/ \
-    -Dprefix=/usr/local \
-    -Dvulkan-drivers=amd \
-    -Dgallium-drivers=radeonsi,zink \
-    -Dplatforms=x11,wayland \
-    -Dbuildtype=release
-
-# Compile (use all CPU cores)
-meson compile -C builddir/
-
-# Install
-sudo meson install -C builddir/
-
-# Verify
-glxinfo | grep "OpenGL version"
-vulkaninfo | grep "driverName"
-```
-
-!!! danger "Compiling Mesa Can Break Your System"
-    Installing Mesa to `/usr/local` may conflict with system packages. Only do this if you know how to revert changes. Consider using a separate prefix like `/opt/mesa-git` and setting `LD_LIBRARY_PATH`.
-
-#### Applying BC-250 Specific Patches
-
-Some community patches may not be upstream yet:
-
-```bash
-# Example: Apply MR 33962 (artifact fixes)
-cd mesa
-git fetch origin merge-requests/33962/head:mr33962
-git checkout mr33962
-
-# Compile as above
-```
-
-### Using Flatpak Apps with Mesa-git
-
-Flatpak apps use their own runtime Mesa, which may be outdated. Force them to use newer Mesa:
-
-```bash
-# Add Flathub Beta repository
-flatpak remote-add --if-not-exists flathub-beta \
-    https://flathub.org/beta-repo/flathub-beta.flatpakrepo
-
-# Install mesa-git for runtime 24.08 (check your flatpak runtime version)
-flatpak install --system flathub-beta org.freedesktop.Platform.GL.mesa-git//24.08
-flatpak install --system flathub-beta org.freedesktop.Platform.GL32.mesa-git//24.08
-
-# Configure systemd to use mesa-git
-sudo mkdir -p /etc/systemd/system/service.d
-sudo bash -c 'echo -e "[Service]\nEnvironment=FLATPAK_GL_DRIVERS=mesa-git" > \
-    /etc/systemd/system/service.d/99-flatpak-mesa-git.conf'
-
-# Reboot or restart flatpak services
-sudo systemctl daemon-reload
-```
-
-**Verify:**
-```bash
-# Run flatpak app and check Mesa version
-flatpak run --command=sh com.valvesoftware.Steam
-$ glxinfo | grep "OpenGL version"
-```
-
-!!! note "Flatpak Runtime Version"
-    Runtimes older than 23.08 may not support Mesa 25.1. Ensure your flatpak apps use runtime 24.08 or newer.
-
-### LLM Inference with Vulkan
-
-For running large language models (LLMs) using Vulkan backend:
-
-**llama.cpp with Vulkan:**
-
-```bash
-# Download pre-compiled llama.cpp Vulkan binary
-wget https://github.com/ggerganov/llama.cpp/releases/download/b6104/llama-b6104-bin-ubuntu-vulkan-x64.zip
-unzip llama-b6104-bin-ubuntu-vulkan-x64.zip
-cd build/bin
-
-# Set environment variable to avoid OOM errors
-export GGML_VK_FORCE_MAX_ALLOCATION_SIZE=2000000000  # 2GB chunks
-
-# Run inference
-./llama-server --model /path/to/model.gguf --gpu-layers 99
-
-# Expected output:
-# ggml_vulkan: Found 1 Vulkan devices:
-# ggml_vulkan: 0 = AMD Radeon Graphics (RADV GFX1013) (radv) | uma: 1 | fp16: 1
-```
-
-**Performance:**
-- 4-bit quantized 8B model: ~60 tokens/sec
-- ~14.2 GB available VRAM with desktop running, 256-512MB BIOS VRAM setting sufficient (dynamic allocation handles the rest)
-- Vulkan backend more stable than ROCm for BC-250
-
-**Tip: Headless mode for maximum VRAM:**
-```bash
-# Disable GUI to free ~800MB RAM for inference
 sudo systemctl set-default multi-user.target && sudo reboot
-
-# Restore GUI later
+# later, to get the desktop back:
 sudo systemctl set-default graphical.target && sudo reboot
 ```
 
-**Known Issues:**
-- Vulkan sees ~10GB of 12GB VRAM (see VRAM visibility issue above)
-- Large models (70B+) may OOM even with quantization
-- Use `GGML_VK_FORCE_MAX_ALLOCATION_SIZE` to prevent allocation errors
-
----
-
 ## Troubleshooting
 
-### RADV Not Being Used (llvmpipe fallback)
+### RADV Not Being Used (llvmpipe)
 
-**Symptoms:**
-```bash
-vulkaninfo | grep deviceName
-# Shows: llvmpipe (LLVM 18.1.0, 256 bits)
-```
+`vulkaninfo | grep deviceName` shows `llvmpipe`. Mesa's Vulkan driver is missing or the kernel driver did not load.
 
-**Cause:** Mesa drivers not installed or not working.
+1. Check the Mesa version: `glxinfo | grep "OpenGL version"`
+2. Install the RADV package: `sudo dnf install mesa-vulkan-drivers` (Fedora), `sudo pacman -S vulkan-radeon` (Arch), `sudo apt install mesa-vulkan-drivers` (Debian, Ubuntu)
+3. Check the kernel module: `lsmod | grep amdgpu`
+4. Look for errors: `dmesg | grep -i amdgpu`
 
-**Solution:**
-1. Verify Mesa version: `glxinfo | grep Mesa`
-2. Install Vulkan RADV driver: `sudo dnf install mesa-vulkan-drivers` (Fedora) or equivalent
-3. Check amdgpu kernel module: `lsmod | grep amdgpu`
-4. Check dmesg for errors: `dmesg | grep -i amdgpu`
+More in [Mesa troubleshooting](../linux/mesa.md#troubleshooting).
 
 ### Vulkan Initialization Fails
 
-**Symptoms:**
+`vulkaninfo` prints `Failed to create Vulkan instance` or `No drivers found`: the Vulkan driver description files are missing.
+
 ```bash
-vulkaninfo
-# Failed to create Vulkan instance
-# ERROR: [Loader Message] Code 0 : No drivers found
-```
+ls /usr/share/vulkan/icd.d/         # should contain radeon_icd.x86_64.json
 
-**Cause:** ICD files missing or incorrect.
-
-**Solution:**
-```bash
-# Check ICD files
-ls /usr/share/vulkan/icd.d/
-# Should have: radeon_icd.x86_64.json
-
-# Manually set ICD path
-export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json
-
-# Reinstall Mesa Vulkan drivers
+# Reinstall the driver
 sudo dnf reinstall mesa-vulkan-drivers  # Fedora
 sudo pacman -S vulkan-radeon            # Arch
 ```
 
-### Visual Artifacts Persist After Mesa 25.1
-
-**Symptoms:**
-- Textures still corrupted
-- Flickering in certain games
-- Black squares/triangles
-
-**Solution (priority order):**
-
-1. **Update to the current stable Mesa** (25.3 or newer)
-2. **Use `RADV_DEBUG=nohiz`**
-3. **Apply MR 33962 patch** (requires compiling Mesa)
-4. **Enable unified heap in drirc** (see Memory Management section)
-5. **Test with a recommended kernel**, see [Recommended kernels](../linux/kernel.md#recommended-kernels)
+If the file exists but is still not found, set `VK_ICD_FILENAMES`, see [environment variables](environment.md#vk_icd_filenames).
 
 ### Games Crash on Shader Compilation
 
-**Symptoms:**
-- Game crashes during loading
-- "Compiling shaders" freezes
-- Steam shader pre-caching fails
+The game crashes while loading, "Compiling shaders" freezes, or Steam shader pre-caching fails. Clear the caches and retry:
 
-**Solution:**
 ```bash
-# Clear shader cache
 rm -rf ~/.cache/mesa_shader_cache
 rm -rf ~/.local/share/Steam/steamapps/shadercache
-
-# Disable shader cache temporarily
-export MESA_SHADER_CACHE_DISABLE=1
-
-# Run game
-./game
-
-# If that works, re-enable cache and pre-compile:
-unset MESA_SHADER_CACHE_DISABLE
-# Let game rebuild cache
 ```
+
+To test without the cache, set `MESA_SHADER_CACHE_DISABLE=1` (Steam launch options: `MESA_SHADER_CACHE_DISABLE=1 %command%`). If that fixes the crash, remove the variable again and let the game rebuild its cache.
 
 ### Poor Performance Despite RADV Working
 
-**Symptoms:**
-- Low FPS in games
-- GPU usage low in `nvtop`
-- GPU frequency stuck at 1500MHz
+Low FPS, low GPU use in `nvtop`, or the GPU clock stuck at 1500 MHz usually means the GPU governor is not running.
 
-**Cause:** GPU governor not running (see System Configuration guide).
-
-**Quick Check:**
 ```bash
-# Check GPU frequency
-cat /sys/class/drm/card0/device/pp_dpm_sclk
-
-# Should show multiple frequency levels with * at current:
-# 0: 1000Mhz
-# 1: 1500Mhz *
-# 2: 2000Mhz
-
-# If stuck at 1500MHz, governor is not working
+cat /sys/class/drm/card0/device/pp_dpm_sclk   # * marks the current clock
 systemctl status cyan-skillfish-governor-smu
 ```
 
-**Solution:** Install and configure GPU governor (see [System Configuration](../system/governor.md) guide).
+If the clock is stuck and the service is not running, set up the governor: [GPU Governor Setup](../system/governor.md).
 
----
+## See also
 
-## Summary
-
-**RADV** is the only working graphics driver for BC-250 on Linux:
-
-- ✅ **Required:** Mesa 25.1.0 minimum (current stable, 25.3 or newer, recommended)
-- ✅ **Works with:** All major Linux distributions (Fedora, Arch, Debian, Bazzite, etc.)
-- ✅ **Performance:** Good for 720p-1080p gaming, competitive with RX 6600
-- ✅ **Environment variables:** `RADV_DEBUG=nohiz` recommended, `nocompute` is not needed on Mesa 25.1+
-- ✅ **Known issues:** Visual artifacts (mostly fixed), limited VRAM visibility, no VA-API
-- ❌ **Windows:** not covered, these docs are Linux only
-
-For most users, install Mesa 25.1+ from your distribution's repositories, set `RADV_DEBUG=nohiz` in Steam launch options, install the GPU governor, and enjoy gaming.
-
----
-
-**Last Updated:** 2026-03-18
-**Based on:** Discord community discussions
-**See Also:** [Linux Setup Guide](../linux/distributions.md), [System Configuration](../system/governor.md), [Gaming & Performance](../gaming/compatibility.md)
+[Linux distributions](../linux/distributions.md), [GPU Governor Setup](../system/governor.md), [Gaming](../gaming/compatibility.md)
