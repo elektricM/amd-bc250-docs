@@ -59,7 +59,7 @@ Boot into BIOS (Del key during startup) and configure:
 
 ### Step 4: Install Drivers & Governor
 
-Run the automated setup script:
+The full checklist for every distribution is on [Post-install setup](../linux/post-install.md). The short version for Fedora:
 
 ```bash
 # For Fedora 43 (Fedora 42 is EOL — upgrade if still on it)
