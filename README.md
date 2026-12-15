@@ -10,6 +10,8 @@
 
 📖 **Read the docs:** [https://elektricM.github.io/amd-bc250-docs/](https://elektricM.github.io/amd-bc250-docs/)
 
+🚀 **New to the BC-250?** [Start here](https://elektricM.github.io/amd-bc250-docs/getting-started/start-here/)
+
 ✏️ **Contribute:** Found a solution? Add it to the docs so everyone can find it! See [CONTRIBUTING.md](CONTRIBUTING.md)
 
 [![Preview](https://elektricM.github.io/amd-bc250-docs/assets/preview.png)](https://elektricM.github.io/amd-bc250-docs/)

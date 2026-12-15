@@ -1,5 +1,8 @@
 # AMD BC250 Documentation
 
+!!! tip "New to the BC-250?"
+    Read **[New to the BC-250? Start here](getting-started/start-here.md)** for a shopping checklist and the step by step path from BIOS flash to gaming. Questions? See the [FAQ](reference/faq.md).
+
 Documentation for the **AMD BC250** board — an ex-mining board featuring a cut-down PlayStation 5 APU.
 
 ## What is the BC250?

@@ -1,0 +1,41 @@
+---
+description: New to the AMD BC-250? Start here. What the board is, what to buy, and the step by step path from BIOS flash to Linux install and gaming.
+---
+
+# New to the BC-250? Start here
+
+This page is for people who have heard about the AMD BC-250 (or just bought one) and want the shortest path from a bare board to a working Linux gaming or desktop machine. No prior knowledge of the board is assumed.
+
+## What is the BC-250?
+
+The BC-250 is a small motherboard built around a cut-down PlayStation 5 APU, originally sold for cryptocurrency mining. It has no case, no power supply and no cooler, so you have to supply those yourself. With a modded BIOS and Linux it works as a gaming and desktop PC. It cannot run PS5 games, and Windows has no GPU driver for it (see the [FAQ](../reference/faq.md)).
+
+For the full background, read the [Introduction](introduction.md).
+
+## Step 0: Shopping checklist
+
+Get these before the board arrives. Exact requirements are kept on the linked pages so they stay in one place.
+
+- [ ] **Power supply:** see [Power Requirements](../hardware/power.md) and the PSU section of [Prerequisites](prerequisites.md).
+- [ ] **Cooling and fans:** see [Cooling Solutions](../hardware/cooling.md)..
+- [ ] **Case or mounting:** see [Cases & Enclosures](../community/cases.md).
+- [ ] **Display and adapters:** see [Display Connectors](../hardware/display.md).
+- [ ] **Everything else** (monitor, keyboard, USB installer stick, storage, network): see the "Before You Order" section in [Prerequisites](prerequisites.md#before-you-order).
+
+## The path
+
+Follow these in order.
+
+1. **Flash the modded BIOS.** This unlocks adjustable VRAM and the hidden chipset settings. Read the [BIOS Flashing Guide](../bios/flashing.md). If something goes wrong, use [Recovery](../bios/recovery.md).
+2. **Choose an operating system.** The [Distribution Guide](../linux/distributions.md) compares the options. The beginner-oriented picks there are [Fedora](../linux/fedora.md) and [Bazzite](../linux/bazzite.md); [CachyOS](../linux/cachyos.md) is covered for people who want more tuning.
+3. **Post-install setup.** Follow the [Quick Start](quick-start.md) for the GPU governor, drivers and kernel notes, then check [VRAM Configuration](../bios/vram.md).
+4. **Play games.** See [Game Compatibility](../gaming/compatibility.md) for tested titles, Proton notes and launch options.
+
+## When something goes wrong
+
+- Black screen or no signal: [Display Issues](../troubleshooting/display.md) and [Boot Problems](../troubleshooting/boot.md).
+- Unknown term: the [Glossary](../reference/glossary.md).
+- Common questions: the [FAQ](../reference/faq.md).
+- Still stuck: ask in the [GitHub Discussions](https://github.com/elektricM/amd-bc250-docs/discussions).
+
+If this saved you time, a star on [GitHub](https://github.com/elektricM/amd-bc250-docs) helps other people find these docs.

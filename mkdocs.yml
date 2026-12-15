@@ -115,6 +115,7 @@ nav:
   - Contribute: contribute.md
 
   - Getting Started:
+    - New? Start Here: getting-started/start-here.md
     - Introduction: getting-started/introduction.md
     - Quick Start: getting-started/quick-start.md
     - Prerequisites: getting-started/prerequisites.md
