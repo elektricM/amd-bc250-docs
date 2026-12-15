@@ -2516,5 +2516,22 @@
     "makerworld_id": null,
     "thumbnail": null,
     "is_remix": false
+  },
+  {
+    "id": "justinschmitt-amd-bc-250-case-flexatx-miniitx-psu-ps5-slim-fan",
+    "name": "AMD BC-250 Case - FlexATX/MiniITX PSU + PS5 Slim Fan",
+    "author": "justinschmitt",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "commercial",
+    "section": "FlexATX",
+    "description": "Simple, slim case with FlexATX (Mini ITX) PSU and PS5 Slim fan cooling. Internal ducting guides air through the stock heatsink, no modifications required. Sold as a paid download on Cults3D.",
+    "links": {
+      "cults3d": "https://cults3d.com/en/3d-model/gadget/amd-bc-250-case-flexatx-miniitx-psu-ps5-slim-fan"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://fbi.cults3d.com/uploaders/24285847/illustration-file/be7c8040-7fa1-4f99-a5be-9e01884b4ed4/IMG_3906.jpeg",
+    "is_remix": false
   }
 ]
