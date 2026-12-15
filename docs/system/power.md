@@ -198,4 +198,4 @@ cat /proc/sys/vm/swappiness               # 180
 After any change, check idle power, the temperature under load (below 85°C) and stability over a 30+ minute game or benchmark.
 
 !!!warning "Safety limits"
-    Keep voltage under 1100 mV, do not run hours-long stress tests at maximum power, and do not combine high voltage with temperatures above 85°C. Fix cooling before chasing clocks.
+    Keep voltage within the [overclocking limits](../bios/overclocking.md), do not run hours-long stress tests at maximum power, and do not combine high voltage with temperatures above 85°C. Fix cooling before chasing clocks.

@@ -405,21 +405,6 @@ The [bc250_smu_oc](https://github.com/bc250-collective/bc250_smu_oc) tool raises
 !!!warning "Stop the SMU governor while you tune"
     Install `stress` first, and stop `cyan-skillfish-governor-smu` before running `bc250-detect` or a manual `bc250-apply`: the governor and these tools drive the same SMU registers.
 
-### Verified CPU Overclock Results (Fedora 43, kernel 6.19.8)
-
-One user's results on one board, not tested values for yours:
-
-| Frequency | Auto-tuned voltage | 7zip MIPS | Temp (full load) |
-|-----------|-------------------|-----------|------------------|
-| 3500 MHz (stock) | auto | 26,062 | 60°C |
-| 3600 MHz | 1150 mV | 26,518 | 65°C |
-| 3700 MHz | 1199 mV | 27,212 | 68°C |
-| 3800 MHz | 1250 mV | 27,919 | 72°C |
-| 3900 MHz | 1275 mV | 28,410 | 75°C |
-| 4000 MHz | n/a | throttles | 77°C |
-
-These runs used a fan curve service that ramped PWM with temperature. With the stock fan at PWM 80 (about 1400 RPM), 3900 MHz throttles.
-
 ### Making CPU OC Permanent
 
 ```bash

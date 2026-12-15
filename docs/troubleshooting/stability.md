@@ -169,7 +169,7 @@ Signs: artifacts in games (textures going black or missing), random crashes unde
 
 **Finding your minimum voltage:** start at a safe 1000mV and lower it in 25mV steps, testing each for 30 minutes of gaming or a benchmark. When it crashes, add back 50mV as margin. Alternatively, binary search between 700mV (the minimum) and 850mV and add 25-50mV margin to what you find.
 
-**Limits:** do not go above 1085mV for normal use and never above 1100mV. More voltage only adds heat. See [Safe Overclocking Limits](../bios/overclocking.md#safe-overclocking-limits).
+**Limits:** stay within the voltage limits on the overclocking page. More voltage only adds heat. See [Safe Overclocking Limits](../bios/overclocking.md#safe-overclocking-limits).
 
 **Voltage droop:** some boards drop voltage under load. Set a slightly higher base voltage in the governor (for example 1025mV if you need 1000mV effective). Some modified BIOS builds give more headroom against droop.
 
