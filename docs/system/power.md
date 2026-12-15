@@ -8,17 +8,17 @@ Complete power management reference for the BC-250, covering consumption charact
 
 ### Measured Power Draw
 
-The BC-250's power consumption varies significantly based on workload and configuration:
+The BC-250's power consumption varies significantly based on workload and configuration. The measured figures are owned by [Measured Power Consumption](../hardware/power.md#measured-power-consumption); this table repeats them.
 
 | Scenario | Power Draw | Notes |
 |----------|------------|-------|
-| **Idle (No Governor)** | 105W | Stock configuration, no optimization |
-| **Idle (With Governor)** | 85W | 20W savings with GPU governor |
-| **Idle (Optimized)** | 55W | Debian + governor + undervolting |
-| **Desktop Use** | 60-85W | Light browsing, system tasks |
-| **Gaming (Standard)** | 150-200W | Most games at 1080p |
+| **Idle (No Governor)** | 85-105W | Stock configuration, no optimization |
+| **Idle (With Governor)** | 65-85W | GPU at its 1000 MHz minimum |
+| **Desktop Use** | 70-90W | Light browsing, system tasks |
+| **Gaming (Medium)** | 120-150W | 1080p, no ray tracing |
+| **Gaming (Heavy AAA)** | 160-200W | Demanding titles |
 | **Gaming (RT Enabled)** | 235W | Cyberpunk 2077, high settings + RT |
-| **Benchmark (Furmark)** | 250-320W | Stress test, not realistic workload |
+| **Benchmark (Furmark)** | 250W | Stress test, not realistic workload |
 | **Full Load (Typical)** | 195W | Sustained heavy workload |
 
 **Component Breakdown** (from hardware testing):
@@ -32,7 +32,7 @@ The BC-250's power consumption varies significantly based on workload and config
 **Official TDP:** 220W
 
 **Realistic Ranges:**
-- Normal gaming: 150-200W
+- Normal gaming: 120-200W
 - Maximum practical: 235W
 - Theoretical maximum: 300W+ (requires extreme cooling, not recommended)
 
@@ -43,21 +43,23 @@ The BC-250's power consumption varies significantly based on workload and config
 ### Minimum Requirements
 
 **Power Capacity:**
-- Minimum 12V rail: 220W (18.3A @ 12V)
-- Recommended: 250W+ on 12V rail for headroom
-- Heavy users: 300W+ for overclocking
+- Recommended: 300W or more on the 12V rail
+- Absolute minimum: 250W on the 12V rail, with a single rail able to deliver at least 220W
+- 220W is marginal and trips protection, 180W does not work
 
 **Connector:**
 - PCIe 8-pin (6+2) connector required
-- Some users report 6-pin works but not recommended
+- 6-pin adapters are not recommended (the board can draw more than 150W)
 - Ground and sense pins important for stability
+
+The canonical requirements are in [PSU Requirements](../hardware/power.md#psu-requirements).
 
 ### Calculating PSU Capacity
 
 ```
 Watts = Volts × Amps
-Required Amps = 220W ÷ 12V = 18.3A minimum
-Recommended Amps = 25A for safety margin
+Absolute minimum = 250W ÷ 12V = about 21A
+Recommended = 300W ÷ 12V = 25A
 ```
 
 **Multi-Rail PSU Warning:** If your PSU has multiple 12V rails, ensure a single rail can provide the full wattage. A 300W PSU split across three 100W rails will NOT work.
@@ -78,16 +80,11 @@ Recommended Amps = 25A for safety margin
    - Requires custom cabling
    - Silent operation
 
-3. **Dell 220W-330W Bricks** (repurposed)
-   - Available cheap from surplus
-   - Requires barrel to 8-pin adapter
-   - Some units insufficient for peak loads
-
 **Standard ATX Options:**
 
 - Any quality 450W+ ATX PSU with single 12V rail
 - Seasonic, EVGA, Corsair, Be Quiet recommended
-- Ensure 12V rail provides 20A+
+- Ensure a single 12V rail provides 25A (300W)
 
 **Server PSU (Advanced):**
 - 1200W+ server PSUs available cheap
@@ -120,59 +117,14 @@ The governor is essential for power management and efficiency.
 
 Default location: `/etc/cyan-skillfish-governor-smu/config.toml`
 
-```toml
-min_frequency = 1000  # MHz
-max_frequency = 2000  # MHz (safe for most boards)
-min_voltage = 700     # mV
-max_voltage = 1000    # mV
-```
+The `smu` branch uses section-based TOML. The full schema, the shipped defaults (`[frequency-range]` 1000 to 1850 MHz, `[load-target]` upper 0.65 and lower 0.50, `[[safe-points]]` from 500 MHz/700 mV to 2000 MHz/960 mV) and every key are documented once in the [Governor page](governor.md#cyan-skillfish-governor-smu-config). Edit the values there; this page does not repeat the schema.
 
-**Power Savings Configuration (Lower Consumption):**
+To lower power draw, the simplest change is a lower `max` in `[frequency-range]` (the value below is an example, not a tested setting):
 
 ```toml
-min_frequency = 1000
-max_frequency = 2000
-min_voltage = 700
-max_voltage = 950     # Lower max voltage
-```
-
-Apply changes:
-```bash
-sudo systemctl restart cyan-skillfish-governor-smu
-```
-
-**SMU Governor Configuration (recommended):**
-
-Default configuration file: `/etc/cyan-skillfish-governor-smu/config.toml` — see [Governor page](governor.md) for details.
-
-**More Granular Control:**
-
-Cyan Skillfish Governor SMU supports multiple voltage/frequency points.
-
-Default location: `/etc/cyan-skillfish-governor-smu/config.toml`
-
-```toml
-# Multiple safe-points for precise voltage control
-[[safe-points]]
-frequency = 350
-voltage = 700
-
-[[safe-points]]
-frequency = 1000
-voltage = 700
-
-[[safe-points]]
-frequency = 1500
-voltage = 850
-
-[[safe-points]]
-frequency = 2000
-voltage = 1000
-
-# Load targets (70-95% default)
-[load_target]
-min = 70
-max = 95
+[frequency-range]
+min = 1000
+max = 1500
 ```
 
 Apply changes:
@@ -239,7 +191,7 @@ steam steam://rungameid/1091500  # Cyberpunk 2077
 
 - 2000 MHz @ 950 mV: Stable, ~163W gaming (Cyberpunk)
 - 2230 MHz @ 1000 mV: Stable, ~200W gaming
-- 2230 MHz @ 1035 mV: Unstable, required 1050+ mV
+- 2230 MHz @ 1035 mV: Unstable on this board, required 1050+ mV (voltage is silicon-lottery dependent, start at 1050 mV, see [Air-Cooled Conservative](../bios/overclocking.md#air-cooled-conservative))
 
 ### Determining Voltage Requirements
 
@@ -272,8 +224,8 @@ Everything above is for the GPU. The CPU is undervolted through the SMU with `bc
 
 **Step 1: Install Governor**
 
-Without governor: 105W idle
-With governor: 85W idle (20W savings)
+Without governor: 85-105W idle
+With governor: 65-85W idle (GPU at its 1000 MHz minimum)
 
 ```bash
 # Install cyan-skillfish-governor-smu (Fedora/Bazzite)
@@ -284,21 +236,12 @@ sudo systemctl enable --now cyan-skillfish-governor-smu
 
 **Step 2: Optimize Governor Settings**
 
-Edit `/etc/cyan-skillfish-governor-smu/config.toml` for lower idle power:
-
-```toml
-min_frequency = 1000  # Allow GPU to idle lower
-max_frequency = 2000
-min_voltage = 700     # Minimum safe voltage
-max_voltage = 950     # Reduced max voltage
-```
-
-Result: 60-70W idle possible
+The shipped default already idles the GPU at 1000 MHz (`[frequency-range] min = 1000`). Going lower than that is a custom setup: it needs a lower `min` and a matching low safe point (a 350 MHz point, for example). See the [Governor page](governor.md#cyan-skillfish-governor-smu-config) for the schema.
 
 **Step 3: CPU Power Management**
 
 !!!info "CPU Frequency Scaling — Requires ACPI Fix"
-    By default, the BC-250 does not expose CPU frequency scaling (no cpufreq interface). However, installing the [bc250-acpi-fix](https://github.com/bc250-collective/bc250-acpi-fix) SSDT-PST table enables standard Linux cpufreq with 8 P-states from 800 MHz to 3200 MHz. With the ACPI fix installed:
+    By default, the BC-250 does not expose CPU frequency scaling (no cpufreq interface). However, installing the [e-tho/bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix) tables (SSDT-PST) enables standard Linux cpufreq with 8 P-states from 800 MHz to 3200 MHz. With the ACPI fix installed:
 
     ```bash
     # Set CPU governor (schedutil recommended for balanced power/performance)
@@ -309,11 +252,11 @@ Result: 60-70W idle possible
 
     Without the ACPI fix, `cpupower frequency-set` will not work.
 
-    On a board with the [8-core unlock](8core-unlock.md), use the 16-thread tables from [mendesrr/bc250-acpi-fix-updated-8c](https://github.com/mendesrr/bc250-acpi-fix-updated-8c) instead; the collective's tables cover only the first 12 threads.
+    The e-tho tables work on stock 6-core and unlocked 8-core boards, see [ACPI Fix Installation](governor.md#acpi-fix-installation).
 
 **Best Case Scenario:**
 
-User report: 55W idle on Debian with governor, undervolting, and proper kernel configuration.
+User report (unverified): 55W idle on Debian with governor, undervolting, and proper kernel configuration.
 
 ### GPU Sleep States (Experimental)
 
@@ -385,12 +328,10 @@ coolercontrol
 ```
 
 **Mangohud** (In-Game Overlay):
-```bash
-# Install
-flatpak install flathub org.freedesktop.Platform.VulkanLayer.MangoHud
+Install the distro package (or the Flatpak layer if Steam itself is a Flatpak), see [MangoHud](sensors.md#mangohud). Then set the Steam launch option:
 
-# Enable in Steam
-Launch Options: mangohud %command%
+```
+mangohud %command%
 ```
 
 ### Hardware Monitoring
@@ -428,56 +369,9 @@ Max frequencies (2000-2300 MHz): Voltage requirements vary by silicon
 
 ### Example Safe Curves
 
-**Conservative (Maximum Stability):**
+The curve is the `[[safe-points]]` array of tables, each with `frequency` (MHz) and `voltage` (mV). The shipped smu curve runs from 500 MHz/700 mV to 2000 MHz/960 mV, and the governor interpolates the voltage between points. See the [Governor page](governor.md#cyan-skillfish-governor-smu-config) for the exact default curve and how to raise the ceiling past 2000 MHz.
 
-```toml
-# Cyan Skillfish Governor SMU
-min_frequency = 1000
-max_frequency = 2000
-min_voltage = 700
-max_voltage = 1000
-```
-
-**Optimized (Good Balance):**
-
-```toml
-# Cyan Skillfish Governor
-[[safe-points]]
-frequency = 350
-voltage = 700
-
-[[safe-points]]
-frequency = 1000
-voltage = 700
-
-[[safe-points]]
-frequency = 1500
-voltage = 850
-
-[[safe-points]]
-frequency = 2000
-voltage = 950
-```
-
-**Performance (Higher Power):**
-
-```toml
-[[safe-points]]
-frequency = 350
-voltage = 700
-
-[[safe-points]]
-frequency = 1500
-voltage = 900
-
-[[safe-points]]
-frequency = 2000
-voltage = 1000
-
-[[safe-points]]
-frequency = 2230
-voltage = 1035
-```
+A curve point above stock needs more voltage, and the right value depends on your silicon. For 2230 MHz, start at 1050 mV (typical working range 1000-1100 mV, one board was stable at 1035 mV, another needed 1050+). See [Air-Cooled Conservative](../bios/overclocking.md#air-cooled-conservative).
 
 ### Governor Behavior Comparison
 
@@ -489,7 +383,7 @@ voltage = 1035
 
 **Cyan Skillfish Governor TT (alternative):**
 - Continuous adjustment between multiple frequency steps
-- Set point: 70-95% GPU load (configurable)
+- Load target is configurable (`[load-target]`, see the [Governor page](governor.md#cyan-skillfish-governor-smu-config))
 - Response time: 20-24 ms to burst to max
 - CPU usage: 0.9% idle, 1.3% under load
 - Granular control, more responsive, thermal throttling aware
@@ -519,16 +413,9 @@ voltage = 1035
 - Voltage too low for frequency
 
 **Solutions:**
-```toml
-# Option 1: Reduce max frequency
-# Edit /etc/cyan-skillfish-governor-smu/config.toml
-max_frequency = 1800  # Reduced from 2000
-
-# Option 2: Increase voltage
-max_voltage = 1025    # Increased from 1000
-
-# Option 3: Upgrade PSU to 300W+ on 12V rail
-```
+1. Reduce `max` in `[frequency-range]` in `/etc/cyan-skillfish-governor-smu/config.toml`, or
+2. Increase the voltage of the top `[[safe-points]]` entry, or
+3. Upgrade to a PSU of 300W+ on a single 12V rail.
 
 **2. Fan Speed Fluctuations**
 
@@ -558,11 +445,7 @@ max_voltage = 1025    # Increased from 1000
 - Unstable undervolt
 
 **Solutions:**
-```toml
-# Increase voltage in 25 mV steps
-# Edit /etc/cyan-skillfish-governor-smu/config.toml
-# Increase max voltage in your safe-points until stable
-```
+Increase the `voltage` of the affected `[[safe-points]]` entries in `/etc/cyan-skillfish-governor-smu/config.toml` in 25 mV steps until stable.
 
 **4. High Idle Power (>100W)**
 
@@ -605,11 +488,12 @@ cat /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_dpm_sclk
 - Apply better thermal paste
 
 **Temporary workaround (not recommended long-term):**
-```yaml
+```toml
 # Force governor to maintain frequency even when hot
-# Edit /etc/cyan-skillfish-governor-smu/config.toml to set min = max
-# min_frequency = 2000
-# max_frequency = 2000
+# /etc/cyan-skillfish-governor-smu/config.toml
+[frequency-range]
+min = 2000
+max = 2000
 ```
 
 ---
@@ -727,13 +611,7 @@ cat /proc/sys/vm/swappiness
 
 **For Gaming (Balance Performance/Power):**
 
-```toml
-# /etc/cyan-skillfish-governor-smu/config.toml
-min_frequency = 1000
-max_frequency = 2000
-min_voltage = 700
-max_voltage = 950
-```
+Use the shipped defaults (`[frequency-range]` 1000 to 1850 MHz, `[load-target]` 0.65/0.50, shipped `[[safe-points]]`) from the [Governor page](governor.md#cyan-skillfish-governor-smu-config).
 
 Expected results:
 - Idle: 70-85W
@@ -742,46 +620,15 @@ Expected results:
 
 **For Power Efficiency (Low Consumption):**
 
-```toml
-# /etc/cyan-skillfish-governor-smu/config.toml
-[[safe-points]]
-frequency = 350
-voltage = 700
-
-[[safe-points]]
-frequency = 1000
-voltage = 700
-
-[[safe-points]]
-frequency = 1500
-voltage = 850
-
-[[safe-points]]
-frequency = 1800
-voltage = 950
-
-[load_target]
-min = 75
-max = 90
-```
-
-Expected results:
-- Idle: 55-65W
+Lower `max` in `[frequency-range]` (for example 1500) so the GPU stays in the low part of the curve. Expected results:
 - Gaming: 140-170W
 - Temperatures: 60-70°C
 
 **For Performance (Maximum FPS):**
 
-```toml
-# /etc/cyan-skillfish-governor-smu/config.toml
-safe-points = [
-    [2000, 1000],
-    [2230, 1050],
-]
-```
+Raise the `max` of `[frequency-range]` and add curve points above 2000 MHz to the shipped curve (do not replace it), as in the governor page tip. Start the 2230 MHz point at 1050 mV and tune per board.
 
 Expected results:
-- Idle: 85-95W (GPU idles higher)
 - Gaming: 200-235W
 - Temperatures: 75-85°C
 

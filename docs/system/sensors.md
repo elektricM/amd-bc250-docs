@@ -370,7 +370,7 @@ sensors | grep -A 5 "fan"
 
 ### Fan Headers on BC-250
 
-The board has two physical fan headers: **J1** (primary) and **J4003** (secondary).
+The board has two physical fan headers: **J1** (primary, CPU_FAN1 in the pin map) and **J4003** (secondary).
 
 The Super I/O chip exposes up to 8 fan channels in software (fan1-fan8), but only the connected headers will show RPM readings:
 
@@ -556,7 +556,7 @@ radeontop
 
 Press `q` to quit.
 
-### MangoHud - In-Game Overlay
+### MangoHud - In-Game Overlay { #mangohud }
 
 MangoHud provides an in-game overlay showing FPS, GPU/CPU temps, usage, and more.
 
@@ -575,6 +575,13 @@ sudo pacman -S mangohud
 Debian/Ubuntu:
 ```bash
 sudo apt install mangohud
+```
+
+Use the distro package for native Steam and native games. Only if Steam itself is a Flatpak, install the Flatpak layer instead and enable it for Steam:
+
+```bash
+flatpak install flathub org.freedesktop.Platform.VulkanLayer.MangoHud
+flatpak override --user --env=MANGOHUD=1 com.valvesoftware.Steam
 ```
 
 **Usage:**
@@ -696,7 +703,7 @@ From Discord testing:
 
 **Solutions:**
 
-1. Check kernel version (needs 6.11+):
+1. Check kernel version (6.12 or newer is the supported minimum, see [Recommended kernels](../linux/kernel.md#recommended-kernels)):
    ```bash
    uname -r
    ```
