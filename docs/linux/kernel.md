@@ -12,7 +12,7 @@ Fedora ships the current stable series (7.3.x at the time of checking) and Bazzi
 
 | Series | Status | Reason | Source |
 |---|---|---|---|
-| 7.3.x (newest stable, 7.3.9) | **Recommended** (non-LTS, moves every few months) | Has both DP-audio fixes; no BC-250 problem is documented on this site | kernel.org releases.json; [audio page](../troubleshooting/audio.md#which-kernels-are-affected) |
+| 7.3.x (newest stable, 7.3.9) | **Recommended** (non-LTS, moves every few months) | Has both DP-audio fixes. If a 7.3 kernel freezes your board, boot the previous kernel or use 6.18.20 or newer (see the next row) | kernel.org releases.json; [audio page](../troubleshooting/audio.md#which-kernels-are-affected) |
 | 7.2.x, 7.1.10 and newer 7.1.x | OK | Both DP-audio fixes. Upstream EOL, so only if the distro ships it | audio page; ChangeLog-7.1.10 |
 | 6.18 LTS, **6.18.20 and newer** (latest 6.18.68) | **Recommended LTS** | Longterm. DP audio has only the 0.19% drift (about 7 s per hour) | ChangeLog-6.18.20 contains "fix dcn 2.01 check" |
 | 6.19.10 to 6.19.14, 7.0.x, 7.1.0 to 7.1.9 | OK | Small DP-audio drift only. 6.19 and 7.0 are EOL | audio page |
@@ -21,9 +21,21 @@ Fedora ships the current stable series (7.3.x at the time of checking) and Bazzi
 | 6.15.0 to 6.15.6, 6.17.8 to 6.17.10 | **Avoid** | GPU init fails, kernel panics (see the Broken Kernels section) | [Broken Kernels](#broken-kernels) |
 | 6.10 and 6.11 | Works, not recommended | Needs `amdgpu.sg_display=0` on 6.9 and older only; no DP-audio fix | [sg_display](#amdgpusg_display) |
 | 6.6, 6.1 and older | Avoid | Below the minimum (6.12) and large DP-audio error | audio page |
-| 7.4-rc, linux-next | Do not use | Untested on BC-250 | kernel.org |
+| 7.4-rc (7.4-rc7 on 2026-12-15), linux-next | Do not use | Release candidates, for developers | kernel.org |
 
 If DisplayPort-to-HDMI adapter audio matters, prefer 7.2 or newer. Distribution pages link here instead of repeating version numbers.
+
+### Patched BC-250 kernels
+
+You do not need one for a normal desktop or for most games. The kernels above work for that. A patched kernel is for people who want features the stock kernel does not have: PS5 games (see [PS5 games](../gaming/ps5-games.md)) and the extra CPU/GPU unlock options.
+
+[MastaG/linux-cachyos-bc250](https://github.com/MastaG/linux-cachyos-bc250) is a community project (not CachyOS, not AMD, not the Linux kernel team). It builds ready-made CachyOS kernels with BC-250 patches (stable, release-candidate and BORE variants) and patched Mesa packages, and distributes them as an extra package repository for CachyOS and Arch. The patches are not in the upstream Linux kernel.
+
+Before you use it:
+
+- The kernels and Mesa come from a third party, not from your distribution, and the repository is added with signature checking turned off (`SigLevel = Optional TrustAll`). Only add it if you accept that risk.
+- It installs alongside your normal kernel. Keep the kernel your distribution gave you as a second boot entry, so you can still start the board if the patched one fails.
+- Follow the project's README for the exact steps. It is the source of truth and changes often. See also [CachyOS](cachyos.md#patched-bc-250-kernel-and-mesa-community).
 
 ### Broken Kernels
 

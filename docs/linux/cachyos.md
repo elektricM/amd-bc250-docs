@@ -265,6 +265,12 @@ Run the checks in [Post-install setup](post-install.md#7-verify-the-setup). On C
 
 ---
 
+## Patched BC-250 Kernel and Mesa (Community)
+
+CachyOS itself has no official BC-250 kernel package. A community project, [MastaG/linux-cachyos-bc250](https://github.com/MastaG/linux-cachyos-bc250), offers patched CachyOS kernels and Mesa for the BC-250 through an extra package repository. You only need it for PS5 games or the unlock features. Read [Patched BC-250 kernels](kernel.md#patched-bc-250-kernels) first, including the risks, and keep your normal kernel installed as a fallback.
+
+---
+
 ## Known Issues
 
 ### Governor Doesn't Start on Boot
