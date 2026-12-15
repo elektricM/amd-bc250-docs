@@ -71,101 +71,54 @@ See [BIOS Flashing Guide](../bios/flashing.md).
 
 ## Post-Installation Setup
 
-### 1. Update the Base System
+### 1. Update the Base System and Install an Editor
 
-!!! info "sudo on Alpine"
-    Some Alpine installs do not include `sudo` by default. If `sudo` is missing, either install it with `apk add sudo` or use `doas` instead. For a quick shell-level compatibility shortcut, you can temporarily run `alias sudo="doas"`.
+!!! info "doas and sudo"
+    The commands below use `doas`, which `setup-alpine` configures for the admin user. If you installed `sudo` (it lives in the `community` repository, which is off by default), substitute `sudo` for `doas`.
 
 ```bash
 doas apk update
 doas apk upgrade
-```
-or
-```bash
-sudo apk update
-sudo apk upgrade
+doas apk add nano
 ```
 
 ---
 
-### 2. Install a Working Kernel
+### 2. Check the Kernel
 
-Before installing the kernel, review the known-broken BC-250 ranges in [Kernel Configuration](kernel.md).
-
-Verify the kernel version installed by your installation media
+`setup-alpine` already installs Alpine's canonical kernel package, `linux-lts`. Check the running version against the known-broken BC-250 ranges in [Kernel Configuration](kernel.md) and the [recommended kernels](kernel.md#recommended-kernels):
 
 ```bash
-uname -a
+uname -r
 ```
 
 !!! warning "Kernel Selection Still Matters"
-    Avoid known-broken BC-250 kernel ranges such as 6.15.0-6.15.6 and 6.17.8-6.17.10. Prefer the latest 6.18.x LTS or a newer stable series, see [Recommended kernels](kernel.md#recommended-kernels).
-
-If the kernel is anything other than 6.15.xx-lts then install Alpine's canonical kernel package `linux-lts`:
-
-```bash
-doas apk add linux-lts
-```
-or
-```bash
-sudo apk add linux-lts
-```
-
-Reboot after kernel installation:
-
-```bash
-doas reboot
-```
-or
-```bash
-sudo reboot
-```
-
-After reboot, confirm the active kernel:
-
-```bash
-uname -a
-```
-
-If `uname -r` reports a kernel in one of the broken ranges above, install a known-good `linux-lts` build before continuing.
+    Avoid known-broken BC-250 kernel ranges such as 6.15.0-6.15.6 and 6.17.8-6.17.10. If your `linux-lts` is in one of them, upgrade with `doas apk upgrade` and reboot. For a 7.x kernel, `linux-stable` is available from the `community` repository (see [step 3](#3-install-firmware-and-graphics-packages) for enabling it).
 
 ---
 
 ### 3. Install Firmware and Graphics Packages
 
-Setup drivers and firmware:
-
 ```bash
-doas apk add linux-firmware-amdgpu mesa mesa-gl mesa-dri-gallium mesa-vulkan-ati vulkan-loader vulkan-tools
-```
-or
-```bash
-sudo apk add linux-firmware-amdgpu mesa mesa-gl mesa-dri-gallium mesa-vulkan-ati vulkan-loader vulkan-tools
+doas apk add \
+  linux-firmware-amdgpu \
+  mesa mesa-gl mesa-dri-gallium \
+  mesa-vulkan-ati vulkan-loader vulkan-tools
 ```
 
-`linux-firmware-amdgpu` Base amdgpu drivers, `mesa mesa-gl mesa-dri-gallium` mesa drivers `mesa-vulkan-ati vulkan-loader vulkan-tools` vulkaninfo ...
+- `linux-firmware-amdgpu`: amdgpu firmware
+- `mesa mesa-gl mesa-dri-gallium`: Mesa drivers
+- `mesa-vulkan-ati vulkan-loader vulkan-tools`: RADV Vulkan driver, loader and `vulkaninfo`
 
-If you need extra Vulkan development tools later:
-
-```bash
-doas apk add nano
-```
-
-Edit your `/etc/apk/repositories` to add the community branch.  it should look something like:
-```bash
-#/media/sdb/apks
-http://mirrors.gigenet.com/alpinelinux/v3.24/main
-http://mirrors.gigenet.com/alpinelinux/v3.24/community
-```
-With the last line uncommented `#`.  Then:
+**Optional, Vulkan development tools:** `shaderc` and some other packages are only in the `community` repository, which is disabled by default. Enable it for the repositories you already use, then install the tools:
 
 ```bash
+doas setup-apkrepos -o
+doas apk update
 doas apk add vulkan-loader-dev glslang-dev spirv-headers shaderc cmake
 ```
-or
-```bash
-sudo apk add vulkan-loader-dev glslang-dev spirv-headers shaderc cmake
-```
+
+If `setup-apkrepos -o` is not available on your Alpine version, edit `/etc/apk/repositories` and uncomment (remove the leading `#` from) the line ending in `/community`. See the [Alpine package management wiki](https://wiki.alpinelinux.org/wiki/Alpine_Linux_package_management).
 
 ---
 
@@ -198,100 +151,39 @@ vulkaninfo --summary
 
 ### 6. Install the GPU Governor
 
-The BC-250 still benefits heavily from a governor on Alpine. Community testing shows a working manual setup using the SMU branch.
+The BC-250 still benefits heavily from a governor on Alpine. This uses the SMU variant, built from source (see [GPU Governor Setup, Option 3: Build from Source](../system/governor.md#option-3-build-from-source) for the general build notes and [Configuration](../system/governor.md#cyan-skillfish-governor-smu-config) for the config file).
 
-Install build dependencies:
+Install the build dependencies and enable D-Bus:
 
 ```bash
 doas apk add git rust cargo libdrm-dev dbus
-```
-or
-```bash
-sudo apk add git rust cargo libdrm-dev dbus
-```
-
-Enable D-Bus:
-
-```bash
 doas rc-service dbus start
 doas rc-update add dbus default
 ```
-or
-```bash
-sudo rc-service dbus start
-sudo rc-update add dbus default
-```
 
-Clone and build the governor:
+Clone, build and install the binary and default config:
 
 ```bash
 git clone --branch smu https://github.com/filippor/cyan-skillfish-governor.git cyan-skillfish-governor-smu
 cd cyan-skillfish-governor-smu
 cargo build --release
-```
 
-Install the binary and config:
-
-```bash
 doas install -Dm755 target/release/cyan-skillfish-governor-smu /usr/local/bin/cyan-skillfish-governor-smu
 doas mkdir -p /etc/cyan-skillfish-governor-smu
 doas cp default-config.toml /etc/cyan-skillfish-governor-smu/config.toml
 ```
-or
-```bash
-sudo install -Dm755 target/release/cyan-skillfish-governor-smu /usr/local/bin/cyan-skillfish-governor-smu
-sudo mkdir -p /etc/cyan-skillfish-governor-smu
-sudo cp default-config.toml /etc/cyan-skillfish-governor-smu/config.toml
-```
 
-Install the required D-Bus policy before the first test run:
+Install the D-Bus policy file that ships in the clone (the governor's bus name is `com.cyanskillfish.Governor`). `install -D` also creates `/etc/dbus-1/system.d`, which Alpine's `dbus` package does not ship:
 
 ```bash
-doas tee /etc/dbus-1/system-local.conf > /dev/null << 'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
-"http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
-<busconfig>
-<policy user="root">
-<allow own="com.cyan.SkillFishGovernor"/>
-<allow send_destination="com.cyan.SkillFishGovernor"/>
-</policy>
-<policy context="default">
-<allow send_destination="com.cyan.SkillFishGovernor"/>
-</policy>
-</busconfig>
-EOF
-
+doas install -Dm644 com.cyanskillfish.Governor.conf /etc/dbus-1/system.d/com.cyanskillfish.Governor.conf
 doas rc-service dbus restart
 ```
-or
-```bash
-sudo tee /etc/dbus-1/system.d/com.cyan.skillfish/governor.conf > /dev/null << 'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
-"http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
-<busconfig>
-<policy user="root">
-<allow own="com.cyan.SkillFishGovernor"/>
-<allow send_destination="com.cyan.SkillFishGovernor"/>
-</policy>
-<policy context="default">
-<allow send_destination="com.cyan.SkillFishGovernor"/>
-</policy>
-</busconfig>
-EOF
 
-sudo rc-service dbus restart
-```
-
-Test it manually first:
+Test it manually first. It should print `D-Bus performance mode service ready: com.cyanskillfish.Governor`:
 
 ```bash
 doas cyan-skillfish-governor-smu --verbose /etc/cyan-skillfish-governor-smu/config.toml
-```
-or
-```bash
-sudo cyan-skillfish-governor-smu --verbose /etc/cyan-skillfish-governor-smu/config.toml
 ```
 
 ---
@@ -303,11 +195,7 @@ Create `/etc/init.d/cyan-skillfish-governor-smu`:
 ```bash
 doas nano /etc/init.d/cyan-skillfish-governor-smu
 ```
-or
 
-```bash
-sudo nano /etc/init.d/cyan-skillfish-governor-smu
-```
 Then copy the following to your file:
 
 ```bash
@@ -333,28 +221,13 @@ doas rc-update add cyan-skillfish-governor-smu default
 doas rc-service cyan-skillfish-governor-smu start
 doas rc-service cyan-skillfish-governor-smu status
 ```
-or
-```bash
-sudo chmod +x /etc/init.d/cyan-skillfish-governor-smu
-sudo rc-update add cyan-skillfish-governor-smu default
-sudo rc-service cyan-skillfish-governor-smu start
-sudo rc-service cyan-skillfish-governor-smu status
-```
 
-If you edit the config later:
+If you edit the config later, restart it with `doas rc-service cyan-skillfish-governor-smu restart`.
 
-```bash
-sudo rc-service cyan-skillfish-governor-smu restart
-```
-
-Verifiy that the Governor is running
+Verify that the governor survives a reboot:
 
 ```bash
 doas reboot
-```
-or
-```bash
-sudo reboot
 ```
 
 Then:
@@ -382,7 +255,7 @@ cat /sys/class/drm/card0/device/pp_dpm_sclk
 
 **Solution:**  
 - `dbus` is installed and enabled  
-- The D-Bus policy file at `/etc/dbus-1/system.d/com.cyan.skillfishgovernor.conf` is present  
+- The D-Bus policy file at `/etc/dbus-1/system.d/com.cyanskillfish.Governor.conf` is present  
 - `libdrm-dev` was present during build  
 - The binary is installed in `/usr/local/bin/`  
 - The config file exists at `/etc/cyan-skillfish-governor-smu/config.toml`  
@@ -391,16 +264,13 @@ cat /sys/class/drm/card0/device/pp_dpm_sclk
 doas rc-service cyan-skillfish-governor-smu status
 doas /usr/local/bin/cyan-skillfish-governor-smu --verbose /etc/cyan-skillfish-governor-smu/config.toml # to debug
 ```
-or
-```bash
-sudo rc-service cyan-skillfish-governor-smu status
-sudo /usr/local/bin/cyan-skillfish-governor-smu --verbose /etc/cyan-skillfish-governor-smu/config.toml # to debug
-```
 
 ### D-Bus AccessDenied Error
 **Symptoms:**  
-- Running `sudo /usr/local/bin/cyan-skillfish-governor-smu --verbose /etc/cyan-skillfish-governor-smu/config.toml` returns:  
-  `org.freedesktop.DBus.Error.AccessDenied: Connection ":1.0" is not allowed to own the service "com.cyan.SkillFishGovernor"`  
+- Running `doas /usr/local/bin/cyan-skillfish-governor-smu --verbose /etc/cyan-skillfish-governor-smu/config.toml` returns:  
+  `org.freedesktop.DBus.Error.AccessDenied: Connection ":1.0" is not allowed to own the service "com.cyanskillfish.Governor"`  
+
+**Solution:** Install the policy file as shown in [step 6](#6-install-the-gpu-governor) and restart D-Bus. The governor only logs a D-Bus failure and keeps governing, so this does not stop frequency scaling by itself.
 
 ### Invalid Voltage/Frequency Curve
 **Symptoms:**  
@@ -411,7 +281,6 @@ sudo /usr/local/bin/cyan-skillfish-governor-smu --verbose /etc/cyan-skillfish-go
 Keep the voltage curve monotonic: higher frequencies should not use less mV.
 
 ---
-
 
 ## Community Resources
 
