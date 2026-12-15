@@ -385,8 +385,10 @@ sudo pacman -S protonup-qt
 **Solution 2: Check kernel**
 ```bash
 uname -r
-# If 6.15.0-6.15.6 or 6.17.8–6.17.10, install a working kernel, see [Recommended kernels](kernel.md#recommended-kernels)
+# If 6.15.0-6.15.6 or 6.17.8-6.17.10, install a working kernel
 ```
+
+See [Recommended kernels](kernel.md#recommended-kernels) for a working version.
 
 ### GPU Not Detected / llvmpipe
 
@@ -420,7 +422,7 @@ dmesg | grep amdgpu
 
 **Solution:**
 ```bash
-# Option 1: Install a recommended kernel (see kernel.md#recommended-kernels)
+# Option 1: Install a recommended kernel (see Recommended kernels on the kernel page)
 sudo pacman -S linux  # Check the version against the Recommended kernels table
 # Or
 # Option 2: Install LTS for guaranteed stability

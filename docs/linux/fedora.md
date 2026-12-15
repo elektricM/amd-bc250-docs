@@ -306,7 +306,10 @@ sudo dnf remove kernel-6.17.9\*
 sudo dnf upgrade kernel
 
 # Or install LTS for stability
-sudo dnf install kernel-6.18.x-200   # replace x with the current 6.18 build
+# Replace KVER with the current 6.18.x build from the recommended kernels table
+# (example format: 6.18.68-200.fc43, check it with: dnf list kernel --showduplicates)
+KVER=6.18.68-200.fc43
+sudo dnf install kernel-$KVER
 ```
 
 ### MTG Arena Crashes on Fedora

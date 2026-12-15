@@ -58,7 +58,8 @@ GRUB_CMDLINE_LINUX_DEFAULT="quiet"
 **Parameter Explanations:**
 
 - `quiet` - Reduces boot messages (optional)
-#### amdgpu.sg_display
+
+### amdgpu.sg_display
 
 `amdgpu.sg_display=0` disables scatter-gather display. It is only needed on kernels older than 6.10. On 6.10 and newer remove it (it is harmless if left). Since the minimum kernel is 6.12, new installs should not set it. The modprobe form `options amdgpu sg_display=0` is equivalent.
 
@@ -236,11 +237,16 @@ uname -r
 # List available kernels
 dnf list kernel --showduplicates
 
+# Pick a build from the list above. Replace the value below with the
+# current 6.18.x build from the recommended kernels table (example
+# format: 6.18.68-200.fc43, check it exists in the list first)
+KVER=6.18.68-200.fc43
+
 # Install specific version
-sudo dnf install kernel-6.18.x-200
+sudo dnf install kernel-$KVER
 
 # Set as default in GRUB if needed
-sudo grub2-set-default "Fedora Linux (6.18.x-200)"
+sudo grubby --set-default /boot/vmlinuz-$KVER.x86_64
 ```
 
 **Arch Linux:**
@@ -283,11 +289,14 @@ IgnorePkg = linux
 
 **Debian:**
 ```bash
-# Hold kernel package
-sudo apt-mark hold linux-image-6.18.x-amd64
+# Find the installed kernel image package name
+dpkg -l 'linux-image-*' | grep ^ii
+
+# Hold it (replace <package> with the name from the list above)
+sudo apt-mark hold <package>
 
 # Unhold
-sudo apt-mark unhold linux-image-6.18.x-amd64
+sudo apt-mark unhold <package>
 ```
 
 ### Removing Broken Kernel
@@ -314,9 +323,9 @@ dnf list installed kernel
 sudo pacman -R linux  # if on broken version
 
 # Install known-good kernel
-sudo pacman -S linux-lts  # 6.12 or 6.14 LTS
+sudo pacman -S linux-lts  # check it is 6.18.20 or newer (or 6.12.78+)
 # or
-sudo pacman -S linux  # check the version against [Recommended Kernels](#recommended-kernels)
+sudo pacman -S linux  # check the version against the Recommended Kernels table above
 ```
 
 ## Kernel Patches for BC-250
