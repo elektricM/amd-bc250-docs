@@ -6,13 +6,13 @@
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Discord](https://img.shields.io/discord/1320414880956571719?color=7289da&label=Discord&logo=discord)](https://discord.gg/8eZfFWhczz)
 
-**Comprehensive, community-driven documentation for the AMD BC250 board.**
+**Run the AMD BC-250 (a cut-down PS5 APU on an ex-mining board) as a Linux gaming PC or desktop. Step by step guides for BIOS flashing, Fedora, Bazzite, CachyOS and more, plus drivers, cooling, troubleshooting and game compatibility.**
 
-📖 **Read the docs:** [https://elektricM.github.io/amd-bc250-docs/](https://elektricM.github.io/amd-bc250-docs/)
-
-🚀 **New to the BC-250?** [Start here](https://elektricM.github.io/amd-bc250-docs/getting-started/start-here/)
-
-✏️ **Contribute:** Found a solution? Add it to the docs so everyone can find it! See [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Read the docs:** [elektricM.github.io/amd-bc250-docs](https://elektricM.github.io/amd-bc250-docs/)
+- **New to the BC-250?** [Start here](https://elektricM.github.io/amd-bc250-docs/getting-started/start-here/) for a shopping checklist and the path from BIOS flash to gaming.
+- **Questions?** [FAQ](https://elektricM.github.io/amd-bc250-docs/reference/faq/) and [Glossary](https://elektricM.github.io/amd-bc250-docs/reference/glossary/)
+- **Star this repo** if it saved you time. It helps other BC-250 owners find these docs.
+- **Contribute:** found a solution? Add it so everyone can find it. See [CONTRIBUTING.md](CONTRIBUTING.md)
 
 [![Preview](https://elektricM.github.io/amd-bc250-docs/assets/preview.png)](https://elektricM.github.io/amd-bc250-docs/)
 
@@ -24,7 +24,7 @@
 - **Troubleshooting** - boot issues, performance problems, stability fixes
 - **Gaming compatibility** - tested games, settings, FPS data
 - **Driver setup** - RADV configuration, environment variables
-- **Community cases catalogue** - 145 case/enclosure designs, searchable and filterable
+- **Community cases catalogue** - 146 case/enclosure designs, searchable and filterable
 - **System configuration** - GPU governor (cyan-skillfish-governor-smu recommended), sensors, power management
 
 ## Building Locally
