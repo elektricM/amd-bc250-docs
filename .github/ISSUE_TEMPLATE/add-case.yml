@@ -1,7 +1,7 @@
 name: Add a case
 description: Suggest a BC-250 case or enclosure for the catalogue
 title: "[Case] "
-labels: ["case"]
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:

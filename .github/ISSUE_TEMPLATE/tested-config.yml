@@ -1,7 +1,7 @@
 name: Tested config
 description: Share a working (or failing) configuration
 title: "[Config] "
-labels: ["tested-config"]
+labels: ["documentation"]
 body:
   - type: input
     id: board
