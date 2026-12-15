@@ -157,8 +157,8 @@ Required Wattage = 235W * 1.2 = 282W
 
 This is the standard power connector and is perfectly suitable for powering the BC-250.
 
-!!!warning "6-pin Connectors Not Recommended"
-    Use the 8-pin connector. The board can draw more than 150W (the 6-pin limit), so 6-pin adapters are not recommended.
+!!!warning "6-pin connectors"
+    Use the 8-pin connector the board is designed for. Community advice on 6-pin connectors or adapters differs, and these docs have no power measurements that settle it, so a 6-pin connector is not recommended here. The board's measured draw is listed under [Measured Power Consumption](#measured-power-consumption).
 
 **J2000 and J2001 - Alternative Power Connectors:**
 
@@ -246,7 +246,7 @@ For ATX PSUs, the 24-pin connector includes a power-on signal.
 **Checks:**
 
 1. **8-pin power:** firmly seated, no bent pins, and the PSU rail provides 12V (test with a multimeter if possible). PSU sizing is covered in [PSU Safety and Requirements](#psu-requirements). A Dell 220W brick is not sufficient under load.
-2. **CMOS battery:** try booting with the battery installed. Some boards will not POST without it. Use a fresh CR2032.
+2. **CMOS battery:** make sure the battery is installed and fresh (CR2032).
 3. **Short circuit:** inspect the board for metal debris, mounting standoffs touching traces, and bent capacitors touching the heatsink.
 4. **NVMe SSD with Windows partitions:** an SSD that previously had Windows installed can stop the board from booting completely (no BIOS, no display, nothing), and it works fine without the SSD installed.
 

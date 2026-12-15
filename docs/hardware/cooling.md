@@ -63,7 +63,7 @@ For 24 CU stock at gaming workloads the dual P12 Max is comfortable. The thermal
 - **Model:** Arctic P12 Max or P12 Pro
 - **Size:** 120mm x 25mm
 - **Speed:** Up to 3300 RPM (Max), 2100 RPM (Pro)
-- **Static Pressure:** 4.35 mm H2O (Max), 6.9 mm H2O (Pro)
+- **Static Pressure:** 4.35 mm H2O (P12 Max, from the [Arctic product page](https://www.arctic.de/en/P12-Max/ACFAN00280A)); see the Arctic spec sheet for the P12 Pro
 - **Airflow:** 73.3 CFM (Max), 68.9 CFM (Pro)
 - **Noise:** 52.5 dB(A) at max (Max), 37.8 dB(A) at max (Pro)
 
@@ -345,7 +345,6 @@ Fan control has its own page: [Fan Control](../system/fan-control.md). In short:
 - The main fan on CPU_FAN1 (J1) is `pwm2` / `fan2_input`; J4003 carries the other four channels.
 - The BIOS has three modes (Default, Full Speed, Customize). Default runs the board hot, Full Speed is the safe choice.
 - For a GUI with fan curves use [CoolerControl](../system/sensors.md#coolercontrol); for a lightweight curve see the [bc250fc toolkit](../system/fan-control.md#the-bc250fc-toolkit).
-- Manual PWM values do not survive a reboot.
 
 ## Cooling Solutions by Budget
 
@@ -400,12 +399,7 @@ Fan control has its own page: [Fan Control](../system/fan-control.md). In short:
 3. Replace thermal paste
 4. Remove case panels for testing
 5. Ensure room temperature <25°C
-6. Undervolt the GPU if throttling persists (example: 2000MHz at 940mV instead of 1000mV), then test stability with benchmarks and update the governor config if stable:
-
-```bash
-echo vc 0 2000 940 > /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
-echo c > /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
-```
+6. If throttling persists, lower the GPU voltage in the governor config (see [Governor](../system/governor.md)) and test stability.
 
 Recommended fans (Arctic P12 Max, Noctua NF-A12x25, Arctic P14 PWM) are compared in [Recommended Cooling Solutions](#recommended-cooling-solutions).
 

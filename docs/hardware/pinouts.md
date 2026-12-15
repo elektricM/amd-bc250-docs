@@ -260,7 +260,7 @@ The BIOS flash `BIOS_A1` is a 16MiB (128Mbit) 8-pin SPI NOR chip. The part varie
 
 - Winbond W25Q128JVSQ (named on the board map and confirmed by a user report, issue #62)
 - Macronix MX25L12835F / MX25L12873F (flashrom uses one definition for both: `-c "MX25L12835F/MX25L12873F"`)
-- Macronix MX25L12805D (single report, issue #69)
+- Macronix MX25L12805D (one flashrom log in issue #69 listed it among several matching definitions, so it is not a confirmed identification)
 
 The SuperIO flash `SIO1_R` is a 512KiB Macronix MX25L4006E (flashrom reports it as the MX25L4005 family; same chip).
 

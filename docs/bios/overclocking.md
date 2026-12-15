@@ -280,7 +280,7 @@ Start at 2000 MHz @ 1000 mV and work up. Stability varies by board (silicon lott
 
 <span id="air-cooled-conservative"></span>**Air Cooled (conservative):**
 
-There is no single voltage for 2230 MHz, it depends on the individual chip. Start at 1050 mV; the typical working range is 1000-1100 mV. One board was stable at 1035 mV while another needed 1050 mV or more.
+There is no single voltage for 2230 MHz, it depends on the individual chip. Stability varies from board to board, so start low and raise the voltage in small steps while testing.
 
 - **2000 MHz @ 1000 mV** — safe starting point for most boards
 - **2100-2175 MHz @ 1025-1050 mV** — works on many boards, test thoroughly
@@ -296,17 +296,17 @@ There is no single voltage for 2230 MHz, it depends on the individual chip. Star
 
 ## Memory Timing Risks { #memory-timing-risks }
 
-Unstable RAM settings can permanently corrupt the BIOS. Users in the Russian BC-250 chat report that unstable RAM settings frequently result in BIOS corruption that requires a reflash.
+Changing RAM timings or frequency can leave the board unable to boot, and a CMOS clear may not fix that.
 
 !!!danger "Memory Timing Risks"
-    **P3.00 BIOS** typically triggers a watchdog reset on bad memory timings. The most rewarding timing to tune is tREF; other UDIMM timings yield minimal gains. The BC-250's GDDR6 ICs are bottom-binned Micron parts with limited overclocking headroom.
+    A bad memory setting can leave the board unbootable until you reflash the BIOS with a hardware programmer. Only change RAM settings if you have one ready.
 
 If you must change RAM timings or frequency:
 
 1. Have a hardware flasher ready (CH341A or Raspberry Pi Pico).
 2. Back up the working BIOS first.
-3. Test one parameter at a time and keep notes of working configurations.
-4. If the board will not boot, a CMOS clear may not be enough (it often does not help with corruption). Reflash a known-good BIOS (P3.00 modded recommended), see the [BIOS recovery guide](recovery.md).
+3. Change one setting at a time and keep notes of what worked.
+4. If the board will not boot, try a CMOS clear, then follow the [BIOS recovery guide](recovery.md) to reflash a known-good BIOS.
 
 ## Manual Overclocking
 

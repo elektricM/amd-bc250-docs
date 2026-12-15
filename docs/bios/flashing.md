@@ -403,10 +403,8 @@ After flashing, configure these critical settings:
 | UMA Frame Buffer Size | Chipset → UMA | 512MB |
 | IOMMU | Advanced → IOMMU | Disabled |
 | Boot Mode | Boot → Boot Mode | UEFI |
-| Secure Boot | Boot / Security | Disabled (custom and patched kernels will not boot with it on) |
-| CSM (Compatibility Support Module) | Boot | Disabled (pure UEFI; CSM can cause boot order and DisplayPort initialization problems) |
 
-IOMMU is broken on the BC-250 and must stay disabled, even for virtualization. Steps to disable it, and how to verify it, are in the [IOMMU boot fix](../troubleshooting/boot.md#iommu-conflicts).
+The table lists IOMMU as Disabled. Steps to disable it, and how to verify it, are in the [IOMMU boot fix](../troubleshooting/boot.md#iommu-conflicts).
 
 ### VRAM Allocation Options
 
@@ -477,14 +475,14 @@ Clear CMOS properly. This is almost always the cause.
 1. Remove CMOS battery for 60 seconds
 2. With battery removed, press power button 5 times (discharges capacitors)
 3. Reinsert battery
-4. Boot and reconfigure (UMA Frame Buffer Size 512MB, IOMMU disabled, fan profile Full Speed while testing)
+4. Boot and reconfigure (see [Essential BIOS Settings](#essential-bios-settings))
 
 You can also use the CLR_CMOS jumper instead of the battery, see [Method 1: Clear CMOS](recovery.md#method-1-clear-cmos-try-first).
 
-To verify the settings stuck, reboot straight into the BIOS and check that 512MB is still selected. If it reverted, repeat the CMOS clear (it can take 2-3 attempts). Then confirm in the OS:
+To verify the settings stuck, reboot straight into the BIOS and check that 512MB is still selected. If it reverted, repeat the CMOS clear. Then confirm in the OS by running these commands in a terminal:
 
 ```bash
-# Total RAM should be ~15.5GB with 512MB VRAM
+# Shows total RAM; with a 512MB VRAM setting it should be close to 15.5GB
 free -h
 
 # VRAM allocation

@@ -226,13 +226,11 @@ glxinfo | grep "OpenGL renderer"
 
 2. **Test on different monitor**
 
-3. **Try all four display port lanes:**
-   - Some DP ports are actually DP++ (dual mode)
-   - Try different orientation/pins
+3. **Try a different DisplayPort cable or adapter**
 
 **If truly dead:**
 
-This is rare but possible. Board may have damaged DP controller.
+The DisplayPort output may be damaged.
 
 **Options:**
 - Return to seller (if recently purchased)
