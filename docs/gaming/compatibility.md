@@ -36,7 +36,7 @@ The BC-250 delivers solid 1080p gaming performance, comparable to an RX 6600 or 
 
 **Benchmarks:**
 - Stock (2000 MHz @ 1000mV): 57.66 FPS
-- OC (2230 MHz @ 1035mV): 60.82 FPS
+- OC (2230 MHz @ 1035mV on this board, voltage varies per chip): 60.82 FPS
 - With `mitigations=off`: +18 FPS boost
 
 ### The Last of Us Part I
@@ -174,11 +174,11 @@ The BC-250 delivers solid 1080p gaming performance, comparable to an RX 6600 or 
 |------|------------|-----|-------|
 | Cyberpunk 2077 | 1080p | 50-60 | RT lighting only, FSR quality |
 | Control | 1080p | 40 | Full RT |
-| Portal 2 RTX | 720p | 40 | Software RT in Mesa 25.2+ |
+| Portal 2 RTX | 720p | 40 | Software RT (reported to need Mesa 25.2 or newer, unverified) |
 | Half-Life 2 RTX | 720p | 20-30 | Very demanding |
 
 !!!info "Real Hardware RT"
-    BC-250 uses real RDNA 2 hardware RT, not software emulation (with Mesa 25.2+).
+    BC-250 uses real RDNA 2 hardware RT, not software emulation (reported with Mesa 25.2 or newer, unverified).
 
 ## FSR (FidelityFX Super Resolution)
 
@@ -306,6 +306,8 @@ sudo cpupower frequency-set -g performance
 amdgpu.gttsize=14750 ttm.pages_limit=3959290 ttm.page_pool_size=3959290
 ```
 
+This lets the 512MB split reach about 14.4GiB of dynamic VRAM, versus 8.25GB by default. See [Raising the dynamic VRAM limit](../bios/vram.md#raising-the-dynamic-vram-limit).
+
 ## Benchmark Scores
 
 ### Unigine Superposition (1080p Extreme)
@@ -313,7 +315,7 @@ amdgpu.gttsize=14750 ttm.pages_limit=3959290 ttm.page_pool_size=3959290
 | Configuration | Score | GPU Temp |
 |---------------|-------|----------|
 | Stock (2000 MHz, 1000mV) | 3888 | 76°C |
-| Patched (2230 MHz, 1035mV) | 4118 | 86°C |
+| Patched (2230 MHz, 1035mV on this board) | 4118 | 86°C |
 
 ### Furmark (Stress Test)
 
@@ -322,7 +324,7 @@ amdgpu.gttsize=14750 ttm.pages_limit=3959290 ttm.page_pool_size=3959290
 | Configuration | Power Draw |
 |---------------|------------|
 | Stock (2000 MHz, 1000mV) | 250W |
-| OC (2230 MHz, 1085mV) | 320W |
+| OC (2230 MHz, 1085mV, Furmark test) | 320W |
 
 !!!danger "Furmark Power Draw"
     Furmark draws significantly more power than any game. Use game benchmarks for realistic testing.
@@ -379,12 +381,12 @@ Check anti-cheat compatibility: [areweanticheatyet.com](https://areweanticheatye
 
 1. **Use FSR:** Free performance boost in supported games
 2. **Install Governor:** Essential for dynamic frequency scaling
-3. **Update Mesa:** Always use Mesa 25.1.3+ for best compatibility
+3. **Update Mesa:** Use a current Mesa (25.1.0 minimum, 25.3 or newer recommended, see [Mesa version requirements](../linux/mesa.md#version-requirements))
 4. **Try Proton-GE:** Better compatibility than stock Proton
 5. **Monitor Temps:** Keep GPU < 85°C for stability
 6. **Adequate VRAM:** Use 4GB split for AAA games
 7. **Disable Mitigations:** `mitigations=off` for +10-15% FPS
-8. **Optimize Kernel:** Use 6.18.18 LTS (recommended), 6.19.x stable, or 6.17.11+, avoid 6.15.0-6.15.6 and 6.17.8-6.17.10
+8. **Optimize Kernel:** See [recommended kernels](../linux/kernel.md#recommended-kernels) (minimum 6.12, avoid 6.15.0-6.15.6 and 6.17.8-6.17.10)
 
 ## See Also
 

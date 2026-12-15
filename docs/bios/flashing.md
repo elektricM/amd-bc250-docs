@@ -110,7 +110,7 @@ You need two things: the **Flashing Tools** (EFI shell utilities) and the **Modd
     *   [**TuxThePenguin0 GitLab**](https://gitlab.com/TuxThePenguin0/bc250-bios/)
     *   Download the recommended version (**BC250_3.00_CHIPSETMENU.ROM**).
 
-### Verified BIOS Sources and SHA256 Hashes
+### Verified BIOS Sources and SHA256 Hashes { #bios-files }
 
 If you want to verify a file before flashing (and you really should), here are the BIOS files that are publicly hosted on at least one community repo, with hashes confirmed across multiple independent sources where available. Always run `sha256sum your_file.rom` and compare before doing anything to your board.
 
@@ -240,7 +240,7 @@ This method writes directly to the SPI flash chip, bypassing the CPU. It is the 
 ### 2. Chip Identification & Pinout
 
 **Target Chip (`BIOS_A1`):**
-*   **Likely Model:** Winbond **W25Q128JVSQ** (128M-bit / 16MB)
+*   **Model:** varies by board (see [SPI flash chips](../hardware/pinouts.md#spi-flash-chips)). Winbond **W25Q128JVSQ** (128M-bit / 16MB) has been seen
     *   *Note: Some community docs typo this as "25Q168". The correct density code for 16MB is 128.*
 *   **Alternative Model:** Macronix **MX25L12835F** (found on some batches).
 *   **Location:** Component `BIOS_A1`, near the PCIe slot/M.2 area.

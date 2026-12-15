@@ -18,7 +18,7 @@ The AMD BC250 is a compact motherboard built around AMD's "Cyan Skillfish" APU, 
 - **CPU:** 6x AMD Zen 2 cores @ ~3.5GHz
 - **GPU:** 24 RDNA2 Compute Units (1536 shaders)
 - **Memory:** 16GB GDDR6 shared memory
-- **TDP:** 220W (50W idle - 235W max load)
+- **TDP:** 220W (idle about 65-85W with the governor, up to 235W max load; see [power](hardware/power.md#measured-power-consumption))
 - **OS Support:** Linux only (no Windows GPU drivers)
 
 !!! warning "Important"
@@ -83,10 +83,10 @@ The AMD BC250 is a compact motherboard built around AMD's "Cyan Skillfish" APU, 
 Before you begin, be aware of these essential requirements:
 
 !!! danger "Kernel Version"
-    **AVOID Linux kernel 6.15.0-6.15.6 and 6.17.8-6.17.10** - Known to cause GPU driver failures. Use **6.18.18 LTS** (recommended), **6.19.x stable**, or **6.17.11+** for best performance.
+    **AVOID Linux kernel 6.15.0-6.15.6 and 6.17.8-6.17.10** - Known to cause GPU driver failures. The minimum kernel is 6.12; use the newest stable 7.3.x or the latest 6.18.x LTS (6.18.20 or newer). Never pin a point release. See [recommended kernels](linux/kernel.md#recommended-kernels).
 
 !!! warning "Mesa Version"
-    **Mesa 25.1.3+ minimum**, 25.1.5+ recommended for proper RADV driver support.
+    **Mesa 25.1.0 minimum** (first release with BC-250 support), current stable from your distro (25.3 or newer) recommended. See [Mesa version requirements](linux/mesa.md#version-requirements).
 
 !!! info "BIOS Configuration"
     **P3.00 BIOS** with **512MB dynamic VRAM allocation** is the recommended configuration for most use cases.
@@ -160,7 +160,7 @@ For those eager to get started, here's a minimal checklist:
 - [ ] Download Linux distribution ISO (Fedora 43 or Bazzite recommended for beginners)
 - [ ] Flash BIOS to P3.00 with 512MB dynamic VRAM allocation
 - [ ] Install Linux with `nomodeset` boot parameter
-- [ ] Install Mesa 25.1.5+ and RADV driver
+- [ ] Install a current Mesa (25.3 or newer recommended, 25.1.0 minimum) and RADV driver
 - [ ] Install GPU governor for optimal performance
 - [ ] Remove `nomodeset` from boot parameters
 

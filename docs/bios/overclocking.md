@@ -14,7 +14,7 @@ Overclocking the BC-250 GPU beyond the default 1500 MHz lock.
 
 - **GPU Governor** — required for frequency scaling (see [Governor Setup](../system/governor.md))
 - **Active cooling** — high static pressure fan (Arctic P12 Max or equivalent)
-- **PSU** — 250W+ on 12V rail for overclocked workloads
+- **PSU** — 300W or more on the 12V rail recommended, 250W absolute minimum (see [PSU requirements](../hardware/power.md#psu-requirements))
 
 ### What Can Be Overclocked
 
@@ -39,7 +39,7 @@ The kernel patch extends the GPU frequency range from 1000-2000 MHz to 350-2230 
 
 - **Default range:** 1000-2000 MHz → **Patched range:** 350-2230 MHz
 - **Voltage range:** 700-1129 mV (unchanged by standard patch)
-- Allows idle downclocking to 350 MHz for lower power draw
+- Allows idle downclocking to 350 MHz for lower power draw (needs a custom governor config; the shipped default minimum is 1000 MHz, see [Governor](../system/governor.md#cyan-skillfish-governor-smu-config))
 - Extended voltage patch (600-1300 mV) exists but is NOT recommended
 
 #### Pre-Patched Distributions (Easiest)
@@ -169,7 +169,7 @@ voltage:
 **Low Power Profile:**
 ```yaml
 frequency:
-  min: 350     # Deep idle
+  min: 350     # Deep idle (custom config, not the shipped default)
   max: 2000
 voltage:
   min: 700     # Don't go below 700 mV
@@ -278,7 +278,9 @@ The tools refuse values outside the limits in `bc250_limits.py`: 3500-4500 MHz, 
 
 Start at 2000 MHz @ 1000 mV and work up. Stability varies by board (silicon lottery). Maximum achievable frequency depends on your cooling solution:
 
-**Air Cooled (conservative):**
+<span id="air-cooled-conservative"></span>**Air Cooled (conservative):**
+
+There is no single voltage for 2230 MHz, it depends on the individual chip. Start at 1050 mV; the typical working range is 1000-1100 mV. One board was stable at 1035 mV while another needed 1050 mV or more.
 
 - **2000 MHz @ 1000 mV** — safe starting point for most boards
 - **2100-2175 MHz @ 1025-1050 mV** — works on many boards, test thoroughly
@@ -416,7 +418,7 @@ Results vary by board. Test stability thoroughly at each step.
 
 Higher clocks mean more heat and power draw. Keep GPU below 85°C under load. See [Cooling Solutions](../hardware/cooling.md) and [Power Requirements](../hardware/power.md) for details.
 
-**Before overclocking:** Ensure you have a governor installed, adequate cooling, and a PSU rated for 250W+ on 12V rail. Increase frequency in 50-100 MHz steps, testing stability for 30+ minutes at each step.
+**Before overclocking:** Ensure you have a governor installed, adequate cooling, and a PSU that meets the [PSU requirements](../hardware/power.md#psu-requirements). Increase frequency in 50-100 MHz steps, testing stability for 30+ minutes at each step.
 
 ## Troubleshooting Overclocking Issues
 
