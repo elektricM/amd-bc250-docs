@@ -344,7 +344,7 @@ Fan control has its own page: [Fan Control](../system/fan-control.md). In short:
 - PWM write access needs the out-of-tree `nct6687` driver (the in-kernel `nct6683` is read-only). Setup is in [Sensors & Monitoring](../system/sensors.md#option-b-full-pwm-fan-control-nct6687-recommended).
 - The main fan on CPU_FAN1 (J1) is `pwm2` / `fan2_input`; J4003 carries the other four channels.
 - The BIOS has three modes (Default, Full Speed, Customize). Default runs the board hot, Full Speed is the safe choice.
-- For a GUI with fan curves use [CoolerControl](../system/sensors.md#coolercontrol); for a lightweight curve see the [bc250fc toolkit](../system/fan-control.md#the-bc250fc-toolkit).
+- For a GUI with fan curves use [CoolerControl](../system/sensors.md#coolercontrol); the [Fan Control](../system/fan-control.md) page covers the rest.
 
 ## Cooling Solutions by Budget
 
