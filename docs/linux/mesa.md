@@ -2,24 +2,22 @@
 
 Mesa provides the OpenGL and Vulkan drivers (RADV) required for BC-250 GPU support.
 
-## Mesa Requirements
+## Version requirements
 
 ### Minimum Version
 
-**Mesa 25.1.0 or newer is required**
+**Mesa 25.1.0 or newer is required.** It is the first release with BC-250 support: the [25.1.0 release notes](https://docs.mesa3d.org/relnotes/25.1.0.html) list "radv: add experimental support for AMD BC-250 board" and "radv,radeonsi: disable compute queue for BC250".
 
-- BC-250 (Cyan Skillfish / gfx1013) support added in Mesa 25.1
-- No manual patching needed (upstream support)
+- BC-250 (Cyan Skillfish / gfx1013) support is upstream, no manual patching needed
 - Earlier versions will not work
+- No BC-250 fix is tied to 25.1.3 or 25.1.5, so there is no higher floor than 25.1.0
 
 ### Recommended Version
 
-**Mesa 25.3.x+ recommended for stability**
+**Current stable from your distribution, 25.3 or newer.** As of 2026-12-15 the newest Mesa release on docs.mesa3d.org is 26.3.2.
 
-- Bug fixes and performance improvements over earlier versions
-- Better compatibility and performance
-- Mesa 25.3.6 confirmed working on Fedora 43 (March 2026)
-- Mesa 25.1.3+ is minimum, but 25.3.x is the current validated stable target
+- Mesa 25.3.6 was confirmed working on Fedora 43 (March 2026)
+- Check what your distribution ships with `apt policy mesa-vulkan-drivers`, `dnf info mesa-vulkan-drivers` or `pacman -Si vulkan-radeon`
 
 !!!info "Mesa and Governor Independence"
     The cyan-skillfish-governor tool works independently of Mesa version and kernel version. Mesa 25.1+ is specifically required for GPU 3D acceleration (OpenGL/Vulkan), not for power management or fan control. These are separate concerns.
@@ -34,7 +32,7 @@ Mesa provides the OpenGL and Vulkan drivers (RADV) required for BC-250 GPU suppo
 glxinfo | grep "OpenGL version"
 
 # Example output:
-# OpenGL version string: 4.6 (Compatibility Profile) Mesa 25.1.5
+# OpenGL version string: 4.6 (Compatibility Profile) Mesa 25.3.x
 
 # Check Vulkan driver
 vulkaninfo | grep "driverName"
@@ -77,6 +75,10 @@ glxinfo | grep "OpenGL version"
 
 ### Debian
 
+#### Debian 13 (trixie)
+
+Debian 13 stable ships Mesa 25.0.7, which is too old. Use `trixie-backports` (26.1.6-1~bpo13+1 as of 2026-12-15; sid and forky have 26.3.2). Do not use experimental.
+
 On Debian 13 (trixie), backports carries a recent enough Mesa. There is no reason to reach for experimental or sid anymore.
 
 ```bash
@@ -92,7 +94,7 @@ sudo apt install -t trixie-backports mesa-vulkan-drivers libgl1-mesa-dri mesa-ut
 glxinfo | grep "OpenGL version"
 ```
 
-At the time of writing, `trixie-backports` ships `mesa 26.1.2-1~bpo13+1`, which is well past the 25.1 floor this board needs. Reported in [#37](https://github.com/elektricM/amd-bc250-docs/issues/37).
+On 2026-12-15 `trixie-backports` ships `mesa 26.1.6-1~bpo13+1` (26.1.2 was the version when this was first reported), which is well past the 25.1 floor this board needs. Reported in [#37](https://github.com/elektricM/amd-bc250-docs/issues/37).
 
 Backports is built against stable, so it does not drag in a chain of unstable dependencies the way experimental does. Prefer it.
 
@@ -101,7 +103,7 @@ Backports is built against stable, so it does not drag in a chain of unstable de
 
 ### Ubuntu
 
-**Mesa 25.1.5 available via PPA:**
+**Newer Mesa via PPA:**
 
 ```bash
 # Add PPA (example - check for current BC-250 compatible PPA)
@@ -155,7 +157,7 @@ pacman -Q mesa
 glxinfo | grep "OpenGL renderer"
 
 # Should show:
-# OpenGL renderer string: AMD Radeon Graphics (radv gfx1013 LLVM 18.1.8 DRM 3.59 6.18.18-200.fc43.x86_64)
+# OpenGL renderer string: AMD Radeon Graphics (radv gfx1013 LLVM 18.1.8 DRM 3.59 6.18.x-200.fc43.x86_64)
 ```
 
 !!!danger "llvmpipe Means No GPU"
@@ -203,8 +205,6 @@ AMD_VULKAN_ICD=RADV
 # Fix some graphical glitches
 RADV_DEBUG=nohiz
 
-# Disable compute queue (may not be needed on Mesa 25.1+)
-# RADV_DEBUG=nocompute
 ```
 
 **Apply globally:**
@@ -359,7 +359,7 @@ glxinfo | grep "OpenGL renderer"
 1. Install Mesa 25.1+
 2. Remove `nomodeset` from GRUB
 3. Ensure amdgpu module loaded
-4. Check kernel version (6.12-6.14)
+4. Check the kernel version against [Recommended Kernels](kernel.md#recommended-kernels)
 
 ### AMDVLK Instead of RADV
 
@@ -399,11 +399,7 @@ sudo pacman -R amdvlk   # Arch
 # Fix Z-buffer issues
 RADV_DEBUG=nohiz
 
-# Disable compute queue (older Mesa versions)
-RADV_DEBUG=nocompute
-
-# Combine multiple options
-RADV_DEBUG=nohiz,nocompute
+# nocompute is not needed on Mesa 25.1+, see the environment variables page
 ```
 
 **Per-game in Steam launch options:**
@@ -427,7 +423,7 @@ RADV_DEBUG=nohiz %command%
 sudo dnf downgrade mesa\*
 
 # Arch
-sudo pacman -U /var/cache/pacman/pkg/mesa-25.1.3-1-x86_64.pkg.tar.zst
+sudo pacman -U /var/cache/pacman/pkg/mesa-<previous-version>-x86_64.pkg.tar.zst
 
 # Check what version you're downgrading to
 ```
@@ -449,9 +445,7 @@ sudo dnf versionlock add mesa\*
 |--------------|----------------|-------|
 | < 25.0 | ❌ No | No gfx1013 support |
 | 25.0.x | ⚠️ Experimental | Early support, buggy |
-| 25.1.0 | ✅ Yes | First official support |
-| 25.1.3+ | ✅ Minimum | Stable, bug fixes |
-| 25.1.5+ | ✅ Good | Improvements over 25.1.3 |
+| 25.1.0 | ✅ Minimum | First official support |
 | 25.2.x | ✅ Good | Stable, Feb 2026 |
 | 25.3.x | ✅ **Recommended** | Current stable (March 2026, e.g. 25.3.6 on Fedora 43) |
 | 26.0 | ✅ Latest | Available on Debian sid/Ubuntu 26.04 daily |
