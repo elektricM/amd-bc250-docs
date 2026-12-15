@@ -25,7 +25,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 ### GPU Specifications
 
 - **Architecture:** RDNA 2 (same generation as RX 6000 series)
-- **Compute Units:** 24 CUs (down from 36 CUs in full PS5 APU) (up to 40CUs can be [unlocked](../system/40cu-unlock.md))
+- **Compute Units:** 24 CUs (down from 36 CUs in the full PS5 APU). Up to 40 CU can be [unlocked](../system/40cu-unlock.md), board-dependent and only if stable
 - **Codename:** Cyan Skillfish (gfx1013)
 - **Base Frequency:** 1500 MHz (locked without governor)
 - **Maximum Frequency:** 2000 MHz stock kernel, up to 2230 MHz with kernel patch and governor
@@ -92,7 +92,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 #### Fan Headers
 
 - **Primary Fan:** 1x 4-pin PWM header (J1)
-- **Secondary Fan:** 1x 4-pin PWM header (J4003)
+- **Secondary Fan:** J4003, a 2x8 multi-fan header for up to five 80mm rack fans (see [Pinouts](pinouts.md#j4003-multi-fan-header))
 - **Voltage:** 12V
 - **Control:** PWM (Pulse Width Modulation)
 
@@ -192,7 +192,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 |---------|--------|---------------|
 | CPU Cores | 6 cores (8 [unlockable](../system/8core-unlock.md)) | 8 cores |
 | CPU Clock | ~3.5 GHz fixed | Up to 3.5 GHz (variable) |
-| GPU CUs | 24 CUs (up to 40CUs can be [unlocked](../system/40cu-unlock.md))| 36 CUs |
+| GPU CUs | 24 CUs (up to 40 CU, [unlock](../system/40cu-unlock.md) is board-dependent / if stable) | 36 CUs |
 | GPU Clock | 2000 MHz max | 2230 MHz (variable) |
 | Memory | 16GB GDDR6 | 16GB GDDR6 |
 | VCN | Disabled | Enabled |
