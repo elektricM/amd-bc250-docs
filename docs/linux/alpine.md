@@ -110,15 +110,19 @@ doas apk add \
 - `mesa mesa-gl mesa-dri-gallium`: Mesa drivers
 - `mesa-vulkan-ati vulkan-loader vulkan-tools`: RADV Vulkan driver, loader and `vulkaninfo`
 
-**Optional, Vulkan development tools:** `shaderc` and some other packages are only in the `community` repository, which is disabled by default. Enable it for the repositories you already use, then install the tools:
+**Optional, Vulkan development tools:** `shaderc` and some other packages are only in the `community` repository, which is disabled by default. You only need them if you plan to compile Vulkan programs, so skip this if you just want to play games. To enable it, edit the repository list in a terminal:
+
+1. Open the file with the nano editor: `doas nano /etc/apk/repositories`
+2. Find the line that ends in `/community`. It starts with `#`, which means it is switched off.
+3. Delete the `#` at the start of that line, so it no longer begins with `#`.
+4. Save with `Ctrl+O` then `Enter`, and quit nano with `Ctrl+X`.
+
+Then refresh the package list and install the tools:
 
 ```bash
-doas setup-apkrepos -o
 doas apk update
 doas apk add vulkan-loader-dev glslang-dev spirv-headers shaderc cmake
 ```
-
-If `setup-apkrepos -o` is not available on your Alpine version, edit `/etc/apk/repositories` and uncomment (remove the leading `#` from) the line ending in `/community`. See the [Alpine package management wiki](https://wiki.alpinelinux.org/wiki/Alpine_Linux_package_management).
 
 ---
 

@@ -10,9 +10,18 @@ These steps apply after the first boot on any distribution. Do them in order. In
 6. [Gaming tools and MangoHud](#6-gaming-tools-and-mangohud)
 7. [Verify the setup](#7-verify-the-setup)
 
+## Before you start
+
+- **Where to type commands:** every command block on this page is meant for a terminal. Open the Terminal (or Konsole) application from your application menu. Type or paste one line, press `Enter`, and wait for it to finish before the next line.
+- **`sudo`** runs a command as the administrator. It asks for your password. Nothing appears on screen while you type the password, that is normal. Type it and press `Enter`. Alpine uses `doas` instead of `sudo` (the Alpine tab says so where it matters).
+- **Lines starting with `#`** are comments for you to read. Do not type them.
+- **Editing a file:** `sudo nano /path/to/file` opens a simple text editor. Move with the arrow keys, save with `Ctrl+O` then `Enter`, quit with `Ctrl+X`.
+- **Rebooting:** `sudo reboot` (or `systemctl reboot`) restarts the machine. Save your work first. Where this page says to reboot, do it before the next step.
+- **Nothing here is risky for the hardware.** It changes software settings only, and the BIOS is not touched. If a step goes wrong, ask in the [GitHub Discussions](https://github.com/elektricM/amd-bc250-docs/discussions).
+
 ## 1. Verify Mesa
 
-The BC-250 needs Mesa 25.1 or newer, see [Mesa version requirements](mesa.md#version-requirements). Check which version you have. If you see `llvmpipe` right after install, `nomodeset` is probably still set: remove it in [step 3](#3-set-kernel-parameters), reboot, then repeat this check.
+The BC-250 needs Mesa 25.1 or newer, see [Mesa version requirements](mesa.md#version-requirements). Run the command for your distribution below. `dnf list` shows the installed Mesa package version, `glxinfo` prints the OpenGL version, and `vulkaninfo --summary` lists the Vulkan graphics devices. If you see `llvmpipe` right after install, `nomodeset` is probably still set: remove it in [step 3](#3-set-kernel-parameters), reboot, then repeat this check.
 
 === "Fedora"
 
@@ -63,16 +72,19 @@ Without a governor the GPU stays locked at 1500 MHz. The SMU governor (`cyan-ski
 === "Bazzite"
 
     ```bash
+    # Step 1: add the package source and install the package
     sudo dnf copr enable filippor/bazzite
     rpm-ostree install cyan-skillfish-governor-smu
+    # Step 2: reboot, then run the last line in a new terminal
     systemctl reboot
-    # After reboot:
+    # After the reboot:
     sudo systemctl enable --now cyan-skillfish-governor-smu.service
     ```
 
 === "CachyOS / Arch"
 
     ```bash
+    # yay installs packages from the AUR. If you get "yay: command not found", install yay first: https://github.com/Jguer/yay
     yay -S cyan-skillfish-governor-smu
     sudo systemctl enable --now cyan-skillfish-governor-smu.service
     ```
@@ -111,15 +123,15 @@ The TT variant (`cyan-skillfish-governor-tt`) is an alternative that needs a ker
 
 Remove `nomodeset` if you added it during installation, once Mesa works. `quiet` is optional. `mitigations=off` is optional and disables CPU security mitigations, so use it only on a dedicated gaming system. `amdgpu.sg_display=0` is not needed on kernels 6.10 and newer. Details and the trade-offs are on the [Kernel Configuration](kernel.md#required-kernel-parameters) page.
 
-The target line in `/etc/default/grub` is:
+This step edits the boot loader settings file. In `/etc/default/grub`, find the line that starts with `GRUB_CMDLINE_LINUX_DEFAULT=` and change only the text between the quotation marks, so that it reads:
 
 ```bash
 GRUB_CMDLINE_LINUX_DEFAULT="quiet"
-# or, with the optional performance parameter:
+# or, only if you accept the security trade-off described above:
 GRUB_CMDLINE_LINUX_DEFAULT="quiet mitigations=off"
 ```
 
-Then regenerate the boot configuration:
+Then run the commands for your distribution. The first line opens the file in nano, the second applies the change, and the third restarts the machine (you will make the edit in nano before running the second line):
 
 === "Fedora"
 
@@ -193,9 +205,11 @@ For read-only monitoring (temperatures, voltages, fan speeds) load the `nct6683`
 
     ```bash
     sudo dnf install -y lm_sensors
+    # These lines create two small settings files (the second file allows the module to load on this board)
     echo 'nct6683' | sudo tee /etc/modules-load.d/99-sensors.conf
     echo 'options nct6683 force=true' | sudo tee /etc/modprobe.d/options-sensors.conf
     sudo dracut --regenerate-all --force
+    sudo reboot
     ```
 
 === "Bazzite"
