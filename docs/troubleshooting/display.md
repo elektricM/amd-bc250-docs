@@ -452,10 +452,10 @@ vulkaninfo | grep deviceName
 
 [BIOS recovery guide →](../bios/recovery.md)
 
-### If Display Works in Linux But Not Windows
+### If You Are Not Using Linux
 
-!!!info "No Windows Drivers"
-    BC-250 has NO Windows GPU drivers. Display will only work in BIOS and Linux. This is expected and cannot be fixed.
+!!!info "Linux only"
+    These docs cover Linux only. Windows is not supported here.
 
 ---
 

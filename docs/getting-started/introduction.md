@@ -37,7 +37,7 @@ With proper Linux setup, the BC-250 delivers performance comparable to:
 ### Limitations
 
 !!!warning "Linux Only for Graphics"
-    Windows has NO GPU driver support. You must use Linux for any graphics acceleration, gaming, or compute workloads.
+    These docs cover Linux only. Windows is not supported here.
 
 **Other limitations:**
 
@@ -84,7 +84,7 @@ The BC-250 is ideal if you:
 
 **Not recommended if:**
 
-- You need Windows gaming support
+- You need Windows (not supported here)
 - You want plug-and-play experience
 - You need production-stable hardware
 - You want modern power efficiency

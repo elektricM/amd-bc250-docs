@@ -19,10 +19,10 @@ The AMD BC250 is a compact motherboard built around AMD's "Cyan Skillfish" APU, 
 - **GPU:** 24 RDNA2 Compute Units (1536 shaders)
 - **Memory:** 16GB GDDR6 shared memory
 - **TDP:** 220W (idle about 65-85W with the governor, up to 235W max load; see [power](hardware/power.md#measured-power-consumption))
-- **OS Support:** Linux only (no Windows GPU drivers)
+- **OS Support:** Linux only
 
 !!! warning "Important"
-    The BC250 requires **Linux** for GPU functionality. Windows drivers do not support the GPU, making it CPU-only on Windows.
+    These docs cover Linux only. Windows is not supported here.
 
 ## Quick Links
 

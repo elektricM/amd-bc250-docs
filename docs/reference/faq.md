@@ -12,7 +12,7 @@ It depends on what you want from it. It is a cheap way to get a Linux gaming or 
 
 ## Can the BC-250 run Windows?
 
-Not usefully. Windows has no GPU driver for this board, so it would be CPU-only. Use Linux; the [Distribution Guide](../linux/distributions.md) lists the tested options.
+These docs cover Linux only. Windows is not supported here. Use Linux; the [Distribution Guide](../linux/distributions.md) lists the tested options.
 
 ## What OS should I pick?
 

@@ -109,7 +109,7 @@ mitigations=off
 - Manjaro, Arch, Debian (with effort)
 
 **Doesn't work:**
-- Windows (no GPU drivers)
+- Windows (not covered, these docs are Linux only)
 
 **Note:** SteamOS now works after Mesa updates
 

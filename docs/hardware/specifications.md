@@ -179,7 +179,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 
 ### Unsupported Features
 
-- **Windows Gaming:** No Windows GPU drivers available
+- **Windows:** not supported here, these docs cover Linux only
 - **Secure Boot:** Not supported
 - **TPM:** Not present
 - **Thunderbolt:** Not available

@@ -98,7 +98,7 @@ The board has NATIVE DisplayPort output.
 
 ### Linux Distribution
 
-The BC-250 requires Linux for GPU support. Windows has NO drivers.
+These docs cover Linux only. Windows is not supported here.
 
 **Recommended (easiest setup):**
 

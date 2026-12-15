@@ -10,9 +10,8 @@ This guide covers the Radeon Vulkan (RADV) driver, which is the primary graphics
 
 ### Why RADV for BC-250?
 
-The BC-250 **only works on Linux** for gaming and desktop use. There is no Windows GPU driver support, making RADV your only option for graphics acceleration:
+These docs cover Linux only. Windows is not supported here. On Linux, RADV is the graphics driver to use:
 
-- **Linux-only GPU support** - No Windows drivers exist
 - **Open-source** - Part of Mesa, actively maintained
 - **BC-250 specific support** - Added in Mesa 25.1.0
 - **Better than alternatives** - AMDVLK and proprietary drivers don't support this GPU
@@ -735,7 +734,7 @@ systemctl status cyan-skillfish-governor-smu
 - ✅ **Performance:** Good for 720p-1080p gaming, competitive with RX 6600
 - ✅ **Environment variables:** `RADV_DEBUG=nohiz` recommended, `nocompute` is not needed on Mesa 25.1+
 - ✅ **Known issues:** Visual artifacts (mostly fixed), limited VRAM visibility, no VA-API
-- ❌ **No Windows support:** BC-250 GPU does not work on Windows
+- ❌ **Windows:** not covered, these docs are Linux only
 
 For most users, install Mesa 25.1+ from your distribution's repositories, set `RADV_DEBUG=nohiz` in Steam launch options, install the GPU governor, and enjoy gaming.
 
