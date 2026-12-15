@@ -35,7 +35,7 @@ Before diving into specific issues, check these common causes:
    uname -r
    ```
    - **AVOID kernel 6.15.0-6.15.6 and 6.17.8-6.17.10** - Known to cause random GPU crashes under load
-   - **Recommended**: 6.18.18 LTS (recommended) or 6.17.11+
+   - **Recommended**: the newest stable kernel or the latest 6.18.x LTS (6.18.20 or newer), see [Recommended kernels](../linux/kernel.md#recommended-kernels)
    - If on broken version, install working kernel immediately
 
 2. **Verify governor voltage stability**
@@ -55,11 +55,11 @@ Before diving into specific issues, check these common causes:
 4. **Test with locked frequency**
    - Edit your governor config (e.g., `/etc/cyan-skillfish-governor-smu/config.toml`):
    ```toml
-   min_frequency = 1500
-   max_frequency = 1500
-   min_voltage = 900
-   max_voltage = 900
+   [frequency-range]
+   min = 1500
+   max = 1500
    ```
+   The voltage follows the `[[safe-points]]` curve, see the [Governor page](../system/governor.md#cyan-skillfish-governor-smu-config).
    - Restart governor: `systemctl restart cyan-skillfish-governor-smu`
    - If stable at locked frequency, it's a governor tuning issue
 
@@ -104,7 +104,7 @@ Before diving into specific issues, check these common causes:
 2. **Known frequency issues**
    - 1000MHz: "Sometimes wonky but give it more voltage or change loadline in BIOS"
    - 700mV: Hard minimum voltage cap — setting min voltage below 700mV locks GPU to 1500MHz
-   - 2230MHz+: Most boards require 1050mV+, some need 1100mV
+   - 2230MHz+: no single voltage exists (silicon lottery). Start at 1050mV, typical working range 1000-1100mV (see [Air-Cooled Conservative](../bios/overclocking.md#air-cooled-conservative))
 
 3. **Example stable configurations** (varies by silicon lottery):
    ```
@@ -170,13 +170,7 @@ Before diving into specific issues, check these common causes:
 3. **Frequency/voltage mismatch**
    - Symptom: Crashes when GPU load increases/decreases
    - Solution: Reduce frequency range or increase voltage headroom
-   - Example fix (cyan-skillfish-governor-smu config.toml):
-   ```toml
-   min_frequency = 1000
-   max_frequency = 2000
-   min_voltage = 750
-   max_voltage = 1000
-   ```
+   - Example fix (cyan-skillfish-governor-smu config.toml): lower `max` in `[frequency-range]`, or raise the `voltage` of the top `[[safe-points]]` entries. Schema and defaults: [Governor page](../system/governor.md#cyan-skillfish-governor-smu-config).
 
 ---
 
@@ -250,13 +244,13 @@ If it still shuts off on a schedule with the heatsink confirmed seated and the f
 
 **Solution**:
 
-1. **Install working kernel (6.18.18 LTS, 6.17.11+, or 6.12-6.14 LTS)**
+1. **Install a working kernel** (minimum 6.12, the current pick is in [Recommended kernels](../linux/kernel.md#recommended-kernels))
 
    **Arch/Manjaro**:
    ```bash
-   # Option 1: Install working kernel (6.17.11+ or 6.18.x)
-   sudo pacman -S linux  # Check version is 6.17.11+ or 6.18.x
-   # Option 2: Install LTS kernel for guaranteed stability
+   # Option 1: newest stable kernel, check it is not in a broken range
+   sudo pacman -S linux
+   # Option 2: LTS kernel (check linux-lts is 6.18.20 or newer)
    sudo pacman -S linux-lts linux-lts-headers
 
    # Set as default in bootloader
@@ -265,8 +259,8 @@ If it still shuts off on a schedule with the heatsink confirmed seated and the f
 
    **Fedora**:
    ```bash
-   # Install older kernel
-   sudo dnf install kernel-6.18.18-*
+   # Install the latest 6.18.x LTS (6.18.20 or newer)
+   sudo dnf install kernel-6.18.*
 
    # Set as default
    sudo grubby --set-default /boot/vmlinuz-6.18.*
@@ -627,10 +621,10 @@ Revert by deleting the symlink and running `daemon-reload` again. Contributed by
 If experiencing general instability, follow this process:
 
 **Phase 1: Baseline (Safe Configuration)**
-1. Use kernel 6.12-6.14 LTS
+1. Use a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels)
 2. Set BIOS: 512MB VRAM, IOMMU disabled
 3. Clear CMOS, verify settings stick
-4. Governor: 1500MHz @ 900mV locked (min=max)
+4. Governor: 1500MHz locked (`[frequency-range]` min = max = 1500)
 5. Disable ZRAM
 6. Test for 1 hour gaming
 
@@ -699,7 +693,7 @@ journalctl -f | grep -i "error\|fail\|crash\|amdgpu"
 
 ### "GPU reset failed"
 - **Cause**: Kernel 6.15.0-6.15.6 or 6.17.8-6.17.10, overclocking instability, or GPU crash
-- **Fix**: Install working kernel (6.18.18 LTS, 6.17.11+, or 6.12-6.14 LTS), reduce frequency/increase voltage
+- **Fix**: Install a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels), reduce frequency/increase voltage
 
 ### "Out of memory"
 - **Cause**: VRAM exhausted, BIOS settings not applied, ZRAM conflict
@@ -715,7 +709,7 @@ journalctl -f | grep -i "error\|fail\|crash\|amdgpu"
 
 ### "Adapter not found" / "Unknown graphics adapter"
 - **Cause**: Mesa version too old, drivers not installed, VRAM not allocated
-- **Fix**: Install Mesa 25.1.3+, verify RADV driver, check VRAM in BIOS
+- **Fix**: Install Mesa 25.1.0 or newer (current stable from your distro is better), verify RADV driver, check VRAM in BIOS
 
 ---
 
@@ -777,21 +771,21 @@ Keep notes of:
 ## Quick Reference: Stable Configurations
 
 ### Conservative (Maximum Stability)
-- Kernel: 6.12 LTS
+- Kernel: 6.12.78 or newer 6.12 LTS (fallback), or see [Recommended kernels](../linux/kernel.md#recommended-kernels)
 - Governor: 1500MHz @ 900mV (locked)
 - VRAM: 512MB dynamic
 - ZRAM: Disabled
 - Expected temps: 65-75°C gaming
 
 ### Balanced (Recommended)
-- Kernel: 6.13 or 6.14
+- Kernel: latest 6.18.x LTS (6.18.20 or newer) or the newest stable, see [Recommended kernels](../linux/kernel.md#recommended-kernels)
 - Governor: 1000-2000MHz, 750-1000mV
 - VRAM: 512MB dynamic
 - ZRAM: Disabled or 4GB max
 - Expected temps: 70-80°C gaming
 
 ### Performance (Requires Good Cooling)
-- Kernel: 6.14 patched
+- Kernel: same as Balanced, plus the GPU frequency patch if you need clocks above stock
 - Governor: 700-2230MHz, custom voltage curve
 - VRAM: 512MB dynamic
 - ZRAM: Disabled
@@ -833,7 +827,7 @@ If problems persist after trying these solutions:
 
 | Problem | Most Likely Fix |
 |---------|----------------|
-| Random GPU crashes | Install working kernel (6.18.18 LTS, 6.17.11+, or 6.12-6.14 LTS) |
+| Random GPU crashes | Install a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels) |
 | BIOS settings not sticking | Clear CMOS after flashing |
 | Games crashing with ZRAM | Disable ZRAM or use fixed VRAM allocation |
 | General instability | Disable IOMMU in BIOS |

@@ -28,44 +28,7 @@ Display problems are the #1 issue new BC-250 users encounter. This guide covers 
 
 ### Problem: Black Screen When Booting Installer
 
-**Symptoms:**
-- USB boots, but screen goes black
-- No installer appears
-- Monitor shows "No Signal"
-
-**Cause:**
-Installer doesn't have BC-250 GPU drivers. Linux framebuffer (KMS) attempts to initialize GPU and fails.
-
-**Solution: Use nomodeset**
-
-!!!tip "Fedora: Use Basic Graphics Mode"
-    In Fedora installer boot menu, select "Troubleshooting" → "Install in Basic Graphics Mode". This enables nomodeset automatically.
-
-**Manual method (any distro):**
-
-1. At GRUB boot menu, press **e** to edit
-2. Find line starting with `linux` or `linuxefi`
-3. Go to end of that line
-4. Add a space, then type: `nomodeset`
-5. Press **Ctrl+X** to boot
-
-Example:
-```bash
-# Before:
-linux /vmlinuz root=live:CDLABEL=Fedora quiet
-
-# After:
-linux /vmlinuz root=live:CDLABEL=Fedora quiet nomodeset
-```
-
-**What nomodeset does:**
-- Disables kernel mode setting (KMS)
-- Forces fallback to VESA/UEFI framebuffer
-- Allows display without GPU drivers
-- Enables installation to proceed
-
-!!!warning "Must Remove After Install"
-    Once Mesa drivers are installed, nomodeset MUST be removed or GPU acceleration won't work.
+The installer has no BC-250 GPU driver, so kernel mode setting fails and the screen goes black. Boot the installer with `nomodeset` (Fedora: Troubleshooting, then "Install in Basic Graphics Mode"), and remove it once Mesa is installed. The full steps are in [Black Screen When Booting Installer](boot.md#problem-black-screen-when-booting-installer) on the boot page.
 
 ---
 
@@ -146,15 +109,14 @@ If kernel is 6.15.0-6.15.6 or 6.17.8-6.17.10:
 ```bash
 # Install working kernel
 # Fedora:
-sudo dnf install kernel-6.18.18-*  # current LTS, recommended
-# Or: sudo dnf install kernel-6.17.11+
+sudo dnf install kernel-6.18.*  # latest 6.18.x LTS, 6.18.20 or newer
 
 # Update GRUB to use working kernel as default
 sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
 !!!danger "Broken Kernel Versions"
-    Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 have driver incompatibility with BC-250. Use 6.18.18 LTS (recommended) or 6.17.11+ for best performance.
+    Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 have driver incompatibility with BC-250. Boot the latest 6.18.x LTS (6.18.20 or newer) or the newest stable kernel instead. See [Recommended kernels](../linux/kernel.md#recommended-kernels).
 
 ---
 
@@ -241,7 +203,7 @@ If using custom governor settings:
 
 ```bash
 # Edit governor config (e.g., /etc/cyan-skillfish-governor-smu/config.toml)
-# Reduce max_frequency or increase voltage
+# Reduce max in [frequency-range] or raise the safe-point voltage
 sudo systemctl restart cyan-skillfish-governor-smu
 ```
 
@@ -255,7 +217,7 @@ Test with lower power limit:
 ```bash
 # Limit max frequency to reduce power draw
 # Edit /etc/cyan-skillfish-governor-smu/config.toml
-# Set max safe-point to 1500 MHz
+# Set max in [frequency-range] to 1500
 ```
 
 **4. Display Adapter Overheating**
@@ -274,30 +236,7 @@ Some active adapters overheat and fail.
 
 **Cause: the box suspended and never resumed.** The BC-250 only offers `s2idle` (`cat /sys/power/mem_sleep` shows `[s2idle]` with no `deep` state), and resume from s2idle does not work reliably on this hardware. The machine hangs in suspend, which is why no input does anything.
 
-**Confirm it** after the forced reboot by looking at the end of the previous boot's journal:
-
-```bash
-journalctl -b -1 -n 5
-# A last line like "PM: suspend entry (s2idle)" with no resume entry after it
-# means the box suspended and hung there.
-```
-
-**Fix: stop anything from suspending the box.**
-
-```bash
-# GNOME desktop idle suspend:
-gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
-
-# System-wide. Also covers Steam Game Mode's own idle suspend,
-# which the desktop setting does not reach:
-sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
-```
-
-Revert with `sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target` if resume ever starts working on this hardware.
-
-The same fix, plus a second workaround that turns Sleep into Shutdown, is on the [stability page](stability.md#system-freezes-when-sleeping).
-
-Tested by: @Weijtmans. BC-250, Bazzite (Fedora Atomic 43), kernel 6.17.7-ba29.
+**Fix:** stop anything from suspending the box, for example `sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target`. The full fix, the journal check that confirms the hang, and a second workaround that turns Sleep into Shutdown are on the [stability page](stability.md#system-freezes-when-sleeping).
 
 ---
 
@@ -460,19 +399,19 @@ dmesg | grep -i iommu
 - Now no display after boot
 
 **Cause:**
-Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 have driver incompatibility with BC-250. Use 6.18.18 LTS or 6.17.11+.
+Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 have driver incompatibility with BC-250. See [Recommended kernels](../linux/kernel.md#recommended-kernels) for the kernel to use instead.
 
 **Solution:**
 
 Boot working kernel:
 1. At GRUB, select "Advanced options"
-2. Select kernel 6.18.x LTS, 6.17.11+, or 6.12-6.14 LTS
+2. Select a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels)
 3. Boot
 
 Make working kernel default:
 ```bash
 # Fedora:
-sudo grubby --set-default /boot/vmlinuz-6.18.*  # 6.18.18 LTS recommended
+sudo grubby --set-default /boot/vmlinuz-6.18.*  # latest 6.18.x LTS
 
 # Or remove broken kernel entirely
 sudo dnf remove kernel-6.15.5\* kernel-6.17.8\*  # example versions
@@ -480,7 +419,7 @@ sudo dnf remove kernel-6.15.5\* kernel-6.17.8\*  # example versions
 
 ### Kernel 6.10+ and sg_display Parameter
 
-**Note:** Kernel 6.10+ doesn't need `amdgpu.sg_display=0` parameter
+**Note:** Kernel 6.10+ doesn't need `amdgpu.sg_display=0` parameter (the minimum supported kernel is 6.12, so new installs should not set it)
 
 If you have this in your GRUB config and kernel ≥6.10, you can remove it:
 
@@ -606,7 +545,7 @@ vulkaninfo | grep deviceName
 ## FAQ
 
 **Q: Display worked yesterday, now doesn't. What changed?**
-A: Check if kernel updated (`uname -r`). If now on 6.15.0-6.15.6 or 6.17.8-6.17.10, boot working kernel (6.18.18 LTS or 6.17.11+).
+A: Check if kernel updated (`uname -r`). If now on 6.15.0-6.15.6 or 6.17.8-6.17.10, boot a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels).
 
 **Q: Can I use HDMI directly?**
 A: No, board only has DisplayPort. Must use DP cable or adapter.

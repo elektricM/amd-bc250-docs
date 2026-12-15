@@ -52,7 +52,7 @@ The BC-250 requires a custom GPU governor to enable dynamic frequency scaling be
 
 **Features:**
 - Continuous frequency adjustment via SMU firmware calls
-- Maintains GPU utilization 70-95% (configurable)
+- Keeps GPU load between the `[load-target]` lower and upper fractions (shipped defaults 0.50 and 0.65, configurable)
 - No kernel patch required on any distro
 - 24ms burst-to-max time
 - More responsive to burst loads
@@ -75,26 +75,7 @@ Grab the latest `cyan-skillfish-governor-smu_*_amd64.deb` from [filippor's relea
 
 **Configuration:**
 
-The governor uses voltage/frequency pairs. Edit the config file and add as many stable points as you've tested:
-
-```toml
-safe-points = [
-    { freq_mhz = 350,  voltage_mv = 570 },
-    { freq_mhz = 860,  voltage_mv = 600 },
-    { freq_mhz = 1090, voltage_mv = 650 },
-    { freq_mhz = 1280, voltage_mv = 700 },
-    { freq_mhz = 1460, voltage_mv = 750 },
-    { freq_mhz = 1620, voltage_mv = 800 },
-    { freq_mhz = 1760, voltage_mv = 850 },
-    { freq_mhz = 1890, voltage_mv = 900 },
-    { freq_mhz = 2030, voltage_mv = 950 },
-    { freq_mhz = 2090, voltage_mv = 975 },
-    { freq_mhz = 2140, voltage_mv = 1000 },
-    { freq_mhz = 2230, voltage_mv = 1050 },
-]
-
-load_target = { min = 70, max = 95 }
-```
+The smu governor reads section-based TOML: `[frequency-range]` for the clock range, `[load-target]` for the load fractions and one `[[safe-points]]` table (`frequency` in MHz, `voltage` in mV) per curve point. The shipped defaults and every key are documented once in the [Governor page](../system/governor.md#cyan-skillfish-governor-smu-config). Add only points you have tested as stable.
 
 !!! warning "Test Your Values"
     Default values are conservative. Test stability for your specific board:
@@ -175,7 +156,7 @@ vulkaninfo --summary
 
 **Cause 1: Mesa Too Old**
 
-Solution: Upgrade to Mesa 25.1.3 or newer
+Solution: Upgrade to Mesa 25.1.0 or newer (the first release with BC-250 support); the current stable from your distro, 25.3 or newer, is better
 
 **Fedora 43+:**
 ```bash
@@ -195,7 +176,7 @@ sudo pacman -S mesa
 **Verification:**
 ```bash
 glxinfo | grep "OpenGL version"
-# Should show Mesa 25.1.3 or higher
+# Should show Mesa 25.1.0 or higher (25.3 or newer recommended)
 ```
 
 **Cause 2: Wrong Graphics Adapter Selected**
@@ -230,10 +211,9 @@ dmesg | grep amdgpu
 # Look for errors
 ```
 
-Common fix - ensure these kernel parameters are set (and `nomodeset` is removed):
+Common fix - make sure `nomodeset` is removed from the kernel parameters. `amdgpu.sg_display=0` is only needed on kernels older than 6.10, so leave it out on 6.12 and newer.
 ```bash
-# Edit /etc/default/grub (sg_display=0 only needed for kernels < 6.10)
-GRUB_CMDLINE_LINUX_DEFAULT="amdgpu.sg_display=0"
+# Edit /etc/default/grub and remove nomodeset from GRUB_CMDLINE_LINUX_DEFAULT
 
 # Regenerate grub config
 sudo grub2-mkconfig -o /boot/grub2/grub.cfg  # Fedora
@@ -271,13 +251,13 @@ See "GPU Locked at 1500MHz" section above.
 **Install Working Kernel**
 
 !!! danger "AVOID BROKEN KERNEL VERSIONS"
-    Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 break GPU driver support. Use 6.18.18 LTS (recommended) or 6.17.11+ for best performance.
+    Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 break GPU driver support. Boot the latest 6.18.x LTS (6.18.20 or newer) or the newest stable kernel instead. See [Recommended kernels](../linux/kernel.md#recommended-kernels).
 
 **Arch/Manjaro:**
 ```bash
-# Option 1: Install working kernel (6.17.11+ or 6.18.x)
-sudo pacman -S linux  # Check version is 6.17.11+ or 6.18.x
-# Option 2: Install LTS kernel for guaranteed stability
+# Option 1: newest stable kernel, check it is not in a broken range
+sudo pacman -S linux
+# Option 2: LTS kernel (check linux-lts is 6.18.20 or newer)
 sudo pacman -S linux-lts linux-lts-headers
 # Set as default in bootloader
 ```
@@ -285,7 +265,7 @@ sudo pacman -S linux-lts linux-lts-headers
 **CachyOS:**
 ```bash
 # Check version first
-paru -S linux-cachyos  # Ensure it's 6.17.11+ or 6.18.x
+paru -S linux-cachyos  # Ensure it is not in a broken range, see Recommended kernels
 # Or for LTS stability:
 paru -S linux-cachyos-lts linux-cachyos-lts-headers
 ```
@@ -353,11 +333,11 @@ Safe operating temperatures:
 
 ### 1. Improve Cooling
 
-**Arctic P12 Max recommended** (high static pressure: 3.27 mmH2O)
+**Arctic P12 Max recommended** (high static pressure: 4.35 mmH2O)
 
 Alternative good options:
 - Noctua NF-A12x25 (2.34 mmH2O)
-- Arctic P14 PWM (2.4 mmH2O)
+- Arctic P14 PWM PST (2.40 mmH2O)
 
 Fan configuration:
 ```bash
@@ -463,7 +443,7 @@ Add to kernel command line:
 amdgpu.gttsize=14750 ttm.pages_limit=3959290 ttm.page_pool_size=3959290
 ```
 
-This allows GPU to allocate up to ~14.75GB VRAM. Limit usage to 14.25-14.5GB in applications to avoid crashes.
+This allows the GPU to allocate up to about 14.4 GiB (`gttsize=14750` is the effective cap). Limit usage to 14.25-14.5GB in applications to avoid crashes. The unit, formula and the one-line recipe are in [Raising the Dynamic VRAM Limit](../bios/vram.md#raising-the-dynamic-vram-limit).
 
 ---
 
@@ -541,11 +521,10 @@ Tested by: @Weijtmans. BC-250, Bazzite (Fedora Atomic 43), kernel 6.17.7-ba29.
 Edit `/etc/default/grub`:
 
 ```bash
-GRUB_CMDLINE_LINUX_DEFAULT="amdgpu.sg_display=0 mitigations=off"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet mitigations=off"
 ```
 
 **Explanation:**
-- `amdgpu.sg_display=0`: Required for kernel < 6.10 (doesn't hurt on newer)
 - `mitigations=off`: +18 FPS in Cyberpunk 2077 (60→78 FPS) but reduces security
 
 !!! danger "Security Warning"
@@ -576,16 +555,7 @@ If found, remove it and regenerate grub config.
 ### Real-time Monitoring
 
 **MangoHud (in-game overlay):**
-```bash
-# Install
-sudo dnf install mangohud  # Fedora
-sudo pacman -S mangohud    # Arch
-
-# Use in Steam launch options
-mangohud %command%
-
-# Or global config in ~/.config/MangoHud/MangoHud.conf
-```
+Install steps are in [MangoHud](../system/sensors.md#mangohud). Use `mangohud %command%` as the Steam launch option, or a global config in `~/.config/MangoHud/MangoHud.conf`.
 
 !!! warning "MangoHud reports 655% GPU usage on BC-250"
 
@@ -712,8 +682,8 @@ rpm-ostree rollback
 
 Use this checklist to verify your system is properly configured:
 
-- [ ] Mesa version 25.1.3 or higher
-- [ ] Kernel 6.18.18 LTS (recommended), 6.17.11+, or 6.12.x-6.14.x LTS (NOT 6.15.0-6.15.6 or 6.17.8-6.17.10)
+- [ ] Mesa 25.1.0 or newer (25.3 or newer recommended)
+- [ ] A kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels) (NOT 6.15.0-6.15.6 or 6.17.8-6.17.10)
 - [ ] GPU governor installed and running (cyan-skillfish-governor-smu recommended)
 - [ ] `nomodeset` removed from kernel parameters
 - [ ] BIOS flashed to P3.00 with 512MB dynamic or 4-12GB fixed VRAM

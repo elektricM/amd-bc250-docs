@@ -164,14 +164,15 @@ glxinfo | grep "OpenGL version"
 
 # Then verify kernel version
 uname -r
-# Should be 6.18.18 LTS (recommended), 6.17.11+, or 6.12.x-6.14.x LTS (stable)
+# Minimum 6.12. Recommended: newest stable (7.3.x) or latest 6.18.x LTS (6.18.20 or newer)
 # AVOID 6.15.0-6.15.6 and 6.17.8-6.17.10
+# Full table: ../linux/kernel.md#recommended-kernels
 ```
 
 If kernel is 6.15.0-6.15.6 or 6.17.8-6.17.10:
 ```bash
 # Fedora - install working kernel
-sudo dnf install kernel-6.18.18-*  # current LTS, recommended
+sudo dnf install kernel-6.18.*  # latest 6.18.x LTS, 6.18.20 or newer
 
 # List available kernels
 sudo grubby --info=ALL
@@ -181,7 +182,7 @@ sudo grubby --set-default /boot/vmlinuz-6.18.*
 ```
 
 !!!danger "Broken Kernel Versions"
-    Kernel versions 6.15.0-6.15.6 and 6.17.8-6.17.10 have driver incompatibility with Cyan Skillfish GPUs. Use 6.18.18 LTS (recommended) or 6.17.11+ for best performance.
+    Kernel versions 6.15.0-6.15.6 and 6.17.8-6.17.10 have driver incompatibility with Cyan Skillfish GPUs. Boot the latest 6.18.x LTS (6.18.20 or newer) or the newest stable kernel instead. See [Recommended kernels](../linux/kernel.md#recommended-kernels).
 
 ---
 
@@ -330,7 +331,7 @@ sudo systemctl disable <service-name>
 Boot older kernel:
 
 1. At GRUB menu, select **"Advanced options"**
-2. Choose older kernel (6.12 or 6.13)
+2. Choose an older installed kernel that is not in the broken ranges (see [Recommended kernels](../linux/kernel.md#recommended-kernels))
 3. If system boots successfully, set as default:
 
 ```bash
@@ -860,11 +861,11 @@ If USB method fails:
 | Black screen during install | No drivers | Add `nomodeset` |
 | Black screen after install | Drivers not installed | Boot with `nomodeset`, install Mesa |
 | Boots but no GRUB | GRUB timeout 0 | Hold Shift during boot |
-| Kernel panic on boot | Wrong kernel version | Boot 6.12-6.14 kernel |
+| Kernel panic on boot | Wrong kernel version | Boot a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels) |
 | Hangs at boot | IOMMU enabled | Disable IOMMU in BIOS |
 | GRUB shows, then black | Missing/wrong drivers | Add `nomodeset`, install Mesa 25.1+ |
 | Works after BIOS flash, then fails | CMOS not cleared | Clear CMOS battery |
-| Works, then breaks after update | Kernel 6.15.0-6.15.6 or 6.17.8-6.17.10 installed | Install 6.18.18 LTS or 6.17.11+ |
+| Works, then breaks after update | Kernel 6.15.0-6.15.6 or 6.17.8-6.17.10 installed | Install a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels) |
 
 ---
 
@@ -913,13 +914,13 @@ A: Check if system updated kernel. Run `uname -r` from live USB after mounting s
 A: Did you remove `nomodeset` after installing drivers? It must be removed from GRUB config.
 
 **Q: How do I know if my kernel is the problem?**
-A: BC-250 works best with 6.18.18 LTS or 6.19.x stable. 6.17.11+ also works. Kernels 6.15.0-6.15.6 and 6.17.8-6.17.10 break GPU drivers. Avoid 6.10 and below (too old).
+A: The minimum is kernel 6.12. Kernels 6.15.0-6.15.6 and 6.17.8-6.17.10 break GPU drivers. For the current recommendation (newest stable, or the latest 6.18.x LTS at 6.18.20 or newer) see [Recommended kernels](../linux/kernel.md#recommended-kernels).
 
 **Q: BIOS seems dead after flashing. Bricked?**
 A: 90% chance you just need to clear CMOS. Remove battery for 60 seconds. Almost never truly bricked.
 
 **Q: Can I prevent these boot issues?**
-A: Yes! Avoid kernel 6.15.0-6.15.6 and 6.17.8-6.17.10. Use 6.18.18 LTS or 6.19.x stable. Keep Mesa 25.1+, disable IOMMU in BIOS, always clear CMOS after BIOS flash.
+A: Yes! Avoid kernel 6.15.0-6.15.6 and 6.17.8-6.17.10. Pick a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels). Keep Mesa 25.1+, disable IOMMU in BIOS, always clear CMOS after BIOS flash.
 
 ---
 
