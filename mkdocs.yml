@@ -160,6 +160,7 @@ nav:
     - Sensors & Monitoring: system/sensors.md
     - Fan Control: system/fan-control.md
     - Power Management: system/power.md
+    - Local AI (LLMs): system/local-ai.md
 
   - Gaming & Performance:
     - Game Compatibility: gaming/compatibility.md
