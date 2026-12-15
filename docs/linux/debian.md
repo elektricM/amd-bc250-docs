@@ -23,7 +23,7 @@ Debian and PikaOS offer stable, low-power options for the BC-250. While requirin
 
 **Considerations:**
 - Requires Testing or Sid (Stable too old)
-- Mesa 25.1+ only in experimental repos (upstream BC-250 support standard since 25.1)
+- Debian 13 stable ships Mesa 25.0.7 (too old); use trixie-backports for Mesa 25.1+ (see [Mesa](mesa.md#debian-13-trixie))
 - More manual configuration needed
 - Kernel selection critical
 
@@ -102,62 +102,39 @@ See [BIOS Flashing Guide](../bios/flashing.md).
 
 ## Post-Installation Setup
 
-### 1. Add Experimental Repository
+### 1. Add the Backports Repository
 
-Mesa 25.1+ is only in experimental repos.
-
-```bash
-# Edit sources list
-sudo nano /etc/apt/sources.list
-
-# Add experimental repo
-deb http://deb.debian.org/debian experimental main contrib non-free non-free-firmware
-```
-
-Create pin preferences to prevent unwanted upgrades:
+Debian 13 (trixie) stable ships Mesa 25.0.7, which is too old for the BC-250 (25.1.0 is the minimum, see [Mesa version requirements](mesa.md#version-requirements)). Use `trixie-backports`, not experimental.
 
 ```bash
-sudo nano /etc/apt/preferences.d/experimental
+echo "deb http://deb.debian.org/debian trixie-backports main contrib non-free non-free-firmware" | sudo tee /etc/apt/sources.list.d/backports.list
 
-# Add:
-Package: *
-Pin: release a=experimental
-Pin-Priority: 1
-
-Package: mesa-vulkan-drivers libgl1-mesa-dri
-Pin: release a=experimental
-Pin-Priority: 500
-```
-
-Update package lists:
-
-```bash
 sudo apt update
 ```
 
 ---
 
-### 2. Install Mesa 25.1+
+### 2. Install Mesa from Backports
 
 ```bash
-sudo apt install -t experimental mesa-vulkan-drivers libgl1-mesa-dri
+sudo apt install -t trixie-backports mesa-vulkan-drivers libgl1-mesa-dri mesa-utils
 ```
 
 Verify installation:
 
 ```bash
 glxinfo | grep "OpenGL version"
-# Should show: Mesa 25.1.X or higher (Mesa 26 confirmed working Jan 2026)
+# Should show Mesa 25.1 or higher
 ```
 
 !!!warning "Mesa 25.1+ Availability on Debian"
-    Debian stable/testing & Linux Mint: Mesa 25.1+ may not be available in standard package repositories. Consider using debian-experimental, backports, or compiling from source if your distro is pinned to older versions.
+    Debian 13 stable and Linux Mint releases based on older Debian/Ubuntu may not have Mesa 25.1+ in the standard repositories. Use trixie-backports on Debian 13. On Debian 12 (bookworm) backports only reaches Mesa 25.0.7, so move to a trixie base or compile from source. See [Mesa](mesa.md#debian-13-trixie).
 
 ---
 
 ### 3. Install Kernel
 
-**Option 1: Debian 6.12 LTS (Recommended)**
+**Option 1: Debian 6.12 LTS (fallback, Debian 13 default, use 6.12.78 or newer)**
 
 ```bash
 sudo apt install linux-image-6.12
@@ -177,9 +154,7 @@ sudo apt update
 sudo apt install linux-xanmod-lts-x64v3
 ```
 
-**Confirmed working:** 6.18.3+ tested Jan 2026. Current LTS: 6.18.18.
-
-**Important:** Avoid kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 (broken). Use 6.18.18 LTS (recommended), 6.19.x stable, or 6.17.11+.
+**Which kernel:** use the latest 6.18.x longterm kernel or the newest stable series. Avoid 6.15.0-6.15.6 and 6.17.8-6.17.10 (broken). See [Recommended kernels](kernel.md#recommended-kernels) for the full table.
 
 ---
 
@@ -189,7 +164,7 @@ sudo apt install linux-xanmod-lts-x64v3
 sudo nano /etc/default/grub
 
 # Find GRUB_CMDLINE_LINUX_DEFAULT and update:
-GRUB_CMDLINE_LINUX_DEFAULT="quiet amdgpu.sg_display=0"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet"
 
 # Save and update GRUB
 sudo update-grub
@@ -337,7 +312,7 @@ vulkaninfo | grep deviceName
 
 # Kernel version
 uname -r
-# Expected: 6.18.18 LTS (recommended) or 6.17.11+
+# Expected: see Recommended kernels (kernel.md#recommended-kernels)
 ```
 
 ### Check Governor
@@ -371,8 +346,8 @@ sensors
 **Symptom:** vulkaninfo shows llvmpipe instead of radv
 
 **Solution:**
-- Ensure you're on Debian Testing/Sid (not Stable)
-- Install from experimental repository
+- On Debian 13 stable, install Mesa from `trixie-backports` (stable has 25.0.7)
+- Do not use experimental
 - Verify with `apt policy mesa-vulkan-drivers`
 
 ### Kernel Compatibility Issues
@@ -380,8 +355,8 @@ sensors
 **Symptom:** GPU initialization failures, black screens on 6.15.0-6.15.6 or 6.17.8–6.17.10
 
 **Solution:**
-- Use 6.18.18 LTS (recommended) or 6.17.11+
-- Or use 6.12-6.14 LTS kernels for guaranteed stability
+- Use the latest 6.18.x LTS or a newer stable series, see [Recommended kernels](kernel.md#recommended-kernels)
+- 6.12.78 or newer is the fallback
 - Avoid 6.15.0-6.15.6 and 6.17.8–6.17.10 (known broken)
 
 ### Audio Issues
@@ -426,8 +401,8 @@ sudo apt upgrade
 # From standard repos
 sudo apt install <package>
 
-# From experimental
-sudo apt install -t experimental <package>
+# From backports
+sudo apt install -t trixie-backports <package>
 ```
 
 ### Hold Packages
@@ -457,9 +432,9 @@ sudo apt-mark hold linux-image-6.12-amd64
 # Check Mesa version
 apt policy mesa-vulkan-drivers
 
-# Should show installed from experimental
+# Should show installed from trixie-backports
 # If not, reinstall:
-sudo apt install -t experimental mesa-vulkan-drivers libgl1-mesa-dri --reinstall
+sudo apt install -t trixie-backports mesa-vulkan-drivers libgl1-mesa-dri --reinstall
 ```
 
 ### Governor Not Working
@@ -487,7 +462,7 @@ For ~5-10% performance boost:
 sudo nano /etc/default/grub
 
 # Add mitigations=off:
-GRUB_CMDLINE_LINUX_DEFAULT="quiet amdgpu.sg_display=0 mitigations=off"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet mitigations=off"
 
 sudo update-grub
 sudo reboot
