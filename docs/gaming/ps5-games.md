@@ -6,6 +6,8 @@ description: "Can the AMD BC-250 run PS5 games? Community projects (KytyPS5-Nati
 
 The BC-250 is built around the same kind of chip as the PS5, so people have written software that runs PS5 games on it under Linux. This page explains what exists, what it needs, and how far to trust it. It is an overview, not a full install guide: the project's own documentation is the authority and changes quickly.
 
+For environment variables and known pitfalls, see [PS5 advanced settings](ps5-advanced.md).
+
 !!! warning "Experimental software, not tested by this site"
     The projects below are young, change every few days, and need a patched kernel and changes to system settings. The authors of this site have not run them. Back up your data, keep a working boot entry, and expect problems.
 
