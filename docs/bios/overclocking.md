@@ -14,7 +14,7 @@ Overclocking the BC-250 GPU beyond the default 1500 MHz lock.
 
 - **GPU Governor** — required for frequency scaling (see [Governor Setup](../system/governor.md))
 - **Active cooling** — high static pressure fan (Arctic P12 Max or equivalent)
-- **PSU** — 300W or more on the 12V rail recommended, 250W absolute minimum (see [PSU requirements](../hardware/power.md#psu-requirements))
+- **PSU**: 300W or more on the 12V rail recommended, 250W absolute minimum (see [PSU requirements](../hardware/power.md#psu-requirements))
 
 ### What Can Be Overclocked
 
