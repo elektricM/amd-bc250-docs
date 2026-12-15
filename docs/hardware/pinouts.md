@@ -81,7 +81,7 @@ LPC is clocked relative to `PCICLK` at 33MHz.
 
 ### J2 (JTAG Debug)
 
-Unpopulated 20-pin 1.27mm pitch footprint on the bottom of the board. This is an AMD HDT+ debug connector for JTAG debugging.
+Unpopulated 20-pin 1.27mm pitch footprint on the bottom of the board. This is an AMD HDT+ 20-pin debug connector (J2 footprint, unpopulated, 1.27mm pitch) for JTAG debugging.
 
 ```
  VDDIO -- [  1   2 ] -- TCK
@@ -243,7 +243,7 @@ Use both J2000 and J2001 for redundancy when powering from these connectors.
 | 3 | `PUA11`, etc | Intersil ISL99360 | Smart Power Stage (phase controller) |
 | 4 | `PUA1` | Intersil ISL69247 | Main PMIC |
 | 5 | `U30` | Realtek RTL8111H | Ethernet NIC (PCIe x1) |
-| 6 | `BIOS_A1` | Winbond 25Q128JVSQ | 16MiB SPI flash (BIOS) |
+| 6 | `BIOS_A1` | Winbond W25Q128JVSQ (varies by board, see [SPI flash chips](#spi-flash-chips)) | 16MiB SPI flash (BIOS) |
 | 7 | `SU1` | AMD 218-0844029 | A68H Bolton-D2H FCH chipset |
 | 8 | `UIO1` | Nuvoton NCT6686D | SuperIO controller |
 | 9 | `SIO1_R` | Macronix MX25L4006E | 512KiB SPI flash (SuperIO program) |
@@ -253,6 +253,16 @@ Use both J2000 and J2001 for redundancy when powering from these connectors.
 
     - **Target:** `BIOS_A1` (16MB) - Winbond or Macronix
     - **Avoid:** `SIO1_R` (512KB) - Flashing this will brick the SuperIO controller
+
+### SPI Flash Chips { #spi-flash-chips }
+
+The BIOS flash `BIOS_A1` is a 16MiB (128Mbit) 8-pin SPI NOR chip. The part varies by board, so read the marking on your chip instead of assuming a model. Parts reported so far:
+
+- Winbond W25Q128JVSQ (named on the board map and confirmed by a user report, issue #62)
+- Macronix MX25L12835F / MX25L12873F (flashrom uses one definition for both: `-c "MX25L12835F/MX25L12873F"`)
+- Macronix MX25L12805D (single report, issue #69)
+
+The SuperIO flash `SIO1_R` is a 512KiB Macronix MX25L4006E (flashrom reports it as the MX25L4005 family; same chip).
 
 ## See Also
 

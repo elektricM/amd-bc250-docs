@@ -17,7 +17,7 @@ The BC-250 is a high-performance board that requires proper power delivery for s
 !!!warning "Check Your PSU"
     Verify your PSU can deliver sufficient wattage on the 12V rail. Budget PSUs may not sustain rated output under load.
 
-## Measured Power Consumption
+## Measured Power Consumption { #measured-power-consumption }
 
 Real-world power measurements from community testing:
 
@@ -125,7 +125,7 @@ A 300 W PSU works for stock 24 CU gaming and for capped 40 CU (1500 MHz) compute
 !!!danger "LED PSUs Not Recommended"
     12V LED/Industrial power supplies are **NOT RECOMMENDED** for the BC-250. They have unreliable ripple current and quality varies too widely to be safe. The risk of instability or component damage is too high.
 
-## PSU Safety and Requirements
+## PSU Safety and Requirements { #psu-requirements }
 
 ### Calculating Required Wattage
 
@@ -136,7 +136,7 @@ Required Wattage = 235W * 1.2 = 282W
 ```
 
 **Minimum:** 250W on 12V rail
-**Recommended:** 300W+ on 12V rail for overclocking headroom
+**Recommended:** 300W or more on 12V rail (also gives overclocking headroom)
 
 !!!tip "Check the 12V Rail"
     Many PSUs split 12V output across multiple rails. Ensure a single rail can provide at least 220W, or use a PSU with a single 12V rail.
@@ -152,13 +152,13 @@ Required Wattage = 235W * 1.2 = 282W
 
 | Pin | Function |
 |-----|----------|
-| 1-3 (bottom) | Ground, 12V, 12V, 12V |
+| 1-4 (bottom) | Ground, 12V, 12V, 12V |
 | 5-8 (top) | Ground x4 |
 
 This is the standard power connector and is perfectly suitable for powering the BC-250.
 
-!!!info "Using 6-pin Connector"
-    Many users run 6-pin PCIe connectors without issues. The missing pins 7-8 are sense/ground pins. A 6-pin connector works fine for most setups — 8-pin is only necessary if you're overclocking and pushing sustained high loads (250W+).
+!!!warning "6-pin Connectors Not Recommended"
+    Use the 8-pin connector. The board can draw more than 150W (the 6-pin limit), so 6-pin adapters are not recommended.
 
 **J2000 and J2001 - Alternative Power Connectors:**
 
@@ -245,7 +245,7 @@ For ATX PSUs, the 24-pin connector includes a power-on signal.
 **Cause:** PSU over-current protection triggered
 
 **Solutions:**
-1. **Verify PSU wattage** - must support 220W+ on 12V rail
+1. **Verify PSU wattage** - must meet the [PSU requirements](#psu-requirements) (300W or more recommended, 250W minimum, on the 12V rail)
 2. **Check cable connections** - loose connections create resistance
 3. **Reduce GPU voltage** - lower max voltage in governor config
 4. **Upgrade PSU** - use higher wattage unit

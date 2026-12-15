@@ -34,7 +34,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 !!!success "GPU Features"
     - Hardware ray tracing support (RDNA 2 RT cores)
     - FSR (FidelityFX Super Resolution) compatible
-    - Vulkan 1.4 support (1.4.328 with Mesa 25.3+)
+    - Vulkan 1.4 support (1.4.328 with Mesa 25.3 or newer, see [Mesa versions](../linux/mesa.md#version-requirements))
     - No video encoding/decoding (VCN disabled)
 
 ### Memory Configuration
@@ -48,7 +48,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 !!!warning "Memory Split Required"
     The 16GB is shared between CPU and GPU. You must configure the split in BIOS:
 
-    - **512MB (Dynamic):** Recommended for most users - GPU can access up to ~14GB+ as needed
+    - **512MB (Dynamic):** Recommended for most users - GPU can access about 8.25GB by default, and up to about 14.4GiB with the `ttm.pages_limit` override (see [VRAM Configuration](../bios/vram.md#raising-the-dynamic-vram-limit))
     - **6GB GPU / 10GB CPU:** Best for AAA gaming if ZRAM conflicts occur
     - **8GB GPU / 8GB CPU:** Balanced split for compute workloads
 
@@ -73,12 +73,12 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 - **Maximum Draw:** 220W TDP (measured up to 235W in extreme cases)
 
 !!!danger "Power Requirements"
-    Use a quality PSU with at least 220W available on the 12V rail. Poor quality power supplies can cause instability and system crashes.
+    Use a quality PSU with 300W or more on the 12V rail (250W absolute minimum). See [PSU requirements](power.md#psu-requirements). Poor quality power supplies can cause instability and system crashes.
 
 #### Display Output
 
 - **DisplayPort:** 1x full-size DisplayPort 1.4
-- **Resolution Support:** Up to 4K @120Hz, 8K @60Hz
+- **Resolution Support:** Up to 4K @120Hz
 - **Audio:** Audio over DisplayPort (compatibility varies)
 - **HDMI:** None (requires DP to HDMI adapter)
 
@@ -103,7 +103,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 #### Other Headers
 
 - **Power Button:** Onboard button only (no header - soldering required for external switch)
-- **Debug Header:** 20-pin AMD HDT1 debug connector
+- **Debug Header:** AMD HDT+ 20-pin debug connector (J2 footprint, unpopulated, 1.27mm pitch)
 - **SPI Flash:** Header for BIOS flashing
 - **Super I/O:** NCT6686D chip for sensors and fan control (sensor module: `nct6683`, PWM control module: `nct6687` — both require `force=true`)
 

@@ -10,7 +10,7 @@ The BC-250 requires active cooling for gaming and desktop use. This guide covers
 - **Fin Orientation:** Vertical, front-to-back
 - **Design Purpose:** Rack-mounted passive or low-airflow cooling
 - **Desktop Use:** Inadequate without active airflow
-- **Variants:** Three heatsink variants exist (8-row and 9-row fins). Quick ID: a QR code next to the PCIe 8-pin connector indicates the 9-row variant. The variant with fewer, thicker-gauge aluminum fins may cool slightly better stock.
+- **Variants:** Several heatsink variants exist (including 8-row and 9-row fins). Quick ID: a QR code next to the PCIe 8-pin connector indicates the 9-row variant. The variant with fewer, thicker-gauge aluminum fins may cool slightly better stock.
 
 !!!warning "Active Cooling Required"
     The stock heatsink is designed for rack airflow, not desktop use. Add a fan for gaming workloads.
@@ -63,7 +63,7 @@ For 24 CU stock at gaming workloads the dual P12 Max is comfortable. The thermal
 - **Model:** Arctic P12 Max or P12 Pro
 - **Size:** 120mm x 25mm
 - **Speed:** Up to 3300 RPM (Max), 2100 RPM (Pro)
-- **Static Pressure:** 6.9 mm H2O (both models)
+- **Static Pressure:** 4.35 mm H2O (Max), 6.9 mm H2O (Pro)
 - **Airflow:** 73.3 CFM (Max), 68.9 CFM (Pro)
 - **Noise:** 52.5 dB(A) at max (Max), 37.8 dB(A) at max (Pro)
 

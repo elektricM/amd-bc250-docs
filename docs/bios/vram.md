@@ -113,6 +113,8 @@ With this knowledge, here is the default maximum VRAM usage before crash for eac
 - 6 GB split means 11 GB max VRAM
 - 8 GB split means 12 GB max VRAM
 
+These are the defaults without any kernel parameter. At the 512 MB split the limit can be raised, see [Raising the dynamic VRAM limit](#raising-the-dynamic-vram-limit).
+
 ## Solving Crashes with 512MB VRAM split
 
 Because the default max VRAM usage with 512MB VRAM split is 8.25 GB, the system can tip over the
@@ -122,19 +124,23 @@ crashing when using the 512MB VRAM split, while working fine with an 8GB VRAM sp
 To solve this while staying with the 512MB VRAM split, there is a Linux kernel boot parameter that
 will override the dynamic VRAM limit with any amount.
 
+### Raising the dynamic VRAM limit { #raising-the-dynamic-vram-limit }
+
 - `ttm.pages_limit=value`
 	- where `value` is replaced by a number using the following formula:
-	- ttm.pages_limit = `(Desired max dynamic VRAM in GB) * 1024 * 1024 / 4`
+	- ttm.pages_limit = `(Desired max dynamic VRAM in GB) * 1024 * 1024 / 4`, which is `GB * 262144` (the unit is 4 KiB pages)
 	
-For example, to extend the max dynamic VRAM to 12GB, use `ttm.pages_limit=3014656`.
+For example, to extend the max dynamic VRAM to 12GB, use `ttm.pages_limit=3145728`.
 This has the same maximum VRAM usage as the 8GB VRAM split, while returning nearly all of the VRAM
 back to regular RAM when the game is closed.
+
+For the largest limit on a 16 GB board at the 512 MB split, the community profile is `amdgpu.gttsize=14750 ttm.pages_limit=3959290 ttm.page_pool_size=3959290`. 3959290 pages is about 15.1 GiB, and `gttsize=14750` MiB (about 14.4 GiB) is the effective cap. As a modprobe.d file the same settings are `options ttm pages_limit=3959290 page_pool_size=3959290` and `options amdgpu gttsize=14750` (no `ttm.` prefix there). The 3959290 value comes from community documentation, not from kernel docs.
 
 ### Applying the kernel parameter
 
 Applying the kernel boot param differs depending on your distro:
 - On Bazzite:
-	- `sudo rpm-ostree kargs --delete=ttm.pages_limit --append=ttm.pages_limit=3014656 --reboot`
+	- `sudo rpm-ostree kargs --delete=ttm.pages_limit --append=ttm.pages_limit=3145728 --reboot`
 - On CachyOS:
 	- CachyOS can have one of several different bootloaders depending on your installation settings.
 		- See [CachyOS Boot Manager   Configuration](https://wiki.cachyos.org/configuration/boot_manager_configuration/#kernel-command-configuration)

@@ -4,7 +4,7 @@ Guide to connecting displays to the BC-250 and troubleshooting display issues.
 
 ## Display Output Overview
 
-### Available Connectors
+### Available Connectors { #specifications }
 
 - **DisplayPort:** 1x full-size DisplayPort 1.4
 - **HDMI:** None (requires adapter)
