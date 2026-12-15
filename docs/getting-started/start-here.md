@@ -1,5 +1,5 @@
 ---
-description: New to the AMD BC-250? Start here. What the board is, what to buy, and the step by step path from BIOS flash to Linux install and gaming.
+description: "New to the AMD BC-250? Start here. What the board is, what to buy, and the step by step path from BIOS flash to Linux install and gaming."
 ---
 
 # New to the BC-250? Start here

@@ -1,3 +1,7 @@
+---
+description: "How to flash the modded BIOS on the AMD BC-250 to unlock dynamic VRAM and hidden chipset settings, including CMOS clearing and recovery tips."
+---
+
 # BIOS Flashing Guide
 
 Flashing the modded BIOS is the recommended way to unlock the BC-250's full potential. It primarily enables **dynamic VRAM allocation** and grants access to **advanced chipset settings** that are hidden in the stock configuration.

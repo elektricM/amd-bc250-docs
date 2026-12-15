@@ -1,3 +1,7 @@
+---
+description: "AMD BC-250 quick start checklist: flash the modded BIOS, install Linux, set up the GPU governor and drivers, and get gaming on the PS5-derived board."
+---
+
 # Quick Start Guide
 
 Get your BC-250 up and running with this fast-track checklist.

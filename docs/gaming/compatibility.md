@@ -1,3 +1,7 @@
+---
+description: "AMD BC-250 game compatibility: community-tested games on Linux with Proton, FPS data, ray tracing and FSR notes, and known issues."
+---
+
 # Game Compatibility and Performance
 
 Community-tested games with performance data and known issues for the BC-250.

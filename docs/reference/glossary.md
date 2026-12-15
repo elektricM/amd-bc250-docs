@@ -1,5 +1,5 @@
 ---
-description: Glossary of AMD BC-250 and Linux gaming terms: nomodeset, RADV, Mesa, ACO, COPR, AUR, IOMMU, CMOS, SMU, governor, CU, APU, VRAM split, SPI flash, Proton and more.
+description: "Glossary of AMD BC-250 and Linux gaming terms: nomodeset, RADV, Mesa, ACO, COPR, AUR, IOMMU, CMOS, SMU, governor, CU, APU, VRAM split, SPI flash, Proton and more."
 ---
 
 # Glossary

@@ -1,3 +1,7 @@
+---
+description: "AMD BC-250 specifications: cut-down PS5 APU (Cyan Skillfish) CPU, GPU, GDDR6 memory, power and board details."
+---
+
 # Hardware Specifications
 
 Complete technical specifications for the AMD BC-250 board.

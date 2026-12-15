@@ -1,3 +1,7 @@
+---
+description: "AMD BC-250 documentation: setup guides for the PS5-derived APU board on Linux. BIOS flashing, Fedora, Bazzite and CachyOS install, cooling, power, troubleshooting and game compatibility."
+---
+
 # AMD BC250 Documentation
 
 !!! tip "New to the BC-250?"

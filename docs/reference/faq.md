@@ -1,5 +1,5 @@
 ---
-description: AMD BC-250 FAQ. Is it worth buying, can it run Windows, which Linux distro to pick, why the screen is black, how much VRAM it has, local AI and LLMs, and whether it can run GTA 6.
+description: "AMD BC-250 FAQ. Is it worth buying, can it run Windows, which Linux distro to pick, why the screen is black, how much VRAM it has, local AI and LLMs, and whether it can run GTA 6."
 ---
 
 # BC-250 FAQ
