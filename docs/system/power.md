@@ -40,6 +40,9 @@ echo "vc 0 1800 950" | sudo tee /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.
 echo "c" | sudo tee /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
 ```
 
+!!!danger "Never force clocks with power_dpm_force_performance_level or pp_dpm_sclk"
+    On gfx1013, writing `high` to `power_dpm_force_performance_level` or a clock value to `pp_dpm_sclk` hangs the whole board: it stops answering on the network and nothing inside the OS recovers it — only a mains power cycle brings it back (see [Power-Cycle Recovery](power-recovery.md)). Set clocks through the governor instead.
+
 ---
 
 ## Undervolting for Power Savings
