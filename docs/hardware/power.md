@@ -165,16 +165,13 @@ This is the standard power connector and is perfectly suitable for powering the 
 These connectors are compatible with 8-pin Molex Micro-Fit connectors ([444280801](https://www.molex.com/en-us/products/part-detail/444280801)):
 
 ```
+        J2000                J2001
    v                     v
-[ LED1 12V 12V 12V ]  [ 12V 12V 12V GND ]
-[ LED2 GND GND GND ]  [ GND GND GND PGD ]
+[ LED1 12V 12V 12V ]  [ 12V 12V 12V PGD ]
+[ LED2 GND GND GND ]  [ GND GND GND GND ]
 ```
 
-| Pin | Purpose |
-|-----|---------|
-| `PGD` | `PGOOD` - 5V when PSU2 is connected to rack chassis |
-| `LED1` | Active-low LED output - mirrors green backplane LED |
-| `LED2` | Active-low LED output - mirrors red backplane LED |
+What the `LED1`, `LED2` and `PGD` pins do is described under [Pinouts: J2000 and J2001](pinouts.md#j2000-and-j2001).
 
 If powering the BC-250 from these connectors, use both J2000 and J2001 for redundancy.
 
