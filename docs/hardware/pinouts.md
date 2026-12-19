@@ -196,9 +196,12 @@ Alternative power connectors compatible with Molex Micro-Fit BMI [444280801](htt
 [ LED2 GND GND GND ]  [ GND GND GND GND ]
 ```
 
+!!!note "J2001 pin positions are not measured"
+    The J2001 pin positions follow the ASRock BC-250 boardview (r1.00), read twice independently, and have not been confirmed with a meter. If you measure them, please report it in an [issue](https://github.com/elektricM/amd-bc250-docs/issues).
+
 | Pin | Purpose |
 |-----|---------|
-| `PGD` | `PGOOD` - 5V when PSU2 connected to rack chassis |
+| `PGD` | Control pin; what it does has not been measured. The original docs called it `PGOOD` (5 V when PSU2 is connected in the rack chassis); the ASRock boardview names this net `PWR_SW`, which points to a power-enable input. Leave it unconnected until it is measured. |
 | `LED1` | Status output - high (about 3 V) while the backplane LED is red |
 | `LED2` | Status output - high while the backplane LED is green, about 0 V while it is red |
 
