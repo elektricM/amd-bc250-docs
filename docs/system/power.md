@@ -40,6 +40,11 @@ echo "vc 0 1800 950" | sudo tee /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.
 echo "c" | sudo tee /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
 ```
 
+!!!danger "Never force GPU clocks (power_dpm_force_performance_level, pp_dpm_sclk, amdgpu_force_sclk)"
+    On gfx1013, forcing a GPU clock wedges the whole board — not just the GPU: no ping, no SSH, and nothing inside the OS recovers it; only a mains power cycle brings it back (see [Power-Cycle Recovery](power-recovery.md)). Hit on kernel `7.3.4-skillfishos`, PMFW 88.6.0, `skillfish-vf-governor` active, `power_dpm_force_performance_level` at `auto` (2026-11-16): `echo 2500 > /sys/kernel/debug/dri/0/amdgpu_force_sclk` wedged the node, and `echo 2100 > /sys/kernel/debug/dri/0/amdgpu_force_sclk` (a clock DPM selects by itself under load) wedged it again; `echo high > /sys/class/drm/card0/device/power_dpm_force_performance_level` had hung the board the same way earlier. These writes (and a clock written to `pp_dpm_sclk`) land in `cyan_skillfish_set_soft_freq_limited_range()` / `set_performance_level()` → `smu_cmn_send_smc_msg_with_param(SMU_MSG_ForceGfxFreq, freq)`, which does not return on this firmware — and the SMU owns power for the whole SoC. The guard kernel `7.3.4-skillfishos-b` makes both return `-EOPNOTSUPP` unless booted with `amdgpu.bc250_allow_force_sclk=1`. Set clocks through the governor instead.
+
+    Tested by: @ebowwa. BC-250, kernel 7.3.4-skillfishos (PMFW 88.6.0), skillfish-vf-governor active, 2026-11-16.
+
 ---
 
 ## Undervolting for Power Savings
