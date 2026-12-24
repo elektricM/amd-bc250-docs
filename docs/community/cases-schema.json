@@ -10,7 +10,7 @@
       "id": {"type": "string", "minLength": 1},
       "name": {"type": "string", "minLength": 1},
       "author": {"type": ["string", "null"]},
-      "psu_family": {"enum": ["flexatx", "other", "lop", "atx", "lrs", "server-1f", "hp-server", "sfx", "ps3", "tfx", "led-driver"]},
+      "psu_family": {"enum": ["flexatx", "other", "lop", "atx", "lrs", "server-1f", "hp-server", "sfx", "ps3", "tfx", "led-driver", "external"]},
       "psu_label": {"type": "string"},
       "availability": {"enum": ["public", "discord", "wip", "commercial", "unpublished", "request", "unknown"]},
       "section": {"type": "string", "minLength": 1},
@@ -35,7 +35,26 @@
       "printables_id": {"type": ["string", "null"]},
       "makerworld_id": {"type": ["string", "null"]},
       "thumbnail": {"type": ["string", "null"]},
-      "is_remix": {"type": "boolean"}
+      "is_remix": {"type": "boolean"},
+      "psu_also": {"type": "array", "items": {"enum": ["flexatx", "other", "lop", "atx", "lrs", "server-1f", "hp-server", "sfx", "ps3", "tfx", "led-driver", "external"]}, "uniqueItems": true, "minItems": 1},
+      "kind": {"enum": ["case", "open-frame", "mount", "part"]},
+      "cooling": {"type": "array", "items": {"enum": ["stock", "cpu-cooler", "liquid"]}, "uniqueItems": true, "minItems": 1},
+      "fans": {"type": "string", "minLength": 1},
+      "bed_mm": {"type": "integer", "minimum": 100, "maximum": 1000},
+      "published": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+      "licence": {"type": "string", "minLength": 1},
+      "stats": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date"],
+        "minProperties": 2,
+        "properties": {
+          "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+          "printables": {"type": "object", "additionalProperties": false, "minProperties": 1, "properties": {"downloads": {"type": "integer", "minimum": 0}, "likes": {"type": "integer", "minimum": 0}, "makes": {"type": "integer", "minimum": 0}}},
+          "makerworld": {"type": "object", "additionalProperties": false, "minProperties": 1, "properties": {"downloads": {"type": "integer", "minimum": 0}, "likes": {"type": "integer", "minimum": 0}, "prints": {"type": "integer", "minimum": 0}}},
+          "github": {"type": "object", "additionalProperties": false, "minProperties": 1, "properties": {"stars": {"type": "integer", "minimum": 0}}}
+        }
+      }
     }
   }
 }
