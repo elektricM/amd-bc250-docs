@@ -24,7 +24,7 @@
 - **Troubleshooting** - boot issues, performance problems, stability fixes
 - **Gaming compatibility** - tested games, settings, FPS data
 - **Driver setup** - RADV configuration, environment variables
-- **Community cases catalogue** - 154 case/enclosure designs, searchable and filterable
+- **Community cases catalogue** - 263 case/enclosure designs, sorted by popularity and filterable
 - **System configuration** - GPU governor (cyan-skillfish-governor-smu recommended), sensors, power management
 
 ## Building Locally

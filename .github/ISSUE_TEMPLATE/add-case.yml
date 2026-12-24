@@ -37,6 +37,7 @@ body:
         - MeanWell LRS or UHP
         - Server PSU
         - PS3 PSU
+        - External PSU, or the PSU of a PC case
         - Other
         - Unknown
     validations:
@@ -46,6 +47,16 @@ body:
     attributes:
       label: Fan size
       placeholder: "for example 2x 120 mm"
+  - type: input
+    id: cooler
+    attributes:
+      label: Cooler
+      placeholder: "stock heatsink, a CPU cooler model, or an AIO size"
+  - type: input
+    id: bed
+    attributes:
+      label: Smallest printer bed that fits
+      placeholder: "for example 220 mm, if the listing says so"
   - type: dropdown
     id: price
     attributes:
