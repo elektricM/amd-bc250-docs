@@ -385,6 +385,26 @@ sudo apt update && sudo apt upgrade
 
 **Note:** Previously not recommended due to old Mesa, but recent updates have addressed this issue.
 
+### Omarchy Linux
+
+**Status:** Works well on BC-250 (tested on BIOS P3.00, PCI `1002:13fe`)
+- **Base:** Arch Linux (Hyprland + Wayland, Limine UKI, Btrfs + Snapper snapshots)
+- **Kernel:** `linux-omarchy` (tested on `7.3.10-6-omarchy`; mainline Arch `linux` also selectable via `omarchy kernel`)
+- **Mesa:** Latest Arch repositories (`26.3.x`, RADV works out-of-box)
+
+**Pros:**
+- Pre-configured Arch + Hyprland desktop with Limine bootloader and automatic Snapper snapshots
+- Built-in Btrfs swapfile hibernation tooling (`omarchy hibernation setup`) and kernel command-line manager (`omarchy-boot-cmdline`)
+- Recent Arch kernels and Mesa out of the box
+
+**Cons:**
+- Opinionated keyboard-driven Hyprland workflow
+- Enables ZRAM by default (see [ZRAM conflicts](../troubleshooting/stability.md#zram-conflicts) if running memory-hungry games with 512MB dynamic VRAM)
+
+**Notes:**
+- Project site: <https://omarchy.org/>
+- Native S4 hibernation works on BC-250 after setting `amdgpu.reset_method=3` via `omarchy-boot-cmdline` and disabling early `kms` (`OMARCHY_SPLASH_NO_KMS=1` in `/etc/mkinitcpio.conf.d/`) before running `omarchy-boot-rebuild` (see [Power State and Sleep Issues](../troubleshooting/stability.md#power-state-and-sleep-issues)).
+
 ### Kernel Compatibility
 
 !!!danger "Avoid Broken Kernel Versions"
