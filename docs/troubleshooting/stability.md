@@ -280,9 +280,36 @@ sudo systemctl daemon-reload
 
 Revert by deleting the symlink and running `daemon-reload` again. Contributed by @tfabris in [#59](https://github.com/elektricM/amd-bc250-docs/issues/59) and confirmed by a second user.
 
+### Native Hibernation (S4) Hangs on Freeze or Resume
+
+Unlike `s2idle` suspend, native Linux hibernation (S4, default `HibernateMode=platform`) works on the BC-250 once two `amdgpu` issues are avoided:
+
+1. **Hang before writing the image (`amdgpu_pmops_freeze`):** In mainline Linux (`drivers/gpu/drm/amd/amdgpu/nv.c`), `nv_asic_reset_method()` does not list Cyan Skillfish's `MP1` (`IP_VERSION(11, 0, 8)`), so it falls through to `AMD_RESET_METHOD_MODE1` (`psp_gpu_reset`). Running a discrete-GPU MODE1 reset on the integrated APU triggers a hardware parity error (`x86/amd: Previous system reset reason [0x40010400]: a parity error occurred`), leaving the board powered with a blinking red LED and `PM: Image not found (code -22)` on the next boot. Setting `amdgpu.reset_method=3` selects `MODE2`, which is a safe no-op on Cyan Skillfish (`cyan_skillfish_ppt_funcs` defines no `.mode2_reset` callback) and allows `amdgpu_pmops_freeze()` to complete cleanly.
+2. **Hang on resume after unlocking the root disk:** When `amdgpu` is loaded early in the initramfs (for example through mkinitcpio's `kms` hook), the boot kernel initializes the GPU once and then hands an unreset GPU to `amdgpu_pmops_restore()`, which hangs. Keeping `amdgpu` out of the initramfs lets the boot splash / LUKS unlock prompt render on UEFI `simpledrm` so `amdgpu_pmops_restore()` initializes a cold-booted GPU.
+
+**Fix (Arch / mkinitcpio — tested on BC-250 BIOS P3.00, kernel `7.3.10-6-omarchy`, Omarchy 4.6, LUKS + Btrfs swapfile + Limine UKI):**
+
+1. Add `amdgpu.reset_method=3` to your kernel command line (in GRUB, Limine, systemd-boot, or via `sudo omarchy-boot-cmdline set amdgpu-reset-method amdgpu.reset_method=3` on Omarchy).
+2. Remove `kms` from `HOOKS` in `/etc/mkinitcpio.conf` (or via a drop-in under `/etc/mkinitcpio.conf.d/` — on Omarchy, also set `OMARCHY_SPLASH_NO_KMS=1` so `omarchy-splash` renders immediately on `simpledrm`).
+3. Rebuild your initramfs / UKI (`sudo mkinitcpio -P`, or `sudo omarchy-boot-rebuild` on Omarchy) and reboot once so the boot kernel carries `amdgpu.reset_method=3`.
+
+*(On dracut-based distros such as Fedora, the equivalent of step 2 is `omit_drivers+=" amdgpu "` in `/etc/dracut.conf.d/` followed by regenerating the initramfs — reported equivalent, not yet hardware-verified on Fedora.)*
+
+**Verified resume log (`journalctl -b 0` under default `HibernateMode=platform`):**
+
+```text
+PM: hibernation: Allocated 1533808 pages for snapshot
+PM: hibernation: Allocated 6135232 kbytes in 1.11 seconds (5527.23 MB/s)
+amdgpu 0000:01:00.0: MODE2 reset
+amdgpu 0000:01:00.0: SMU is resuming...
+amdgpu 0000:01:00.0: SMU is resumed successfully!
+PM: hibernation: hibernation exit
+System returned from sleep operation 'hibernate'.
+```
+
 ### Sleep State Power Issues
 
-Linux on the BC-250 has no usable low-power sleep states. Idle power is 65-85W with the governor, and putting the CPU into idle states saves only 2-3W.
+Linux on the BC-250 has no usable low-power suspend (`s2idle`/S3) states. Idle power is 65-85W with the governor, and putting the CPU into idle states saves only 2-3W. For full power-off state saving, see [Native Hibernation (S4)](#native-hibernation-s4-hangs-on-freeze-or-resume).
 
 ---
 
