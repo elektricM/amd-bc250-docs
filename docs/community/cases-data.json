@@ -15,8 +15,30 @@
     },
     "printables_id": "1228207",
     "makerworld_id": "1206445",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/DSM00000001206445/design/2025-03-13_2edb1cdf32e8c.jpg",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/DSM00000001206445/design/2025-03-13_2edb1cdf32e8c.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 2513,
+        "likes": 143,
+        "makes": 4
+      },
+      "makerworld": {
+        "downloads": 781,
+        "likes": 169,
+        "prints": 276
+      },
+      "github": {
+        "stars": 51
+      }
+    },
+    "licence": "CC BY-NC / Standard Digital File License",
+    "published": "2025-03-13"
   },
   {
     "id": "munkee915-shell-case-w-40mm-ssd-fan",
@@ -32,8 +54,22 @@
     },
     "printables_id": "1568074",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/929f8659-8a2c-4450-9efb-b54e5846d541/images/11815055_863f77c8-af93-49ce-94f2-8a8517d1f613_bbf76e72-1c17-4b37-8158-3d367505872f/pxl_20260123_2009574162.jpg",
-    "is_remix": true
+    "thumbnail": "https://media.printables.com/media/prints/929f8659-8a2c-4450-9efb-b54e5846d541/images/11815055_863f77c8-af93-49ce-94f2-8a8517d1f613_bbf76e72-1c17-4b37-8158-3d367505872f/thumbs/inside/640x480/jpg/pxl_20260123_2009574162.webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 mm + 1\u00d7 40 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 32,
+        "likes": 6,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-01-23"
   },
   {
     "id": "janjd-noctua-push-pull-mod",
@@ -49,8 +85,23 @@
     },
     "printables_id": null,
     "makerworld_id": "2354123",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USd408fa9f541a18/design/733a9c7006dee0d9.jpg",
-    "is_remix": true
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USd408fa9f541a18/design/733a9c7006dee0d9.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 331,
+        "likes": 104,
+        "prints": 89
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-02-05"
   },
   {
     "id": "weskmods-amd-bc-250-pitman-case",
@@ -66,8 +117,19 @@
     },
     "printables_id": "1570248",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/14909331-39d6-4823-85d6-720824ab62b3/images/11829847_8017e2ca-fd32-4f3e-8240-136451fbd159_b0fb9a5a-b7e2-4d5f-a304-46d9a78ddff1/bc-250-pitman-gallery-front.jpg",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/14909331-39d6-4823-85d6-720824ab62b3/images/11829847_8017e2ca-fd32-4f3e-8240-136451fbd159_b0fb9a5a-b7e2-4d5f-a304-46d9a78ddff1/thumbs/inside/640x480/jpg/bc-250-pitman-gallery-front.webp",
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 960,
+        "likes": 118,
+        "makes": 7
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-01-25"
   },
   {
     "id": "kacikor-bc-250-case-internal-psu-2-140mm",
@@ -84,8 +146,28 @@
     },
     "printables_id": "1599644",
     "makerworld_id": "2400574",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US2310061d181a85/design/16fc9bc86a42a7d1.jpg",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US2310061d181a85/design/16fc9bc86a42a7d1.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 140 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 270,
+        "likes": 42,
+        "makes": 1
+      },
+      "makerworld": {
+        "downloads": 96,
+        "likes": 38,
+        "prints": 14
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-02-15"
   },
   {
     "id": "penzoiders-push-pull-internal-12v-psu",
@@ -101,8 +183,23 @@
     },
     "printables_id": null,
     "makerworld_id": "2505974",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USb7d688bfa42398/design/b1692d59461ea7df.jpg",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USb7d688bfa42398/design/b1692d59461ea7df.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 180,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 134,
+        "likes": 46,
+        "prints": 22
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-03-10"
   },
   {
     "id": "mrroze-ultra-thin-amd-bc-250-custom-case",
@@ -118,8 +215,18 @@
     },
     "printables_id": "1626501",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/3b8a7141-d5bf-49e0-8523-4a15abdebc98/images/12245578_5eb2f5e8-70f1-4933-9a39-af9fcee39928_121598d2-227a-402e-93bd-c17464ba1d06/amd-bc-250-2.png",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/3b8a7141-d5bf-49e0-8523-4a15abdebc98/images/12245578_5eb2f5e8-70f1-4933-9a39-af9fcee39928_121598d2-227a-402e-93bd-c17464ba1d06/thumbs/inside/640x480/png/amd-bc-250-2.webp",
+    "is_remix": false,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 58,
+        "likes": 13,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-SA",
+    "published": "2026-03-05"
   },
   {
     "id": "bonecracker86-custom-aio-geometric-case",
@@ -136,7 +243,10 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://preview.redd.it/kjmyas0h6qkg1.jpg?width=2048&format=pjpg&auto=webp&s=e971b8456762d6c1ac25b21816387d0d471949ca",
-    "is_remix": false
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ]
   },
   {
     "id": "ddinghoya-korean-turtle-battleship-case",
@@ -170,7 +280,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": true
+    "is_remix": true,
+    "fans": "1\u00d7 120 mm"
   },
   {
     "id": "cagedmeat-bc-250-full-mod",
@@ -187,7 +298,11 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ],
+    "kind": "open-frame"
   },
   {
     "id": "nexgen-3d-lop-300-flexatx-bracket",
@@ -204,7 +319,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "kind": "part"
   },
   {
     "id": "icyblocky272-lop-300-mount-pour-arthrimus-slim",
@@ -221,7 +337,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "kind": "part"
   },
   {
     "id": "imeden-shell-case-120mm-fan-mod",
@@ -238,7 +355,9 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm",
+    "kind": "part"
   },
   {
     "id": "targz-bc250-lrs-350-12-psu-case",
@@ -254,8 +373,19 @@
     },
     "printables_id": "1543979",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/f96107fa-585a-4f45-8562-4d33a1aabdde/images/11763972_dd235655-1700-426f-b0e2-fb466b327609_2f1d332a-705b-46a4-ae3b-be4ec4689ac7/20260117_235240.jpg",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/f96107fa-585a-4f45-8562-4d33a1aabdde/images/11763972_dd235655-1700-426f-b0e2-fb466b327609_2f1d332a-705b-46a4-ae3b-be4ec4689ac7/thumbs/inside/640x480/jpg/20260117_235240.webp",
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 328,
+        "likes": 32,
+        "makes": 2
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-01-05"
   },
   {
     "id": "c4kew4lk-bc250-slim-case",
@@ -271,8 +401,19 @@
     },
     "printables_id": "1504664",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/2709106b-8994-4b7b-b8b0-e84398b149bc/images/11336960_7a056eb3-5f2b-432d-8760-ee529fb06bb1_c97159ff-0dd6-4657-8e20-a6a998fe108c/img_20251205_204146.jpg",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/2709106b-8994-4b7b-b8b0-e84398b149bc/images/11336960_7a056eb3-5f2b-432d-8760-ee529fb06bb1_c97159ff-0dd6-4657-8e20-a6a998fe108c/thumbs/inside/640x480/jpg/img_20251205_204146.webp",
+    "is_remix": false,
+    "fans": "3\u00d7 40 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 163,
+        "likes": 17,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY",
+    "published": "2025-12-05"
   },
   {
     "id": "larryboyg-xbox-onex-style-case",
@@ -289,7 +430,10 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": true
+    "is_remix": true,
+    "cooling": [
+      "cpu-cooler"
+    ]
   },
   {
     "id": "str477-maple-wood-case",
@@ -323,7 +467,10 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://preview.redd.it/efdpl2ex6jdg1.jpg?width=4284&format=pjpg&auto=webp&s=65aa2b814311124ac078a3bc0a2e179db54aaeb4",
-    "is_remix": true
+    "is_remix": true,
+    "cooling": [
+      "cpu-cooler"
+    ]
   },
   {
     "id": "inadecvatebutsober-wip-lrs-350-12-chassis",
@@ -340,7 +487,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://preview.redd.it/fuw3u39uyfig1.png?width=1645&format=png&auto=webp&s=92db9a4367d453eaf99ab3a41c1915504a4e618f",
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 40 mm"
   },
   {
     "id": "63ratsinatrenchcoat-wip-lrs-350-12-case",
@@ -357,7 +505,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://preview.redd.it/wd44bjfbnpig1.png?width=728&format=png&auto=webp&s=6559fe615f6bf9135146d54ecb42b0ee8a2c40f2",
-    "is_remix": false
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm"
   },
   {
     "id": "arthrimus-amd-bc-250-console-style-case-v1",
@@ -369,14 +518,14 @@
     "section": "FlexATX (Arthrimus)",
     "description": "Two-piece interlocking console-style case for the BC-250 with FlexATX PSU. Printable on a 220x220x240mm bed. Supports single or dual 120mm/140mm fans.",
     "links": {
-      "thingiverse": "https://www.thingiverse.com/thing:7165679",
-      "makerworld": "https://makerworld.com/ko/models/2097988-bc250?from=search#profileId-2367553",
-      "github": "https://github.com/ThomasToka/MarlinFirmware/releases/tag/MARLIN-E3S1PROFORK-BYTT-v037"
+      "thingiverse": "https://www.thingiverse.com/thing:7165679"
     },
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://cdn.thingiverse.com/assets/23/8c/d2/02/c2/large_display_BC250_Case_6.png",
-    "is_remix": false
+    "is_remix": false,
+    "fans": "1\u00d7 or 2\u00d7 120 mm, or 1\u00d7 140 mm",
+    "bed_mm": 240
   },
   {
     "id": "arthrimus-amd-bc-250-slim-console-style-case",
@@ -393,7 +542,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://cdn.thingiverse.com/assets/c3/9e/2c/05/4d/featured_preview_PXL_20251016_040757729.jpg",
-    "is_remix": false
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm"
   },
   {
     "id": "gekko3622-slim-console-dual-fan-top-mount",
@@ -410,7 +560,9 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2 fans",
+    "kind": "part"
   },
   {
     "id": "owee456-slim-console-front-panel-2-40mm",
@@ -427,7 +579,9 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 40 mm",
+    "kind": "part"
   },
   {
     "id": "tkxxth-slim-console-double-fan-mod",
@@ -444,7 +598,9 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://cdn.thingiverse.com/assets/0d/c0/3b/7d/cc/featured_preview_2XFAN_120MM.png",
-    "is_remix": true
+    "is_remix": true,
+    "fans": "2\u00d7 120 mm",
+    "kind": "part"
   },
   {
     "id": "community-slim-console-on-off-switch-apevia",
@@ -512,7 +668,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": true
+    "is_remix": true,
+    "kind": "part"
   },
   {
     "id": "community-custom-front-panel-frente-custom",
@@ -529,13 +686,14 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://cdn.thingiverse.com/assets/06/45/14/02/6e/card_preview_WhatsApp_Image_2025-11-15_at_13.15.45.jpeg",
-    "is_remix": true
+    "is_remix": true,
+    "kind": "part"
   },
   {
     "id": "hoodyracoon-slim-console-remix-external-usb-hub",
     "name": "Slim Console remix (external/USB hub)",
     "author": "hoodyRacoon",
-    "psu_family": "other",
+    "psu_family": "external",
     "psu_label": "External (Dell DA-2)",
     "availability": "public",
     "section": "FlexATX (Arthrimus)",
@@ -563,7 +721,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "kind": "part"
   },
   {
     "id": "arthrimus-psu-adapter-pcb-hp-hstns-pr28",
@@ -580,7 +739,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "kind": "part"
   },
   {
     "id": "chriszf-minimal-case-toolless",
@@ -596,8 +756,19 @@
     },
     "printables_id": "1423572",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/38fba237-ea14-4344-82a5-c96bea99b909/images/10737769_265c7ef2-723c-4078-a30f-03ffdad497f3_2570806f-48c8-4bf9-8077-33cdd1ba0bc9/pxl_20250923_211955534.jpg",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/38fba237-ea14-4344-82a5-c96bea99b909/images/10737769_265c7ef2-723c-4078-a30f-03ffdad497f3_2570806f-48c8-4bf9-8077-33cdd1ba0bc9/thumbs/inside/640x480/jpg/pxl_20250923_211955534.webp",
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 1594,
+        "likes": 83,
+        "makes": 3
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2025-09-23"
   },
   {
     "id": "joshu-sonawane-bc-250-case-remixed",
@@ -613,8 +784,19 @@
     },
     "printables_id": "1539422",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/c50b71bc-c4d5-49c5-ae63-342c06d30162/images/11607854_ef5bdc2f-ca3b-4ba9-b257-eadcb73e5212_0344ef14-8af6-4b18-bb4b-58e6f1817759/img_1959.jpg",
-    "is_remix": true
+    "thumbnail": "https://media.printables.com/media/prints/c50b71bc-c4d5-49c5-ae63-342c06d30162/images/11607854_ef5bdc2f-ca3b-4ba9-b257-eadcb73e5212_0344ef14-8af6-4b18-bb4b-58e6f1817759/thumbs/inside/640x480/jpg/img_1959.webp",
+    "is_remix": true,
+    "fans": "2\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 352,
+        "likes": 26,
+        "makes": 3
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-01-03"
   },
   {
     "id": "r0mn-adt-ut3g-egpu-inspired",
@@ -630,8 +812,19 @@
     },
     "printables_id": "1539301",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/e4ee13e5-358a-43a9-ab62-8ea5d6e3719a/images/11617865_3c6c1d8b-8384-4ebd-8b3d-98ba902d6d0f_2ae8f2dd-236c-4348-b951-84b9eb1313d4/bc250-case-0088-explode-01.jpg",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/e4ee13e5-358a-43a9-ab62-8ea5d6e3719a/images/11617865_3c6c1d8b-8384-4ebd-8b3d-98ba902d6d0f_2ae8f2dd-236c-4348-b951-84b9eb1313d4/thumbs/inside/640x480/jpg/bc250-case-0088-explode-01.webp",
+    "is_remix": false,
+    "bed_mm": 220,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 142,
+        "likes": 15,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-01-03"
   },
   {
     "id": "sebastiengau-gadget-minimalist-bc-250-case",
@@ -647,8 +840,22 @@
     },
     "printables_id": "1581724",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/fb37ebba-b3db-4b93-af6d-4045fd60f307/images/11961048_622da189-0434-4a99-9851-0d6c839043ba_76740c30-bc1a-4cd1-b0a6-461193d1e011/pxl_20260207_132933746.jpg",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/c52819b9-774f-4620-8081-4ed9b6641c23/images/14865184_629588af-afdc-4f1d-bef8-ccf69efc1b29_1d6e6eb5-a38d-43e2-916d-9dcf88d94fa4/thumbs/inside/640x480/jpg/pxl_20261025_163221610.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 or 3\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 1212,
+        "likes": 122,
+        "makes": 12
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-02-02"
   },
   {
     "id": "hrumque-bc-250-case-v4-flexatx-hp-server",
@@ -664,8 +871,25 @@
     },
     "printables_id": null,
     "makerworld_id": "2481620",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US422ddb877f963c/design/ebb50f24106359eb.jpg",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US422ddb877f963c/design/ebb50f24106359eb.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "bed_mm": 256,
+    "psu_also": [
+      "hp-server"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 476,
+        "likes": 198,
+        "prints": 135
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-03-05"
   },
   {
     "id": "jerich0-bc-250-minimal-case",
@@ -681,8 +905,23 @@
     },
     "printables_id": null,
     "makerworld_id": "2265796",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USa25c8a82ac69b6/design/2026-01-18_5f3f3a4dcd14a8.jpg",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USa25c8a82ac69b6/design/2026-01-18_5f3f3a4dcd14a8.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 92,
+        "likes": 9,
+        "prints": 20
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-01-19"
   },
   {
     "id": "got-fork-bc-250-case-flex-a1-mini",
@@ -692,14 +931,29 @@
     "psu_label": "FlexATX",
     "availability": "public",
     "section": "FlexATX",
-    "description": "Compact case printable on a BambuLab A1 Mini (220mm bed). No heatsink fin modification needed. Uses FlexATX PSU with 16mm latch power button. V2.1 adds fuzzy skin print profile.",
+    "description": "Compact case that prints on a Bambu Lab A1 mini. No heatsink fin modification needed. Uses a FlexATX PSU with a 16 mm latching power button. V2.1 adds a fuzzy skin print profile.",
     "links": {
       "makerworld": "https://makerworld.com/en/models/2287878"
     },
     "printables_id": null,
     "makerworld_id": "2287878",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USc75be38506a8e6/design/f5be2ac0ff373081.jpg",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USc75be38506a8e6/design/f5be2ac0ff373081.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 180,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 137,
+        "likes": 32,
+        "prints": 39
+      }
+    },
+    "licence": "CC0",
+    "published": "2026-01-23"
   },
   {
     "id": "mtsquar3d-bc-250-steam-machine-slim-console",
@@ -712,12 +966,27 @@
     "description": "Slim console case updated for Apevia Flex ATX PSU. Includes custom accessories: vRAM fan kit, SSD caddy, and magnetic dust filter.",
     "links": {
       "makerworld": "https://makerworld.com/en/models/2232434",
-      "thingiverse": "https://www.thingiverse.com/thing:7271946"
+      "thingiverse": "https://www.thingiverse.com/thing:7245584"
     },
     "printables_id": null,
     "makerworld_id": "2232434",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US6540ba659cf104/design/2026-01-11_16b8823fa5476.png",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US6540ba659cf104/design/2026-01-11_16b8823fa5476.png?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 1350,
+        "likes": 343,
+        "prints": 511
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-01-11"
   },
   {
     "id": "pocket-adventures-asrock-amd-bc-250-steam-machine",
@@ -733,8 +1002,19 @@
     },
     "printables_id": null,
     "makerworld_id": "2350219",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USe7dabad76877bc/design/1d67da96059b75a5.png",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USe7dabad76877bc/design/1d67da96059b75a5.png?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 1074,
+        "likes": 402,
+        "prints": 289
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-02-04"
   },
   {
     "id": "mrlarva-asrock-bc-250-steam-machine-by-mrlarva",
@@ -752,8 +1032,25 @@
     },
     "printables_id": "1618501",
     "makerworld_id": "2453965",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USb7b041335db7a0/design/e683e24368e30607.png",
-    "is_remix": true
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USb7b041335db7a0/design/e683e24368e30607.png?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": true,
+    "fans": "1\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 206,
+        "likes": 41,
+        "makes": 0
+      },
+      "makerworld": {
+        "downloads": 61,
+        "likes": 28,
+        "prints": 16
+      }
+    },
+    "licence": "CC BY-NC-SA / Standard Digital File License",
+    "published": "2026-02-27"
   },
   {
     "id": "nexgen-3d-nexgen3d-diy-steam-machine-v3",
@@ -763,7 +1060,7 @@
     "psu_label": "FlexATX",
     "availability": "public",
     "section": "FlexATX",
-    "description": "Budget-friendly Steam Machine build supporting multiple PSUs (FlexATX, MeanWell LOP via bracket). Interchangeable themed front panels. GitHub source and active community support.",
+    "description": "The first NexGen3D Steam Machine case, with interchangeable themed front panels and mounts for FlexATX and MeanWell LOP PSUs. The designer now calls it obsolete and points to the REDUX and PRO versions.",
     "links": {
       "printables": "https://www.printables.com/model/1499974",
       "github": "https://github.com/NexGen-3D-Printing/SteamMachine",
@@ -771,8 +1068,29 @@
     },
     "printables_id": "1499974",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/fa661465-630c-4ca9-9bd9-9ec05aa944ba/images/11465944_00aa4ddd-5e56-4dba-b332-8ce95174d913_efbc454d-a4c8-4885-9bde-d6cff534b9d0/img_20251220_122217_198.jpg",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/fa661465-630c-4ca9-9bd9-9ec05aa944ba/images/11465944_00aa4ddd-5e56-4dba-b332-8ce95174d913_efbc454d-a4c8-4885-9bde-d6cff534b9d0/thumbs/inside/640x480/jpg/img_20251220_122217_198.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 mm",
+    "bed_mm": 220,
+    "psu_also": [
+      "lop"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 4524,
+        "likes": 398,
+        "makes": 22
+      },
+      "github": {
+        "stars": 162
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2025-12-01"
   },
   {
     "id": "nexgen-3d-nexgen3d-pro-liquid-cooled",
@@ -782,14 +1100,33 @@
     "psu_label": "FlexATX",
     "availability": "public",
     "section": "FlexATX",
-    "description": "Liquid-cooled edition of the NexGen3D case with 240mm AIO support, ARGB lighting, and multi-PSU compatibility. Improved version of the original NexGen3D design.",
+    "description": "Liquid-cooled NexGen3D case with a 240 mm AIO and ARGB lighting. The designer now recommends the PRO-V2, which replaces it.",
     "links": {
       "printables": "https://www.printables.com/model/1614131"
     },
     "printables_id": "1614131",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/4502f8fc-841d-46c2-b659-2bb048335198/images/12221342_dfeda784-703f-4555-a700-5579be8c4b93_bf1ca04c-5457-4ab1-be24-8a43fafe2be6/pxl_20260303_213612672portrait.jpg",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/4502f8fc-841d-46c2-b659-2bb048335198/images/12221342_dfeda784-703f-4555-a700-5579be8c4b93_bf1ca04c-5457-4ab1-be24-8a43fafe2be6/thumbs/inside/640x480/jpg/pxl_20260303_213612672portrait.webp",
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 300,
+    "psu_also": [
+      "lop",
+      "server-1f"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 1239,
+        "likes": 126,
+        "makes": 2
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-02-24"
   },
   {
     "id": "songdawgdesigns-asrock-amd-bc-250-console-case",
@@ -797,17 +1134,30 @@
     "author": "songdawgdesigns",
     "psu_family": "flexatx",
     "psu_label": "FlexATX",
-    "availability": "public",
+    "availability": "commercial",
     "section": "FlexATX",
-    "description": "Console-style case with dual 140mm fans and dual power buttons. Supports both FlexATX and full ATX PSUs.",
+    "description": "Console-style case with dual 140mm fans and dual power buttons, designed around parts sold on Amazon. A paid download on both Printables and Cults3D.",
     "links": {
       "printables": "https://www.printables.com/model/1617023",
       "cults3d": "https://cults3d.com/en/3d-model/gadget/asrock-amd-bc-250-console-case-steamos-bazzite-diy-steam-machine-style-build"
     },
     "printables_id": "1617023",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/75462b82-444f-4e97-b3ea-309ceb28197d/images/12288940_f57f5c38-2d20-4983-b9e3-cdc33cda9c99_f13ad806-7891-44fa-85dd-10bd1b6f26ca/photoroom_20260311_084633.png",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/75462b82-444f-4e97-b3ea-309ceb28197d/images/12288940_f57f5c38-2d20-4983-b9e3-cdc33cda9c99_f13ad806-7891-44fa-85dd-10bd1b6f26ca/thumbs/inside/640x480/png/photoroom_20260311_084633.webp",
+    "is_remix": false,
+    "fans": "2\u00d7 140 mm",
+    "psu_also": [
+      "atx"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "likes": 16,
+        "makes": 0
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-02-26"
   },
   {
     "id": "mtsquar3d-oc-vram-fan-kit-remix",
@@ -824,8 +1174,23 @@
     },
     "printables_id": null,
     "makerworld_id": "2250341",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US6a25e728524f6c/design/2026-01-16_59cwi00t65hv.png",
-    "is_remix": true
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US6a25e728524f6c/design/2026-01-16_59cwi00t65hv.png?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 mm + memory fan",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 420,
+        "likes": 65,
+        "prints": 150
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-01-15"
   },
   {
     "id": "neirw-cprs-psu-case",
@@ -841,8 +1206,18 @@
     },
     "printables_id": "1581871",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/fe1eaa52-b370-4746-b343-9a34c48aa404/images/11910336_28225453-cb93-4e67-ad87-0573e66cc06f_8d66d8b5-9520-4dee-abfb-03e1b3b2844e/ping-mu-jie-tu-2026-02-02-193600.png",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/fe1eaa52-b370-4746-b343-9a34c48aa404/images/11910336_28225453-cb93-4e67-ad87-0573e66cc06f_8d66d8b5-9520-4dee-abfb-03e1b3b2844e/thumbs/inside/640x480/png/ping-mu-jie-tu-2026-02-02-193600.webp",
+    "is_remix": false,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 37,
+        "likes": 1,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-02-02"
   },
   {
     "id": "mzk10-another-flex-atx-case",
@@ -859,7 +1234,11 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 140 mm"
   },
   {
     "id": "meta-bc250-console-mini-case",
@@ -876,7 +1255,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm blower"
   },
   {
     "id": "goose-sandwiched-bc250",
@@ -893,7 +1273,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2 fans"
   },
   {
     "id": "az4521-steam-machine-prototype-2015-style",
@@ -926,8 +1307,20 @@
     },
     "printables_id": null,
     "makerworld_id": "2219947",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USdbbfef8d7eb0d5/design/2026-01-08_47e0083828ee58.jpg",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USdbbfef8d7eb0d5/design/2026-01-08_47e0083828ee58.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 70,
+        "likes": 18,
+        "prints": 8
+      }
+    },
+    "licence": "CC0",
+    "published": "2026-01-09"
   },
   {
     "id": "yannichaboyer-steamboat-case-for-bc250",
@@ -944,25 +1337,51 @@
     },
     "printables_id": null,
     "makerworld_id": "2431616",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US2f5f1f8349db80/design/d4e9278a9e7139e0.jpg",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US2f5f1f8349db80/design/d4e9278a9e7139e0.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 58,
+        "likes": 14,
+        "prints": 6
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-02-22"
   },
   {
     "id": "giacomorov-3d-printed-case-for-steam-machine-giacomorov",
     "name": "3D Printed Case for Steam Machine (Giacomorov)",
     "author": "Giacomorov",
-    "psu_family": "flexatx",
-    "psu_label": "FlexATX",
+    "psu_family": "other",
+    "psu_label": "250W GaN PSU",
     "availability": "public",
-    "section": "FlexATX",
-    "description": "3D-printed console-style case inspired by the PlayStation 5 aesthetic, housing the BC-250 with FlexATX PSU.",
+    "section": "Other / Unknown PSU",
+    "description": "Console-style case in two parts, body and lid, held together by magnets. The listing names a 250W GaN PSU and two Arctic P12 Pro fans. A separate version takes FlexATX.",
     "links": {
       "makerworld": "https://makerworld.com/en/models/1976044"
     },
     "printables_id": null,
     "makerworld_id": "1976044",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US54f2cbbe6e7190/design/2025-11-09_8a080ec5f6691.jpg",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US54f2cbbe6e7190/design/2025-11-09_8a080ec5f6691.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 115,
+        "likes": 37,
+        "prints": 6
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2025-11-09"
   },
   {
     "id": "sparpet-ps3-psu-modded-case",
@@ -979,7 +1398,11 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm + 1\u00d7 80 mm",
+    "psu_also": [
+      "ps3"
+    ]
   },
   {
     "id": "migon-migon-metalfish-shell-mod",
@@ -996,7 +1419,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": true
+    "is_remix": true,
+    "kind": "part"
   },
   {
     "id": "rockpython-arthrimus-slim-screen-integration",
@@ -1013,7 +1437,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "kind": "part"
   },
   {
     "id": "owee4567-arthrimus-slim-owee-mods",
@@ -1030,7 +1455,9 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 40 mm + 120 mm mount",
+    "kind": "part"
   },
   {
     "id": "seb-gauge-minimalist-case-prototype-gadget-seb-gauge",
@@ -1070,35 +1497,68 @@
     "id": "praeterita-amd-bc-250-120mm-fan-top-cover",
     "name": "AMD BC-250 120mm Fan Top Cover",
     "author": "praeterita",
-    "psu_family": "flexatx",
-    "psu_label": "FlexATX",
+    "psu_family": "external",
+    "psu_label": "External PSU",
     "availability": "public",
-    "section": "FlexATX",
+    "section": "External / no PSU bay",
     "description": "Top cover providing dual 120mm fan mounts for the BC-250. No internal PSU \u2014 requires external power supply.",
     "links": {
-      "printables": "https://www.printables.com/model/1514874"
+      "printables": "https://www.printables.com/model/1514874",
+      "makerworld": "https://makerworld.com/en/models/2114113"
     },
     "printables_id": "1514874",
-    "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/5263f0fc-8aa5-4bb4-9229-0e3879b0f3a0/images/11412047_f0f01ec8-7864-4229-965d-ed67e2eb0a2e_907db728-0a61-4bf9-9534-d7abdee501ce/kakaotalk_20251214_150307950_01.jpg",
-    "is_remix": false
+    "makerworld_id": "2114113",
+    "thumbnail": "https://media.printables.com/media/prints/5263f0fc-8aa5-4bb4-9229-0e3879b0f3a0/images/11412047_f0f01ec8-7864-4229-965d-ed67e2eb0a2e_907db728-0a61-4bf9-9534-d7abdee501ce/thumbs/inside/640x480/jpg/kakaotalk_20251214_150307950_01.webp",
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256,
+    "kind": "part",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 118,
+        "likes": 4,
+        "makes": 0
+      },
+      "makerworld": {
+        "downloads": 53,
+        "likes": 13,
+        "prints": 8
+      }
+    },
+    "licence": "CC BY-NC / CC BY-NC-SA",
+    "published": "2025-12-14"
   },
   {
     "id": "bioizhere-bc250-case-early-incomplete",
     "name": "bc250 case (early, incomplete)",
     "author": "bioizhere",
-    "psu_family": "flexatx",
-    "psu_label": "FlexATX",
+    "psu_family": "external",
+    "psu_label": "No PSU slot",
     "availability": "public",
-    "section": "FlexATX",
+    "section": "External / no PSU bay",
     "description": "Incomplete early case design with Arctic P12 Slim 15mm fan and 90-100mm cooler clearance. No PSU slot included.",
     "links": {
       "printables": "https://www.printables.com/model/1091505"
     },
     "printables_id": "1091505",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/1091505/images/8254147_6007c0dd-940f-401c-a362-13f69a2902a9_d467e5a1-0ecb-4384-9b54-49785c4e5050/screenshot-803.png",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/1091505/images/8254147_6007c0dd-940f-401c-a362-13f69a2902a9_d467e5a1-0ecb-4384-9b54-49785c4e5050/thumbs/inside/640x480/png/screenshot-803.webp",
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "fans": "120 mm slim",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 114,
+        "likes": 6,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY",
+    "published": "2024-11-29"
   },
   {
     "id": "mrlarva-tv-7304454-asrock-bc-250-steam-machine-v2",
@@ -1149,7 +1609,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "1\u00d7 140 mm"
   },
   {
     "id": "josuee34-bc250-case-v1-v2",
@@ -1166,7 +1627,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2 fans"
   },
   {
     "id": "bastardgoose-sandwiched-case",
@@ -1188,19 +1650,33 @@
   {
     "id": "seb-gauge-gadget-p-1581724-the-lanboy",
     "name": "The Lanboy",
-    "author": "seb.gauge (= Gadget/P-1581724)",
+    "author": "seb.gauge (= Gadget)",
     "psu_family": "flexatx",
-    "psu_label": "FlexATX",
-    "availability": "wip",
+    "psu_label": "FlexATX (Metalfish 300W)",
+    "availability": "public",
     "section": "FlexATX",
-    "description": "Portable all-in-one case with integrated 16-inch 1920x1200 display panel connected via DP-to-eDP. FlexATX PSU, foldable feet, ATX breakout board, and fan controller. Work in progress.",
+    "description": "Portable all-in-one case with a 16-inch display panel and two 2-inch speakers. FlexATX PSU inside, needs a heatsink with opened fins. The designer says the board throttles above about 150 W.",
     "links": {
-      "discord": "https://discord.com/channels/1315924807128449065/1472592880291020811"
+      "discord": "https://discord.com/channels/1315924807128449065/1472592880291020811",
+      "printables": "https://www.printables.com/model/1746364"
     },
-    "printables_id": null,
+    "printables_id": "1746364",
     "makerworld_id": null,
-    "thumbnail": null,
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/fbd91533-930d-46ea-a2de-bd644c9b0563/images/13153180_db77480e-a3e9-427d-bb0b-f527a8b715da_18e40d23-0dcc-46e7-8493-9caa92fd8cd4/thumbs/inside/640x480/jpg/pxl_20260612_095314096.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 164,
+        "likes": 61,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-06-06"
   },
   {
     "id": "legendarymakes-retro-steamy-machine-case",
@@ -1217,7 +1693,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 140 mm"
   },
   {
     "id": "playnation-bc-250-case-remix-for-tfx",
@@ -1233,8 +1710,20 @@
     },
     "printables_id": null,
     "makerworld_id": "2387157",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USc95783f4ebf48b/design/b83bdd032ed61aec.jpg",
-    "is_remix": true
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USc95783f4ebf48b/design/b83bdd032ed61aec.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": true,
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 145,
+        "likes": 44,
+        "prints": 33
+      }
+    },
+    "licence": "MakerWorld Exclusive License",
+    "published": "2026-02-12"
   },
   {
     "id": "gennro-bc-250-atx-psu-bazzite-box",
@@ -1250,8 +1739,19 @@
     },
     "printables_id": "1550729",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/8ab40bf9-4a5e-4833-a932-a77dcd749b02/images/11694664_f491bab7-9b5c-43f5-90a2-76ff94aebb87_c3d53d1f-88b8-4e2e-b335-2ec30472da67/bazzbox.png",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/8ab40bf9-4a5e-4833-a932-a77dcd749b02/images/11694664_f491bab7-9b5c-43f5-90a2-76ff94aebb87_c3d53d1f-88b8-4e2e-b335-2ec30472da67/thumbs/inside/640x480/png/bazzbox.webp",
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 1197,
+        "likes": 64,
+        "makes": 3
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-01-10"
   },
   {
     "id": "catsiewdai-amd-bc-250-case-for-standard-atx",
@@ -1263,12 +1763,25 @@
     "section": "Full ATX",
     "description": "3D-printed case designed around standard ATX PSU compatibility as the primary constraint.",
     "links": {
-      "printables": "https://www.printables.com/model/1553599"
+      "printables": "https://www.printables.com/model/1553599",
+      "thingiverse": "https://www.thingiverse.com/thing:7269520"
     },
     "printables_id": "1553599",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/176919e0-39d1-480c-bc9e-927e40afc58b/images/11711943_c68aec92-165c-4fa5-b28f-b4a297c19a16_4c4b690c-e28b-4b7a-bd7e-22163b3ec57f/case-diagram.png",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/176919e0-39d1-480c-bc9e-927e40afc58b/images/11711943_c68aec92-165c-4fa5-b28f-b4a297c19a16_4c4b690c-e28b-4b7a-bd7e-22163b3ec57f/thumbs/inside/640x480/png/case-diagram.webp",
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm + 2\u00d7 40 mm",
+    "bed_mm": 220,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 296,
+        "likes": 13,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-SA",
+    "published": "2026-01-12"
   },
   {
     "id": "mateo-fdez-dual-fan-bc-250-atx-case",
@@ -1284,8 +1797,19 @@
     },
     "printables_id": "1579658",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/6218c4dd-bfff-46f4-a642-4eb3c628f24b/images/11895515_50a32ef6-f583-4258-a48d-74891ebae98f_b9a804ef-a586-43df-b89b-9233eb43fd2b/captura-de-pantalla-2026-02-01-a-las-05225.png",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/6218c4dd-bfff-46f4-a642-4eb3c628f24b/images/11895515_50a32ef6-f583-4258-a48d-74891ebae98f_b9a804ef-a586-43df-b89b-9233eb43fd2b/thumbs/inside/640x480/png/captura-de-pantalla-2026-02-01-a-las-05225.webp",
+    "is_remix": false,
+    "fans": "2 fans",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 375,
+        "likes": 14,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-01-31"
   },
   {
     "id": "zmaslo-amd-bc-250-case-atx-fan-duct",
@@ -1301,8 +1825,22 @@
     },
     "printables_id": "1616167",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/889596cc-8056-4dd5-aca3-a4124373f2a4/images/12155682_afd22190-ea61-4266-90fb-b6ed6a337ea6_e9a54150-4b0f-4bdb-b003-d7c5ca573724/tunel.jpg",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/889596cc-8056-4dd5-aca3-a4124373f2a4/images/12155682_afd22190-ea61-4266-90fb-b6ed6a337ea6_e9a54150-4b0f-4bdb-b003-d7c5ca573724/thumbs/inside/640x480/jpg/tunel.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 2724,
+        "likes": 150,
+        "makes": 4
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-02-25"
   },
   {
     "id": "suvalle55-bc-250-simple-wooden-case",
@@ -1318,8 +1856,19 @@
     },
     "printables_id": "1595794",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/74993a87-0e17-4efe-9340-4171ae58c868/images/12007652_122f4e78-0dbf-4850-90b9-1cc30b94a3d2_321e89b2-2d08-4d2f-84a8-eff7f5ad0932/1.png",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/74993a87-0e17-4efe-9340-4171ae58c868/images/12007652_122f4e78-0dbf-4850-90b9-1cc30b94a3d2_321e89b2-2d08-4d2f-84a8-eff7f5ad0932/thumbs/inside/640x480/png/1.webp",
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 74,
+        "likes": 7,
+        "makes": 0
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-02-11"
   },
   {
     "id": "kabanchyk-bc-250-atx-case",
@@ -1336,7 +1885,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "3\u00d7 120 mm"
   },
   {
     "id": "lumstudio-bc-250-atx-case-steam-machine",
@@ -1371,24 +1921,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://cdn.thingiverse.com/assets/57/d7/47/2b/be/featured_preview_PXL_20260313_002055154.jpg",
-    "is_remix": false
-  },
-  {
-    "id": "amd-bc-250-case-for-standard-atx-wip",
-    "name": "AMD BC-250 Case for Standard ATX (WIP)",
-    "author": "?",
-    "psu_family": "atx",
-    "psu_label": "Full ATX",
-    "availability": "wip",
-    "section": "Full ATX",
-    "description": "Work in progress. 3D-printed case designed around ATX PSU compatibility. Prioritizes structural integrity with internal ribbing.",
-    "links": {
-      "thingiverse": "https://www.thingiverse.com/thing:7269520"
-    },
-    "printables_id": null,
-    "makerworld_id": null,
-    "thumbnail": "https://cdn.thingiverse.com/assets/34/50/1e/21/2d/featured_preview_Screenshot_2026-01-12_170735.png",
-    "is_remix": false
+    "is_remix": false,
+    "kind": "open-frame"
   },
   {
     "id": "matmiak-amd-bc250-case-for-atx-psu",
@@ -1422,7 +1956,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "1\u00d7 140 mm"
   },
   {
     "id": "jai-chopped-atx-bc-250-case",
@@ -1472,8 +2007,18 @@
     },
     "printables_id": null,
     "makerworld_id": "2263468",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US4b1c408d0fcc1/design/2026-01-19_a99357271cc6a8.jpg",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US4b1c408d0fcc1/design/2026-01-19_a99357271cc6a8.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 132,
+        "likes": 39,
+        "prints": 16
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-01-18"
   },
   {
     "id": "isaacalvex-bc250-custom-case-hp-psu",
@@ -1541,7 +2086,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm + 1\u00d7 92 mm slim"
   },
   {
     "id": "kabanchyk-bc-250-case-standard",
@@ -1558,7 +2104,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm + 1\u00d7 92 mm slim"
   },
   {
     "id": "xxtdhl-bc-250-case-xxtdhl",
@@ -1575,7 +2122,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm"
   },
   {
     "id": "kapa3d-amd-bc-250-gamer-case",
@@ -1592,7 +2140,15 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "psu_also": [
+      "flexatx",
+      "atx"
+    ]
   },
   {
     "id": "kawaiiturd-8-3l-compact-4-cluster-tower",
@@ -1609,7 +2165,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "1\u00d7 140 mm"
   },
   {
     "id": "head-lifeguard7846-custom-steam-machine-sf600",
@@ -1660,14 +2217,15 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2 fans"
   },
   {
     "id": "nexgen-3d-nexgen3d-aio-mount",
     "name": "NexGen3D AIO Mount",
     "author": "NexGen-3D",
     "psu_family": "other",
-    "psu_label": "Liquid/AIO",
+    "psu_label": "",
     "availability": "public",
     "section": "Liquid/AIO",
     "description": "Sturdy 240mm AIO liquid cooler mount for the BC-250. Tested with Thermalright Aqua Elite V4 and MSI MAG Coreliquid A15. Not a full case \u2014 cooling bracket only.",
@@ -1676,15 +2234,29 @@
     },
     "printables_id": "1554003",
     "makerworld_id": null,
-    "thumbnail": "https://media.printables.com/media/prints/abbc439a-5da5-423b-a36e-82500e9a9c12/images/11714731_8ff1d37f-e5ef-4145-8920-374654f438b4_9def48da-4c4a-47e5-967c-006eb7ec2d45/bc-250-aio-mount.png",
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/abbc439a-5da5-423b-a36e-82500e9a9c12/images/11714731_8ff1d37f-e5ef-4145-8920-374654f438b4_9def48da-4c4a-47e5-967c-006eb7ec2d45/thumbs/inside/640x480/png/bc-250-aio-mount.webp",
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ],
+    "kind": "part",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 1168,
+        "likes": 85,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-NC-ND",
+    "published": "2026-01-12"
   },
   {
     "id": "zedeau-janky-watercooling-open-frame",
     "name": "Janky watercooling (open frame)",
     "author": "Zedeau",
     "psu_family": "other",
-    "psu_label": "Liquid/AIO",
+    "psu_label": "",
     "availability": "discord",
     "section": "Liquid/AIO",
     "description": "Custom watercooling setup using an EK X99 waterblock with a custom adapter plate. Open frame built from 4x 300mm 2020 aluminum extrusions. Work in progress.",
@@ -1694,14 +2266,18 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ],
+    "kind": "open-frame"
   },
   {
     "id": "owee456-slim-console-aio-side-panel",
     "name": "Slim Console + AIO side panel",
     "author": "Owee456",
     "psu_family": "other",
-    "psu_label": "Liquid/AIO",
+    "psu_label": "",
     "availability": "discord",
     "section": "Liquid/AIO",
     "description": "Custom side panel for the Arthrimus Slim Console adding an AIO liquid cooler mount.",
@@ -1711,7 +2287,11 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ],
+    "kind": "part"
   },
   {
     "id": "mastertonberry427-lay-flat-steam-box-case",
@@ -1728,24 +2308,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
-  },
-  {
-    "id": "cakewalk-c4kew4lk-bc250-slim-case-prototype",
-    "name": "BC250 slim case (prototype)",
-    "author": "cakewalk_ (= C4kew4lk)",
-    "psu_family": "lrs",
-    "psu_label": "UHP-350-12",
-    "availability": "public",
-    "section": "MeanWell LRS/UHP",
-    "description": "Compact slim case with MeanWell UHP-350-12 passive PSU and 3x 40mm fans. Same design as the C4kew4lk BC250 Slim Case.",
-    "links": {
-      "printables": "https://www.printables.com/model/1504664"
-    },
-    "printables_id": "1504664",
-    "makerworld_id": null,
-    "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 140 mm"
   },
   {
     "id": "sparpet-bc250-with-ps3-psu",
@@ -1779,7 +2343,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "blower"
   },
   {
     "id": "fish-ps3-bc-250",
@@ -1802,8 +2367,8 @@
     "id": "oleksii-amd-bc-250-vesa-100-75-basket",
     "name": "AMD BC-250 VESA 100/75 Basket",
     "author": "Oleksii",
-    "psu_family": "other",
-    "psu_label": "VESA/Rack/Special",
+    "psu_family": "external",
+    "psu_label": "External PSU",
     "availability": "public",
     "section": "VESA/Rack/Special",
     "description": "VESA 100/75 compatible basket mount for attaching the BC-250 behind a monitor. Fits dual 120mm fans on top. Designed in Fusion 360.",
@@ -1812,15 +2377,28 @@
     },
     "printables_id": null,
     "makerworld_id": "1844470",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/DSM00000001844470/design/2025-10-01_585be6894c3678.png",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/DSM00000001844470/design/2025-10-01_585be6894c3678.png?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256,
+    "kind": "mount",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 75,
+        "likes": 38,
+        "prints": 6
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2025-09-30"
   },
   {
     "id": "sentinel-1u-rack-bracket",
     "name": "1U Rack Bracket",
     "author": "SentineL",
     "psu_family": "other",
-    "psu_label": "VESA/Rack/Special",
+    "psu_label": "",
     "availability": "discord",
     "section": "VESA/Rack/Special",
     "description": "3D-printed 1U rackmount bracket for mounting BC-250 boards in a standard server rack.",
@@ -1830,14 +2408,15 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "kind": "mount"
   },
   {
     "id": "based-cumrade-bc250-case-dock-style",
     "name": "BC250 Case Dock Style",
     "author": "based_cumrade",
     "psu_family": "other",
-    "psu_label": "VESA/Rack/Special",
+    "psu_label": "",
     "availability": "unpublished",
     "section": "VESA/Rack/Special",
     "description": "Flat dock-style case with various stand options for different orientations. Project cancelled.",
@@ -1851,27 +2430,38 @@
   },
   {
     "id": "biohazardv2-0-atx-to-bc250-board-bracket",
-    "name": "ATX to BC250 board bracket",
-    "author": "biohazardv2.0",
-    "psu_family": "other",
-    "psu_label": "VESA/Rack/Special",
-    "availability": "wip",
+    "name": "ATX to BC-250 adapter",
+    "author": "bioizhere",
+    "psu_family": "external",
+    "psu_label": "PSU of your PC case",
+    "availability": "public",
     "section": "VESA/Rack/Special",
-    "description": "Two-piece adapter bracket for mounting the BC-250 board with a standard AMD CPU cooler. Work in progress.",
+    "description": "Adapter that mounts the board in place of a motherboard in an ATX or micro-ATX PC case. The board sticks out past the normal motherboard area, so only some cases work.",
     "links": {
-      "printables": "https://www.printables.com/model/1042228-bc250-to-amd-cpu-cooler-mount"
+      "printables": "https://www.printables.com/model/1638798"
     },
-    "printables_id": null,
+    "printables_id": "1638798",
     "makerworld_id": null,
-    "thumbnail": null,
-    "is_remix": false
+    "thumbnail": "https://media.printables.com/media/prints/812cf552-1127-46fc-938d-8596f82d41c0/images/12317473_f42019e8-2676-46b4-bd2e-12a4d08005ce_429f16e0-64a8-4f80-ac2a-e51c6e1e40fe/thumbs/inside/640x480/jpg/img_5443.webp",
+    "is_remix": false,
+    "kind": "mount",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 260,
+        "likes": 22,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-03-15"
   },
   {
     "id": "average-data-hoarder-bc-250-handheld",
     "name": "BC-250 Handheld",
     "author": "Average Data Hoarder",
     "psu_family": "other",
-    "psu_label": "VESA/Rack/Special",
+    "psu_label": "",
     "availability": "discord",
     "section": "VESA/Rack/Special",
     "description": "Novelty handheld form factor with touchscreen. Mains powered (no battery). Work in progress.",
@@ -1888,7 +2478,7 @@
     "name": "Dual BC-250 Compute Suitcase",
     "author": "Mike",
     "psu_family": "other",
-    "psu_label": "VESA/Rack/Special",
+    "psu_label": "",
     "availability": "discord",
     "section": "VESA/Rack/Special",
     "description": "Portable suitcase housing two BC-250 boards with a shared 500W ATX PSU. Individual 120mm blower fans per board with shrouds. Early concept stage.",
@@ -1898,14 +2488,18 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm blowers",
+    "psu_also": [
+      "atx"
+    ]
   },
   {
     "id": "dangerdook-imac-gaming-aio-for-lans",
     "name": "iMac gaming AIO for lans",
     "author": "dangerdook",
     "psu_family": "other",
-    "psu_label": "VESA/Rack/Special",
+    "psu_label": "",
     "availability": "discord",
     "section": "VESA/Rack/Special",
     "description": "BC-250 installed inside a 2006 17-inch iMac shell, preserving the original display for an all-in-one LAN party machine. Work in progress.",
@@ -1922,7 +2516,7 @@
     "name": "The portable BC250",
     "author": "Spitko",
     "psu_family": "other",
-    "psu_label": "VESA/Rack/Special",
+    "psu_label": "",
     "availability": "discord",
     "section": "VESA/Rack/Special",
     "description": "BC-250 fitted into a vintage Compaq Portable 386 suitcase computer shell. Retro mod project. Work in progress.",
@@ -1939,7 +2533,7 @@
     "name": "1.8L cross-flow fan mod",
     "author": "kawaiiturd",
     "psu_family": "other",
-    "psu_label": "VESA/Rack/Special",
+    "psu_label": "",
     "availability": "discord",
     "section": "VESA/Rack/Special",
     "description": "Product-design-focused 1.8L build using a custom 3D-printed cross-flow (squirrel cage) fan for quiet airflow. Not a complete case. Work in progress.",
@@ -1949,14 +2543,16 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "custom cross-flow fan",
+    "kind": "part"
   },
   {
     "id": "vvaaron-zulkit-metal-enclosure-wine-box",
     "name": "Zulkit Metal Enclosure + wine box",
     "author": "vvaaron",
     "psu_family": "flexatx",
-    "psu_label": "FlexATX externe",
+    "psu_label": "FlexATX",
     "availability": "public",
     "section": "Off-the-shelf",
     "description": "No-3D-printer build using an off-the-shelf Zulkit metal electronics enclosure (350x200x95mm). FlexATX PSU with Arctic P12 Pro intake and 2x P8 side fans. Cut holes for I/O. Idles at 40C, gaming at 65C.",
@@ -1966,7 +2562,8 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm + 2\u00d7 80 mm"
   },
   {
     "id": "boutoron2685-taobao-egpu-shell",
@@ -2000,14 +2597,15 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "kind": "open-frame"
   },
   {
     "id": "gennro-xbox-one-case-mod",
     "name": "Xbox One case mod",
     "author": "gennro",
     "psu_family": "other",
-    "psu_label": "?",
+    "psu_label": "",
     "availability": "unpublished",
     "section": "Off-the-shelf",
     "description": "Attempted BC-250 installation in an Xbox One console shell. Project cancelled due to impossible wiring.",
@@ -2024,7 +2622,7 @@
     "name": "BC-250 in Xbox One Case",
     "author": "JoeyDepDollas",
     "psu_family": "other",
-    "psu_label": "?",
+    "psu_label": "",
     "availability": "unknown",
     "section": "Off-the-shelf",
     "description": "BC-250 installed in a modified real Xbox One console shell.",
@@ -2052,14 +2650,15 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "1\u00d7 PS5 blower"
   },
   {
     "id": "fitformsolutions-amd-bc-250-blade-cooling-case",
     "name": "AMD BC-250 Blade Cooling Case",
     "author": "FitFormSolutions",
     "psu_family": "other",
-    "psu_label": "?",
+    "psu_label": "",
     "availability": "commercial",
     "section": "Commercial",
     "description": "Commercially sold All Black Edition case with blower-style cooling.",
@@ -2069,14 +2668,15 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "blower"
   },
   {
     "id": "fitformsolutions-amd-bc-250-noctua-cooling-enclosure",
     "name": "AMD BC-250 Noctua Cooling Enclosure",
     "author": "FitFormSolutions",
     "psu_family": "other",
-    "psu_label": "?",
+    "psu_label": "",
     "availability": "commercial",
     "section": "Commercial",
     "description": "Commercially sold enclosure with Noctua fan cooling.",
@@ -2127,7 +2727,7 @@
     "name": "BC250 CASE diy",
     "author": "hong31s",
     "psu_family": "other",
-    "psu_label": "?",
+    "psu_label": "",
     "availability": "unpublished",
     "section": "Unpublished Builds",
     "description": "DIY case build. Work in progress.",
@@ -2144,7 +2744,7 @@
     "name": "German custom case",
     "author": "Frequent-Article5172",
     "psu_family": "other",
-    "psu_label": "?",
+    "psu_label": "",
     "availability": "unpublished",
     "section": "Unpublished Builds",
     "description": "Custom case build shared in the community.",
@@ -2158,20 +2758,33 @@
   },
   {
     "id": "maelremremdotxyz-maelremremdotxyz-design",
-    "name": "MaelremremDotXYZ Design",
+    "name": "BC250 Vented Edition",
     "author": "MaelremremDotXYZ",
-    "psu_family": "other",
-    "psu_label": "",
-    "availability": "wip",
-    "section": "Other / Unknown PSU",
-    "description": "Custom case design achieving sub-67C gaming temperatures with a 2145 MHz overclock at 1.1V. Work in progress.",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (Metalfish 500W)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Case held together by four 300 mm steel rods. The designer uses Noctua fans throughout and reported gaming temperatures under 67 \u00b0C at 2145 MHz and 1.1 V.",
     "links": {
-      "reddit": "https://reddit.com/r/BC250Gaming/comments/1rpbmro/"
+      "reddit": "https://reddit.com/r/BC250Gaming/comments/1rpbmro/",
+      "makerworld": "https://makerworld.com/en/models/2899020"
     },
     "printables_id": null,
-    "makerworld_id": null,
+    "makerworld_id": "2899020",
     "thumbnail": "https://preview.redd.it/m88w2r6pw2og1.jpg?width=1080&crop=smart&auto=webp&s=eaed8706e3144696ed226e17c8d6dde799950c2e",
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm + 2\u00d7 92 mm slim",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 101,
+        "likes": 55,
+        "prints": 16
+      }
+    },
+    "licence": "MakerWorld Exclusive License",
+    "published": "2026-06-06"
   },
   {
     "id": "frequent-article5172-custom-case-german-build",
@@ -2197,7 +2810,7 @@
     "psu_family": "atx",
     "psu_label": "",
     "availability": "wip",
-    "section": "ATX",
+    "section": "Full ATX",
     "description": "Modified S5 Max PC case repurposed for the BC-250 with ATX PSU and added power switch. Work in progress.",
     "links": {
       "reddit": "https://reddit.com/r/BC250Gaming/comments/1rtmjro/"
@@ -2214,7 +2827,7 @@
     "psu_family": "atx",
     "psu_label": "",
     "availability": "wip",
-    "section": "ATX",
+    "section": "Full ATX",
     "description": "Remix of a Cults3D ATX case, heavily modified for the BC-250. Uses ATX PSU. Work in progress.",
     "links": {
       "reddit": "https://reddit.com/r/BC250Gaming/comments/1rt96ed/"
@@ -2262,18 +2875,29 @@
     "id": "conscious-flamingo27-customized-pitman-case",
     "name": "Customized Pitman Case",
     "author": "Conscious-Flamingo27",
-    "psu_family": "other",
-    "psu_label": "",
-    "availability": "wip",
-    "section": "Other / Unknown PSU",
-    "description": "Remix of the WeskMods Pitman case modified for a larger Apevia ITX-PFC500W PSU with the power port relocated to the front panel.",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (Apevia ITX-PFC500W)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Pitman case changed for a larger Apevia ITX-PFC500W, with the power inlet moved to the front. The linked Printables files are by Ryan Christie and make the same changes.",
     "links": {
-      "reddit": "https://reddit.com/r/BC250Gaming/comments/1rftgjo/"
+      "reddit": "https://reddit.com/r/BC250Gaming/comments/1rftgjo/",
+      "printables": "https://www.printables.com/model/1840472"
     },
-    "printables_id": null,
+    "printables_id": "1840472",
     "makerworld_id": null,
     "thumbnail": "https://preview.redd.it/5lldt40k0ylg1.jpg?width=1080&crop=smart&auto=webp&s=cd1c88871cd53bdb6033ce291e1da0210b117ba2",
-    "is_remix": true
+    "is_remix": true,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 6,
+        "likes": 2,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-09-12"
   },
   {
     "id": "vividperformance734-custom-panel-bc-250-build",
@@ -2307,7 +2931,11 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://preview.redd.it/ohi4af8r5xkg1.png?width=1080&crop=smart&auto=webp&s=c0f7f277f99abeb7849ff97184d2c473aeab6567",
-    "is_remix": false
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2 fans"
   },
   {
     "id": "hrumque-bc-250-industrial-case",
@@ -2392,14 +3020,15 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 140 mm"
   },
   {
     "id": "garnetbug-oscar-the-trash-computer",
     "name": "Oscar the Trash Computer",
     "author": "garnetbug",
     "psu_family": "other",
-    "psu_label": "?",
+    "psu_label": "",
     "availability": "discord",
     "section": "Off-the-shelf",
     "description": "Budget build using a wood board and scrap materials. Replaced stock heatsink fins with Raspberry Pi heatsinks and a low-profile APU cooler, plus a large aluminum heatsink underneath.",
@@ -2409,14 +3038,17 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ]
   },
   {
     "id": "hudson-064-office-project",
     "name": "Office Project",
     "author": "hudson_064",
     "psu_family": "other",
-    "psu_label": "?",
+    "psu_label": "",
     "availability": "discord",
     "section": "Other / Unknown PSU",
     "description": "Office-oriented BC-250 build project.",
@@ -2460,8 +3092,20 @@
     },
     "printables_id": null,
     "makerworld_id": "2749412",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US2bc9f72e5725b7/design/2826b7069996d788.jpg?x-oss-process=image/resize,w_1000/format,webp",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US2bc9f72e5725b7/design/2826b7069996d788.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 629,
+        "likes": 613,
+        "prints": 190
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-05-03"
   },
   {
     "id": "morph91-mk-ultra-duo",
@@ -2478,8 +3122,19 @@
     },
     "printables_id": null,
     "makerworld_id": "2916696",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US40f4dcee0a28d2/design/41e2856a0abafc2d.jpg?x-oss-process=image/resize,w_1000/format,webp",
-    "is_remix": false
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US40f4dcee0a28d2/design/41e2856a0abafc2d.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 585,
+        "likes": 183,
+        "prints": 312
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-06-11"
   },
   {
     "id": "dderps-mkuu-plus",
@@ -2497,15 +3152,32 @@
     },
     "printables_id": "1835961",
     "makerworld_id": "3021754",
-    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USb3004f964d1b81/design/7660006e5f95fde0.png?x-oss-process=image%2Fformat%2Cwebp",
-    "is_remix": true
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USb3004f964d1b81/design/7660006e5f95fde0.png?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": true,
+    "fans": "1\u00d7 120 mm",
+    "bed_mm": 180,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 193,
+        "likes": 24,
+        "makes": 0
+      },
+      "makerworld": {
+        "downloads": 473,
+        "likes": 175,
+        "prints": 259
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-07-07"
   },
   {
     "id": "rlapchynski-bc250-enclosure-flatstock",
     "name": "BC250 Enclosure (Flatstock Enclosure)",
     "author": "rLapchynski",
     "psu_family": "other",
-    "psu_label": "?",
+    "psu_label": "",
     "availability": "public",
     "section": "Other / Unknown PSU",
     "description": "GitHub repo with STEP files for front, middle and rear brackets under a 'Flatstock Enclosure' folder, plus a 'Panel Drawings' folder. Repo has no README and no description. PSU type not stated in what was visible.",
@@ -2515,7 +3187,13 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 0
+      }
+    }
   },
   {
     "id": "justinschmitt-amd-bc-250-case-flexatx-miniitx-psu-ps5-slim-fan",
@@ -2532,7 +3210,11 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://fbi.cults3d.com/uploaders/24285847/illustration-file/be7c8040-7fa1-4f99-a5be-9e01884b4ed4/IMG_3906.jpeg",
-    "is_remix": false
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 PS5 Slim fan"
   },
   {
     "id": "gh-hafriedlander-bc250-case",
@@ -2549,7 +3231,18 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 150 x 35 mm blower",
+    "bed_mm": 350,
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 9
+      }
+    }
   },
   {
     "id": "gh-jardon-bc250-case",
@@ -2566,7 +3259,14 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "1\u00d7 120 x 32 mm blower",
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 5
+      }
+    }
   },
   {
     "id": "gh-ivanov-innokentii-bc250-case",
@@ -2583,7 +3283,15 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "60 mm + 120 mm, 15 mm thick",
+    "bed_mm": 180,
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 2
+      }
+    }
   },
   {
     "id": "gh-safwyls-bc250-atxcase",
@@ -2592,7 +3300,7 @@
     "psu_family": "atx",
     "psu_label": "Thermaltake 500W 80+ White ATX PSU",
     "availability": "public",
-    "section": "ATX",
+    "section": "Full ATX",
     "description": "Case for an ATX PSU with a standard tower CPU cooler (Peerless Assassin 120 SE). Two 120mm Arctic P12 Pro intake fans, optional 16mm AV switch. The author reports about 70C in Furmark. Repo pushed 2026-05-13, no licence file.",
     "links": {
       "github": "https://github.com/safwyls/BC-250_ATXCase"
@@ -2600,7 +3308,17 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 5
+      }
+    }
   },
   {
     "id": "gh-dandancheeseandham-parametric-bc250case",
@@ -2617,7 +3335,17 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "fans": "1\u00d7 120 x 40 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 0
+      }
+    }
   },
   {
     "id": "gh-captmicr0-bc250-case-led-psu",
@@ -2634,6 +3362,3265 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
-    "is_remix": false
+    "is_remix": false,
+    "fans": "2\u00d7 60 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 0
+      }
+    }
+  },
+  {
+    "id": "nexgen-3d-nexgen3d-diy-steam-machine-redux",
+    "name": "NexGen3D DIY Steam Machine REDUX",
+    "author": "NexGen-3D",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Successor to the original NexGen3D Steam Machine case, which its designer now calls obsolete. Hex side panels, removable face plates and optional vertical feet. Split covers are included for 220 mm printers.",
+    "links": {
+      "printables": "https://www.printables.com/model/1649679"
+    },
+    "printables_id": "1649679",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/7b2eccb0-c061-4a54-881b-60a2726d95bd/images/13465287_43964dd3-0305-45fd-8029-784d5c63bf20_ff132e4a-30d6-460d-b62f-f2bc99b31fe0/thumbs/inside/640x480/jpg/img_20260708_061051_021.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "bed_mm": 220,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 3008,
+        "likes": 271,
+        "makes": 20
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-03-25"
+  },
+  {
+    "id": "nexgen-3d-nexgen3d-diy-steam-machine-pro-v2",
+    "name": "NexGen3D DIY Steam Machine PRO-V2",
+    "author": "NexGen-3D",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX, MeanWell LOP or server PSU",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Liquid-cooled NexGen3D case built around a 240 mm AIO. One body takes FlexATX, MeanWell LOP and server PSUs. Optional LCD face plate.",
+    "links": {
+      "printables": "https://www.printables.com/model/1793043"
+    },
+    "printables_id": "1793043",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/cf71d5b3-001a-49a6-9d50-3171c3875842/images/13444725_6f0206f1-716e-4f10-87ba-9620494612c7_c5a352fc-8d52-4498-a3f0-288c4c3deb7c/thumbs/inside/640x480/jpg/img_20260728_113107_098.webp",
+    "is_remix": false,
+    "psu_also": [
+      "lop",
+      "server-1f"
+    ],
+    "cooling": [
+      "liquid"
+    ],
+    "bed_mm": 300,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 932,
+        "likes": 167,
+        "makes": 3
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-07-28"
+  },
+  {
+    "id": "mikethesuperdad-nexgen3d-pro-v2-256-mm-split-remix",
+    "name": "NexGen3D PRO-V2, 256 mm split remix",
+    "author": "MikeTheSuperDad",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX, MeanWell LOP or server PSU",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "The PRO-V2 case cut into smaller sections so it prints on a 256 mm bed. Joints are aligned with 2 x 40 mm steel pins.",
+    "links": {
+      "printables": "https://www.printables.com/model/1841668"
+    },
+    "printables_id": "1841668",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/de83663a-ea70-42f0-a2d1-3ca5c992bbc9/images/13805298_c3757654-472c-4375-ba59-ca5a3d9386cc_37ddb1cf-4c00-476d-a853-5c5276a6ab7a/thumbs/inside/640x480/jpg/pxl_20260905_204818783mp.webp",
+    "is_remix": true,
+    "psu_also": [
+      "lop",
+      "server-1f"
+    ],
+    "cooling": [
+      "liquid"
+    ],
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 85,
+        "likes": 5,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-09-13"
+  },
+  {
+    "id": "nyacom-industrial-style-case-flexatx",
+    "name": "Industrial Style Case (FlexATX)",
+    "author": "nyacom",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Side-flow case that keeps the stock heatsink unmodified and pushes air through it with one large fan. Optional 3.5-inch drive bay. The designer reports about 75 \u00b0C in games with 40 CUs. Also sold as an unassembled kit on eBay.",
+    "links": {
+      "printables": "https://www.printables.com/model/1737913",
+      "ebay": "https://www.ebay.com/itm/236997099720"
+    },
+    "printables_id": "1737913",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/27f3ce9d-201c-469f-96ba-41ec12d7ba2e/images/13027161_6af723d8-53a0-4efc-ba21-7611fafd4558_37a22233-8b11-4c21-97e3-18660b206998/thumbs/inside/640x480/jpg/pxl_20260528_194211378portrait.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 1695,
+        "likes": 397,
+        "makes": 19
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-05-29"
+  },
+  {
+    "id": "nyacom-industrial-style-case-lrs-350-12",
+    "name": "Industrial Style Case (LRS-350-12)",
+    "author": "nyacom",
+    "psu_family": "lrs",
+    "psu_label": "LRS-350-12",
+    "availability": "public",
+    "section": "MeanWell LRS/UHP",
+    "description": "The original version of nyacom's industrial case, built around the MeanWell LRS-350-12. Stock heatsink stays unmodified, one large side fan, optional 3.5-inch drive bay.",
+    "links": {
+      "printables": "https://www.printables.com/model/1714988",
+      "makerworld": "https://makerworld.com/en/models/2780951"
+    },
+    "printables_id": "1714988",
+    "makerworld_id": "2780951",
+    "thumbnail": "https://media.printables.com/media/prints/0f01f31a-5c5f-44f4-a8b0-e76129c01684/images/12904248_808ceb89-72c0-4133-9579-80ea2e71aa0f_d31ff7f2-b2bb-45d7-adda-0a4179827e95/thumbs/inside/640x480/jpg/pxl_20260513_213741290portrait.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 607,
+        "likes": 163,
+        "makes": 4
+      },
+      "makerworld": {
+        "downloads": 663,
+        "likes": 503,
+        "prints": 234
+      }
+    },
+    "licence": "CC BY-NC / CC BY-NC-ND",
+    "published": "2026-05-10"
+  },
+  {
+    "id": "ryan-ye-industrial-style-case-atx-remix",
+    "name": "Industrial Style Case, ATX remix",
+    "author": "ryan_ye",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "nyacom's industrial case adapted to a full ATX PSU. The author marks it as work in progress and says the fit still needs checking.",
+    "links": {
+      "printables": "https://www.printables.com/model/1876351"
+    },
+    "printables_id": "1876351",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/45469e86-fa02-4ba9-b878-9b2ae9cef429/images/14085523_ed576a9f-e22b-401d-9cc6-89af77496160_9336a37b-c6cd-4c57-ad46-74746f12fb4f/thumbs/inside/640x480/png/screenshot-2026-10-14-at-103341-am.webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 29,
+        "likes": 2,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-10-13"
+  },
+  {
+    "id": "gadget-bc-250-to-atx-case-adapter",
+    "name": "BC-250 to ATX case adapter",
+    "author": "Gadget",
+    "psu_family": "external",
+    "psu_label": "PSU of your PC case",
+    "availability": "public",
+    "section": "External / no PSU bay",
+    "description": "Mount and I/O shield that puts the BC-250 in a normal ATX or micro-ATX PC case. The high version adds a slim fan behind the board to cool the memory, the low version saves height.",
+    "links": {
+      "printables": "https://www.printables.com/model/1743485"
+    },
+    "printables_id": "1743485",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/b335e5ca-ab75-4ab6-b36b-a1fa2b4c53f1/images/13633903_3ee865bf-5771-4674-a358-da93b5bb221d_526fe220-2c73-411f-aa16-5f82f333e8dc/thumbs/inside/640x480/jpg/pxl_20260817_084348845.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "80 or 92 mm (backplate)",
+    "kind": "mount",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 1178,
+        "likes": 67,
+        "makes": 5
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-06-03"
+  },
+  {
+    "id": "gedv-bc-250-atx-adapter-reinforced-remix",
+    "name": "BC-250 ATX adapter, reinforced remix",
+    "author": "GedV",
+    "psu_family": "external",
+    "psu_label": "PSU of your PC case",
+    "availability": "public",
+    "section": "External / no PSU bay",
+    "description": "Stiffer version of the Gadget ATX adapter with thicker walls, gussets and pockets for M3 heat-set inserts.",
+    "links": {
+      "printables": "https://www.printables.com/model/1886805"
+    },
+    "printables_id": "1886805",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/2ac129b2-0482-45f6-8c21-34f40d85ec55/images/14172826_dd950c74-2c66-42b5-a2d0-7150a7e4dd61_0a59f6e8-6b38-4152-8496-1aa1e51be494/thumbs/inside/640x480/jpg/pxl_20261022_105806765.webp",
+    "is_remix": true,
+    "kind": "mount",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 27,
+        "likes": 5,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-10-22"
+  },
+  {
+    "id": "majzok-bc-250-itx-mount",
+    "name": "BC-250 ITX Mount",
+    "author": "Majzok",
+    "psu_family": "external",
+    "psu_label": "PSU of your PC case",
+    "availability": "public",
+    "section": "External / no PSU bay",
+    "description": "Two-part snap-together frame that screws into any PC case with standard ITX holes. Three I/O shield screws have to come out first.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/2533826"
+    },
+    "printables_id": null,
+    "makerworld_id": "2533826",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US5b531338362736/design/8b8c7cd16f7a18d4.jpeg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "kind": "mount",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 361,
+        "likes": 107,
+        "prints": 117
+      }
+    },
+    "licence": "CC0",
+    "published": "2026-03-16"
+  },
+  {
+    "id": "chive6n-mini-itx-matx-case-mount-v6-and-v8",
+    "name": "Mini-ITX / mATX case mount (V6 and V8)",
+    "author": "chive6n",
+    "psu_family": "external",
+    "psu_label": "PSU of your PC case",
+    "availability": "public",
+    "section": "External / no PSU bay",
+    "description": "Two-piece adapter for the motherboard tray of a PC case, designed around the Lian Li DAN A3-mATX. It needs a fifth standoff at a stated position, so measure your case first.",
+    "links": {
+      "printables": "https://www.printables.com/model/1963357"
+    },
+    "printables_id": "1963357",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/5a14da7d-58ea-4525-a09e-6fb9b24a448b/images/14921633_5f771758-7be9-4fa2-aa7b-a0e2dd7208c7_17278983-7980-4f0a-9dd2-6491323acbcf/thumbs/inside/640x480/png/04-v8.webp",
+    "is_remix": false,
+    "kind": "mount",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 3,
+        "likes": 1,
+        "makes": 0
+      }
+    },
+    "licence": "CC0",
+    "published": "2026-12-17"
+  },
+  {
+    "id": "emmanuel-tigier-formd-t1-adapters",
+    "name": "FormD T1 adapters",
+    "author": "Emmanuel Tigier",
+    "psu_family": "external",
+    "psu_label": "PSU of your PC case",
+    "availability": "public",
+    "section": "External / no PSU bay",
+    "description": "Small brackets that hold a BC-250 inside a FormD T1 v2.1 PC case.",
+    "links": {
+      "printables": "https://www.printables.com/model/1842709"
+    },
+    "printables_id": "1842709",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/a572a57d-40b5-4559-8130-74124462ec42/images/13813589_5cc8b8fd-6132-4172-9c2e-a78f2a851830_a719179e-39f9-4d3e-889d-b2eff133ff81/thumbs/inside/640x480/jpeg/attubi2w4lywaplvl38t6-yzv454nkt7iwzsrpxt3gvhps.webp",
+    "is_remix": false,
+    "kind": "mount",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 16,
+        "likes": 0,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-09-14"
+  },
+  {
+    "id": "gadget-deepcool-ch160-plus-kit",
+    "name": "DeepCool CH160 Plus kit",
+    "author": "Gadget",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Three-piece kit to fit a BC-250 in a DeepCool CH160 Plus mATX case, with the FlexATX PSU moved to the bottom and a fan cooling the backplate.",
+    "links": {
+      "printables": "https://www.printables.com/model/1771269"
+    },
+    "printables_id": "1771269",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/e4cfe69f-2827-4429-a1bd-73f1494a48fe/images/13271164_ece31b98-57f5-4a8d-989f-4652a318a8e4_f038b4ac-c8ac-4661-9630-b6abd8f1b871/thumbs/inside/640x480/jpg/pxl_20260615_190412331.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 or 140 mm",
+    "kind": "mount",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 72,
+        "likes": 15,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-07-03"
+  },
+  {
+    "id": "old-lamer-steam-box-5-fat",
+    "name": "Steam Box 5 Fat",
+    "author": "Old Lamer",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Vertical case for a big Jiushark JF13K or Thermalright SI-100 cooler, about 171 x 159 x 419 mm. The designer worked on a 300 mm printer; the MakerWorld copy by tribacon has a 256 mm profile. VRM parts need their own small heatsinks.",
+    "links": {
+      "printables": "https://www.printables.com/model/1831900",
+      "makerworld": "https://makerworld.com/en/models/3313396"
+    },
+    "printables_id": "1831900",
+    "makerworld_id": "3313396",
+    "thumbnail": "https://media.printables.com/media/prints/2f0ecbf5-b09c-4cae-ace0-a56b6b1210ad/images/13781589_c6ec8fae-d7ed-4414-8fc5-0b8d42499f79_541bc1f6-73b6-4f5a-a034-b8302a1a6e45/thumbs/inside/640x480/png/si-100-project-001.webp",
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "fans": "120 or 140 mm top exhaust",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 722,
+        "likes": 88,
+        "makes": 9
+      },
+      "makerworld": {
+        "downloads": 91,
+        "likes": 45,
+        "prints": 30
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-09-03"
+  },
+  {
+    "id": "old-lamer-steam-box-5-slim",
+    "name": "Steam Box 5 Slim",
+    "author": "Old Lamer",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Compact vertical case with the board mounted diagonally and an ID-Cooling IS-67-XT cooler. Slides together without screws. The designer calls it a beta for people who can test and adjust prints.",
+    "links": {
+      "printables": "https://www.printables.com/model/1852440"
+    },
+    "printables_id": "1852440",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/c838dde3-eb96-4282-b600-a1b163ea3ce3/images/13886023_f9a777e7-4069-4c34-8cd4-11f41173f948_221dce40-90e8-4580-90a1-0705575fd38d/thumbs/inside/640x480/png/steam-box-5-slim-render-alone.webp",
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "fans": "1\u00d7 120 mm + 1\u00d7 92 mm (or 2\u00d7 80 mm)",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 129,
+        "likes": 14,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-09-23"
+  },
+  {
+    "id": "kabloomy-atx-case-dual-fan-backplate-cooler",
+    "name": "ATX Case (dual fan + backplate cooler)",
+    "author": "kabloomy",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Remix of the Bazzite Box with more room for a backplate cooler and larger openings for the intake fans. Works best with the heatsink fins opened up.",
+    "links": {
+      "printables": "https://www.printables.com/model/1789618",
+      "makerworld": "https://makerworld.com/en/models/3087579"
+    },
+    "printables_id": "1789618",
+    "makerworld_id": "3087579",
+    "thumbnail": "https://media.printables.com/media/prints/c4b45d53-5153-4e47-94e7-30f69f7f5558/images/13415990_da0d8e45-de54-4097-a4c8-27dc1a005a72_c716a058-5e1e-4a7b-950d-5573a81cfb82/thumbs/inside/640x480/png/actual.webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2 fans",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 314,
+        "likes": 16,
+        "makes": 3
+      },
+      "makerworld": {
+        "downloads": 181,
+        "likes": 52,
+        "prints": 45
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-07-24"
+  },
+  {
+    "id": "bionik-case",
+    "name": "bionik case",
+    "author": "bionik",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "FlexATX case with room for a 200 x 120 x 7 mm heatsink on the back of the board. No glue needed, and it prints on a 200 mm bed.",
+    "links": {
+      "printables": "https://www.printables.com/model/1829066"
+    },
+    "printables_id": "1829066",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/7ea1055f-a591-4d1b-b19b-34205a4285c7/images/13706863_315284d1-588b-4b2b-bea8-cac5879189aa_795ac6ec-7199-4768-a1a1-7900dc618b02/thumbs/inside/640x480/jpg/22304ded-78b8-444d-aa45-8b3477b765eb.webp",
+    "is_remix": false,
+    "fans": "2\u00d7 or 3\u00d7 120 mm",
+    "bed_mm": 200,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 291,
+        "likes": 37,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-08-31"
+  },
+  {
+    "id": "generic-user-703-full-size-atx-psu-case",
+    "name": "Full-Size ATX PSU Case",
+    "author": "generic-user-703",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Case for a full-size ATX PSU, 200 x 200 x 340 mm, with one side and one front fan on an opened-up heatsink. Optional basket for spare PSU cables. Print in PETG, not PLA.",
+    "links": {
+      "printables": "https://www.printables.com/model/1782963"
+    },
+    "printables_id": "1782963",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/e3306518-a111-44fe-b064-26e41de0a7e3/images/13361720_8b2995e0-d311-4710-a93f-dc819ef23b25_896c4d0b-8017-46dc-872c-e72f16ea4293/thumbs/inside/640x480/jpg/side.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 226,
+        "likes": 11,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-07-16"
+  },
+  {
+    "id": "gadget-quiet-case-tower-cooler",
+    "name": "Quiet Case (tower cooler)",
+    "author": "Gadget",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Quiet case for a DeepCool AK400 or AK500 tower cooler, including the models with a digital display. Front USB hub and SSD slot. An XL version takes bigger coolers.",
+    "links": {
+      "printables": "https://www.printables.com/model/1652979"
+    },
+    "printables_id": "1652979",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/ae196cbd-bcb0-44d0-928b-a156c0df98d5/images/12422767_d30eabc2-7570-49f0-9a25-0519aad0e95a_e8eff681-29b3-4f58-afd1-d32d37dc1510/thumbs/inside/640x480/jpg/pxl_20260316_173127298.webp",
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "fans": "1\u00d7 140 mm + tower cooler fan",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 220,
+        "likes": 35,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-03-28"
+  },
+  {
+    "id": "gadget-quiet-case-evo",
+    "name": "Quiet Case Evo",
+    "author": "Gadget",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX or SFX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Smaller follow-up to the Quiet Case for top-down CPU coolers up to 120 mm tall. Sliding panels, several front plates, and the board comes out without moving other parts. A larger version needs a 256 mm bed.",
+    "links": {
+      "printables": "https://www.printables.com/model/1876650"
+    },
+    "printables_id": "1876650",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/18223450-41a0-4ee4-9e50-78adb6ee6a59/images/14095902_071cc18e-41f9-4656-aba7-34e5f4584a0a_18087e91-238c-4a0c-a49f-78b2740d94f2/thumbs/inside/640x480/jpg/pxl_20261015_0654304042.webp",
+    "is_remix": false,
+    "psu_also": [
+      "sfx"
+    ],
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "fans": "1\u00d7 140 mm + optional 92 or 120 mm exhaust",
+    "bed_mm": 220,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 49,
+        "likes": 3,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-10-14"
+  },
+  {
+    "id": "thunkar-the-gabetube",
+    "name": "The GabeTube",
+    "author": "thunkar",
+    "psu_family": "sfx",
+    "psu_label": "SFX",
+    "availability": "public",
+    "section": "SFX",
+    "description": "Living-room case for an SFX PSU and three Arctic P12 Pro fans, with an ESP32-controlled mechanical key as power button. The Onshape design file is public.",
+    "links": {
+      "printables": "https://www.printables.com/model/1773763"
+    },
+    "printables_id": "1773763",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/3bc2ebd3-14eb-4bff-ae6c-0130b4762866/images/13290943_038423ce-2bf2-4f3d-b2ba-3cc1eb18265f_ba61716e-a695-4f7e-9dca-57084245138d/thumbs/inside/640x480/jpg/photo_2026-07-06_15-03-24.webp",
+    "is_remix": false,
+    "fans": "3\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 212,
+        "likes": 58,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY",
+    "published": "2026-07-06"
+  },
+  {
+    "id": "reijinsei-atx-psu-case",
+    "name": "ATX PSU Case (Reijinsei)",
+    "author": "Reijinsei",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Large case for a non-modular ATX PSU with three 120 mm intake fans, made after a compact LRS build ran hot and loud.",
+    "links": {
+      "printables": "https://www.printables.com/model/1660772"
+    },
+    "printables_id": "1660772",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/a67dc4ad-69d2-4055-9523-c7b533c6e041/images/12493583_f84e6fa4-c632-4530-b921-e6259e6c934e_76be66f2-6015-4983-a315-af521674a102/thumbs/inside/640x480/jpg/pxl_20260403_1505054592.webp",
+    "is_remix": false,
+    "fans": "3\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 157,
+        "likes": 14,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-04-02"
+  },
+  {
+    "id": "isquithy-st250-machine",
+    "name": "St250 Machine",
+    "author": "iSquithy",
+    "psu_family": "led-driver",
+    "psu_label": "12V 400W LED power supply",
+    "availability": "public",
+    "section": "LED Driver",
+    "description": "Steam Machine style case, 220 x 220 x 370 mm, remixed from a mini-ITX design. The author runs a 240 mm AIO and a 12V 33A LED supply, with a WS2812 light strip in the front.",
+    "links": {
+      "printables": "https://www.printables.com/model/1797018"
+    },
+    "printables_id": "1797018",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/064669b6-2fe9-4c02-a0c2-c13eccd48371/images/13473254_731f5d58-2395-4230-a54b-7f151ed6b1ef_c5ae1487-a1ce-4a18-a1f8-6ca6ef8091f8/thumbs/inside/640x480/png/st250-machine.webp",
+    "is_remix": true,
+    "cooling": [
+      "liquid"
+    ],
+    "fans": "1\u00d7 140 mm front + 1\u00d7 92 mm (memory)",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 150,
+        "likes": 36,
+        "makes": 2
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-08-01"
+  },
+  {
+    "id": "murat-serdar-zel-minimalist-case-centred-fan-remix",
+    "name": "Minimalist Case, centred fan remix",
+    "author": "Murat Serdar \u00d6ZEL",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "The Gadget Minimalist case with the main fan moved to the middle, so fewer heatsink fins have to be cut.",
+    "links": {
+      "printables": "https://www.printables.com/model/1694403"
+    },
+    "printables_id": "1694403",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/755470fa-edb3-4fcf-b8c1-fc5a239e3ad8/images/12714054_af828d16-e6eb-4dd5-98a0-4914c6e06da5_50c5de8d-f6e2-47ef-b76b-3eaef36c872c/thumbs/inside/640x480/png/final-product-general-view.webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 139,
+        "likes": 13,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-04-19"
+  },
+  {
+    "id": "sol-diego-xbox-series-x-bc-250-edition",
+    "name": "Xbox Series X, BC-250 edition",
+    "author": "Sol Diego",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "wip",
+    "section": "Other / Unknown PSU",
+    "description": "Early sketch of an Xbox Series X shaped case. The author asks for help and plans versions for an air cooler and a water cooler, so treat it as a starting point.",
+    "links": {
+      "printables": "https://www.printables.com/model/1748271"
+    },
+    "printables_id": "1748271",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/e36d3f99-b06b-4724-8447-80c2cf96b4bb/images/13102701_9f38cb04-27de-4cf6-b8f8-e32be7690940_dca7327c-9eca-43b9-9127-ac431daafac3/thumbs/inside/640x480/webp/console-xbox-series-x-1tb-black-rrt-00001_109816.webp",
+    "is_remix": false,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 136,
+        "likes": 29,
+        "makes": 0
+      }
+    },
+    "licence": "CC0",
+    "published": "2026-06-08"
+  },
+  {
+    "id": "cyryllo-atx-case-with-laser-or-cnc-panels",
+    "name": "ATX case with laser or CNC panels",
+    "author": "Cyryllo",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Remix of the ZMASLO ATX case for people with a laser cutter or CNC router. The panels are cut from 4 mm sheet and the front takes strong fans.",
+    "links": {
+      "printables": "https://www.printables.com/model/1756522"
+    },
+    "printables_id": "1756522",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/ffb7c147-ebaa-461d-9e4c-c0fded8286b8/images/13159508_6cfbe7e1-9dae-4f39-9610-8d0de8197625_72d7b9d1-92c4-4437-a1d8-d783a4c9b945/thumbs/inside/640x480/png/case_render.webp",
+    "is_remix": true,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 119,
+        "likes": 10,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-06-17"
+  },
+  {
+    "id": "chona-dual-fan-atx-case-with-backplate-cooler",
+    "name": "Dual Fan ATX Case with backplate cooler",
+    "author": "ChoNa",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Dual-fan ATX case made 50 mm wider to fit a backplate cooler. The author lists the rough spots: one PSU screw hole is off and the front fan holes are too big.",
+    "links": {
+      "printables": "https://www.printables.com/model/1661467"
+    },
+    "printables_id": "1661467",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/4e0986ef-c004-4174-bd45-713c3f95e4aa/images/12484073_5f2bbe14-f176-4e3c-9f00-3d6c69c912bf_e92dc95b-e74c-4886-b1a5-aeb22e0a85b2/thumbs/inside/640x480/jpg/20260403_031458.webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2 fans",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 117,
+        "likes": 2,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-04-03"
+  },
+  {
+    "id": "nicorn-blackblock",
+    "name": "BlackBlock",
+    "author": "Nicorn",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Full ATX PSU case that still prints on an A1 mini, with a footprint of 179.5 x 179.5 mm. Room for a 21 mm backplate heatsink.",
+    "links": {
+      "printables": "https://www.printables.com/model/1779157"
+    },
+    "printables_id": "1779157",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/9fe30716-3d5c-4fc1-9d81-0fb87d2dffbf/images/13334771_4833ae48-0e79-41ba-b8be-49bacf7cef0a_e8644462-7901-4b0f-a517-847c6bafe4d6/thumbs/inside/640x480/jpg/photo_2026-07-12_13-38-24-3.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 180,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 107,
+        "likes": 18,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-07-12"
+  },
+  {
+    "id": "weskmods-playstation-case",
+    "name": "\"Playstation\" Case",
+    "author": "WeskMods",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Shell that imitates the first PlayStation at 125 % scale, split to fit a 256 mm bed. Needs some soldering to shorten the power cables.",
+    "links": {
+      "printables": "https://www.printables.com/model/1793431"
+    },
+    "printables_id": "1793431",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/4ab0365a-f578-445f-91ac-8d59cf527a5b/images/13446287_b1497c7e-f148-4923-90c6-7dfd4d91eb0c_0ffc8d0a-11ab-49f2-92f3-de1f0365cda0/thumbs/inside/640x480/png/ps1-bc-250-casebip1293.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 140 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 100,
+        "likes": 22,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY",
+    "published": "2026-07-28"
+  },
+  {
+    "id": "noideaprint-makerbeam-xl-case",
+    "name": "Makerbeam XL case",
+    "author": "Noideaprint",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (Metalfish 500W)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Frame of 15 mm Makerbeam XL aluminium profiles with printed parts, designed for an Arctic Liquid Freezer III AIO and a Metalfish FlexATX PSU.",
+    "links": {
+      "printables": "https://www.printables.com/model/1797470"
+    },
+    "printables_id": "1797470",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/78c23488-a192-40eb-9c09-9f23660103d4/images/13809738_174f40d0-4eb2-4cf4-bf3b-41f727d46378_b822f1b3-2e22-4274-92ec-a901a7e59bbc/thumbs/inside/640x480/webp/my-bc250-build-v0-57fg1z1nn9ph1.webp",
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ],
+    "fans": "1\u00d7 80 mm + 1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 96,
+        "likes": 22,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-08-09"
+  },
+  {
+    "id": "optic-makerbeam-case-240-mm-aio-version",
+    "name": "Makerbeam case, 240 mm AIO version",
+    "author": "Optic",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (Metalfish 500W)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "MakerWorld variant of the Makerbeam XL case, titled for a 240 mm AIO. Its description repeats the Noideaprint one.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3435231"
+    },
+    "printables_id": null,
+    "makerworld_id": "3435231",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/DSM00000003435231/design/96cfbdd816645857.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": true,
+    "cooling": [
+      "liquid"
+    ],
+    "fans": "1\u00d7 80 mm + 1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 3,
+        "likes": 3,
+        "prints": 1
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-10-13"
+  },
+  {
+    "id": "engineerjoe-modded-bazzite-box",
+    "name": "Modded Bazzite Box (EngineerJoe)",
+    "author": "EngineerJoe",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Bazzite Box variant with raised lettering, a double side-fan mount and a funnel that guides front air into the heatsink. STEP file included.",
+    "links": {
+      "printables": "https://www.printables.com/model/1695110"
+    },
+    "printables_id": "1695110",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/92939b92-be86-4c14-9ff7-32b7add130f3/images/12766175_a8b7a81d-e7f5-4fb4-9a55-eb7a093b8e75_cd849445-895e-4247-a8ac-8cf5e16854e0/thumbs/inside/640x480/jpeg/img_4374.webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 90,
+        "likes": 14,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-04-20"
+  },
+  {
+    "id": "kvendy-minimal-cases-6-5-l-and-5-4-l",
+    "name": "Minimal Cases, 6.5 L and 5.4 L",
+    "author": "Kvendy",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX, up to 180 mm long",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Two small cases that share a design: the 6.5 L one takes four fans, the 5.4 L one takes two. The heatsink fins must be trimmed.",
+    "links": {
+      "printables": "https://www.printables.com/model/1829356"
+    },
+    "printables_id": "1829356",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/3b59336b-e391-4162-9199-cef11de7e7f2/images/13709115_059b8f7c-d915-46e4-b36b-0fd17a74639f_0e1345ce-4300-4ab4-baac-ea8736ed5b8b/thumbs/inside/640x480/jpg/dsc00188_edited.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 or 4\u00d7 120 mm",
+    "bed_mm": 180,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 76,
+        "likes": 11,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-09-01"
+  },
+  {
+    "id": "david-owens-ps-250",
+    "name": "PS-250",
+    "author": "David Owens",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (FSP500-30AS)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Case inspired by a \"PS6\" concept, with a NeoPixel light strip and an ESP32 relay board. The author calls it an advanced build with a short guide.",
+    "links": {
+      "printables": "https://www.printables.com/model/1767985"
+    },
+    "printables_id": "1767985",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/2f39517b-f45e-418e-a50e-5ffb6c211c81/images/13243775_9ec0c065-f968-4b8d-a8dd-0bf04d9f9024_28064332-0da9-4198-9cb7-6821e33cc68c/thumbs/inside/640x480/jpg/img_5031.webp",
+    "is_remix": false,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 72,
+        "likes": 27,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY",
+    "published": "2026-06-29"
+  },
+  {
+    "id": "mandicreally-wind-tunnel-case-vesa",
+    "name": "Wind Tunnel Case (VESA)",
+    "author": "MandicReally",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (Apevia)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Slim case that hangs behind a TV on a VESA 400 mount. Two 92 mm fans blow straight through a Snowman MC75-8 cooler and pieces of the stock heatsink.",
+    "links": {
+      "printables": "https://www.printables.com/model/1834854"
+    },
+    "printables_id": "1834854",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/88b715f1-44ed-4d97-b1c2-98eff68b9ef6/images/13753381_dd39851f-326b-449f-8261-9436298c5506_9d70c5b6-a524-4b25-a765-9771af00b4c9/thumbs/inside/640x480/jpg/p1001610-hdr.webp",
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "fans": "2\u00d7 92 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 63,
+        "likes": 28,
+        "makes": 0
+      }
+    },
+    "licence": "Open Community License v1.1 + General Attribution v1",
+    "published": "2026-09-06"
+  },
+  {
+    "id": "serverror-upside-down-edition",
+    "name": "Upside Down Edition",
+    "author": "ServError",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX or HP server PSU",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Easy-print case with centred fans that runs the board inverted, because several owners measured better cooling that way. A second back plate fits HP Common Slot PSUs.",
+    "links": {
+      "printables": "https://www.printables.com/model/1778322"
+    },
+    "printables_id": "1778322",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/0aa92d00-b743-49b2-8ab8-bb38e3774496/images/14093849_b31ba7f0-c376-4b45-b07b-49d81b51a202_055df24c-7cfe-4be6-83ce-efa974c773f4/thumbs/inside/640x480/png/bc-250_flexible_flex_atx_case_2.webp",
+    "is_remix": false,
+    "psu_also": [
+      "hp-server"
+    ],
+    "cooling": [
+      "stock"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 59,
+        "likes": 3,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-07-11"
+  },
+  {
+    "id": "earstorm-all-in-one-frame",
+    "name": "All In One Frame",
+    "author": "Earstorm",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (Apevia ITX-PFC500W)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Small open frame that holds the board, an Apevia PSU and the power button together. Meant to stay in one place.",
+    "links": {
+      "printables": "https://www.printables.com/model/1774445"
+    },
+    "printables_id": "1774445",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/1aed67cd-f963-40e0-9625-a2b850a434c1/images/13295254_d956a7fe-b822-44a5-a1f2-9a2637b80147_de30aef9-c6f2-4f1f-b7bc-7280ec1dcac7/thumbs/inside/640x480/jpg/pxl_20260706_195524383.webp",
+    "is_remix": false,
+    "fans": "1\u00d7 92 mm (optional shroud)",
+    "kind": "open-frame",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 43,
+        "likes": 7,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-07-07"
+  },
+  {
+    "id": "jacob-landelius-gabestation3",
+    "name": "GabeStation3",
+    "author": "Jacob Landelius",
+    "psu_family": "hp-server",
+    "psu_label": "HP Flex Slot or Common Slot PSU",
+    "availability": "public",
+    "section": "HP Server PSU",
+    "description": "Case of just under 7 L (325 x 113 x 186 mm) for HP server PSUs. Two fans on the heatsink and one on the backplate.",
+    "links": {
+      "printables": "https://www.printables.com/model/1806883"
+    },
+    "printables_id": "1806883",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/991ad6d1-1c99-4b05-9b97-544f8096aa33/images/13545242_74dc1560-852f-417a-b010-15e9d23acadd_a9e9fa5f-0b13-4096-9619-25964e0e3fcb/thumbs/inside/640x480/jpg/img_20260810_2252414652.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "3\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 41,
+        "likes": 7,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-08-10"
+  },
+  {
+    "id": "jack-b-modular-panel-case-7-17-l-and-8-65-l",
+    "name": "Modular Panel Case, 7.17 L and 8.65 L",
+    "author": "Jack B",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Panel case on 300 mm aluminium extrusions for low-profile CPU coolers (AXP120-X67, SL-100 or JF13K). Some versions print on a 180 mm bed.",
+    "links": {
+      "printables": "https://www.printables.com/model/1852640"
+    },
+    "printables_id": "1852640",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/28c6fc4e-2174-4069-9e69-b1201dcc347c/images/13888352_8d704772-b21b-4451-bceb-abd71af9501f_8b8dc60c-fcf4-4cbc-8f7e-9b37e0f2f5fb/thumbs/inside/640x480/jpg/img_3676.webp",
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "bed_mm": 180,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 40,
+        "likes": 7,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-09-23"
+  },
+  {
+    "id": "chokun-rojanapron-jf13k-case",
+    "name": "JF13K Case",
+    "author": "Chokun Rojanapron",
+    "psu_family": "hp-server",
+    "psu_label": "HP Server PSU",
+    "availability": "public",
+    "section": "HP Server PSU",
+    "description": "Case for the large Jiushark JF13K cooler and an HP server PSU. The author advises ASA or ABS because PETG gave way under the load.",
+    "links": {
+      "printables": "https://www.printables.com/model/1865220"
+    },
+    "printables_id": "1865220",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/1b103f74-71b9-43f5-b015-086654f14ad5/images/13988580_07969e78-51f5-4cfa-aa53-323973427a8e_88383344-d1b0-4a29-bec7-418caa980e00/thumbs/inside/640x480/jpg/img_1978.webp",
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 37,
+        "likes": 5,
+        "makes": 0
+      }
+    },
+    "licence": "GNU General Public License v3.0",
+    "published": "2026-10-04"
+  },
+  {
+    "id": "kacikor-ariante-inspired-compact-case",
+    "name": "Ariante-inspired compact case",
+    "author": "Kacikor",
+    "psu_family": "lop",
+    "psu_label": "LOP-400-12",
+    "availability": "public",
+    "section": "MeanWell LOP",
+    "description": "Enclosed case styled after the 1970s Ariante fan. Takes a MeanWell LOP-400-12 and a Thermalright AXP120-X67 cooler, with a magnetic front grille.",
+    "links": {
+      "printables": "https://www.printables.com/model/1911145"
+    },
+    "printables_id": "1911145",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/8c32ad4a-2ea1-4f7e-8353-88de3fc7e40b/images/14443932_80f837b2-e477-495e-b94c-8a4f295f49ba_2c87cf8d-ae19-47be-8307-e337a03e18a7/thumbs/inside/640x480/jpg/img_2768.webp",
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "fans": "1\u00d7 120 mm slim + 2\u00d7 80 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 35,
+        "likes": 11,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-11-12"
+  },
+  {
+    "id": "sug-steamstation",
+    "name": "SUG-Steamstation",
+    "author": "SUG",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Steam Machine style case. The listing points to the author's video for the parts list and build steps.",
+    "links": {
+      "printables": "https://www.printables.com/model/1896347"
+    },
+    "printables_id": "1896347",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/b1d7610b-3e75-461d-acd2-a687403a7b62/images/14297462_6cd0b381-d465-462e-bef9-a36dd3af421c_6f0f2250-c3fd-4ada-a29e-5b4104f1cf50/thumbs/inside/640x480/png/3d-printed-asrock-bc-250-pc-gaming-case-playstation-5.webp",
+    "is_remix": false,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 34,
+        "likes": 13,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-ND",
+    "published": "2026-10-30"
+  },
+  {
+    "id": "ciro-lucio-tecce-10-inch-rack-mount-for-four-boards",
+    "name": "10-inch rack mount for four boards",
+    "author": "Ciro Lucio Tecce",
+    "psu_family": "external",
+    "psu_label": "External 1000W PSU",
+    "availability": "public",
+    "section": "External / no PSU bay",
+    "description": "Front and rear brackets with fan ducts for four BC-250 boards in a 10-inch rack, one fan per pair. The boards are longer than a standard 10-inch rack is deep.",
+    "links": {
+      "printables": "https://www.printables.com/model/1799662"
+    },
+    "printables_id": "1799662",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/70ef2fcf-1c96-444a-a44c-b1d55a7cb8d1/images/13494320_96b428f2-bb6b-4681-8cfb-34de1fff9271_424ccee7-3cdc-4784-99f3-8df1eb17855d/thumbs/inside/640x480/jpg/photo_2026-08-04_08-59-31.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 220,
+    "kind": "mount",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 30,
+        "likes": 5,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY",
+    "published": "2026-08-04"
+  },
+  {
+    "id": "daddydingdong-bc-250-case",
+    "name": "BC-250 Case (DaddyDingDong)",
+    "author": "DaddyDingDong",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (Apevia)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Air-cooled case for an Apevia PSU, 368 x 187 x 96 mm. Assembled with M3 heat-set inserts. The author says not to use PLA.",
+    "links": {
+      "printables": "https://www.printables.com/model/1810935"
+    },
+    "printables_id": "1810935",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/38ad0778-3ca9-4739-9f33-1318fc4e5dcb/images/13718155_63268ad0-2744-40f9-9295-f265cbd39804_dccd798e-4bc2-45a2-aae6-a3f3d6b2ecf6/thumbs/inside/640x480/png/screenshot-2026-09-01-154933.webp",
+    "is_remix": false,
+    "fans": "80 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 26,
+        "likes": 7,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-08-15"
+  },
+  {
+    "id": "ein-muninn",
+    "name": "Muninn",
+    "author": "Ein",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Case with aluminium extrusions in the style of Voron printers. Uses the unmodified stock heatsink with one 32 mm thick blower fan. A modular PSU is recommended.",
+    "links": {
+      "printables": "https://www.printables.com/model/1768395"
+    },
+    "printables_id": "1768395",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/09f2f8b1-0492-40ca-8efa-4b2e5ae202e3/images/13794963_013ff421-64a7-4220-a93c-d2dd0d307e9d_0c43caa3-ada9-4fdc-a3c2-4a9f0368c8c0/thumbs/inside/640x480/jpg/img_7842.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 x 32 mm blower",
+    "bed_mm": 190,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 26,
+        "likes": 8,
+        "makes": 0
+      }
+    },
+    "licence": "GNU General Public License v3.0",
+    "published": "2026-09-12"
+  },
+  {
+    "id": "finnedsgang-tower-case-with-280-mm-aio",
+    "name": "Tower Case with 280 mm AIO",
+    "author": "Finnedsgang",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "wip",
+    "section": "Full ATX",
+    "description": "Vertical tower for a full ATX PSU and an Arctic Liquid Freezer III 280. Only test pieces were printed when the listing was read, not the whole case.",
+    "links": {
+      "printables": "https://www.printables.com/model/1832699"
+    },
+    "printables_id": "1832699",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/9cd4dadc-bcd6-4d51-abbf-f5857e7586cf/images/13735693_d1de1158-1564-468e-9d44-cda87a80a08c_9b6572a0-e116-4dcd-b0a4-82cc099f1748/thumbs/inside/640x480/png/torre_06_interni.webp",
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 25,
+        "likes": 6,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-09-04"
+  },
+  {
+    "id": "finnedsgang-clamshell-case-with-280-mm-aio",
+    "name": "Clamshell Case with 280 mm AIO",
+    "author": "Finnedsgang",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "wip",
+    "section": "Full ATX",
+    "description": "Flat case, 160 x 478 x 197 mm, for a full ATX PSU and an Arctic Liquid Freezer III 280, with swappable fronts. Only test pieces were printed when the listing was read.",
+    "links": {
+      "printables": "https://www.printables.com/model/1832744"
+    },
+    "printables_id": "1832744",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/c4b8c60f-91ec-423f-9e10-fdbe6d76d034/images/13736170_cee98e5d-580f-4513-be1e-134b7db1d089_57db14ca-ab6c-4a70-af4f-b38edf27dbbc/thumbs/inside/640x480/png/conchiglia_05_interni.webp",
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ],
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 15,
+        "likes": 4,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-09-04"
+  },
+  {
+    "id": "fahad-alduraibi-modular-cooling-enclosure",
+    "name": "Modular Cooling Enclosure",
+    "author": "Fahad_Alduraibi",
+    "psu_family": "external",
+    "psu_label": "External PSU",
+    "availability": "public",
+    "section": "External / no PSU bay",
+    "description": "Plain enclosure of flat panels that print without supports. It seals the board so all air goes through the heatsink. The listing mentions no space for a PSU.",
+    "links": {
+      "printables": "https://www.printables.com/model/1651169"
+    },
+    "printables_id": "1651169",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/bdd5e13d-379c-44f3-a46b-0df846b93d99/images/12409393_2bbbac9f-0d94-48a8-89c1-32b44b5a8069_a5248068-a150-4fc0-a8a8-f0765bcb3657/thumbs/inside/640x480/jpg/img_7368.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "60 mm",
+    "bed_mm": 200,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 25,
+        "likes": 2,
+        "makes": 1
+      }
+    },
+    "licence": "CC BY-SA",
+    "published": "2026-03-26"
+  },
+  {
+    "id": "eric-private-kacikor-case-wider-remix",
+    "name": "Kacikor case, wider remix",
+    "author": "Eric Private",
+    "psu_family": "other",
+    "psu_label": "12V PSU, wider than LOP",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "The Kacikor 2x 140 mm case made 30 mm wider with a new holder for a larger AliExpress 12V PSU.",
+    "links": {
+      "printables": "https://www.printables.com/model/1710195"
+    },
+    "printables_id": "1710195",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/c8f0fbef-bf08-4e05-a0df-06fd48c66a22/images/12832062_6ddd2bbd-77d0-408f-8374-eb020b49b9eb_20408a0b-6e63-4370-8a99-1f13712614a5/thumbs/inside/640x480/jpg/img_20260504_163044.webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 140 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 24,
+        "likes": 6,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-05-04"
+  },
+  {
+    "id": "placebow-custom-case",
+    "name": "Custom Case (Placebow)",
+    "author": "Placebow",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (Metalfish 500W)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Case with a separate frame and patterned grilles. Space for a fan hub and memory heatsinks up to 20 mm tall. Uses about 1.1 kg of filament.",
+    "links": {
+      "printables": "https://www.printables.com/model/1857836"
+    },
+    "printables_id": "1857836",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/5bb8ce30-3dda-4aea-8df0-a8615d624670/images/13932843_7b5c62d2-9c6d-4668-9086-8ed90f6809dc_0fe43a4d-5b8c-4619-a6ce-e3f43e2f2104/thumbs/inside/640x480/jpg/20260922_1849151.webp",
+    "is_remix": false,
+    "bed_mm": 220,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 22,
+        "likes": 1,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-ND",
+    "published": "2026-09-27"
+  },
+  {
+    "id": "alex-hope-fishcase",
+    "name": "FishCase",
+    "author": "Alex Hope",
+    "psu_family": "lop",
+    "psu_label": "LOP-300-12",
+    "availability": "public",
+    "section": "MeanWell LOP",
+    "description": "Compact case with separate front and rear airflow. The rear fan cools both the backplate and the MeanWell LOP-300-12. Holds the board the way up that cools best.",
+    "links": {
+      "printables": "https://www.printables.com/model/1902562",
+      "makerworld": "https://makerworld.com/en/models/3618899"
+    },
+    "printables_id": "1902562",
+    "makerworld_id": "3618899",
+    "thumbnail": "https://media.printables.com/media/prints/4ac36c2c-fe80-452f-9775-76d69014706f/images/14361595_1577c733-d9b4-40c2-beca-f483109291e9_9d66b65b-a15f-415a-bff7-13a353e244d1/thumbs/inside/640x480/jpg/photo_2026-11-04_21-49-31.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 21,
+        "likes": 4,
+        "makes": 0
+      },
+      "makerworld": {
+        "downloads": 4,
+        "likes": 3,
+        "prints": 0
+      }
+    },
+    "licence": "CC0",
+    "published": "2026-11-05"
+  },
+  {
+    "id": "blinderluchs-atx-psu-case",
+    "name": "ATX PSU Case (BlinderLuchs)",
+    "author": "BlinderLuchs",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Case for a full-size non-modular ATX PSU with two Noctua fans on an opened heatsink. PETG body with optional TPU feet.",
+    "links": {
+      "printables": "https://www.printables.com/model/1873553"
+    },
+    "printables_id": "1873553",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/3faa31aa-d661-4428-a810-643ee55a3b3e/images/14108184_f602a231-ee80-46e1-8be7-2d3c95a07a02_44fbe57b-4882-4eb3-911e-08ca9b63c03c/thumbs/inside/640x480/jpeg/whatsapp-image-2026-10-16-at-161147.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2 fans",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 21,
+        "likes": 0,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-10-16"
+  },
+  {
+    "id": "gadget-bc-250-test-bench",
+    "name": "BC-250 Test Bench",
+    "author": "Gadget",
+    "psu_family": "atx",
+    "psu_label": "Full ATX or FlexATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Test bench with the board on top and the PSU below, with a front fan for the backplate and an optional front USB port. Prints on a 180 mm bed.",
+    "links": {
+      "printables": "https://www.printables.com/model/1822419"
+    },
+    "printables_id": "1822419",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/d3421fd4-c9e5-4806-b044-dbe5fcb0dea9/images/13659729_19f12396-7d65-4dc1-9e12-535448ca43fc_a017b651-40b7-44b1-8287-ae8e0b5d7fc6/thumbs/inside/640x480/jpg/pxl_20260824_203227362.webp",
+    "is_remix": false,
+    "psu_also": [
+      "flexatx"
+    ],
+    "fans": "1\u00d7 92 mm + optional 120 mm",
+    "bed_mm": 180,
+    "kind": "open-frame",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 20,
+        "likes": 4,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-08-24"
+  },
+  {
+    "id": "bigspoon88-minimalist-case-120-mm-heatsink-remix",
+    "name": "Minimalist Case, 120 mm heatsink remix",
+    "author": "bigspoon88",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "The Gadget Minimalist case with one centred fan and room for a 120 mm heatsink with its own fan on the other side. The author was still printing it when the listing was read.",
+    "links": {
+      "printables": "https://www.printables.com/model/1768603"
+    },
+    "printables_id": "1768603",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/6adf8118-ba48-4bcd-a341-ffbc0d0e8856/images/13248840_0387039a-e94f-43ca-95b3-761ad428b9ab_d6d1bc69-4447-478b-b361-61f7b2b7161d/thumbs/inside/640x480/png/screenshot-from-2026-06-30-01-53-41.webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 18,
+        "likes": 1,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-06-30"
+  },
+  {
+    "id": "hw-atx250",
+    "name": "ATX250",
+    "author": "hw",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Two-part ATX case based on the Bazzite Box, with a removable rear I/O bracket. The heatsink fins need opening.",
+    "links": {
+      "printables": "https://www.printables.com/model/1949260"
+    },
+    "printables_id": "1949260",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/88817305-849f-4a60-b4c3-03f948dbb621/images/14791443_50d5cfe8-4096-47f5-839e-f92297a7214c_31a71972-da36-49ec-ba56-63d79653eefd/thumbs/inside/640x480/png/bc250caserender.webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 mm + 2\u00d7 80 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 13,
+        "likes": 2,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-12-09"
+  },
+  {
+    "id": "xoofer-box-for-lrs-350-12",
+    "name": "Box for LRS-350-12",
+    "author": "Xoofer",
+    "psu_family": "lrs",
+    "psu_label": "LRS-350-12",
+    "availability": "public",
+    "section": "MeanWell LRS/UHP",
+    "description": "Simple box for the board and a MeanWell LRS-350-12. The listing gives no other details.",
+    "links": {
+      "printables": "https://www.printables.com/model/1829597"
+    },
+    "printables_id": "1829597",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/5c11aee6-59fd-4d37-b608-c8e8dcb8e998/images/13754322_60a24e13-386a-41b6-b0c6-278e24a82fb8_e8f1c755-f6cf-4b88-9d6c-282a39506829/thumbs/inside/640x480/jpg/photo-2.webp",
+    "is_remix": false,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 11,
+        "likes": 0,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-08-31"
+  },
+  {
+    "id": "csaba-kecskemeti-shell-case",
+    "name": "Shell Case +",
+    "author": "Csaba Kecskemeti",
+    "psu_family": "lop",
+    "psu_label": "LOP-300-12",
+    "availability": "public",
+    "section": "MeanWell LOP",
+    "description": "onemorecap Shell Case with a looser middle section that slides on more easily. The page also explains how to wire the LOP-300-12.",
+    "links": {
+      "printables": "https://www.printables.com/model/1854376"
+    },
+    "printables_id": "1854376",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/812975d2-6ce9-46f9-ab33-cdb055bd4c10/images/13905094_be424179-4a16-4474-9bb5-e658920a8a0e_fab1e4f1-f368-4ec3-8562-e2da7827dc3f/thumbs/inside/640x480/jpg/img_1706.webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 11,
+        "likes": 0,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-09-25"
+  },
+  {
+    "id": "stuart-hodge-atx-case-with-usb-hub-and-round-switch",
+    "name": "ATX Case with USB hub and round switch",
+    "author": "Stuart Hodge",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Changed front half for the ZMASLO ATX case with a USB hub and a round power switch. The back half and fan parts come from the original.",
+    "links": {
+      "printables": "https://www.printables.com/model/1878878"
+    },
+    "printables_id": "1878878",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/55765049-a8c0-46d3-b7a3-ff7ad92abead/images/14106589_3c88656e-96ec-41eb-8193-bc07c4292f4f_2f6590cc-1b89-4514-8ce5-c5ff9c357cf6/thumbs/inside/640x480/jpg/pxl_20261015_094931386raw-01.webp",
+    "is_remix": true,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 11,
+        "likes": 1,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-10-16"
+  },
+  {
+    "id": "spankytoot-lrs-350-12-chassis",
+    "name": "LRS-350-12 Chassis",
+    "author": "SpankyToot",
+    "psu_family": "lrs",
+    "psu_label": "LRS-350-12",
+    "availability": "public",
+    "section": "MeanWell LRS/UHP",
+    "description": "Chassis for an LRS-350-12 that keeps PSU air and board air apart. Takes an AM4 Prism cooler or an AIO. The author reached about 140 W of cooling with a weak fan.",
+    "links": {
+      "printables": "https://www.printables.com/model/1826452"
+    },
+    "printables_id": "1826452",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/c6a66999-f522-45b9-8276-eaba04adbe37/images/13688463_9f303d51-b667-43e2-af0f-b36cda1fe62e_d1602c7c-ab66-4d09-b109-3e9e4f023384/thumbs/inside/640x480/jpg/1e2a5d69-ce36-4735-b55e-7dd08154f4a2.webp",
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler",
+      "liquid"
+    ],
+    "fans": "1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 9,
+        "likes": 4,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-08-29"
+  },
+  {
+    "id": "sickness-sickbc250-bench-stand",
+    "name": "sickbc250 bench stand",
+    "author": "sickness",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Simple bench stand for a board, a spare ATX PSU and three fans. OpenSCAD source included.",
+    "links": {
+      "printables": "https://www.printables.com/model/1850840"
+    },
+    "printables_id": "1850840",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/aa16ee80-d330-4dea-a4f7-7a951eb74423/images/13875627_cb135482-008b-408f-ad4c-00c832722f8f_8af356db-6a13-4b15-9fb3-8ff883f6839a/thumbs/inside/640x480/jpg/sickbc250_01.webp",
+    "is_remix": false,
+    "fans": "3\u00d7 140 mm",
+    "kind": "open-frame",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 8,
+        "likes": 0,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY",
+    "published": "2026-09-22"
+  },
+  {
+    "id": "steve-shockley-uglycase",
+    "name": "UglyCase",
+    "author": "Steve Shockley",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Basic, stiffer alternative to the MK-Ultra cases with an unmodified heatsink. Fits a 200 mm bed but not a 180 mm one. The author does not call it finished.",
+    "links": {
+      "printables": "https://www.printables.com/model/1846570",
+      "github": "https://github.com/sshockley/UglyCase"
+    },
+    "printables_id": "1846570",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/44f2a712-2849-40f3-b080-8be741d4c5ba/images/13845909_5b98caa6-0059-4160-9c7b-3d462a0c442c_8b7ab243-d411-40b2-a2ab-03b832a13d38/thumbs/inside/640x480/jpg/img_20260918_215451_777.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "bed_mm": 200,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 5,
+        "likes": 1,
+        "makes": 0
+      },
+      "github": {
+        "stars": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-09-19"
+  },
+  {
+    "id": "xpakrikx-citadel",
+    "name": "Citadel",
+    "author": "xPakrikx",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Tower case that also works as an open frame, with a smaller alternative version. The author warns that it is complicated and needs many heat-set inserts.",
+    "links": {
+      "printables": "https://www.printables.com/model/1877156"
+    },
+    "printables_id": "1877156",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/b1caa610-68a9-48c5-b0f6-63c6c53271bf/images/14858431_4994d824-675c-4f28-a96b-836c682e5b14_66364a00-edd1-47eb-930f-79342b1761df/thumbs/inside/640x480/jpg/dsc00133.webp",
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm + 1\u00d7 60 mm",
+    "bed_mm": 350,
+    "kind": "open-frame",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 4,
+        "likes": 2,
+        "makes": 0
+      }
+    },
+    "licence": "GNU General Public License v3.0",
+    "published": "2026-10-14"
+  },
+  {
+    "id": "bitcraft-one-print-case",
+    "name": "One-print case (bitcraft)",
+    "author": "bitcraft",
+    "psu_family": "lrs",
+    "psu_label": "LRS-350-12",
+    "availability": "public",
+    "section": "MeanWell LRS/UHP",
+    "description": "The whole case is one print without supports, so it needs a very large printer. Optional side panels and LED channels. Labelled unfinished but usable.",
+    "links": {
+      "printables": "https://www.printables.com/model/1912330"
+    },
+    "printables_id": "1912330",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/33cdcd25-1d6d-44fc-adbd-bd96a2b08ed7/images/14453952_2c65688c-6bdc-4690-9c15-61cc202bbec1_5681548f-0768-48e2-a7e9-44dbc0075edc/thumbs/inside/640x480/png/screenshot-from-2026-11-12-23-10-58.webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 mm + optional 140 mm exhaust",
+    "bed_mm": 350,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 3,
+        "likes": 0,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-11-13"
+  },
+  {
+    "id": "thinhdora-aluminium-enclosure",
+    "name": "Aluminium enclosure (ThinhDora)",
+    "author": "ThinhDora",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX or server PSU",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Case of 2020 aluminium profiles and metal plates cut on a CNC router, with printed air ducts. Separate PSU kits for a Delta DPS-750RB server unit and an Enhance FlexATX unit.",
+    "links": {
+      "printables": "https://www.printables.com/model/1954955"
+    },
+    "printables_id": "1954955",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/9612ffb0-1552-4393-8dba-7f2f656cb4bf/images/14844394_8a31ebfd-1f3b-4552-b7b6-e1e94d1951d3_9df2f473-debd-4d2e-8292-ce321a88ad1c/thumbs/inside/640x480/png/g01.webp",
+    "is_remix": false,
+    "psu_also": [
+      "server-1f"
+    ],
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 3,
+        "likes": 0,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-12-13"
+  },
+  {
+    "id": "fred-dsl-a1-mini-case-for-lop-300",
+    "name": "A1 mini case for LOP-300",
+    "author": "Fred DSL",
+    "psu_family": "lop",
+    "psu_label": "LOP-300",
+    "availability": "public",
+    "section": "MeanWell LOP",
+    "description": "Case for a MeanWell LOP-300 with two 120 mm and two 30 mm fans, named for the Bambu Lab A1 mini.",
+    "links": {
+      "printables": "https://www.printables.com/model/1956686"
+    },
+    "printables_id": "1956686",
+    "makerworld_id": null,
+    "thumbnail": "https://media.printables.com/media/prints/ddc61564-c80e-4bce-8929-30ea3f1a7ce1/images/14861137_8756ffcc-4cb7-4b73-9d39-bf437c9f02ed_5d1f222b-4e12-49fc-8f7e-bc3341195471/thumbs/inside/640x480/png/captura-de-tela-de-2026-12-13-17-48-12.webp",
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm + 2\u00d7 30 mm",
+    "bed_mm": 180,
+    "stats": {
+      "date": "2026-12-24",
+      "printables": {
+        "downloads": 1,
+        "likes": 0,
+        "makes": 0
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-12-13"
+  },
+  {
+    "id": "isaac-alves-open-case-test-bench",
+    "name": "Open Case / Test Bench",
+    "author": "Isaac Alves",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Light open test bench with a honeycomb base. Has print profiles for the A1 and A1 mini.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/2665910"
+    },
+    "printables_id": null,
+    "makerworld_id": "2665910",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USf82de95d64859c/design/792e69d7a79bfd9e.jpeg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "bed_mm": 180,
+    "kind": "open-frame",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 458,
+        "likes": 115,
+        "prints": 255
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-04-15"
+  },
+  {
+    "id": "tikom3d-field-tech-case",
+    "name": "Field-Tech Case",
+    "author": "Tikom3D",
+    "psu_family": "lrs",
+    "psu_label": "LRS-350-12, FlexATX or full ATX",
+    "availability": "public",
+    "section": "MeanWell LRS/UHP",
+    "description": "One design with three versions: MeanWell LRS-350-12, FlexATX and full ATX. The LRS version is the one the designer tested. Newer files turn the board over, with the power plugs on top.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3303185"
+    },
+    "printables_id": null,
+    "makerworld_id": "3303185",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US94d58a25172bc3/design/2d98677234edc05c.png?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "psu_also": [
+      "flexatx",
+      "atx"
+    ],
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 361,
+        "likes": 420,
+        "prints": 116
+      }
+    },
+    "licence": "Standard Digital File License - Community Use",
+    "published": "2026-09-13"
+  },
+  {
+    "id": "park-bc-250-case",
+    "name": "BC-250 Case (Park)",
+    "author": "Park",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX 500W",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "FlexATX case closed with magnets, with a 22 mm power button. The middle of the heatsink is removed to seat the fan.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/2557360"
+    },
+    "printables_id": null,
+    "makerworld_id": "2557360",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USf868f6415ba2b4/design/da552fccf416ffba.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 337,
+        "likes": 140,
+        "prints": 69
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-03-22"
+  },
+  {
+    "id": "mg3dprints-minimalistic-case-sfx",
+    "name": "Minimalistic Case (SFX)",
+    "author": "MG3DPrints",
+    "psu_family": "sfx",
+    "psu_label": "SFX",
+    "availability": "public",
+    "section": "SFX",
+    "description": "Clean desktop case around an SFX PSU, with magnetic panels and an internal USB hub. Built with a Thermalright AXP120; the designer expects the stock cooler to fit too.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3112334"
+    },
+    "printables_id": null,
+    "makerworld_id": "3112334",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US255646dbe69a5a/design/3f20451d41b6cc10.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "fans": "1\u00d7 90 mm + 2\u00d7 120 mm slim",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 289,
+        "likes": 222,
+        "prints": 66
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-07-30"
+  },
+  {
+    "id": "mg3dprints-monolithic-custom-case",
+    "name": "Monolithic Custom Case",
+    "author": "MG3DPrints",
+    "psu_family": "other",
+    "psu_label": "Several PSU types",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Second case by MG3DPrints, with a solid core and magnetic side panels. Made for a Thermalright AXP120. The designer asks for feedback on the FlexATX version.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3361205"
+    },
+    "printables_id": null,
+    "makerworld_id": "3361205",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US848a4b63df0420/design/ae3eef1442b3cc20.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "psu_also": [
+      "flexatx"
+    ],
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "fans": "92, 120 or 140 mm front fan",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 247,
+        "likes": 277,
+        "prints": 48
+      }
+    },
+    "licence": "Standard Digital File License - Community Use",
+    "published": "2026-09-27"
+  },
+  {
+    "id": "luke-skwlkr-full-atx-psu-case",
+    "name": "Full ATX PSU Case (Luke_Skwlkr)",
+    "author": "Luke_Skwlkr",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Airy case for a full ATX PSU. The designer measured 2 to 3 \u00b0C more with the side panels and front on.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/2810089"
+    },
+    "printables_id": null,
+    "makerworld_id": "2810089",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USf06e0efea5df21/design/122aa7b6ba31a09e.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 229,
+        "likes": 149,
+        "prints": 44
+      }
+    },
+    "licence": "CC BY-NC-ND",
+    "published": "2026-05-16"
+  },
+  {
+    "id": "boringoldorange-nexus",
+    "name": "Nexus",
+    "author": "BoringOldOrange",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (ESGAMING 500W)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "FlexATX case with a carry handle, two front fans and a 120 mm side fan. Assembled with M4 screws and inserts. Few parts need supports.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/2941435"
+    },
+    "printables_id": null,
+    "makerworld_id": "2941435",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USabd06d8491373/design/4325e3b66aefe846.png?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "fans": "2\u00d7 80 mm + 1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 155,
+        "likes": 91,
+        "prints": 42
+      }
+    },
+    "licence": "MakerWorld Exclusive License",
+    "published": "2026-06-16"
+  },
+  {
+    "id": "hrumque-bc-250-case-v4-2-dual-fan",
+    "name": "BC-250 case V4.2 (dual fan)",
+    "author": "Hrumque",
+    "psu_family": "hp-server",
+    "psu_label": "HP Server PSU",
+    "availability": "public",
+    "section": "HP Server PSU",
+    "description": "Hrumque's V4 case with room for two fans, meant for boards with 40 CUs. Only the body and fan cover change. The 279 mm shroud can be printed in two pieces.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3010895"
+    },
+    "printables_id": null,
+    "makerworld_id": "3010895",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US7b5365552e571a/design/488dccbbd114c5db.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": true,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 144,
+        "likes": 24,
+        "prints": 37
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-07-04"
+  },
+  {
+    "id": "user-1175728743-jank-caddy",
+    "name": "Jank Caddy",
+    "author": "user_1175728743",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Open carrier with handles that shows the bare board and PSU instead of hiding them. Zip ties hold both in place.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/2576131"
+    },
+    "printables_id": null,
+    "makerworld_id": "2576131",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US9cb0a8c72764a6/design/215fdb8a4c0d96ae.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "kind": "open-frame",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 108,
+        "likes": 34,
+        "prints": 27
+      }
+    },
+    "licence": "CC BY-NC",
+    "published": "2026-03-26"
+  },
+  {
+    "id": "mastahx-240-mm-aio-and-sfx-case",
+    "name": "240 mm AIO and SFX case (mastahX)",
+    "author": "mastahX",
+    "psu_family": "sfx",
+    "psu_label": "SFX",
+    "availability": "public",
+    "section": "SFX",
+    "description": "Case for a 240 mm AIO and an SFX PSU that prints on a 256 mm bed.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3411563"
+    },
+    "printables_id": null,
+    "makerworld_id": "3411563",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USfadf8b086186d/design/134bcd13b43c0ec4.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ],
+    "fans": "1\u00d7 140 mm side fan",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 106,
+        "likes": 48,
+        "prints": 20
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-10-08"
+  },
+  {
+    "id": "blaths-aperture-labs-case",
+    "name": "Aperture Labs Case",
+    "author": "Blaths",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Portal-themed case with panels painted in the slicer and magnetic parts. Pushes air past the backplate to cool the memory. Needs a large Bambu H2 or A2 printer and PETG.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/2931765"
+    },
+    "printables_id": null,
+    "makerworld_id": "2931765",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US8bf6c6fc293609/design/bc75c3b4f133bc90.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm",
+    "bed_mm": 320,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 82,
+        "likes": 89,
+        "prints": 5
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-06-14"
+  },
+  {
+    "id": "animal-technology-cub-twin",
+    "name": "Cub Twin",
+    "author": "Animal Technology",
+    "psu_family": "sfx",
+    "psu_label": "SFX",
+    "availability": "public",
+    "section": "SFX",
+    "description": "Ventilated case with magnetic side panels and front USB. Choose between a 120 mm AIO and the stock heatsink with a fan.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3444663"
+    },
+    "printables_id": null,
+    "makerworld_id": "3444663",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USa245b835909686/design/04bc1be194de637c.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock",
+      "liquid"
+    ],
+    "fans": "1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 41,
+        "likes": 20,
+        "prints": 3
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-10-15"
+  },
+  {
+    "id": "tom-patty-bc-250-steam-machine",
+    "name": "BC-250 Steam Machine (Tom Patty)",
+    "author": "Tom Patty",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Steam Machine style case. The listing has few details and points to the author's video.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3239776"
+    },
+    "printables_id": null,
+    "makerworld_id": "3239776",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US9cbecf056451f8/design/82218b8953a76902.png?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 38,
+        "likes": 41,
+        "prints": 5
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-08-30"
+  },
+  {
+    "id": "pep-pepmachine",
+    "name": "pepmachine",
+    "author": "pep",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (FSP500-30AS)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Designed for the small bed of an A1 mini. One fan cools the APU and one the memory. The central heatsink fins are removed.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3298492"
+    },
+    "printables_id": null,
+    "makerworld_id": "3298492",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US184aaf77a1249d/design/bee77c87f56da4e0.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 180,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 27,
+        "likes": 18,
+        "prints": 11
+      }
+    },
+    "licence": "MakerWorld Exclusive License",
+    "published": "2026-09-13"
+  },
+  {
+    "id": "nickcastello-bc-250-case",
+    "name": "BC 250 Case (NickCastello)",
+    "author": "NickCastello",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (Apevia ITX-PFC500W)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Four interlocking parts sized for a Bambu P1S. The author calls it a rough first design that works well.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/2199956"
+    },
+    "printables_id": null,
+    "makerworld_id": "2199956",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USbc04adb519c41f/design/2026-01-04_43a39c3c98982.jpeg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 26,
+        "likes": 6,
+        "prints": 6
+      }
+    },
+    "licence": "MakerWorld Exclusive License",
+    "published": "2026-01-04"
+  },
+  {
+    "id": "star-open-frame-case",
+    "name": "Open Frame Case (star)",
+    "author": "star",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Open frame for a full ATX PSU and two fans with a power switch, printed in two parts.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3223411"
+    },
+    "printables_id": null,
+    "makerworld_id": "3223411",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USf99a73f49833d1/design/68444c5f4521eea0.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256,
+    "kind": "open-frame",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 26,
+        "likes": 5,
+        "prints": 6
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-08-26"
+  },
+  {
+    "id": "herpling-herp-s-bazzite-box-case",
+    "name": "herp's bazzite box case",
+    "author": "herpling",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX 600W",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Case for a 1U FlexATX PSU with an optional carry handle made from a piece of tube. The rear of the board needs its own heatsink.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3267929"
+    },
+    "printables_id": null,
+    "makerworld_id": "3267929",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US7cdec4ac01a0c1/design/33524ad75a53f13d.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 23,
+        "likes": 48,
+        "prints": 4
+      }
+    },
+    "licence": "CC BY",
+    "published": "2026-09-06"
+  },
+  {
+    "id": "maenuwa-steam-console-case-for-a1-mini",
+    "name": "Steam Console Case for A1 mini",
+    "author": "Maenuwa",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX, non-modular (under 6 inches)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Case made to print fully on an A1 mini. The PSU bay is just under 6 inches long, so most modular FlexATX units do not fit.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3058522"
+    },
+    "printables_id": null,
+    "makerworld_id": "3058522",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USfba555c57f9dfd/design/f17d4e03466145bf.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "fans": "120 mm",
+    "bed_mm": 180,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 22,
+        "likes": 16,
+        "prints": 8
+      }
+    },
+    "licence": "MakerWorld Exclusive License",
+    "published": "2026-07-16"
+  },
+  {
+    "id": "medusa219-sfx-psu-case",
+    "name": "SFX PSU case (Medusa219)",
+    "author": "Medusa219",
+    "psu_family": "sfx",
+    "psu_label": "SFX",
+    "availability": "public",
+    "section": "SFX",
+    "description": "Fairly large case for an SFX PSU with a toggle switch on the front. The main parts are glued and the panels use magnets.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3352182"
+    },
+    "printables_id": null,
+    "makerworld_id": "3352182",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US448e2dcda1c3bd/design/d43f33f0c8e6589d.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 22,
+        "likes": 13,
+        "prints": 0
+      }
+    },
+    "licence": "CC BY",
+    "published": "2026-09-24"
+  },
+  {
+    "id": "giacomorov-steam-machine-case-flexatx-version",
+    "name": "Steam Machine Case, FlexATX version",
+    "author": "Giacomorov",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "FlexATX version of Giacomorov's console case, already split for a 256 mm bed. The lid is held by magnets.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/2575659"
+    },
+    "printables_id": null,
+    "makerworld_id": "2575659",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US5b70d32c293dd5/design/53688cbd45d56b7b.png?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": true,
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 17,
+        "likes": 9,
+        "prints": 6
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-03-26"
+  },
+  {
+    "id": "vinicius-bc-250-case-v1-dowplay",
+    "name": "BC-250 case v1 (Dowplay)",
+    "author": "Vinicius",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Case printed in PETG on an A1 mini. The listing is in Portuguese and says the heatsink fins must be opened.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3258623"
+    },
+    "printables_id": null,
+    "makerworld_id": "3258623",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US3ab914ca88d460/design/33b57e30092109b3.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "bed_mm": 180,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 14,
+        "likes": 6,
+        "prints": 1
+      }
+    },
+    "licence": "Standard Digital File License - Community Use",
+    "published": "2026-09-03"
+  },
+  {
+    "id": "pepe881-modular-case",
+    "name": "Modular Case (Pepe881)",
+    "author": "Pepe881",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Prototype with swappable faces and an inner compartment for a drive or an extra fan. The frame parts are glued together.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3713243"
+    },
+    "printables_id": null,
+    "makerworld_id": "3713243",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US357af2de73e77d/design/c54883cee82069fb.png?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 13,
+        "likes": 6,
+        "prints": 0
+      }
+    },
+    "licence": "MakerWorld Exclusive License",
+    "published": "2026-11-29"
+  },
+  {
+    "id": "pepe881-9-5-l-case-for-sfx",
+    "name": "9.5 L Case for SFX",
+    "author": "Pepe881",
+    "psu_family": "sfx",
+    "psu_label": "SFX",
+    "availability": "public",
+    "section": "SFX",
+    "description": "SFX-only case with one fan on the heatsink and one on the backplate. The two bottom parts are glued.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3664833"
+    },
+    "printables_id": null,
+    "makerworld_id": "3664833",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USc20ed007c4f5c3/design/96224f3dfc0118ff.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 140 or 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 12,
+        "likes": 6,
+        "prints": 1
+      }
+    },
+    "licence": "MakerWorld Exclusive License",
+    "published": "2026-11-22"
+  },
+  {
+    "id": "time-yunta-bc-250-case",
+    "name": "Yunta BC-250 case (\u4e91\u5854)",
+    "author": "\u7a0b\u4eae\u6298\u817eTIME",
+    "psu_family": "external",
+    "psu_label": "External 12V PSU",
+    "availability": "public",
+    "section": "External / no PSU bay",
+    "description": "Case for an external 12V supply through a DC socket. Air enters from the sides and back, and two fans pull it out past the heatsink. The listing is in Chinese.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3655841"
+    },
+    "printables_id": null,
+    "makerworld_id": "3655841",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/DSM00000003655841/design/e66f19f64d07ad6e.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 11,
+        "likes": 6,
+        "prints": 0
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-02-17"
+  },
+  {
+    "id": "abrila-360-mm-radiator-case",
+    "name": "360 mm Radiator Case",
+    "author": "Abrila",
+    "psu_family": "sfx",
+    "psu_label": "SFX",
+    "availability": "public",
+    "section": "SFX",
+    "description": "Case that holds a 360 mm radiator and an SFX PSU, with extra fans for the memory and power stages. The author warns that not every 360 mm cooler fits.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3530162"
+    },
+    "printables_id": null,
+    "makerworld_id": "3530162",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/USd35b676de1de33/design/e7e222f88c716e2e.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ],
+    "fans": "1\u00d7 120 mm + 1\u00d7 60 mm + radiator fans",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 6,
+        "likes": 4,
+        "prints": 0
+      }
+    },
+    "licence": "Standard Digital File License",
+    "published": "2026-11-01"
+  },
+  {
+    "id": "studio-parable-horizontal-or-vertical-case",
+    "name": "Horizontal or Vertical Case (Studio Parable)",
+    "author": "Studio Parable",
+    "psu_family": "external",
+    "psu_label": "External 12V brick (250W pico PSU)",
+    "availability": "public",
+    "section": "External / no PSU bay",
+    "description": "Forced-air case with separate intake and exhaust paths that stands or lies flat. Powered by an external 12V brick.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/2882430"
+    },
+    "printables_id": null,
+    "makerworld_id": "2882430",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US44d9e30713a530/design/10f53e48ba3ea561.jpeg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 5,
+        "likes": 3,
+        "prints": 0
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-06-03"
+  },
+  {
+    "id": "s72-black-box",
+    "name": "Black Box (S72)",
+    "author": "S72",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (ESGAMING 500W)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Closed 11.6 L case (366 x 216 x 144 mm) for a Thermalright AXP120-X67. The back plate is cut for one PSU, so another unit needs its own plate.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3505851"
+    },
+    "printables_id": null,
+    "makerworld_id": "3505851",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/DSM00000003505851/design/24ec6325184cb9df.png?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "cpu-cooler"
+    ],
+    "fans": "4 fans",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 2,
+        "likes": 0,
+        "prints": 1
+      }
+    },
+    "licence": "CC BY-NC-SA",
+    "published": "2026-10-28"
+  },
+  {
+    "id": "tobi-open-frame-for-ikea-kallax",
+    "name": "Open Frame for IKEA KALLAX",
+    "author": "Tobi",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Open base plate that slides into a KALLAX shelf, with a FlexATX PSU and an Arctic Liquid Freezer III 240 or 280. The listing is in German.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3508371"
+    },
+    "printables_id": null,
+    "makerworld_id": "3508371",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/DSM00000003508371/design/5f02f0419b130e17.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ],
+    "bed_mm": 256,
+    "kind": "open-frame",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 0,
+        "likes": 4,
+        "prints": 0
+      }
+    },
+    "licence": "Standard Digital File License - Community Use",
+    "published": "2026-10-28"
+  },
+  {
+    "id": "nerd-3d-print-bc250-console-case-for-hp-psu",
+    "name": "BC250 console case for HP PSU",
+    "author": "Nerd 3D Print",
+    "psu_family": "hp-server",
+    "psu_label": "HP Server PSU (86.5 x 40.5 mm)",
+    "availability": "public",
+    "section": "HP Server PSU",
+    "description": "Remix of the Arthrimus Slim Console for HP server PSUs. The listing is in Portuguese.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/2097988"
+    },
+    "printables_id": null,
+    "makerworld_id": "2097988",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US1df0341792cd75/design/2025-12-09_b2297867480a3.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": true,
+    "fans": "1\u00d7 120 mm",
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 381,
+        "likes": 93,
+        "prints": 81
+      }
+    },
+    "licence": "CC BY-SA",
+    "published": "2025-12-09"
+  },
+  {
+    "id": "redherring32-steamslate",
+    "name": "SteamSlate",
+    "author": "Redherring32",
+    "psu_family": "lop",
+    "psu_label": "LOP-300-12",
+    "availability": "public",
+    "section": "MeanWell LOP",
+    "description": "Customisable case for a MeanWell LOP-300-12 and a 120 mm blower fan.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3181324"
+    },
+    "printables_id": null,
+    "makerworld_id": "3181324",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/US8167b43676cefa/design/ad358ae013c0764a.jpg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm blower",
+    "stats": {
+      "date": "2026-12-24",
+      "makerworld": {
+        "downloads": 0,
+        "likes": 1,
+        "prints": 1
+      }
+    },
+    "licence": "CC BY",
+    "published": "2026-08-16"
+  },
+  {
+    "id": "cyan-penguin-case-for-hp-hstns-pl18-psu",
+    "name": "Case for HP HSTNS-PL18 PSU",
+    "author": "Cyan-Penguin",
+    "psu_family": "hp-server",
+    "psu_label": "HP HSTNS-PL18",
+    "availability": "public",
+    "section": "HP Server PSU",
+    "description": "Case on a frame of 20 x 40 mm aluminium extrusion, about 32.5 cm long, for the HP HSTNS-PL18 server PSU. The designer finds that PSU quiet under load.",
+    "links": {
+      "thingiverse": "https://www.thingiverse.com/thing:7343050"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://resize.thingiverse.com/?url=https://cdn.thingiverse.com/assets/63/cb/46/d6/fa/IMG_20260502_195737721.jpg&w=628&h=472&fit=contain&cbg=white&n=-1",
+    "is_remix": false,
+    "fans": "3\u00d7 120 mm"
+  },
+  {
+    "id": "ipp0liini-tfx-case",
+    "name": "TFX case",
+    "author": "ipp0liini",
+    "psu_family": "tfx",
+    "psu_label": "TFX",
+    "availability": "public",
+    "section": "TFX",
+    "description": "Quick remix that makes room for a TFX PSU, with a cutout of 83 x 67.2 mm. The PSU fan opening needs supports.",
+    "links": {
+      "thingiverse": "https://www.thingiverse.com/thing:7330133"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://resize.thingiverse.com/?url=https://cdn.thingiverse.com/assets/fd/0f/0d/ae/3a/tfx_mod_-_3.jpeg&w=628&h=472&fit=contain&cbg=white&n=-1",
+    "is_remix": true
+  },
+  {
+    "id": "zinn008-aluminium-frame-enclosure-atx",
+    "name": "Aluminium-frame enclosure (ATX)",
+    "author": "ZINN008",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Enclosure on a frame of 300 mm long 2020 aluminium profiles for a full ATX PSU. The designer warns that the finished case is very heavy.",
+    "links": {
+      "thingiverse": "https://www.thingiverse.com/thing:7439436"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://resize.thingiverse.com/?url=https://cdn.thingiverse.com/assets/24/8d/c5/47/ac/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88_2026-11-23_183429.png&w=628&h=472&fit=contain&cbg=white&n=-1",
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm + 2\u00d7 92 mm"
+  },
+  {
+    "id": "midlifediy-wide-console-style-case",
+    "name": "\"Wide\" Console Style Case",
+    "author": "MidLifeDIY",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (Arthrimus)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "The Arthrimus console case made 2 cm wider on the memory side to fit a backplate cooler. You add your own vent holes.",
+    "links": {
+      "thingiverse": "https://www.thingiverse.com/thing:7397613"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://resize.thingiverse.com/?url=https://cdn.thingiverse.com/assets/17/56/ab/8b/49/ThreeQuarters.png&w=628&h=472&fit=contain&cbg=white&n=-1",
+    "is_remix": true
+  },
+  {
+    "id": "ivan-rio-slim-case-with-backplate-fan",
+    "name": "Slim Case with backplate fan",
+    "author": "ivan_rio",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (Metalfish 300W)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Slim case remix that holds a normal and a slim 120 mm fan, the slim one on the backplate. Prints without supports.",
+    "links": {
+      "thingiverse": "https://www.thingiverse.com/thing:7397864"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://resize.thingiverse.com/?url=https://cdn.thingiverse.com/assets/86/6a/ef/b0/4b/BC-250-Slim-Case.jpg&w=628&h=472&fit=contain&cbg=white&n=-1",
+    "is_remix": true,
+    "fans": "1\u00d7 120 mm + 1\u00d7 120 mm slim"
+  },
+  {
+    "id": "gh-art4tech-bc250-ronin-panel",
+    "name": "Ronin",
+    "author": "Art4Tech",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "wip",
+    "section": "Other / Unknown PSU",
+    "description": "Desktop case with a sheet-metal backbone, printed covers on magnets and an ESP32 status display at the base. A provisional first edition: the README says fabrication and wiring still need checking. No general licence.",
+    "links": {
+      "github": "https://github.com/Art4Tech/bc250-ronin-panel"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 2
+      }
+    }
+  },
+  {
+    "id": "gh-townsendbrown-bc250-minipc",
+    "name": "BC250 MiniPC",
+    "author": "TownsendBrown",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Vertical case that assembles without tools from five printed parts. STL files are in the repo.",
+    "links": {
+      "github": "https://github.com/TownsendBrown/BC250-MiniPC"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 2
+      }
+    },
+    "licence": "GPL-3.0"
+  },
+  {
+    "id": "gh-haightc-bc250-lc-case",
+    "name": "Liquid Cooling Case",
+    "author": "haightc",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "public",
+    "section": "Other / Unknown PSU",
+    "description": "Case with a mount for a 240 mm radiator, with STL files for the whole shell and for single parts. The author made it mostly for personal use, so the README is short. No licence file.",
+    "links": {
+      "github": "https://github.com/haightc/bc250-LC-case"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "cooling": [
+      "liquid"
+    ],
+    "bed_mm": 256,
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 0
+      }
+    }
+  },
+  {
+    "id": "gh-nitpreet22-bc250-chassis",
+    "name": "Three-board chassis",
+    "author": "nitpreet22",
+    "psu_family": "external",
+    "psu_label": "External 1000W PSU",
+    "availability": "public",
+    "section": "External / no PSU bay",
+    "description": "Case for three boards standing side by side, 212 x 427 x 503 mm, with side frames reused from a 10-inch rack. The author reports under 80 \u00b0C in a 30 minute load test. FreeCAD scripts and STL files included.",
+    "links": {
+      "github": "https://github.com/nitpreet22/bc250-chassis"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://raw.githubusercontent.com/nitpreet22/bc250-chassis/HEAD/docs/build.jpg",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm per board",
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 0
+      }
+    },
+    "licence": "MIT"
+  },
+  {
+    "id": "gh-tfabris-bc-250",
+    "name": "Case with Steam Controller dock",
+    "author": "Tony Fabris",
+    "psu_family": "atx",
+    "psu_label": "Full ATX",
+    "availability": "public",
+    "section": "Full ATX",
+    "description": "Two-half case for a full ATX PSU with a sloped front that docks a Steam Controller, a lit badge that is also the power button, and a carry handle. The case is one part of a larger build log. No licence file.",
+    "links": {
+      "github": "https://github.com/tfabris/BC-250"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1\u00d7 120 mm",
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 16
+      }
+    }
+  },
+  {
+    "id": "gh-unkyulee-bc250",
+    "name": "Enclosure (unkyulee)",
+    "author": "unkyulee",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX (Metalfish 300W)",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Enclosure in nine STL files plus the Fusion 360 source, with a step-by-step build guide. The author advises PETG or ASA close to the heatsink.",
+    "links": {
+      "github": "https://github.com/unkyulee/bc250"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "fans": "1\u00d7 120 mm",
+    "bed_mm": 210,
+    "stats": {
+      "date": "2026-12-24",
+      "github": {
+        "stars": 3
+      }
+    }
+  },
+  {
+    "id": "irms-black-box",
+    "name": "Black Box",
+    "author": "IRMS",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "commercial",
+    "section": "FlexATX",
+    "description": "Case of just under 5 L for a FlexATX PSU with one fan on the heatsink. Paid download on Cults3D.",
+    "links": {
+      "cults3d": "https://cults3d.com/en/3d-model/gadget/amd-bc250-case-black-box"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "1 fan"
+  },
+  {
+    "id": "irms-5-l-flex-hp-server-psu-case",
+    "name": "5 L FLEX & HP server PSU case",
+    "author": "IRMS",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX or HP server PSU",
+    "availability": "commercial",
+    "section": "FlexATX",
+    "description": "Case of a little over 5 L (316 x 94 x 178 mm) for a FlexATX or HP HSTNS server PSU, with ducts that lead air through the heatsink. Paid download on Cults3D.",
+    "links": {
+      "cults3d": "https://cults3d.com/en/3d-model/gadget/amd-bc250-case-5l-hp-server-psu-case"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "psu_also": [
+      "hp-server"
+    ],
+    "cooling": [
+      "stock"
+    ]
+  },
+  {
+    "id": "xxtdhl-xbox-series-x-inspired-case",
+    "name": "Xbox Series X inspired case",
+    "author": "xxtdhl",
+    "psu_family": "server-1f",
+    "psu_label": "460W server PSU",
+    "availability": "commercial",
+    "section": "Server PSU 1F",
+    "description": "Tower in the style of the Xbox Series X for a 460W server PSU and three fans. Paid download on Cults3D.",
+    "links": {
+      "cults3d": "https://cults3d.com/en/3d-model/tool/bc-250-xbox-series-x-inspired-case"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "fans": "3\u00d7 120 mm"
+  },
+  {
+    "id": "eungyoda-simple-case",
+    "name": "Simple Case",
+    "author": "eungyoda",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "commercial",
+    "section": "Other / Unknown PSU",
+    "description": "Small two-part case that prints without supports and closes with six M3 screws. The parts list names no PSU. Paid download on Cults3D.",
+    "links": {
+      "cults3d": "https://cults3d.com/en/3d-model/gadget/bc-250-simple-case-compact-minimal-no-support-enclosure"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "fans": "2\u00d7 120 mm + 2\u00d7 40 mm"
+  },
+  {
+    "id": "fitformsolutions-140mm-fan-enclosure",
+    "name": "Cooler Case, 140 mm fan",
+    "author": "FitFormSolutions",
+    "psu_family": "external",
+    "psu_label": "External PSU",
+    "availability": "commercial",
+    "section": "External / no PSU bay",
+    "description": "Printed ABS enclosure sold ready-made, with one 140 mm fan. Ships from Canada. Fan and colour are options.",
+    "links": {
+      "ebay": "https://www.ebay.com/itm/267284352824",
+      "etsy": "https://www.etsy.com/listing/4303300663"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "fans": "1\u00d7 140 mm"
+  },
+  {
+    "id": "fitformsolutions-dual-board-enclosure",
+    "name": "Dual board Cooler Case",
+    "author": "FitFormSolutions",
+    "psu_family": "external",
+    "psu_label": "External PSU, 500W or more",
+    "availability": "commercial",
+    "section": "External / no PSU bay",
+    "description": "Printed ABS enclosure for two boards that share one 140 mm fan. A blanking plate lets you run a single board. Sold ready-made.",
+    "links": {
+      "ebay": "https://www.ebay.com/itm/267554856514",
+      "etsy": "https://www.etsy.com/listing/4429619411"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "fans": "1\u00d7 140 mm"
   }
 ]

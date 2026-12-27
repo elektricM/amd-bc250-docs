@@ -57,15 +57,33 @@ The [cases catalogue](https://elektricm.github.io/amd-bc250-docs/community/cases
 | `id` | string | Unique, lowercase, hyphenated (for example `author-case-name`) |
 | `name` | string | Design name |
 | `author` | string or null | Designer, if known |
-| `psu_family` | string | `flexatx`, `atx`, `sfx`, `lop`, `lrs`, `server-1f`, `hp-server`, `ps3`, `tfx`, `led-driver` or `other` |
-| `psu_label` | string | Human readable PSU, or `?` if unknown |
+| `psu_family` | string | `flexatx`, `atx`, `sfx`, `lop`, `lrs`, `server-1f`, `hp-server`, `ps3`, `tfx`, `led-driver`, `external` (external PSU or the PSU of a PC case) or `other` |
+| `psu_label` | string | Human readable PSU, or an empty string if unknown |
 | `availability` | string | `public`, `discord`, `wip`, `commercial`, `unpublished`, `request` or `unknown` |
-| `section` | string | Group heading on the page, normally matching the PSU type |
-| `description` | string | What it is and anything you verified. Do not guess |
+| `section` | string | PSU type in words |
+| `description` | string | What it is and anything you verified, in your own words. Do not guess |
 | `links` | object | Any of `printables`, `makerworld`, `thingiverse`, `cults3d`, `reddit`, `discord`, `github`, `ebay`, `etsy`, `gdrive` |
 | `printables_id`, `makerworld_id` | string or null | Numeric id from the model URL, as a string |
-| `thumbnail` | string or null | Image URL |
+| `thumbnail` | string or null | Image URL on the listing's own site, in a small size if the site offers one. Do not copy images into this repo |
 | `is_remix` | boolean | Whether it is a remix of another design |
+
+These fields are optional. Leave one out when the listing does not say, the page then shows nothing for it:
+
+| Field | Type | Notes |
+|---|---|---|
+| `psu_also` | list | Other PSU families the same design takes, with the same values as `psu_family` |
+| `kind` | string | `open-frame`, `mount` or `part`. Leave out for a full case |
+| `cooling` | list | `stock` (stock heatsink), `cpu-cooler` or `liquid` |
+| `fans` | string | For example `2× 120 mm + 1× 92 mm` |
+| `bed_mm` | number | Smallest printer bed the listing names, in mm |
+| `published`, `licence` | string | Filled in by the script below: the first publish date on Printables or MakerWorld, and the licence there or on GitHub |
+| `stats` | object | Downloads, likes, makes or stars per site, with the date they were read. Never type these by hand |
+
+The page sorts by `stats`. To refresh the numbers of all cases, run this from the root of the repo:
+
+```bash
+python3 .github/update_case_stats.py
+```
 
 Only add designs you have seen yourself. Mark anything unverified as such in the description, and update the design count at the top of `docs/community/cases.md`.
 
