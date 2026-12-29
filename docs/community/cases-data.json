@@ -6622,5 +6622,27 @@
     "thumbnail": null,
     "is_remix": false,
     "fans": "1\u00d7 140 mm"
+  },
+  {
+    "id": "comwiz756-bc-250-console-top-cap-controller-hooks",
+    "name": "BC-250 Console with Top Cap and Controller Hooks",
+    "author": "comwiz756",
+    "psu_family": "lop",
+    "psu_label": "LOP-300-12",
+    "availability": "public",
+    "section": "MeanWell LOP",
+    "description": "Desk console case with an internal Mean Well LOP-300-12 and two 120 mm fans blowing down onto the stock, uncut heatsink. Stands upright with a top cap and two controller hooks, or lies flat with backlit side panels. The designer measured 66\u00b0C CPU and 65\u00b0C GPU in The Witcher 3 at 112 W chip power in an earlier printed version. The newest stand, top cap and cable clips are not test-printed yet.",
+    "links": {
+      "makerworld": "https://makerworld.com/en/models/3963547"
+    },
+    "printables_id": null,
+    "makerworld_id": "3963547",
+    "thumbnail": "https://makerworld.bblmw.com/makerworld/model/3483784618/US62d7c77624bf02G/o4vqjr1jdx/design/2e0b326c5c86a496.jpeg?x-oss-process=image/resize,w_480/format,webp",
+    "is_remix": false,
+    "cooling": [
+      "stock"
+    ],
+    "fans": "2\u00d7 120 mm",
+    "bed_mm": 256
   }
 ]
