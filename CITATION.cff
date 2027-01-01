@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this documentation, please credit it as below."
+title: AMD BC250 Documentation
+type: dataset
+authors:
+  - alias: elektricM
+    name: elektricM
+    website: https://github.com/elektricM
+  - name: amd-bc250-docs contributors
+    website: https://github.com/elektricM/amd-bc250-docs/graphs/contributors
+url: https://elektricM.github.io/amd-bc250-docs/
+repository-code: https://github.com/elektricM/amd-bc250-docs
+license: CC-BY-SA-4.0

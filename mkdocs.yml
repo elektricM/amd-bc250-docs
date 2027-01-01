@@ -1,6 +1,6 @@
 site_name: AMD BC250 Documentation
 site_description: "AMD BC-250 documentation and setup guide: run the PS5-derived APU board for Linux gaming with Bazzite, Fedora or CachyOS. BIOS flashing, drivers, cooling, troubleshooting and a case catalogue."
-site_author: BC250 Community
+site_author: elektricM
 site_url: https://elektricM.github.io/amd-bc250-docs/
 
 # Repository
@@ -9,6 +9,10 @@ repo_url: https://github.com/elektricM/amd-bc250-docs
 edit_uri: edit/main/docs/
 
 # Copyright
+copyright: >-
+  Created and maintained by <a href="https://github.com/elektricM">elektricM</a>
+  with the help of <a href="https://github.com/elektricM/amd-bc250-docs/graphs/contributors">contributors</a>,
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
 
 # Theme
 theme:
