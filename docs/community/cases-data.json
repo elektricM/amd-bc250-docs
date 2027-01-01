@@ -41,7 +41,7 @@
         "ratings": 10
       },
       "github": {
-        "stars": 51
+        "stars": 52
       }
     },
     "licence": "CC BY-NC / Standard Digital File License",
@@ -65,7 +65,8 @@
       "supports": "https://www.printables.com/model/1228207",
       "hardware": "https://www.printables.com/model/1228207",
       "ports": "https://www.printables.com/model/1228207",
-      "features": "https://www.printables.com/model/1228207"
+      "features": "https://www.printables.com/model/1228207",
+      "largest_part_mm": "https://github.com/onemorecap/bc-250-sleeve-adapter"
     },
     "print_hours": 16.9,
     "filament": [
@@ -98,6 +99,14 @@
     "features": [
       "handle",
       "feet"
+    ],
+    "largest_part_mm": [
+      105,
+      152,
+      39.9
+    ],
+    "measured": [
+      "largest_part_mm"
     ],
     "pictures": [
       "https://media.printables.com/media/prints/1228207/images/9209376_ed96da30-e809-4165-8b4d-9cb15f649711_77a0474c-2152-4a6f-b0a6-cfa9b4cce520/dscf8853.jpg",
@@ -1732,7 +1741,9 @@
     "section": "FlexATX",
     "description": "Multi-PSU case supporting both FlexATX and HP Server PSUs. Requires opened heatsink fins for proper cooling. Compatible with 16/19/20/22mm power buttons. Final version of the Hrumque case series.",
     "links": {
-      "makerworld": "https://makerworld.com/en/models/2481620"
+      "makerworld": "https://makerworld.com/en/models/2481620",
+      "github": "https://github.com/Hrumque/bc250_my_case",
+      "reddit": "https://reddit.com/r/BC250Gaming/comments/1r985ck/"
     },
     "printables_id": null,
     "makerworld_id": "2481620",
@@ -1754,6 +1765,9 @@
         "comments": 58,
         "rating": 4.33,
         "ratings": 3
+      },
+      "github": {
+        "stars": 0
       }
     },
     "licence": "CC BY-NC-SA",
@@ -1761,7 +1775,8 @@
     "author_url": "https://makerworld.com/en/@hrumque",
     "file_types": [
       "step",
-      "3mf"
+      "3mf",
+      "stl"
     ],
     "filament_g": 453,
     "sources": {
@@ -1774,7 +1789,9 @@
       "hardware": "https://makerworld.com/en/models/2481620",
       "drives": "https://makerworld.com/en/models/2481620",
       "ports": "https://makerworld.com/en/models/2481620",
-      "features": "https://makerworld.com/en/models/2481620"
+      "features": "https://makerworld.com/en/models/2481620",
+      "file_types": "https://makerworld.com/en/models/2481620",
+      "largest_part_mm": "https://github.com/Hrumque/bc250_my_case"
     },
     "print_hours": 15.5,
     "filament": [
@@ -1806,6 +1823,14 @@
       "hdd",
       "backplate-cooling",
       "feet"
+    ],
+    "largest_part_mm": [
+      97,
+      174,
+      182.9
+    ],
+    "measured": [
+      "largest_part_mm"
     ],
     "pictures": [
       "https://makerworld.bblmw.com/makerworld/model/US422ddb877f963c/design/c8648921aa62917a.png?x-oss-process=image/resize,w_1000/format,webp",
@@ -2132,7 +2157,8 @@
     "links": {
       "printables": "https://www.printables.com/model/1618501",
       "makerworld": "https://makerworld.com/en/models/2453965",
-      "thingiverse": "https://www.thingiverse.com/thing:7278235"
+      "thingiverse": "https://www.thingiverse.com/thing:7278235",
+      "reddit": "https://reddit.com/r/BC250Gaming/comments/1rdlcwk/"
     },
     "printables_id": "1618501",
     "makerworld_id": "2453965",
@@ -2253,7 +2279,7 @@
         "ratings": 20
       },
       "github": {
-        "stars": 162
+        "stars": 164
       }
     },
     "licence": "CC BY-NC",
@@ -3447,16 +3473,42 @@
     "section": "FlexATX",
     "description": "Commercially sold printed case with FlexATX PSU and push-pull dual 140mm fans. Available in three themed editions: Midnight, Retro, and Vintage Arcade.",
     "links": {
-      "ebay": "https://www.ebay.com/itm/306694535602"
+      "ebay": "https://www.ebay.com/itm/306694535602",
+      "youtube": "https://www.youtube.com/watch?v=Y7_5gslQFiM",
+      "etsy": "https://legendarymakesco.etsy.com/"
     },
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
     "is_remix": false,
     "fans": "2\u00d7 140 mm",
+    "psu_models": [
+      "Apevia"
+    ],
+    "sources": {
+      "psu_models": "https://www.youtube.com/watch?v=Y7_5gslQFiM",
+      "fan_mm": "https://www.youtube.com/watch?v=Y7_5gslQFiM",
+      "size_mm": "https://www.youtube.com/watch?v=Y7_5gslQFiM",
+      "filament": "https://www.youtube.com/watch?v=Y7_5gslQFiM",
+      "features": "https://www.youtube.com/watch?v=Y7_5gslQFiM"
+    },
     "fan_mm": [
       140
-    ]
+    ],
+    "size_mm": [
+      318,
+      203,
+      203
+    ],
+    "filament": [
+      "PETG"
+    ],
+    "features": [
+      "power-button",
+      "ssd",
+      "lights"
+    ],
+    "checked": "2027-01-01"
   },
   {
     "id": "playnation-bc-250-case-remix-for-tfx",
@@ -5468,23 +5520,6 @@
     "tested": true
   },
   {
-    "id": "hrumque-bc-250-industrial-case",
-    "name": "BC-250 \"Industrial\" Case",
-    "author": "Hrumque",
-    "psu_family": "other",
-    "psu_label": "",
-    "availability": "wip",
-    "section": "Other / Unknown PSU",
-    "description": "Industrial-style case design by Hrumque. Work in progress.",
-    "links": {
-      "reddit": "https://reddit.com/r/BC250Gaming/comments/1r985ck/"
-    },
-    "printables_id": null,
-    "makerworld_id": null,
-    "thumbnail": "https://preview.redd.it/8slifsvc1ikg1.jpg?width=1080&crop=smart&auto=webp&s=1b693a3d816da84a2f55444c5abbd6850481cc3e",
-    "is_remix": false
-  },
-  {
     "id": "kacikor-yet-another-bc-250-3d-printed-case",
     "name": "Yet Another BC-250 3D-printed Case",
     "author": "Kacikor",
@@ -5516,23 +5551,6 @@
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": "https://preview.redd.it/ebma22vp35dg1.jpg?width=1080&crop=smart&auto=webp&s=def8e0bd8e9ab54e0dca20b75165d8519dfab758",
-    "is_remix": false
-  },
-  {
-    "id": "yard-quick-flexatx-case",
-    "name": "FlexATX Case",
-    "author": "Yard-Quick",
-    "psu_family": "flexatx",
-    "psu_label": "",
-    "availability": "wip",
-    "section": "FlexATX",
-    "description": "Custom FlexATX case for the BC-250. Work in progress.",
-    "links": {
-      "reddit": "https://reddit.com/r/BC250Gaming/comments/1rdlcwk/"
-    },
-    "printables_id": null,
-    "makerworld_id": null,
-    "thumbnail": "https://preview.redd.it/fwe7rr5k1hlg1.jpg?width=1080&crop=smart&auto=webp&s=c29993c8ecad9ddf029ee25ce9eb6e4400643ab4",
     "is_remix": false
   },
   {
@@ -5903,11 +5921,18 @@
     "thumbnail": null,
     "is_remix": false,
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
         "stars": 0
       }
-    }
+    },
+    "file_types": [
+      "step"
+    ],
+    "sources": {
+      "file_types": "https://github.com/rLapchynski/bc250-enclosure"
+    },
+    "checked": "2027-01-01"
   },
   {
     "id": "justinschmitt-amd-bc-250-case-flexatx-miniitx-psu-ps5-slim-fan",
@@ -5940,7 +5965,8 @@
     "section": "FlexATX",
     "description": "Blower-cooled case with a single 150x35mm blower fan cooling the board from front and back, about 5.8 litres. Uses a MetalFish FlexATX PSU (220V countries only per the README). A CH32V003 PMU handles PS_ON and a front LED panel over USB. Needs a 350mm build plate to print. Repo pushed 2026-06-07, no licence file.",
     "links": {
-      "github": "https://github.com/hafriedlander/bc250-case"
+      "github": "https://github.com/hafriedlander/bc250-case",
+      "youtube": "https://www.youtube.com/watch?v=xYnArBbxpK8"
     },
     "printables_id": null,
     "makerworld_id": null,
@@ -5952,11 +5978,50 @@
     "fans": "1\u00d7 150 x 35 mm blower",
     "bed_mm": 350,
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
         "stars": 9
       }
-    }
+    },
+    "psu_models": [
+      "Metalfish 300W"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/hafriedlander/bc250-case",
+      "volume_l": "https://github.com/hafriedlander/bc250-case",
+      "heatsink_fins": "https://github.com/hafriedlander/bc250-case",
+      "filament": "https://github.com/hafriedlander/bc250-case",
+      "drives": "https://github.com/hafriedlander/bc250-case",
+      "features": "https://github.com/hafriedlander/bc250-case",
+      "largest_part_mm": "https://github.com/hafriedlander/bc250-case"
+    },
+    "volume_l": 5.8,
+    "heatsink_fins": "uncut",
+    "filament": [
+      "ABS-GF"
+    ],
+    "drives": [
+      "2.5 inch SATA and M.2"
+    ],
+    "features": [
+      "front-usb",
+      "power-button",
+      "lights",
+      "ssd",
+      "wifi",
+      "backplate-cooling"
+    ],
+    "largest_part_mm": [
+      92.1,
+      346.9,
+      97.9
+    ],
+    "author_url": "https://github.com/hafriedlander",
+    "updated": "2026-06-07",
+    "measured": [
+      "largest_part_mm"
+    ],
+    "checked": "2027-01-01"
   },
   {
     "id": "gh-jardon-bc250-case",
@@ -5976,11 +6041,37 @@
     "is_remix": false,
     "fans": "1\u00d7 120 x 32 mm blower",
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
         "stars": 5
       }
-    }
+    },
+    "psu_models": [
+      "Apevia ITX-PFC500W"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/jardon/bc250-case",
+      "bed_mm": "https://github.com/jardon/bc250-case",
+      "filament": "https://github.com/jardon/bc250-case",
+      "hardware": "https://github.com/jardon/bc250-case",
+      "file_types": "https://github.com/jardon/bc250-case"
+    },
+    "bed_mm": 200,
+    "filament": [
+      "PETG"
+    ],
+    "hardware": [
+      "M3 screws",
+      "M3 heat-set inserts",
+      "6x3 mm magnets",
+      "super glue"
+    ],
+    "file_types": [
+      "scad"
+    ],
+    "author_url": "https://github.com/jardon",
+    "updated": "2026-08-25",
+    "checked": "2027-01-01"
   },
   {
     "id": "gh-ivanov-innokentii-bc250-case",
@@ -6001,15 +6092,40 @@
     "fans": "60 mm + 120 mm, 15 mm thick",
     "bed_mm": 180,
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
         "stars": 2
       }
     },
+    "psu_models": [
+      "Dell L240ES-00"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/ivanov-innokentii/BC250-case",
+      "fan_mm": "https://github.com/ivanov-innokentii/BC250-case",
+      "filament": "https://github.com/ivanov-innokentii/BC250-case",
+      "hardware": "https://github.com/ivanov-innokentii/BC250-case",
+      "file_types": "https://github.com/ivanov-innokentii/BC250-case"
+    },
     "fan_mm": [
       60,
       120
-    ]
+    ],
+    "filament": [
+      "PETG",
+      "PLA"
+    ],
+    "hardware": [
+      "M2 heat-set inserts (3.5 x 4 mm)",
+      "M2 x 6 screws"
+    ],
+    "file_types": [
+      "step"
+    ],
+    "author_url": "https://github.com/ivanov-innokentii",
+    "updated": "2026-06-15",
+    "licence": "CC BY-NC-SA",
+    "checked": "2027-01-01"
   },
   {
     "id": "gh-safwyls-bc250-atxcase",
@@ -6021,7 +6137,8 @@
     "section": "Full ATX",
     "description": "Case for an ATX PSU with a standard tower CPU cooler (Peerless Assassin 120 SE). Two 120mm Arctic P12 Pro intake fans, optional 16mm AV switch. The author reports about 70C in Furmark. Repo pushed 2026-05-13, no licence file.",
     "links": {
-      "github": "https://github.com/safwyls/BC-250_ATXCase"
+      "github": "https://github.com/safwyls/BC-250_ATXCase",
+      "onshape": "https://cad.onshape.com/documents/da3b42bffed32dc29d69f50c"
     },
     "printables_id": null,
     "makerworld_id": null,
@@ -6032,23 +6149,61 @@
     ],
     "fans": "2\u00d7 120 mm",
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
         "stars": 5
       }
     },
+    "psu_models": [
+      "Thermaltake Smart 500W 80+ White"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/safwyls/BC-250_ATXCase",
+      "fan_mm": "https://github.com/safwyls/BC-250_ATXCase",
+      "coolers": "https://github.com/safwyls/BC-250_ATXCase",
+      "hardware": "https://github.com/safwyls/BC-250_ATXCase",
+      "features": "https://github.com/safwyls/BC-250_ATXCase",
+      "file_types": "https://github.com/safwyls/BC-250_ATXCase",
+      "largest_part_mm": "https://github.com/safwyls/BC-250_ATXCase"
+    },
     "fan_mm": [
       120
-    ]
+    ],
+    "coolers": [
+      "Peerless Assassin 120 SE"
+    ],
+    "hardware": [
+      "20x PC fan screws",
+      "4x PSU screws"
+    ],
+    "features": [
+      "handle",
+      "power-button"
+    ],
+    "file_types": [
+      "stl",
+      "step"
+    ],
+    "largest_part_mm": [
+      223.2,
+      200.6,
+      227.2
+    ],
+    "author_url": "https://github.com/safwyls",
+    "updated": "2026-05-13",
+    "measured": [
+      "largest_part_mm"
+    ],
+    "checked": "2027-01-01"
   },
   {
     "id": "gh-dandancheeseandham-parametric-bc250case",
     "name": "BC250 printable chassis (parametric, rev 10)",
     "author": "dandancheeseandham",
-    "psu_family": "other",
+    "psu_family": "atx",
     "psu_label": "GameMax GMXRPG600 (150x87x160mm)",
     "availability": "wip",
-    "section": "Other / Unknown PSU",
+    "section": "Full ATX",
     "description": "OpenSCAD parametric PETG chassis with two horizontal tower heatsinks and one 120x40mm fan. Compact frame 548x193x218mm. Rev 10 has printable 3mf files in exports/, but the README lists physical fit checks as still pending. Repo pushed 2026-12-13, no licence file.",
     "links": {
       "github": "https://github.com/dandancheeseandham/parametric-bc250case"
@@ -6062,11 +6217,43 @@
     ],
     "fans": "1\u00d7 120 x 40 mm",
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
         "stars": 0
       }
-    }
+    },
+    "psu_models": [
+      "GameMax GMXRPG600"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/dandancheeseandham/parametric-bc250case",
+      "fan_mm": "https://github.com/dandancheeseandham/parametric-bc250case",
+      "size_mm": "https://github.com/dandancheeseandham/parametric-bc250case",
+      "filament": "https://github.com/dandancheeseandham/parametric-bc250case",
+      "hardware": "https://github.com/dandancheeseandham/parametric-bc250case",
+      "file_types": "https://github.com/dandancheeseandham/parametric-bc250case"
+    },
+    "fan_mm": [
+      120
+    ],
+    "size_mm": [
+      554.2,
+      199,
+      221
+    ],
+    "filament": [
+      "PETG"
+    ],
+    "hardware": [
+      "96 heat-set inserts"
+    ],
+    "file_types": [
+      "scad",
+      "3mf"
+    ],
+    "author_url": "https://github.com/dandancheeseandham",
+    "updated": "2026-12-13",
+    "checked": "2027-01-01"
   },
   {
     "id": "gh-captmicr0-bc250-case-led-psu",
@@ -6086,14 +6273,48 @@
     "is_remix": false,
     "fans": "2\u00d7 60 mm",
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
         "stars": 0
       }
     },
+    "psu_models": [
+      "12V 33A 400W LED power supply"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/captmicr0/BC-250-Case-For-LED-PSU",
+      "fan_mm": "https://github.com/captmicr0/BC-250-Case-For-LED-PSU",
+      "hardware": "https://github.com/captmicr0/BC-250-Case-For-LED-PSU",
+      "features": "https://github.com/captmicr0/BC-250-Case-For-LED-PSU",
+      "file_types": "https://github.com/captmicr0/BC-250-Case-For-LED-PSU",
+      "largest_part_mm": "https://github.com/captmicr0/BC-250-Case-For-LED-PSU"
+    },
     "fan_mm": [
       60
-    ]
+    ],
+    "hardware": [
+      "15x M4 heat-set inserts",
+      "13x M4 x 10 flat-head",
+      "2x M4 x 10 countersunk"
+    ],
+    "features": [
+      "power-button"
+    ],
+    "file_types": [
+      "3mf",
+      "step"
+    ],
+    "largest_part_mm": [
+      71,
+      188.5,
+      240
+    ],
+    "author_url": "https://github.com/captmicr0",
+    "updated": "2026-04-03",
+    "measured": [
+      "largest_part_mm"
+    ],
+    "checked": "2027-01-01"
   },
   {
     "id": "nexgen-3d-nexgen3d-diy-steam-machine-redux",
@@ -10201,7 +10422,8 @@
     "section": "MeanWell LOP",
     "description": "onemorecap Shell Case with a looser middle section that slides on more easily. The page also explains how to wire the LOP-300-12.",
     "links": {
-      "printables": "https://www.printables.com/model/1854376"
+      "printables": "https://www.printables.com/model/1854376",
+      "github": "https://github.com/csabakecskemeti/amd_bc-250_how-to"
     },
     "printables_id": "1854376",
     "makerworld_id": null,
@@ -10244,7 +10466,8 @@
       "filament": "https://www.printables.com/model/1854376",
       "supports": "https://www.printables.com/model/1854376",
       "hardware": "https://www.printables.com/model/1854376",
-      "features": "https://www.printables.com/model/1854376"
+      "features": "https://www.printables.com/model/1854376",
+      "largest_part_mm": "https://github.com/csabakecskemeti/amd_bc-250_how-to"
     },
     "heatsink_fins": "uncut",
     "fan_mm": [
@@ -10266,6 +10489,14 @@
     "features": [
       "handle",
       "feet"
+    ],
+    "largest_part_mm": [
+      105,
+      152,
+      40
+    ],
+    "measured": [
+      "largest_part_mm"
     ],
     "checked": "2027-01-01"
   },
@@ -10502,12 +10733,21 @@
     "sources": {
       "heatsink_fins": "https://www.printables.com/model/1846570",
       "filament": "https://www.printables.com/model/1846570",
-      "tested": "https://www.printables.com/model/1846570"
+      "tested": "https://www.printables.com/model/1846570",
+      "largest_part_mm": "https://github.com/sshockley/UglyCase"
     },
     "filament": [
       "PLA"
     ],
     "tested": true,
+    "largest_part_mm": [
+      180,
+      180.5,
+      92
+    ],
+    "measured": [
+      "largest_part_mm"
+    ],
     "pictures": [
       "https://media.printables.com/media/prints/79e79236-d857-409a-83d4-3e2b158e04a6/images/13845283_840c221b-283c-4c0e-a191-edd6035ae996_07cce3e8-7e96-49c5-8c19-b3b7a6d97cea/assembled-case-front.png",
       "https://media.printables.com/media/prints/bcc8344f-660d-4b0b-b954-024cde7d44f8/images/13845908_fea2014f-3ee4-4e6c-8727-3364a3d79df3_425e1e60-71de-4e05-b9fb-d1d7c133a161/img_20260918_215524_012.jpg",
@@ -13234,7 +13474,8 @@
     "section": "FlexATX",
     "description": "Slim case remix that holds a normal and a slim 120 mm fan, the slim one on the backplate. Prints without supports.",
     "links": {
-      "thingiverse": "https://www.thingiverse.com/thing:7397864"
+      "thingiverse": "https://www.thingiverse.com/thing:7397864",
+      "youtube": "https://www.youtube.com/watch?v=lGPDPY73BqU"
     },
     "printables_id": null,
     "makerworld_id": null,
@@ -13279,18 +13520,44 @@
     "section": "Other / Unknown PSU",
     "description": "Desktop case with a sheet-metal backbone, printed covers on magnets and an ESP32 status display at the base. A provisional first edition: the README says fabrication and wiring still need checking. No general licence.",
     "links": {
-      "github": "https://github.com/Art4Tech/bc250-ronin-panel"
+      "github": "https://github.com/Art4Tech/bc250-ronin-panel",
+      "website": "https://artfedderson.tech/work/bc250-ronin"
     },
     "printables_id": null,
     "makerworld_id": null,
     "thumbnail": null,
     "is_remix": false,
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
         "stars": 2
       }
-    }
+    },
+    "filament": [
+      "PCTG"
+    ],
+    "sources": {
+      "filament": "https://github.com/Art4Tech/bc250-ronin-panel",
+      "features": "https://github.com/Art4Tech/bc250-ronin-panel",
+      "made_of": "https://github.com/Art4Tech/bc250-ronin-panel",
+      "file_types": "https://github.com/Art4Tech/bc250-ronin-panel"
+    },
+    "features": [
+      "display",
+      "lights",
+      "power-button"
+    ],
+    "made_of": [
+      "sheet-metal",
+      "printed"
+    ],
+    "file_types": [
+      "sldprt",
+      "dxf"
+    ],
+    "author_url": "https://github.com/Art4Tech",
+    "updated": "2026-10-07",
+    "checked": "2027-01-01"
   },
   {
     "id": "gh-townsendbrown-bc250-minipc",
@@ -13309,12 +13576,41 @@
     "thumbnail": null,
     "is_remix": false,
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
         "stars": 2
       }
     },
-    "licence": "GPL-3.0"
+    "licence": "GPL-3.0",
+    "parts": 5,
+    "sources": {
+      "parts": "https://github.com/TownsendBrown/BC250-MiniPC",
+      "filament": "https://github.com/TownsendBrown/BC250-MiniPC",
+      "features": "https://github.com/TownsendBrown/BC250-MiniPC",
+      "file_types": "https://github.com/TownsendBrown/BC250-MiniPC",
+      "largest_part_mm": "https://github.com/TownsendBrown/BC250-MiniPC"
+    },
+    "filament": [
+      "ASA",
+      "ABS"
+    ],
+    "features": [
+      "toolless"
+    ],
+    "file_types": [
+      "stl"
+    ],
+    "largest_part_mm": [
+      200,
+      65,
+      202.1
+    ],
+    "author_url": "https://github.com/TownsendBrown",
+    "updated": "2026-09-26",
+    "measured": [
+      "largest_part_mm"
+    ],
+    "checked": "2027-01-01"
   },
   {
     "id": "gh-haightc-bc250-lc-case",
@@ -13337,11 +13633,29 @@
     ],
     "bed_mm": 256,
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
         "stars": 0
       }
-    }
+    },
+    "file_types": [
+      "stl"
+    ],
+    "sources": {
+      "file_types": "https://github.com/haightc/bc250-LC-case",
+      "largest_part_mm": "https://github.com/haightc/bc250-LC-case"
+    },
+    "largest_part_mm": [
+      138.9,
+      243,
+      178
+    ],
+    "author_url": "https://github.com/haightc",
+    "updated": "2026-07-28",
+    "measured": [
+      "largest_part_mm"
+    ],
+    "checked": "2027-01-01"
   },
   {
     "id": "gh-nitpreet22-bc250-chassis",
@@ -13364,7 +13678,7 @@
     ],
     "fans": "2\u00d7 120 mm per board",
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
         "stars": 0
       }
@@ -13372,7 +13686,34 @@
     "licence": "MIT",
     "fan_mm": [
       120
-    ]
+    ],
+    "sources": {
+      "fan_mm": "https://github.com/nitpreet22/bc250-chassis",
+      "size_mm": "https://github.com/nitpreet22/bc250-chassis",
+      "boards": "https://github.com/nitpreet22/bc250-chassis",
+      "filament": "https://github.com/nitpreet22/bc250-chassis",
+      "features": "https://github.com/nitpreet22/bc250-chassis",
+      "made_of": "https://github.com/nitpreet22/bc250-chassis"
+    },
+    "size_mm": [
+      212,
+      427,
+      503
+    ],
+    "boards": 3,
+    "filament": [
+      "PLA"
+    ],
+    "features": [
+      "backplate-cooling"
+    ],
+    "made_of": [
+      "printed",
+      "aluminium-profile"
+    ],
+    "author_url": "https://github.com/nitpreet22",
+    "updated": "2026-11-24",
+    "checked": "2027-01-01"
   },
   {
     "id": "gh-tfabris-bc-250",
@@ -13395,14 +13736,44 @@
     ],
     "fans": "1\u00d7 120 mm",
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
-        "stars": 16
+        "stars": 18
       }
+    },
+    "psu_models": [
+      "be quiet! Pure Power 13"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/tfabris/BC-250",
+      "fan_mm": "https://github.com/tfabris/BC-250",
+      "parts": "https://github.com/tfabris/BC-250",
+      "filament": "https://github.com/tfabris/BC-250",
+      "hardware": "https://github.com/tfabris/BC-250",
+      "features": "https://github.com/tfabris/BC-250",
+      "file_types": "https://github.com/tfabris/BC-250"
     },
     "fan_mm": [
       120
-    ]
+    ],
+    "parts": 2,
+    "filament": [
+      "PLA"
+    ],
+    "hardware": [
+      "2 M3 screws and heat-set inserts join the halves"
+    ],
+    "features": [
+      "power-button",
+      "lights",
+      "controller-dock"
+    ],
+    "file_types": [
+      "other"
+    ],
+    "author_url": "https://github.com/tfabris",
+    "updated": "2026-12-17",
+    "checked": "2027-01-01"
   },
   {
     "id": "gh-unkyulee-bc250",
@@ -13423,14 +13794,54 @@
     "fans": "1\u00d7 120 mm",
     "bed_mm": 210,
     "stats": {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "github": {
         "stars": 3
       }
     },
+    "psu_models": [
+      "Metalfish Flex 300W"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/unkyulee/bc250",
+      "fan_mm": "https://github.com/unkyulee/bc250",
+      "parts": "https://github.com/unkyulee/bc250",
+      "filament": "https://github.com/unkyulee/bc250",
+      "hardware": "https://github.com/unkyulee/bc250",
+      "features": "https://github.com/unkyulee/bc250",
+      "file_types": "https://github.com/unkyulee/bc250",
+      "largest_part_mm": "https://github.com/unkyulee/bc250"
+    },
     "fan_mm": [
       120
-    ]
+    ],
+    "parts": 9,
+    "filament": [
+      "PLA"
+    ],
+    "hardware": [
+      "M3 x 5 screws",
+      "M3 heat-set inserts (4.5 x 3 mm)"
+    ],
+    "features": [
+      "power-button"
+    ],
+    "file_types": [
+      "stl",
+      "3mf",
+      "f3d"
+    ],
+    "largest_part_mm": [
+      99,
+      138,
+      193
+    ],
+    "author_url": "https://github.com/unkyulee",
+    "updated": "2026-10-30",
+    "measured": [
+      "largest_part_mm"
+    ],
+    "checked": "2027-01-01"
   },
   {
     "id": "irms-black-box",
@@ -16263,7 +16674,8 @@
     "section": "Liquid/AIO",
     "description": "Larger relative of the Pitman case, built around a 240 mm AIO. The maker says it is finished but not published yet, and asks people who want it to send a direct message.",
     "links": {
-      "website": "https://www.printables.com/model/1570248-amd-bc-250-pitman-case/comments/3640289"
+      "website": "https://www.printables.com/model/1570248-amd-bc-250-pitman-case/comments/3640289",
+      "discord": "https://discord.com/channels/1315924807128449065/1329642578441932911/1514178381917454336"
     },
     "printables_id": null,
     "makerworld_id": null,
@@ -16274,12 +16686,779 @@
     ],
     "sources": {
       "cooling": "https://www.printables.com/model/1570248-amd-bc-250-pitman-case/comments/3640289",
-      "radiator_mm": "https://www.printables.com/model/1570248-amd-bc-250-pitman-case/comments/3640289"
+      "radiator_mm": "https://www.printables.com/model/1570248-amd-bc-250-pitman-case/comments/3640289",
+      "volume_l": "https://github.com/mkukuruza/awesome-bc250/blob/HEAD/knowledge/cases.md"
     },
     "radiator_mm": [
       240
     ],
+    "volume_l": 8,
     "author_url": "https://www.printables.com/@WeskMods_3056936",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "gh-tronikos-bc250-d750e-case",
+    "name": "BC-250 + Dell D750E-S1 compact case",
+    "author": "tronikos",
+    "psu_family": "server-1f",
+    "psu_label": "Dell D750E-S1",
+    "availability": "public",
+    "section": "Server PSU 1F",
+    "description": "Compact two-chamber case that keeps the board's rear steel bracket and puts a Dell server power supply in its own chamber. Written in OpenSCAD, prints without supports and has an assembly guide.",
+    "links": {
+      "github": "https://github.com/tronikos/bc250-d750e-case"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://raw.githubusercontent.com/tronikos/bc250-d750e-case/main/previews/views_assembly.png",
+    "is_remix": false,
+    "psu_models": [
+      "Dell D750E-S1"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/tronikos/bc250-d750e-case",
+      "fan_mm": "https://github.com/tronikos/bc250-d750e-case",
+      "size_mm": "https://github.com/tronikos/bc250-d750e-case",
+      "volume_l": "https://github.com/tronikos/bc250-d750e-case",
+      "print_mm": "https://github.com/tronikos/bc250-d750e-case",
+      "largest_part_mm": "https://github.com/tronikos/bc250-d750e-case",
+      "fans": "https://github.com/tronikos/bc250-d750e-case",
+      "cooling": "https://github.com/tronikos/bc250-d750e-case",
+      "heatsink_fins": "https://github.com/tronikos/bc250-d750e-case",
+      "filament": "https://github.com/tronikos/bc250-d750e-case",
+      "filament_g": "https://github.com/tronikos/bc250-d750e-case",
+      "print_hours": "https://github.com/tronikos/bc250-d750e-case",
+      "supports": "https://github.com/tronikos/bc250-d750e-case",
+      "hardware": "https://github.com/tronikos/bc250-d750e-case",
+      "features": "https://github.com/tronikos/bc250-d750e-case",
+      "file_types": "https://github.com/tronikos/bc250-d750e-case",
+      "notes": "https://github.com/tronikos/bc250-d750e-case"
+    },
+    "fan_mm": [
+      120
+    ],
+    "size_mm": [
+      91,
+      314.25,
+      234
+    ],
+    "volume_l": 6.69,
+    "print_mm": [
+      250,
+      210,
+      220
+    ],
+    "largest_part_mm": [
+      234,
+      91,
+      160.2
+    ],
+    "fans": "1\u00d7 120 mm (25 mm thick) (Arctic P12 Pro), optional 120 mm slim fan for the memory side",
+    "cooling": [
+      "stock"
+    ],
+    "heatsink_fins": "opened",
+    "filament": [
+      "PETG",
+      "PLA"
+    ],
+    "filament_g": 638,
+    "print_hours": 13.6,
+    "supports": false,
+    "hardware": [
+      "17x M3 x 12 screws with nuts",
+      "washers",
+      "4x KB5 x 10 fan screws",
+      "4 rubber feet"
+    ],
+    "features": [
+      "power-button"
+    ],
+    "file_types": [
+      "stl",
+      "scad"
+    ],
+    "notes": [
+      "The repository shows previews only, no photo of a printed case"
+    ],
+    "author_url": "https://github.com/tronikos",
+    "updated": "2026-12-30",
+    "licence": "MIT",
+    "stats": {
+      "date": "2027-01-01",
+      "github": {
+        "stars": 1
+      }
+    },
+    "pictures": [
+      "https://raw.githubusercontent.com/tronikos/bc250-d750e-case/main/previews/views_exploded_and_airflow.png"
+    ],
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "gh-murepex-bc250-sfx-case",
+    "name": "BC-250 SFX Case",
+    "author": "Murepex",
+    "psu_family": "sfx",
+    "psu_label": "SFX",
+    "availability": "public",
+    "section": "SFX",
+    "description": "Case for an SFX power supply with the board in its own air tunnel behind a 120 mm front fan. The lid opens without tools and a cage under it holds two 2.5 inch drives.",
+    "links": {
+      "github": "https://github.com/Murepex/bc250-sfx-case"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://raw.githubusercontent.com/Murepex/bc250-sfx-case/main/docs/images/hero_front.png",
+    "is_remix": false,
+    "psu_models": [
+      "be quiet! SFX Power 3 450W"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/Murepex/bc250-sfx-case",
+      "fan_mm": "https://github.com/Murepex/bc250-sfx-case",
+      "size_mm": "https://github.com/Murepex/bc250-sfx-case",
+      "bed_mm": "https://github.com/Murepex/bc250-sfx-case",
+      "parts": "https://github.com/Murepex/bc250-sfx-case",
+      "fans": "https://github.com/Murepex/bc250-sfx-case",
+      "filament": "https://github.com/Murepex/bc250-sfx-case",
+      "filament_g": "https://github.com/Murepex/bc250-sfx-case",
+      "supports": "https://github.com/Murepex/bc250-sfx-case",
+      "hardware": "https://github.com/Murepex/bc250-sfx-case",
+      "drives": "https://github.com/Murepex/bc250-sfx-case",
+      "features": "https://github.com/Murepex/bc250-sfx-case",
+      "file_types": "https://github.com/Murepex/bc250-sfx-case",
+      "tested": "https://github.com/Murepex/bc250-sfx-case",
+      "largest_part_mm": "https://github.com/Murepex/bc250-sfx-case"
+    },
+    "fan_mm": [
+      120
+    ],
+    "size_mm": [
+      216,
+      145,
+      377
+    ],
+    "bed_mm": 250,
+    "parts": 7,
+    "fans": "1\u00d7 120 mm front (up to 38 mm thick), optional 1\u00d7 120 mm (25 mm thick) side",
+    "filament": [
+      "PETG"
+    ],
+    "filament_g": 1350,
+    "supports": true,
+    "hardware": [
+      "M3 screws and nuts",
+      "4x 6-32 x 6",
+      "no heat-set inserts listed"
+    ],
+    "drives": [
+      "two 2.5 inch SSDs"
+    ],
+    "features": [
+      "power-button",
+      "ssd"
+    ],
+    "file_types": [
+      "stl",
+      "step"
+    ],
+    "tested": true,
+    "largest_part_mm": [
+      216,
+      142.5,
+      200
+    ],
+    "author_url": "https://github.com/Murepex",
+    "updated": "2026-12-24",
+    "licence": "MIT",
+    "stats": {
+      "date": "2027-01-01",
+      "github": {
+        "stars": 0
+      }
+    },
+    "measured": [
+      "largest_part_mm"
+    ],
+    "pictures": [
+      "https://raw.githubusercontent.com/Murepex/bc250-sfx-case/main/docs/images/hero_rear.png",
+      "https://raw.githubusercontent.com/Murepex/bc250-sfx-case/main/docs/images/parts.png"
+    ],
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "gh-keyboardspecialist-atari-2600",
+    "name": "BC-250 Atari 2600 Case",
+    "author": "keyboardspecialist",
+    "psu_family": "hp-server",
+    "psu_label": "HP Common Slot",
+    "availability": "public",
+    "section": "HP Server PSU",
+    "description": "Low, wide case in the shape of an Atari 2600. The 2.5 inch drive plugs in at the front like a game cartridge, and an HP server power supply sits beside the board.",
+    "links": {
+      "github": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://raw.githubusercontent.com/keyboardspecialist/bc-250-models/master/bc250-atari-2600/build/preview.png",
+    "is_remix": false,
+    "psu_models": [
+      "HP 643931-001 Common Slot"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600",
+      "fan_mm": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600",
+      "size_mm": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600",
+      "bed_mm": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600",
+      "fans": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600",
+      "filament": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600",
+      "supports": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600",
+      "hardware": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600",
+      "drives": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600",
+      "features": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600",
+      "file_types": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600",
+      "notes": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600",
+      "largest_part_mm": "https://github.com/keyboardspecialist/bc-250-models/tree/master/bc250-atari-2600"
+    },
+    "fan_mm": [
+      120
+    ],
+    "size_mm": [
+      440,
+      230,
+      86
+    ],
+    "bed_mm": 245,
+    "fans": "1\u00d7 120 mm (Arctic P12 Pro PST), blowing down",
+    "filament": [
+      "PETG",
+      "ASA",
+      "ABS"
+    ],
+    "supports": false,
+    "hardware": [
+      "up to 42 M3 heat-set inserts (4x5 mm)",
+      "M3x8 screws",
+      "4x M3x35",
+      "2x M3x12"
+    ],
+    "drives": [
+      "one 2.5 inch SATA drive"
+    ],
+    "features": [
+      "power-button",
+      "front-usb",
+      "ssd"
+    ],
+    "file_types": [
+      "stl",
+      "scad"
+    ],
+    "notes": [
+      "No photo of a printed case on the page"
+    ],
+    "largest_part_mm": [
+      232,
+      230,
+      78.5
+    ],
+    "author_url": "https://github.com/keyboardspecialist",
+    "updated": "2026-07-17",
+    "stats": {
+      "date": "2027-01-01",
+      "github": {
+        "stars": 0
+      }
+    },
+    "measured": [
+      "largest_part_mm"
+    ],
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "gh-wridgers-the-fish-tank",
+    "name": "The Fish Tank",
+    "author": "wridgers",
+    "psu_family": "flexatx",
+    "psu_label": "Enhance ENP-8345L (FlexATX)",
+    "availability": "wip",
+    "section": "FlexATX",
+    "description": "Case with a frame of 2020 aluminium profile and printed panels, standing or lying. Two fans push and pull air through the stock heatsink and a slim one cools the backplate. Work in progress: the enclosure parts were not printed yet.",
+    "links": {
+      "github": "https://github.com/wridgers/thefishtank"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://raw.githubusercontent.com/wridgers/thefishtank/master/renders/case_front_left.png",
+    "is_remix": false,
+    "psu_models": [
+      "Enhance ENP-8345L-OVT 450 W"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/wridgers/thefishtank",
+      "fan_mm": "https://github.com/wridgers/thefishtank",
+      "bed_mm": "https://github.com/wridgers/thefishtank",
+      "fans": "https://github.com/wridgers/thefishtank",
+      "cooling": "https://github.com/wridgers/thefishtank",
+      "filament": "https://github.com/wridgers/thefishtank",
+      "supports": "https://github.com/wridgers/thefishtank",
+      "hardware": "https://github.com/wridgers/thefishtank",
+      "features": "https://github.com/wridgers/thefishtank",
+      "made_of": "https://github.com/wridgers/thefishtank",
+      "file_types": "https://github.com/wridgers/thefishtank",
+      "notes": "https://github.com/wridgers/thefishtank"
+    },
+    "fan_mm": [
+      120
+    ],
+    "bed_mm": 250,
+    "fans": "2\u00d7 120 mm (25 mm thick) push-pull, 1\u00d7 120 mm (15 mm thick) on the backplate",
+    "cooling": [
+      "stock"
+    ],
+    "filament": [
+      "PETG",
+      "ASA",
+      "TPU"
+    ],
+    "supports": false,
+    "hardware": [
+      "44 M3 heat-set inserts",
+      "83 M3 T-nuts",
+      "M3 and M5 screws"
+    ],
+    "features": [
+      "power-button",
+      "front-usb",
+      "backplate-cooling"
+    ],
+    "made_of": [
+      "aluminium-profile",
+      "printed"
+    ],
+    "file_types": [
+      "stl",
+      "fcstd"
+    ],
+    "notes": [
+      "The maker had not printed the enclosure parts yet"
+    ],
+    "author_url": "https://github.com/wridgers",
+    "updated": "2026-12-31",
+    "licence": "GPL-3.0",
+    "stats": {
+      "date": "2027-01-01",
+      "github": {
+        "stars": 0
+      }
+    },
+    "pictures": [
+      "https://raw.githubusercontent.com/wridgers/thefishtank/master/renders/lying_front.png",
+      "https://raw.githubusercontent.com/wridgers/thefishtank/master/renders/frame_front_left.png"
+    ],
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "gh-brianbarcellos-nr200p-shroud",
+    "name": "BC-250 \"GPU\" Shroud for the Cooler Master NR200P",
+    "author": "brianbarcellos-ux",
+    "psu_family": "external",
+    "psu_label": "SFX PSU in the NR200P",
+    "availability": "wip",
+    "section": "External / no PSU bay",
+    "description": "Kit that mounts the board upright behind the glass of a Cooler Master NR200P so that it looks like a graphics card, with a 240 mm water cooler. Checked in software only; no test print yet.",
+    "links": {
+      "github": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://raw.githubusercontent.com/brianbarcellos-ux/bc250-nr200p-shroud/main/renders/hq3_01_hero_glass.png",
+    "is_remix": false,
+    "kind": "mount",
+    "psu_models": [
+      "SF650"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "fan_mm": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "bed_mm": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "radiator_mm": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "parts": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "fans": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "coolers": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "cooling": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "filament": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "supports": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "hardware": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "features": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "file_types": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "notes": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud",
+      "largest_part_mm": "https://github.com/brianbarcellos-ux/bc250-nr200p-shroud"
+    },
+    "fan_mm": [
+      92
+    ],
+    "bed_mm": 250,
+    "radiator_mm": [
+      240
+    ],
+    "parts": 12,
+    "fans": "2\u00d7 92 mm (Arctic P9) in the shroud",
+    "coolers": [
+      "Antec Ultra 240 AIO"
+    ],
+    "cooling": [
+      "liquid"
+    ],
+    "filament": [
+      "PLA",
+      "ASA",
+      "PC"
+    ],
+    "supports": false,
+    "hardware": [
+      "9x M3 heat-set inserts",
+      "5x M3 x 50 standoffs",
+      "M3 and M4 screws"
+    ],
+    "features": [
+      "backplate-cooling"
+    ],
+    "file_types": [
+      "stl",
+      "step"
+    ],
+    "notes": [
+      "Checked in software only, no test print yet"
+    ],
+    "largest_part_mm": [
+      157.8,
+      154,
+      56.2
+    ],
+    "author_url": "https://github.com/brianbarcellos-ux",
+    "updated": "2026-12-07",
+    "stats": {
+      "date": "2027-01-01",
+      "github": {
+        "stars": 0
+      }
+    },
+    "measured": [
+      "largest_part_mm"
+    ],
+    "pictures": [
+      "https://raw.githubusercontent.com/brianbarcellos-ux/bc250-nr200p-shroud/main/renders/hq3_02_open.png",
+      "https://raw.githubusercontent.com/brianbarcellos-ux/bc250-nr200p-shroud/main/renders/hq3_04_nocase_front.png"
+    ],
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "gh-sksat-bc250-case",
+    "name": "BC-250 case for ATX (sksat)",
+    "author": "sksat",
+    "psu_family": "atx",
+    "psu_label": "ATX",
+    "availability": "wip",
+    "section": "Full ATX",
+    "description": "Long, narrow case for the board and an ATX power supply, split into 16 parts for a 180 mm printer such as the Bambu Lab A1 mini. The documents are in Japanese.",
+    "links": {
+      "github": "https://github.com/sksat/3dp-playground/tree/main/bc250_case"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://raw.githubusercontent.com/sksat/3dp-playground/main/bc250_case/images/assembled.png",
+    "is_remix": false,
+    "fan_mm": [
+      120
+    ],
+    "sources": {
+      "fan_mm": "https://github.com/sksat/3dp-playground/tree/main/bc250_case",
+      "size_mm": "https://github.com/sksat/3dp-playground/tree/main/bc250_case",
+      "bed_mm": "https://github.com/sksat/3dp-playground/tree/main/bc250_case",
+      "parts": "https://github.com/sksat/3dp-playground/tree/main/bc250_case",
+      "fans": "https://github.com/sksat/3dp-playground/tree/main/bc250_case",
+      "cooling": "https://github.com/sksat/3dp-playground/tree/main/bc250_case",
+      "hardware": "https://github.com/sksat/3dp-playground/tree/main/bc250_case",
+      "features": "https://github.com/sksat/3dp-playground/tree/main/bc250_case",
+      "file_types": "https://github.com/sksat/3dp-playground/tree/main/bc250_case",
+      "notes": "https://github.com/sksat/3dp-playground/tree/main/bc250_case"
+    },
+    "size_mm": [
+      523,
+      96,
+      193
+    ],
+    "bed_mm": 180,
+    "parts": 16,
+    "fans": "2\u00d7 120 mm on the heatsink, optional 1\u00d7 120 mm on the backplate",
+    "cooling": [
+      "stock"
+    ],
+    "hardware": [
+      "31x M3 heat-set inserts",
+      "28x M3 x 8",
+      "5x M3 x 16 with nuts",
+      "3x M3 x 6",
+      "fan screws"
+    ],
+    "features": [
+      "backplate-cooling"
+    ],
+    "file_types": [
+      "fcstd",
+      "stl"
+    ],
+    "notes": [
+      "Test prints were still under way"
+    ],
+    "author_url": "https://github.com/sksat",
+    "updated": "2026-12-13",
+    "stats": {
+      "date": "2027-01-01",
+      "github": {
+        "stars": 0
+      }
+    },
+    "pictures": [
+      "https://raw.githubusercontent.com/sksat/3dp-playground/main/bc250_case/images/exploded.png"
+    ],
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "gh-aelzeiny-walnut-case",
+    "name": "BC-250 Walnut Case",
+    "author": "aelzeiny",
+    "psu_family": "flexatx",
+    "psu_label": "Apevia ITX-PFC400W",
+    "availability": "wip",
+    "section": "FlexATX",
+    "description": "Walnut version of Animal Technology's Cub Ice 240 with a 240 mm water cooler, as editable CAD code with square, rounded, chamfered and brass-inlay variants. A design in progress; no photo of a built one.",
+    "links": {
+      "github": "https://github.com/aelzeiny/BC-250-Walnut-Case"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": true,
+    "psu_models": [
+      "Apevia ITX-PFC400W"
+    ],
+    "sources": {
+      "psu_models": "https://github.com/aelzeiny/BC-250-Walnut-Case",
+      "size_mm": "https://github.com/aelzeiny/BC-250-Walnut-Case",
+      "radiator_mm": "https://github.com/aelzeiny/BC-250-Walnut-Case",
+      "coolers": "https://github.com/aelzeiny/BC-250-Walnut-Case",
+      "cooling": "https://github.com/aelzeiny/BC-250-Walnut-Case",
+      "made_of": "https://github.com/aelzeiny/BC-250-Walnut-Case",
+      "file_types": "https://github.com/aelzeiny/BC-250-Walnut-Case",
+      "remix_of": "https://github.com/aelzeiny/BC-250-Walnut-Case",
+      "notes": "https://github.com/aelzeiny/BC-250-Walnut-Case"
+    },
+    "size_mm": [
+      335.9,
+      180.7,
+      152.4
+    ],
+    "radiator_mm": [
+      240
+    ],
+    "coolers": [
+      "Thermalright Aqua Elite 240 V3"
+    ],
+    "cooling": [
+      "liquid"
+    ],
+    "made_of": [
+      "wood"
+    ],
+    "file_types": [
+      "3mf",
+      "stl",
+      "other"
+    ],
+    "remix_of": [
+      {
+        "name": "Cub Ice 240 (Animal Technology)"
+      }
+    ],
+    "notes": [
+      "Size is the walnut and brass version",
+      "The Cub Ice 240 it is based on is no longer on MakerWorld"
+    ],
+    "author_url": "https://github.com/aelzeiny",
+    "updated": "2026-10-13",
+    "stats": {
+      "date": "2027-01-01",
+      "github": {
+        "stars": 0
+      }
+    },
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "gh-tedyapo-bc250-rack-mount",
+    "name": "Rack bracket (tedyapo)",
+    "author": "tedyapo",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "public",
+    "section": "VESA/Rack/Special",
+    "description": "A single front bracket for mounting the board in a rack. The repository has no instructions.",
+    "links": {
+      "github": "https://github.com/tedyapo/bc250-rack-mount"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://raw.githubusercontent.com/tedyapo/bc250-rack-mount/main/front-bracket.png",
+    "is_remix": false,
+    "kind": "mount",
+    "parts": 1,
+    "sources": {
+      "parts": "https://github.com/tedyapo/bc250-rack-mount",
+      "features": "https://github.com/tedyapo/bc250-rack-mount",
+      "file_types": "https://github.com/tedyapo/bc250-rack-mount",
+      "notes": "https://github.com/tedyapo/bc250-rack-mount",
+      "largest_part_mm": "https://github.com/tedyapo/bc250-rack-mount"
+    },
+    "features": [
+      "rack"
+    ],
+    "file_types": [
+      "stl",
+      "other"
+    ],
+    "notes": [
+      "Measured 254 x 44.5 x 12 mm, the size of a 1U panel for a 10-inch rack; the maker does not say so"
+    ],
+    "largest_part_mm": [
+      254,
+      44.5,
+      12
+    ],
+    "author_url": "https://github.com/tedyapo",
+    "updated": "2026-06-09",
+    "licence": "CC0-1.0",
+    "stats": {
+      "date": "2027-01-01",
+      "github": {
+        "stars": 1
+      }
+    },
+    "measured": [
+      "largest_part_mm"
+    ],
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "shinji-jr-two-half-case",
+    "name": "BC250 case (Shinji.Jr)",
+    "author": "Shinji.Jr",
+    "psu_family": "flexatx",
+    "psu_label": "FlexATX",
+    "availability": "public",
+    "section": "FlexATX",
+    "description": "Printed two-half case for a Flex ATX supply and two 120 mm fans, with the files shared in a Korean forum post. Designed to print without supports; the maker advises ABS.",
+    "links": {
+      "website": "https://bbs.ruliweb.com/hobby/board/300113/read/30568308",
+      "gdrive": "https://drive.google.com/file/d/1vcChSYxV_RQTG5XKgeAcs2YHnRL08kKK/view"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": "https://i2.ruliweb.com/img/26/01/15/19bc1c5ab86124bf.webp",
+    "is_remix": false,
+    "fan_mm": [
+      120
+    ],
+    "sources": {
+      "fan_mm": "https://bbs.ruliweb.com/hobby/board/300113/read/30568308",
+      "bed_mm": "https://bbs.ruliweb.com/hobby/board/300113/read/30568308",
+      "fans": "https://bbs.ruliweb.com/hobby/board/300113/read/30568308",
+      "filament": "https://bbs.ruliweb.com/hobby/board/300113/read/30568308",
+      "supports": "https://bbs.ruliweb.com/hobby/board/300113/read/30568308",
+      "hardware": "https://bbs.ruliweb.com/hobby/board/300113/read/30568308",
+      "features": "https://bbs.ruliweb.com/hobby/board/300113/read/30568308"
+    },
+    "bed_mm": 250,
+    "fans": "2\u00d7 120 mm (25 mm thick)",
+    "filament": [
+      "ABS"
+    ],
+    "supports": false,
+    "hardware": [
+      "M3 x 8 screws and nuts",
+      "M4 x 8 or longer screws"
+    ],
+    "features": [
+      "power-button"
+    ],
+    "published": "2026-01-15",
+    "pictures": [
+      "https://i3.ruliweb.com/img/26/01/15/19bc1c5ad88124bf.webp",
+      "https://i3.ruliweb.com/img/26/01/15/19bc1cdbedf124bf.webp"
+    ],
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "cyberwolves-acrylic-case",
+    "name": "Acrylic gaming rig case",
+    "author": "CyberWolves",
+    "psu_family": "other",
+    "psu_label": "",
+    "availability": "unknown",
+    "section": "Other / Unknown PSU",
+    "description": "Compact white case cut from 5 mm acrylic instead of printed. The drawing is offered through a link in the video description.",
+    "links": {
+      "youtube": "https://www.youtube.com/watch?v=H4n3ChACfr8",
+      "gdrive": "https://drive.google.com/file/d/1mr1qFyQFihNCJLtGQCSnc2ousbVka_Uv/view"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "made_of": [
+      "acrylic"
+    ],
+    "sources": {
+      "made_of": "https://www.youtube.com/watch?v=H4n3ChACfr8",
+      "notes": "https://www.youtube.com/watch?v=H4n3ChACfr8"
+    },
+    "notes": [
+      "The download link asks for a Google sign-in"
+    ],
+    "published": "2026-04-09",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "fbi-has-joined-the-chat-smallest-case",
+    "name": "Smallest possible case",
+    "author": "fbi_has_joined_the_chat",
+    "psu_family": "external",
+    "psu_label": "External PSU",
+    "availability": "discord",
+    "section": "External / no PSU bay",
+    "description": "Very small printed shell for a board with an external PSU. Four tabs hold the fan in place. The STL files are in a zip file in the Discord thread.",
+    "links": {
+      "discord": "https://discord.com/channels/1315924807128449065/1466068517576245251"
+    },
+    "printables_id": null,
+    "makerworld_id": null,
+    "thumbnail": null,
+    "is_remix": false,
+    "tested": true,
+    "sources": {
+      "tested": "https://github.com/mkukuruza/awesome-bc250/blob/HEAD/knowledge/cases.md",
+      "file_types": "https://github.com/mkukuruza/awesome-bc250/blob/HEAD/knowledge/cases.md",
+      "notes": "https://github.com/mkukuruza/awesome-bc250/blob/HEAD/knowledge/cases.md"
+    },
+    "file_types": [
+      "stl"
+    ],
+    "notes": [
+      "Read from a summary of the Discord thread, not from the thread itself"
+    ],
+    "published": "2026-01-28",
     "checked": "2027-01-01"
   }
 ]
