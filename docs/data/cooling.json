@@ -1,0 +1,557 @@
+[
+  {
+    "id": "thermalright-aqua-elite-240",
+    "name": "Thermalright Aqua Elite 240 (V2, V4)",
+    "type": "liquid",
+    "mount": {
+      "name": "NexGen3D AIO mount",
+      "url": "https://www.printables.com/model/1554003-nexgen3d-aio-mount-for-the-bc-250"
+    },
+    "radiator_mm": 240,
+    "fans": "2× 120 mm",
+    "notes": "The V3 is taller and does not fit this mount. On the V2 the pump does not go below about 75%, on the V4 below about 60%.",
+    "sources": [
+      {
+        "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/70",
+        "date": "2026-08-08"
+      },
+      {
+        "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/90",
+        "date": "2026-09-07"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "66",
+        "load": "CPU stress and FurMark, after new paste. 90 before, with thermal putty on the chip",
+        "gpu_mhz": 2300,
+        "cu": 40,
+        "cpu_mhz": 4000,
+        "source": {
+          "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/90",
+          "date": "2026-09-09"
+        }
+      },
+      {
+        "temp_c": "65 to 67",
+        "load": "FurMark and CPU stress for about 8 hours, over 400 W at the wall",
+        "source": {
+          "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/27",
+          "date": "2026-08-28"
+        }
+      },
+      {
+        "temp_c": "65",
+        "load": "Not stated",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L81",
+          "date": "2026-04-06"
+        }
+      }
+    ]
+  },
+  {
+    "id": "msi-mag-coreliquid-a15-240",
+    "name": "MSI MAG CoreLiquid A15 240",
+    "type": "liquid",
+    "mount": {
+      "name": "NexGen3D AIO mount",
+      "url": "https://www.printables.com/model/1554003-nexgen3d-aio-mount-for-the-bc-250"
+    },
+    "radiator_mm": 240,
+    "fans": "2× 120 mm",
+    "notes": "In the NexGen3D Pro V2 case it only fits with a Mean Well LOP supply.",
+    "sources": [
+      {
+        "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/27",
+        "date": "2026-08-20"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "65",
+        "load": "FurMark and a 12-thread CPU test, highest voltages and clocks",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L1121",
+          "date": "2026-02-07"
+        }
+      }
+    ]
+  },
+  {
+    "id": "thermalright-frozen-notte-240",
+    "name": "Thermalright Frozen Notte 240",
+    "type": "liquid",
+    "radiator_mm": 240,
+    "fans": "2× 120 mm",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L395",
+        "date": "2026-06-11"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "65",
+        "load": "FurMark",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L395",
+          "date": "2026-06-11"
+        }
+      },
+      {
+        "temp_c": "34",
+        "load": "Idle",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L395",
+          "date": "2026-06-11"
+        }
+      }
+    ]
+  },
+  {
+    "id": "teucer-af-240",
+    "name": "Teucer AF 240",
+    "type": "liquid",
+    "radiator_mm": 240,
+    "fans": "2× 120 mm",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/05-case.md?plain=1#L167",
+        "date": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "id": "arctic-liquid-freezer-iii",
+    "name": "Arctic Liquid Freezer III",
+    "type": "liquid",
+    "mount": {
+      "name": "Liquid Freezer mount",
+      "url": "https://www.printables.com/model/1763936-artic-liquid-freezer-mount-for-bc250"
+    },
+    "notes": "Too large for the NexGen3D mount and Pro V2 case.",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/05-case.md?plain=1#L16",
+        "date": "2026-12-21"
+      },
+      {
+        "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/75",
+        "date": "2026-08-21"
+      }
+    ]
+  },
+  {
+    "id": "thermalright-axp90-x53",
+    "name": "Thermalright AXP90-X53",
+    "type": "air",
+    "mount": {
+      "name": "AXP90 and AXP120 mount",
+      "url": "https://www.printables.com/model/1694793"
+    },
+    "height_mm": 54,
+    "height_note": "board to top of its 15 mm fan",
+    "fans": "92 mm, or 120 mm with an adapter",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/04-cooling.md?plain=1#L178",
+        "date": "2026-12-21"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "65 to 67",
+        "load": "Full load at 1080p, with an Arctic P12 Pro",
+        "gpu_mhz": 2150,
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/04-cooling.md?plain=1#L178",
+          "date": "2026-12-21"
+        }
+      }
+    ]
+  },
+  {
+    "id": "thermalright-axp120-x67",
+    "name": "Thermalright AXP120-X67",
+    "type": "air",
+    "mount": {
+      "name": "AXP90 and AXP120 mount",
+      "url": "https://www.printables.com/model/1694793"
+    },
+    "height_mm": 67,
+    "height_note": "cooler with fan, from its name",
+    "fans": "120 mm slim",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/04-cooling-guide.md?plain=1#L343",
+        "date": "2026-09-25"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "75 or less",
+        "load": "FurMark",
+        "gpu_mhz": 2100,
+        "cu": 38,
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/14-reddit.md?plain=1#L49",
+          "date": "2026-09-06"
+        }
+      }
+    ]
+  },
+  {
+    "id": "thermalright-peerless-assassin-120",
+    "name": "Thermalright Peerless Assassin 120",
+    "type": "air",
+    "mount": {
+      "name": "AM4 and AM5 adapter",
+      "url": "https://makerworld.com/en/models/2596083"
+    },
+    "fans": "2× 120 mm",
+    "notes": "Heavy tower: support it. One that sagged ran at 90 °C, and at 63 °C once straight.",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/04-cooling-guide.md?plain=1#L134",
+        "date": "2026-05"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "72",
+        "load": "Death Stranding 2, 3440 × 1440, 60 FPS",
+        "cu": 36,
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/04-cooling-guide.md?plain=1#L140",
+          "date": "2026-05"
+        }
+      },
+      {
+        "temp_c": "63",
+        "load": "Cyberpunk 2077 at 1440p",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L641",
+          "date": "2026-06-09"
+        }
+      },
+      {
+        "temp_c": "60",
+        "load": "Cyberpunk 2077, with printed supports in place of cable ties",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L645",
+          "date": "2026-06-11"
+        }
+      }
+    ]
+  },
+  {
+    "id": "jiushark-jf13k",
+    "name": "JiuShark JF13K",
+    "type": "air",
+    "mount": {
+      "name": "CPU cooler mount",
+      "url": "https://www.printables.com/model/1574416-amd-bc-250-with-cpu-cooler"
+    },
+    "fans": "2× 120 mm",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/04-cooling-guide.md?plain=1#L137",
+        "date": "2026-08-22"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "55",
+        "load": "Seven games at 1080p, open air",
+        "gpu_mhz": 2000,
+        "cu": 40,
+        "cpu_mhz": 3900,
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/07-game-benchmarks.md?plain=1#L557",
+          "date": "2026-12-21"
+        }
+      },
+      {
+        "temp_c": "54",
+        "load": "CPU stress on all cores",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L2992",
+          "date": "2026-07-29"
+        }
+      }
+    ]
+  },
+  {
+    "id": "zalman-cnps4x",
+    "name": "Zalman CNPS4X",
+    "type": "air",
+    "mount": {
+      "name": "AMD clip mount",
+      "url": "https://www.printables.com/model/1042228-bc250-to-amd-cpu-cooler-mount"
+    },
+    "fans": "92 mm",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/04-cooling-guide.md?plain=1#L6",
+        "date": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "id": "thermalright-axp-67",
+    "name": "Thermalright AXP-67",
+    "type": "air",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/06-gpu-governor.md?plain=1#L327",
+        "date": "2026-12-14"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "85",
+        "load": "FurMark, clock falls to 1900 MHz, fans at 100%",
+        "gpu_mhz": 2100,
+        "cu": 40,
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/06-gpu-governor.md?plain=1#L327",
+          "date": "2026-12-14"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ice-hammer-ih900b",
+    "name": "Ice Hammer IH900B",
+    "type": "air",
+    "fans": "Arctic P12 Pro",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L3040",
+        "date": "2026-08-10"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "70",
+        "load": "CPU and GPU loads, one at a time",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L3040",
+          "date": "2026-08-10"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stock-arctic-p12-max",
+    "name": "Stock heatsink, Arctic P12 Max",
+    "type": "stock",
+    "fans": "1× or 2× 120 mm, 3300 RPM, 81 CFM, 4.35 mm H2O",
+    "sources": [
+      {
+        "url": "https://www.arctic.de/en/P12-Max/ACFAN00280A",
+        "read": "2027-01-01"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "80 or less",
+        "load": "FurMark for 5 hours, one fan at about 2500 RPM",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L1265",
+          "date": "2025-11-11"
+        }
+      },
+      {
+        "temp_c": "75 to 77",
+        "load": "Cyberpunk 2077, 80 to 83 before the change of fan",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L2699",
+          "date": "2025-04-11"
+        }
+      },
+      {
+        "temp_c": "90",
+        "load": "Helldivers 2, Diablo 4, NFS Heat",
+        "gpu_mhz": 2100,
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L375",
+          "date": "2026-01-08"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stock-arctic-p12-pro",
+    "name": "Stock heatsink, Arctic P12 Pro",
+    "type": "stock",
+    "fans": "1× or 2× 120 mm, 3000 RPM, 77 CFM, 6.9 mm H2O",
+    "sources": [
+      {
+        "url": "https://www.arctic.de/media/2c/de/c6/1750758983/Spec_Sheet_P12_Pro_PST_EN.pdf",
+        "read": "2027-01-01"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "84",
+        "load": "FurMark, fins opened",
+        "gpu_mhz": 2000,
+        "cpu_mhz": 3700,
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L1135",
+          "date": "2026-02-01"
+        }
+      },
+      {
+        "temp_c": "68 to 70",
+        "load": "FurMark for an hour, stock clocks",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L1055",
+          "date": "2026-02-21"
+        }
+      },
+      {
+        "temp_c": "90",
+        "load": "FurMark at 1440p, one fan",
+        "gpu_mhz": 2000,
+        "cu": 40,
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L821",
+          "date": "2026-05-20"
+        }
+      },
+      {
+        "temp_c": "73 to 75",
+        "load": "FurMark (Vulkan), two fans at 60 to 70%, NexGen3D Redux case",
+        "gpu_mhz": 2000,
+        "cu": 40,
+        "cpu_mhz": 3850,
+        "source": {
+          "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/103",
+          "date": "2026-10-25"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stock-noctua-nf-p12-redux",
+    "name": "Stock heatsink, Noctua NF-P12 redux",
+    "type": "stock",
+    "fans": "1× 120 mm",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L263",
+        "date": "2025-04-30"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "73",
+        "load": "FurMark",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L263",
+          "date": "2025-04-30"
+        }
+      },
+      {
+        "temp_c": "63 to 65",
+        "load": "Games",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L263",
+          "date": "2025-04-30"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stock-noctua-nf-a12x25",
+    "name": "Stock heatsink, Noctua NF-A12x25",
+    "type": "stock",
+    "fans": "1× or 2× 120 mm",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L685",
+        "date": "2026-04-07"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "75 to 85",
+        "load": "Same case: 60 to 70 with Arctic P12 Pro",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L685",
+          "date": "2026-04-07"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stock-noctua-nf-f12-ippc-3000",
+    "name": "Stock heatsink, Noctua NF-F12 iPPC-3000",
+    "type": "stock",
+    "fans": "1× 120 mm",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L367",
+        "date": "2025-12-03"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "100",
+        "load": "FurMark for 2 minutes",
+        "gpu_mhz": 2200,
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L367",
+          "date": "2025-12-03"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stock-arctic-s12038-8k",
+    "name": "Stock heatsink, Arctic S12038-8K",
+    "type": "stock",
+    "fans": "1× 120 × 38 mm server fan",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L191",
+        "date": "2026-01-21"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "75",
+        "load": "Load, fan at 50%; 86 with an Arctic P12 Pro on the same board",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L191",
+          "date": "2026-01-21"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stock-arctic-140-max",
+    "name": "Stock heatsink, Arctic P14 Max",
+    "type": "stock",
+    "fans": "1× 140 mm in, 0 to 2 out",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L1463",
+        "date": "2025-08-20"
+      }
+    ],
+    "results": [
+      {
+        "temp_c": "73",
+        "load": "FurMark, one fan; 67 to 68 with a second one blowing out",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L1463",
+          "date": "2025-08-20"
+        }
+      }
+    ]
+  }
+]

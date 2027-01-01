@@ -1,0 +1,716 @@
+[
+  {
+    "id": "mean-well-lop-300-12",
+    "name": "Mean Well LOP-300-12",
+    "type": "open-frame",
+    "rated_w": 300,
+    "no_airflow_w": 180,
+    "airflow_cfm": 10.98,
+    "amps_12v": 25,
+    "size_mm": [
+      101.6,
+      50.8,
+      25.4
+    ],
+    "efficiency": "92.5% typical",
+    "connection": "Bare board: mains on JST VH terminals, 12 V to a PCIe 8-pin you crimp yourself",
+    "datasheet": {
+      "url": "https://www.meanwell.com/Upload/PDF/LOP-300/LOP-300-SPEC.PDF",
+      "read": "2027-01-01"
+    },
+    "notes": "Peak 37.5 A for 3 s. The LOP-300-24 looks the same and gives 24 V.",
+    "reports": [
+      {
+        "result": "works",
+        "text": "Stable with 8 cores and 40 CU at stock clocks; the screen went black under load with the CPU at 3.8 GHz. Others in the thread doubt that the supply was the cause.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L75",
+          "date": "2026-11-20"
+        }
+      }
+    ],
+    "prices": [
+      {
+        "amount": 40,
+        "currency": "USD",
+        "approx": true,
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L85",
+          "date": "2026-12-21"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mean-well-lop-400-12",
+    "name": "Mean Well LOP-400-12",
+    "type": "open-frame",
+    "rated_w": 399.6,
+    "no_airflow_w": 249.6,
+    "airflow_cfm": 23,
+    "amps_12v": 33.3,
+    "size_mm": [
+      127,
+      76.2,
+      27.5
+    ],
+    "efficiency": "94% typical",
+    "connection": "Bare board: mains on JST VH terminals, 12 V on screw terminals",
+    "datasheet": {
+      "url": "https://www.meanwell.com/Upload/PDF/LOP-400/LOP-400-SPEC.PDF",
+      "read": "2027-01-01"
+    },
+    "notes": "Peak 50 A for 3 s.",
+    "prices": [
+      {
+        "amount": 65,
+        "currency": "USD",
+        "approx": true,
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L86",
+          "date": "2026-12-21"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mean-well-lop-500-12",
+    "name": "Mean Well LOP-500-12",
+    "type": "open-frame",
+    "rated_w": 499.2,
+    "no_airflow_w": 300,
+    "airflow_cfm": 23,
+    "amps_12v": 41.6,
+    "size_mm": [
+      127,
+      76.2,
+      30.5
+    ],
+    "efficiency": "93.5% typical",
+    "connection": "Bare board: mains on JST VH terminals, 12 V on screw terminals",
+    "datasheet": {
+      "url": "https://www.meanwell.com/Upload/PDF/LOP-500/LOP-500-SPEC.PDF",
+      "read": "2027-01-01"
+    },
+    "notes": "The 320 W without airflow that some guides give belongs to the 24 V to 54 V versions.",
+    "prices": [
+      {
+        "amount": 78,
+        "currency": "USD",
+        "approx": true,
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L87",
+          "date": "2026-12-21"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mean-well-lop-600-12",
+    "name": "Mean Well LOP-600-12",
+    "type": "open-frame",
+    "rated_w": 600,
+    "no_airflow_w": 360,
+    "airflow_cfm": 23,
+    "amps_12v": 50,
+    "size_mm": [
+      127,
+      76.2,
+      35
+    ],
+    "efficiency": "93% typical",
+    "connection": "Bare board: mains on JST VH terminals, 12 V on screw terminals",
+    "datasheet": {
+      "url": "https://www.meanwell.com/Upload/PDF/LOP-600/LOP-600-SPEC.PDF",
+      "read": "2027-01-01"
+    },
+    "notes": "The 400 W without airflow that some guides give belongs to the 24 V to 54 V versions.",
+    "reports": [
+      {
+        "result": "works",
+        "text": "65 W at the wall at idle with a pump, three fans and a fan controller attached.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L103",
+          "date": "2026-02"
+        }
+      }
+    ],
+    "prices": [
+      {
+        "amount": 84,
+        "currency": "USD",
+        "approx": true,
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L88",
+          "date": "2026-12-21"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mean-well-epp-300-12",
+    "name": "Mean Well EPP-300-12",
+    "type": "open-frame",
+    "rated_w": 300,
+    "no_airflow_w": 200,
+    "airflow_cfm": 20.5,
+    "amps_12v": 25,
+    "size_mm": [
+      127,
+      76.2,
+      35
+    ],
+    "efficiency": "90% typical",
+    "connection": "Bare board, with a 5 V standby output",
+    "datasheet": {
+      "url": "https://www.meanwell.com/Upload/PDF/EPP-300/EPP-300-SPEC.PDF",
+      "read": "2027-01-01"
+    }
+  },
+  {
+    "id": "mean-well-epp-400-12",
+    "name": "Mean Well EPP-400-12",
+    "type": "open-frame",
+    "rated_w": 399.6,
+    "no_airflow_w": 249.6,
+    "airflow_cfm": 25,
+    "amps_12v": 33.3,
+    "size_mm": [
+      127,
+      76.2,
+      35
+    ],
+    "efficiency": "91.5% typical",
+    "connection": "Bare board, with a 5 V standby output",
+    "datasheet": {
+      "url": "https://www.meanwell.com/Upload/PDF/EPP-400/EPP-400-SPEC.PDF",
+      "read": "2027-01-01"
+    }
+  },
+  {
+    "id": "mean-well-epp-500-12",
+    "name": "Mean Well EPP-500-12",
+    "type": "open-frame",
+    "rated_w": 499.2,
+    "no_airflow_w": 320.4,
+    "airflow_cfm": 25,
+    "amps_12v": 41.6,
+    "size_mm": [
+      127,
+      76.2,
+      41
+    ],
+    "efficiency": "91% typical",
+    "connection": "Bare board, with a 5 V standby output",
+    "datasheet": {
+      "url": "https://www.meanwell.com/Upload/PDF/EPP-500/EPP-500-SPEC.PDF",
+      "read": "2027-01-01"
+    }
+  },
+  {
+    "id": "mean-well-lrs-350-12",
+    "name": "Mean Well LRS-350-12",
+    "type": "enclosed",
+    "rated_w": 348,
+    "amps_12v": 29,
+    "size_mm": [
+      215,
+      115,
+      30
+    ],
+    "efficiency": "85% typical",
+    "connection": "Screw terminals for mains and 12 V",
+    "datasheet": {
+      "url": "https://www.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF",
+      "read": "2027-01-01"
+    },
+    "notes": "Built-in fan: on at 50 °C, off at 40 °C. Choose 115 V or 230 V with its switch before the first start.",
+    "prices": [
+      {
+        "amount": 20,
+        "currency": "USD",
+        "approx": true,
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L75",
+          "date": "2026-11-16"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mean-well-rsp-320-12",
+    "name": "Mean Well RSP-320-12",
+    "type": "enclosed",
+    "rated_w": 320.4,
+    "amps_12v": 26.7,
+    "size_mm": [
+      215,
+      115,
+      30
+    ],
+    "efficiency": "88% typical",
+    "connection": "Screw terminals for mains and 12 V",
+    "datasheet": {
+      "url": "https://www.meanwell.com/Upload/PDF/RSP-320/RSP-320-SPEC.PDF",
+      "read": "2027-01-01"
+    },
+    "notes": "Built-in fan."
+  },
+  {
+    "id": "mean-well-gst280a12-c6p",
+    "name": "Mean Well GST280A12-C6P",
+    "type": "desktop-adapter",
+    "rated_w": 252,
+    "amps_12v": 21,
+    "size_mm": [
+      220,
+      95,
+      46
+    ],
+    "connection": "Closed brick, 6-pin plug on a fixed cable",
+    "datasheet": {
+      "url": "https://www.meanwell.com/Upload/PDF/GST280A/GST280A-SPEC.PDF",
+      "read": "2027-01-01"
+    },
+    "notes": "252 W at 12 V, less than the 280 in its name. The GST280A24 version gives 24 V."
+  },
+  {
+    "id": "fsp500-30as",
+    "name": "FSP FSP500-30AS",
+    "type": "flex-atx",
+    "rated_w": 500,
+    "amps_12v": 40.41,
+    "connection": "PCIe 6+2 fits directly. 10-pin main plug: needs a switch or adapter on PS_ON",
+    "notes": "12 V current from resellers that read the label; we found no FSP data sheet. One guide gives 396 W on 12 V, which does not match 40.41 A.",
+    "sources": [
+      {
+        "url": "https://uk.computer-world.pro/fsp500-30as-flex-atx-500w-80plus-platinum-p-102983.html",
+        "read": "2027-01-01"
+      }
+    ],
+    "reports": [
+      {
+        "result": "failed",
+        "text": "Reports of units that died above about 350 W held for long, and of one at a strong GPU overclock.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L25",
+          "date": "2026-12-21"
+        }
+      }
+    ],
+    "prices": [
+      {
+        "amount": 15,
+        "currency": "USD",
+        "approx": true,
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L75",
+          "date": "2026-11-17"
+        },
+        "note": "before autumn 2026"
+      },
+      {
+        "amount": 70,
+        "max": 90,
+        "currency": "USD",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L75",
+          "date": "2026-11-17"
+        }
+      }
+    ]
+  },
+  {
+    "id": "metalfish-bd550m",
+    "name": "Metalfish Flex 500W (BD550M)",
+    "type": "flex-atx",
+    "rated_w": 500,
+    "size_mm": [
+      162,
+      81.5,
+      40.5
+    ],
+    "connection": "PCIe 6+2 fits directly, all cables unplug",
+    "notes": "Longer than the 150 mm Flex ATX size. Size and power from seller pages; the 12 V current is not stated there.",
+    "sources": [
+      {
+        "url": "https://manuals.plus/ae/1005009635573418",
+        "read": "2027-01-01"
+      }
+    ],
+    "reports": [
+      {
+        "result": "works",
+        "text": "63 W at the wall at idle, against 79 to 84 W for unbranded Flex units.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L104",
+          "date": "2026-02"
+        }
+      },
+      {
+        "result": "failed",
+        "text": "One report of melting under long loads with 40 CU.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L207",
+          "date": "2026-05"
+        }
+      },
+      {
+        "result": "shutdown",
+        "text": "One board switched off after about a second at every start; a third supply solved it.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/10-troubleshooting.md?plain=1#L65",
+          "date": "2026-12-21"
+        }
+      }
+    ]
+  },
+  {
+    "id": "metalfish-bd650m",
+    "name": "Metalfish Flex 600W (BD650M)",
+    "type": "flex-atx",
+    "rated_w": 600,
+    "connection": "PCIe 6+2 fits directly, all cables unplug",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L41",
+        "date": "2026-12-21"
+      }
+    ],
+    "reports": [
+      {
+        "result": "shutdown",
+        "text": "Several reports: its protection stops the start when only the PCIe 8-pin is connected.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L41",
+          "date": "2026-12-21"
+        }
+      }
+    ]
+  },
+  {
+    "id": "silverstone-fx500-g",
+    "name": "SilverStone FX500-G",
+    "type": "flex-atx",
+    "rated_w": 500,
+    "amps_12v": 41.67,
+    "size_mm": [
+      150,
+      81.5,
+      40.5
+    ],
+    "connection": "PCIe 6+2 fits directly, fixed cables. Needs a switch on the 24-pin plug",
+    "notes": "500 W continuous at 40 °C. The maker gives only a minimum noise of 20 dBA.",
+    "sources": [
+      {
+        "url": "https://www.silverstonetek.com/upload/sstedm/fx500-g/FX500-G-Product_Sheet-EN.pdf",
+        "read": "2027-01-01"
+      },
+      {
+        "url": "https://www.avadirect.com/FX500-80-PLUS-Gold-No-Modular-Flex-ATX-Power-Supply/Product/13621493",
+        "read": "2027-01-01"
+      }
+    ]
+  },
+  {
+    "id": "fsp-flexguru-pro-500",
+    "name": "FSP FlexGURU Pro 500W",
+    "type": "flex-atx",
+    "rated_w": 500,
+    "amps_12v": 41,
+    "size_mm": [
+      150,
+      81.5,
+      40.5
+    ],
+    "connection": "PCIe 6+2 fits directly. Needs a switch on the 24-pin plug",
+    "sources": [
+      {
+        "url": "https://www.fsplifestyle.com/PROP206004603/",
+        "read": "2027-01-01"
+      }
+    ],
+    "reports": [
+      {
+        "result": "works",
+        "text": "No trouble under stress with 8 cores and 40 CU, in place of a unit that caused random shutdowns.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L33",
+          "date": "2026-12-15"
+        }
+      }
+    ],
+    "prices": [
+      {
+        "amount": 130,
+        "currency": "EUR",
+        "approx": true,
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L33",
+          "date": "2026-12-15"
+        }
+      }
+    ]
+  },
+  {
+    "id": "apevia-itx-pfc500w",
+    "name": "Apevia ITX-PFC500W",
+    "type": "flex-atx",
+    "rated_w": 500,
+    "size_mm": [
+      165.6,
+      81.8,
+      41.2
+    ],
+    "connection": "PCIe 6+2 fits directly, all cables unplug. Needs a switch on the 24-pin plug",
+    "notes": "Size from the manual; shops list 160 × 74 × 36 to 41 mm. Shops disagree on the 12 V current: 33 A or 28 A, 396 or 336 W. The manual leaves it out.",
+    "sources": [
+      {
+        "url": "https://cdn.prod.website-files.com/5ced3cdc3850586f0800b1a0/69b472acae52d8e13e6bc654_ITX-PFC500W_%20user%E2%80%99s%20manual.pdf",
+        "read": "2027-01-01"
+      },
+      {
+        "url": "https://www.newegg.com/p/1HU-00D9-001K4",
+        "read": "2027-01-01"
+      },
+      {
+        "url": "https://www.walmart.com/ip/Apevia-ITX-PFC500W-Mini-ITX-Flex-ATX-1U-500W-Fully-Modular-Power-Supply-Full-Range-Active-PFC-90-264V-AC-POS-AIO-System-Desktop-Gaming-Server-Small-F/5629352877",
+        "read": "2027-01-01"
+      }
+    ],
+    "reports": [
+      {
+        "result": "works",
+        "text": "Used in two builds by the same maker, who calls its fan loud.",
+        "source": {
+          "url": "https://bc250.info/guides/power/",
+          "date": "2026-12-28"
+        }
+      }
+    ]
+  },
+  {
+    "id": "no-name-flex",
+    "name": "Unbranded Flex ATX units",
+    "type": "flex-atx",
+    "connection": "PCIe 6+2 fits directly",
+    "notes": "Sold under many names.",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L39",
+        "date": "2026-10-30"
+      }
+    ],
+    "reports": [
+      {
+        "result": "failed",
+        "text": "A unit sold as 350 W blew up after an hour of stress test. The board survived.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L46",
+          "date": "2026-10-24"
+        }
+      },
+      {
+        "result": "failed",
+        "text": "Reports of an uneven 12 V line that burnt the protection parts at J2000 and J2001.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L39",
+          "date": "2026-10-30"
+        }
+      },
+      {
+        "result": "shutdown",
+        "text": "Overcurrent protection at about 420 W at the wall.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L45",
+          "date": "2026-12-21"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hp-hstns-pl14",
+    "name": "HPE HSTNS-PL14 (460 W)",
+    "type": "server",
+    "rated_w": 460,
+    "connection": "Common Slot: breakout board or soldered wires",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L59",
+        "date": "2026-09-25"
+      }
+    ],
+    "reports": [
+      {
+        "result": "works",
+        "text": "One report of normal use.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L59",
+          "date": "2026-09-25"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hp-hstns-pl28",
+    "name": "HP HSTNS-PL28 (460 W)",
+    "type": "server",
+    "rated_w": 460,
+    "connection": "Common Slot: breakout board or soldered wires",
+    "notes": "One owner measured a lowest fan speed of 1500 RPM.",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/power-supply.md?plain=1#L1512",
+        "date": "2026-05-10"
+      }
+    ],
+    "reports": [
+      {
+        "result": "works",
+        "text": "Two reports of normal use.",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/power-supply.md?plain=1#L515",
+          "date": "2026-06-06"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hp-hstns-pc40",
+    "name": "HPE HSTNS-PC40 (500 W)",
+    "type": "server",
+    "rated_w": 500,
+    "connection": "Flex Slot: most breakout boards do not fit",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L60",
+        "date": "2026-09-25"
+      }
+    ]
+  },
+  {
+    "id": "dell-d750e-s7",
+    "name": "Dell D750E-S7 (750 W)",
+    "type": "server",
+    "rated_w": 750,
+    "connection": "Needs a signal from the Dell server",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L61",
+        "date": "2026-09-28"
+      }
+    ],
+    "reports": [
+      {
+        "result": "failed",
+        "text": "Two units of one owner switched off after about 10 s without the server.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L61",
+          "date": "2026-09-28"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sony-ps3-fat",
+    "name": "Sony PS3 supply (first models)",
+    "type": "console",
+    "rated_w": 382,
+    "amps_12v": 32,
+    "connection": "Taken from a console and wired by hand",
+    "notes": "Current and power from owners, not from a data sheet. Later models give less.",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L58",
+        "date": "2026-12-15"
+      }
+    ],
+    "reports": [
+      {
+        "result": "works",
+        "text": "One report with 40 CU at 1700 MHz and 8 cores at 3850 MHz, with an extra fan.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L58",
+          "date": "2026-12-15"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dell-da-2",
+    "name": "Dell DA-2 (220 W)",
+    "type": "desktop-adapter",
+    "rated_w": 220,
+    "connection": "Needs an 8-pin adapter",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L44",
+        "date": "2026-05"
+      }
+    ],
+    "reports": [
+      {
+        "result": "works",
+        "text": "One report with 40 CU, undervolted, at about 1700 MHz.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L44",
+          "date": "2026-05"
+        }
+      },
+      {
+        "result": "shutdown",
+        "text": "Too little for a GPU overclock to 2229 MHz at 1050 mV, on a 220 W supply of unstated model.",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/power-supply.md?plain=1#L381",
+          "date": "2025-08-12"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dell-d220p-d250ad",
+    "name": "Dell D220P-01 and D250AD-00",
+    "type": "desktop-adapter",
+    "connection": "Needs an 8-pin adapter",
+    "notes": "220 W and 250 W.",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L40",
+        "date": "2026-12-21"
+      }
+    ],
+    "reports": [
+      {
+        "result": "shutdown",
+        "text": "Reports of units that cut out or broke in games.",
+        "source": {
+          "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L40",
+          "date": "2026-12-21"
+        }
+      }
+    ]
+  },
+  {
+    "id": "corsair-sf450",
+    "name": "Corsair SF450",
+    "type": "sfx",
+    "rated_w": 450,
+    "connection": "PCIe 6+2 fits directly. Needs a switch on the 24-pin plug",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/power-supply.md?plain=1#L793",
+        "date": "2026-01-20"
+      }
+    ],
+    "reports": [
+      {
+        "result": "works",
+        "text": "One report of normal use.",
+        "source": {
+          "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/power-supply.md?plain=1#L793",
+          "date": "2026-01-20"
+        }
+      }
+    ]
+  }
+]
