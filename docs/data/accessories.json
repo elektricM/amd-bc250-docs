@@ -1,0 +1,694 @@
+[
+  {
+    "id": "tp-link-archer-tx10ub-nano",
+    "name": "TP-Link Archer TX10UB Nano",
+    "type": "wifi-bt",
+    "status": "works",
+    "text": "Wi-Fi and Bluetooth work on Bazzite without a driver (several reports). Put it in a USB 2.0 port.",
+    "chip": "Disputed: RTL8851BU or MT7921AU",
+    "standard": "Wi-Fi 6, BT 5.3",
+    "sources": [
+      {
+        "url": "https://bc250.info/guides/wifi-bluetooth/",
+        "date": "2026-12-28"
+      },
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L215",
+        "date": "2026-02-19"
+      },
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/09-wifi-and-peripherals.md?plain=1#L13",
+        "date": "2026-10-29"
+      },
+      {
+        "url": "https://www.tp-link.com/us/home-networking/usb-adapter/archer-tx10ub-nano/",
+        "read": "2027-01-01"
+      }
+    ]
+  },
+  {
+    "id": "ugreen-ax900",
+    "name": "UGREEN AX900",
+    "type": "wifi-bt",
+    "status": "partial",
+    "text": "Works on Bazzite. Wi-Fi drops of about 10 s that end by themselves.",
+    "chip": "MT7921AU, from one guide",
+    "standard": "Wi-Fi 6, BT 5.3",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/09-wifi-and-peripherals.md?plain=1#L14",
+        "date": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "id": "fenvi-fu-ax1800",
+    "name": "Fenvi FU-AX1800",
+    "type": "wifi-bt",
+    "status": "works",
+    "text": "Works on Bazzite (several reports).",
+    "chip": "MediaTek",
+    "standard": "Wi-Fi 6",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L217",
+        "date": "2026-04-07"
+      },
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/09-wifi-and-peripherals.md?plain=1#L15",
+        "date": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "id": "edup-ax3000m",
+    "name": "EDUP AX3000M",
+    "type": "wifi-bt",
+    "status": "works",
+    "text": "Listed as good under Linux.",
+    "chip": "MT7921AU, from one guide",
+    "standard": "Wi-Fi 6E",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/09-wifi-and-peripherals.md?plain=1#L16",
+        "date": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "id": "alfa-awus036axm",
+    "name": "ALFA AWUS036AXM",
+    "type": "wifi-bt",
+    "status": "works",
+    "text": "No driver needed (one report).",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L47",
+        "date": "2026-01-22"
+      }
+    ]
+  },
+  {
+    "id": "tp-link-archer-t2ub-nano",
+    "name": "TP-Link Archer T2UB Nano",
+    "type": "wifi-bt",
+    "status": "partial",
+    "text": "Wi-Fi works. Xbox and Switch Pro controllers lose their Bluetooth connection (one report).",
+    "chip": "Realtek",
+    "standard": "Wi-Fi 5, BT 4.2",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L15",
+        "date": "2026-02-28"
+      }
+    ]
+  },
+  {
+    "id": "tp-link-archer-tx35u-plus",
+    "name": "TP-Link Archer TX35U Plus",
+    "type": "wifi-bt",
+    "status": "partial",
+    "text": "Problems reported; uses the rtw89 driver.",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/09-wifi-and-peripherals.md?plain=1#L35",
+        "date": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "id": "brostrend-ax1800",
+    "name": "BrosTrend AX1800",
+    "type": "wifi-bt",
+    "status": "partial",
+    "text": "High latency and lost connections on Bazzite (one report).",
+    "standard": "Wi-Fi 6",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L219",
+        "date": "2026-04-01"
+      }
+    ]
+  },
+  {
+    "id": "tp-link-ax1800-nano",
+    "name": "TP-Link AX1800 Nano",
+    "type": "wifi-bt",
+    "status": "partial",
+    "text": "High latency and lost connections on Bazzite (one report).",
+    "standard": "Wi-Fi 6",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L219",
+        "date": "2026-04-01"
+      }
+    ]
+  },
+  {
+    "id": "aic8800-ax900",
+    "name": "Unbranded \"AX900\" sticks with AIC8800",
+    "type": "wifi-bt",
+    "status": "partial",
+    "text": "Linux has no driver for this chip. One must be built by hand and again after kernel updates.",
+    "chip": "AIC8800",
+    "sources": [
+      {
+        "url": "https://bc250.info/guides/wifi-bluetooth/",
+        "date": "2026-12-28"
+      },
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/09-wifi-and-peripherals.md?plain=1#L37",
+        "date": "2026-09-30"
+      },
+      {
+        "url": "https://github.com/shenmintao/aic8800d80",
+        "read": "2027-01-01"
+      }
+    ]
+  },
+  {
+    "id": "digma-dwa-bt5-ac600c",
+    "name": "Digma DWA-BT5-AC600C",
+    "type": "wifi-bt",
+    "status": "works",
+    "text": "Worked at the first try (one report).",
+    "chip": "Realtek",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/10-wifi-bt.md?plain=1#L34",
+        "date": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "id": "tp-link-ub500",
+    "name": "TP-Link UB500 and UB500 Plus",
+    "type": "bluetooth",
+    "status": "works",
+    "text": "Bluetooth only.",
+    "standard": "BT 5.0 or 5.3",
+    "sources": [
+      {
+        "url": "https://bc250.info/guides/wifi-bluetooth/",
+        "date": "2026-12-28"
+      },
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/09-wifi-and-peripherals.md?plain=1#L55",
+        "date": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "id": "tp-link-ub600",
+    "name": "TP-Link UB600",
+    "type": "bluetooth",
+    "status": "partial",
+    "text": "Needs a rebuilt btusb driver on Bazzite and other image-based Fedora systems.",
+    "chip": "RTL8761BU",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/09-wifi-and-peripherals.md?plain=1#L58",
+        "date": "2026-07"
+      }
+    ]
+  },
+  {
+    "id": "edup-ep-b3536",
+    "name": "EDUP EP-B3536",
+    "type": "bluetooth",
+    "status": "works",
+    "text": "Used for Bluetooth (one report).",
+    "standard": "BT 5.0",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L205",
+        "date": "2025-07-09"
+      }
+    ]
+  },
+  {
+    "id": "ugreen-bluetooth-stick",
+    "name": "UGREEN Bluetooth stick",
+    "type": "bluetooth",
+    "status": "partial",
+    "text": "Works in a USB 2.0 port, not in a USB 3.0 port (one report).",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/16-usb-peripherals.md?plain=1#L160",
+        "date": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "id": "ugreen-8k-dp-hdmi",
+    "name": "UGREEN 8K DP to HDMI, active",
+    "type": "video-adapter",
+    "status": "works",
+    "text": "Silent on kernels without the DisplayPort audio fix. HDMI-CEC works. Its bridge chip differs between reports: Realtek RTD2173 or CH7218.",
+    "max_mode": "4K 60 checked; one report of 4K 120 with VRR, one of no more than 4K 60",
+    "sound": "Yes, with the audio fix",
+    "hdr": "Yes, one report",
+    "vrr": "Depends on its firmware",
+    "sources": [
+      {
+        "url": "https://elektricm.github.io/amd-bc250-docs/hardware/display/",
+        "read": "2027-01-01"
+      },
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/08-display-and-audio.md?plain=1#L81",
+        "date": "2026-12-21"
+      },
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/display.md?plain=1#L109",
+        "date": "2026-06-11"
+      }
+    ]
+  },
+  {
+    "id": "cable-matters-102101",
+    "name": "Cable Matters 102101 DP to HDMI, active",
+    "type": "video-adapter",
+    "status": "works",
+    "text": "The VRR report is from a kernel with the DSC patch.",
+    "max_mode": "Rated 4K 120",
+    "sound": "No, on a kernel without the audio fix",
+    "vrr": "Yes, one report",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/08-display-and-audio.md?plain=1#L92",
+        "date": "2026-09-13"
+      },
+      {
+        "url": "https://elektricm.github.io/amd-bc250-docs/hardware/display/",
+        "read": "2027-01-01"
+      },
+      {
+        "url": "https://bc250.info/guides/hdmi/",
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  {
+    "id": "club3d-dp-hdmi",
+    "name": "Club3D DP to HDMI, active",
+    "type": "video-adapter",
+    "status": "works",
+    "text": "Silent on kernels without the DisplayPort audio fix.",
+    "max_mode": "4K 120",
+    "sound": "Yes, with the audio fix",
+    "sources": [
+      {
+        "url": "https://elektricm.github.io/amd-bc250-docs/hardware/display/",
+        "read": "2027-01-01"
+      }
+    ]
+  },
+  {
+    "id": "startech-dp-hdmi",
+    "name": "StarTech DP to HDMI, active",
+    "type": "video-adapter",
+    "status": "partial",
+    "text": "Not tested again since the audio fix.",
+    "sound": "No, on a kernel without the audio fix",
+    "sources": [
+      {
+        "url": "https://elektricm.github.io/amd-bc250-docs/hardware/display/",
+        "read": "2027-01-01"
+      }
+    ]
+  },
+  {
+    "id": "ugreen-4k-dp-hdmi",
+    "name": "UGREEN 4K DP to HDMI, passive",
+    "type": "video-adapter",
+    "status": "works",
+    "text": "HDR is disputed: one report says yes, two say no.",
+    "max_mode": "4K 60 in one report; rated 4K 30, 1440p 60, 1080p 120",
+    "sound": "Yes",
+    "hdr": "Disputed",
+    "vrr": "No",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/08-display-and-audio.md?plain=1#L23",
+        "date": "2026-08"
+      },
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/display.md?plain=1#L171",
+        "date": "2026-01-22"
+      },
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/display.md?plain=1#L115",
+        "date": "2026-06-15"
+      }
+    ]
+  },
+  {
+    "id": "jsaux-dp-hdmi",
+    "name": "JSAUX DP to HDMI, passive",
+    "type": "video-adapter",
+    "status": "works",
+    "text": "Usually only 30 Hz at 4K.",
+    "max_mode": "1080p 120, 1440p 60",
+    "sound": "Yes",
+    "sources": [
+      {
+        "url": "https://bc250.info/guides/hdmi/",
+        "date": "2026-12-28"
+      },
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L59",
+        "date": "2026-05-01"
+      }
+    ]
+  },
+  {
+    "id": "amazon-basics-dp-hdmi-cable",
+    "name": "Amazon Basics DP to HDMI cable",
+    "type": "video-adapter",
+    "status": "works",
+    "max_mode": "1440p 60",
+    "sound": "Yes",
+    "hdr": "No",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/display.md?plain=1#L131",
+        "date": "2026-04-30"
+      }
+    ]
+  },
+  {
+    "id": "benfei-dp-hdmi-21",
+    "name": "Benfei DP to HDMI 2.1, active",
+    "type": "video-adapter",
+    "status": "partial",
+    "text": "The silent report is from April 2026, before the audio fix was common.",
+    "max_mode": "1440p 120",
+    "sound": "No, one report",
+    "hdr": "Yes, one report",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/display.md?plain=1#L131",
+        "date": "2026-04-30"
+      }
+    ]
+  },
+  {
+    "id": "belsis-dp-hdmi",
+    "name": "Belsis DP to HDMI",
+    "type": "video-adapter",
+    "status": "works",
+    "text": "Clean 7.1 sound (one report).",
+    "max_mode": "4K 60",
+    "sound": "Yes",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L37",
+        "date": "2026-01-08"
+      }
+    ]
+  },
+  {
+    "id": "silver-monkey-dp-hdmi",
+    "name": "Silver Monkey DP 1.2 to HDMI cable, passive",
+    "type": "video-adapter",
+    "status": "works",
+    "text": "Sold as 4K 30 (one report).",
+    "max_mode": "4K 60, 3440 × 1440 at 120",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/display.md?plain=1#L167",
+        "date": "2026-02-03"
+      }
+    ]
+  },
+  {
+    "id": "startech-mst14dp122dp",
+    "name": "StarTech MST14DP122DP",
+    "type": "mst-hub",
+    "status": "works",
+    "text": "Two separate screens, DisplayPort.",
+    "sound": "Yes",
+    "sources": [
+      {
+        "url": "https://elektricm.github.io/amd-bc250-docs/hardware/display/",
+        "read": "2027-01-01"
+      }
+    ]
+  },
+  {
+    "id": "startech-mst14dp122hd",
+    "name": "StarTech MST14DP122HD",
+    "type": "mst-hub",
+    "status": "works",
+    "text": "Two separate screens, HDMI, on Bazzite (one report).",
+    "sound": "Yes",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/08-display-and-audio.md?plain=1#L112",
+        "date": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "monoprice-21972",
+    "name": "Monoprice 21972",
+    "type": "mst-hub",
+    "status": "partial",
+    "text": "Both screens show the same picture.",
+    "sound": "Yes",
+    "sources": [
+      {
+        "url": "https://elektricm.github.io/amd-bc250-docs/hardware/display/",
+        "read": "2027-01-01"
+      }
+    ]
+  },
+  {
+    "id": "crucial-p310",
+    "name": "Crucial P310",
+    "type": "storage",
+    "status": "works",
+    "text": "About 1 GB/s, the limit of the slot.",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/09-wifi-and-peripherals.md?plain=1#L74",
+        "date": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "id": "crucial-p3",
+    "name": "Crucial P3",
+    "type": "storage",
+    "status": "works",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/09-wifi-and-peripherals.md?plain=1#L73",
+        "date": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "id": "crucial-p5-plus",
+    "name": "Crucial P5 Plus",
+    "type": "storage",
+    "status": "works",
+    "text": "About 1 GB/s, the limit of the slot.",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/09-wifi-and-peripherals.md?plain=1#L72",
+        "date": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "id": "kingston-sns41",
+    "name": "Kingston SNS41 (M.2 SATA)",
+    "type": "storage",
+    "status": "partial",
+    "text": "Works. The SteamOS installer looks for an NVMe drive and does not find it.",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/16-usb-peripherals.md?plain=1#L122",
+        "date": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "id": "asm1166-m2-sata",
+    "name": "ASM1166 M.2 to SATA card",
+    "type": "storage",
+    "status": "works",
+    "text": "Linux finds the drives. An owner who tested older cards could not start from them.",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/16-usb-peripherals.md?plain=1#L110",
+        "date": "2026-12-21"
+      },
+      {
+        "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/60",
+        "date": "2026-09-30"
+      }
+    ]
+  },
+  {
+    "id": "ph516-m2-sata",
+    "name": "PH516 M.2 to SATA card, 6 ports",
+    "type": "storage",
+    "status": "fails",
+    "text": "The card shows up, the drives do not (two reports).",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/16-usb-peripherals.md?plain=1#L87",
+        "date": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "id": "sata-carrier",
+    "name": "BC-250 SATA carrier board",
+    "type": "storage",
+    "status": "partial",
+    "text": "Adds a SATA port next to the M.2 slot. Needs soldering on 1 × 0.5 mm parts.",
+    "sources": [
+      {
+        "url": "https://github.com/DatGuyBarney/bc250-Sata-carrier-boards/blob/ee8055be3e5d8dc0c7a3eb6e5e569736e7eaff7e/README.md?plain=1#L5",
+        "date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "sound-blaster-play-3",
+    "name": "Creative Sound Blaster Play! 3",
+    "type": "audio",
+    "status": "works",
+    "text": "One report.",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L165",
+        "date": "2026-02-12"
+      }
+    ]
+  },
+  {
+    "id": "sabrent-au-emcb",
+    "name": "Sabrent AU-EMCB",
+    "type": "audio",
+    "status": "works",
+    "text": "One report.",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/09-wifi-and-peripherals.md?plain=1#L90",
+        "date": "2026-05-11"
+      }
+    ]
+  },
+  {
+    "id": "apple-usb-c-35",
+    "name": "Apple USB-C to 3.5 mm adapter",
+    "type": "audio",
+    "status": "works",
+    "text": "With a USB-A to C adapter (one report).",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L167",
+        "date": "2026-02-23"
+      }
+    ]
+  },
+  {
+    "id": "steam-controller-dongle",
+    "name": "Valve Steam Controller and its receiver",
+    "type": "controller",
+    "status": "works",
+    "text": "One report.",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L147",
+        "date": "2025-10-26"
+      }
+    ]
+  },
+  {
+    "id": "hori-steam-controller",
+    "name": "Hori controller for Steam and its receiver",
+    "type": "controller",
+    "status": "fails",
+    "text": "One report.",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/wifi-bt.md?plain=1#L147",
+        "date": "2025-10-26"
+      }
+    ]
+  },
+  {
+    "id": "gamesir-t4-kaleid",
+    "name": "GameSir T4 Kaleid",
+    "type": "controller",
+    "status": "works",
+    "text": "With its own 2.4 GHz receiver (one report).",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/16-usb-peripherals.md?plain=1#L159",
+        "date": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "id": "flydigi-direwolf-4",
+    "name": "Flydigi Direwolf 4",
+    "type": "controller",
+    "status": "works",
+    "text": "By cable, Bluetooth or its receiver.",
+    "sources": [
+      {
+        "url": "https://bc250.info/guides/wifi-bluetooth/",
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  {
+    "id": "mosfet-party-adapter",
+    "name": "mosfet.party PSU adapter",
+    "type": "power-control",
+    "status": "works",
+    "text": "Switches an ATX or FSP500-30AS supply on and off with the board. No soldering on the board.",
+    "sources": [
+      {
+        "url": "https://github.com/mosfetparty/bc250-psu-adapter",
+        "read": "2027-01-01"
+      },
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L247",
+        "date": "2026-03"
+      }
+    ]
+  },
+  {
+    "id": "markownik-fsp500-adapter",
+    "name": "FSP500-30AS adapter by markownik",
+    "type": "power-control",
+    "status": "works",
+    "text": "Build it yourself. Takes fan power from the supply, with a 1.5 A resettable fuse, and uses the board header only as a signal.",
+    "sources": [
+      {
+        "url": "https://github.com/markownik/fsp500-30as-bc250/blob/86bca4f2ae922d8c966653f5ba9ad7035ab5450b/README.md?plain=1#L3",
+        "date": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "id": "bc250-esp32-switch",
+    "name": "bc250-esp32-switch",
+    "type": "power-control",
+    "status": "works",
+    "text": "ESP32-C3 on an ATX supply: button, start by Bluetooth controller. Reads the board state from TPMS1 pin 9.",
+    "sources": [
+      {
+        "url": "https://github.com/Thunkar/bc250-esp32-switch",
+        "read": "2027-01-01"
+      }
+    ]
+  }
+]

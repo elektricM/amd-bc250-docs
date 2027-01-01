@@ -97,6 +97,33 @@ python3 .github/fetch_case_pictures.py
 
 Without it the case shows a neutral box instead of its picture. Only add designs you have seen yourself. Mark anything unverified as such in the description.
 
+## Add a row to a data table
+
+Each table is one file in `docs/data/`. A row is one entry in it, and the page is built from the file.
+
+| File | Page |
+|---|---|
+| `power-supplies.json` | [Power Supply Data](https://elektricm.github.io/amd-bc250-docs/hardware/power-supplies/) |
+| `cooling.json` | [Cooler Data](https://elektricm.github.io/amd-bc250-docs/hardware/cooler-data/) |
+| `accessories.json` | [Accessories](https://elektricm.github.io/amd-bc250-docs/hardware/accessories/) |
+| `prices.json` | [Buying a Board](https://elektricm.github.io/amd-bc250-docs/hardware/buying/) |
+| `bios.json` | [BIOS Versions](https://elektricm.github.io/amd-bc250-docs/bios/versions/) |
+| `faults.json` | [Faults and Repairs](https://elektricm.github.io/amd-bc250-docs/troubleshooting/repairs/) |
+
+- Copy a similar entry and change it. The allowed fields are in the `-schema.json` file next to it.
+- Every entry needs a source with its `date`, or with `read` (the day you read it) when the page has no date.
+- Leave out what the source does not say. Do not guess and do not work out averages.
+- Temperatures need the load, and the clocks if you know them.
+- One person's experience is "one report". Do not name private persons.
+
+Check your change from the root of the repo:
+
+```bash
+pip install -r requirements.txt
+python3 .github/validate_data.py
+mkdocs build --strict
+```
+
 ## Documentation Structure
 
 ```

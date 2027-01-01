@@ -41,17 +41,19 @@ Real-world power measurements from community testing:
 
 ### PSU Headroom Under Sustained Load
 
-The peak board draws in the table above translate to roughly 280-300 W at the wall once you account for PSU efficiency. For the recommended 300 W options (Mean Well LOP-300-12, FlexATX 500W variants), this means:
+The peak board draws in the table above translate to roughly 280-300 W at the wall once you account for PSU efficiency. For some common supplies, this means:
 
-| PSU | Continuous rating | Headroom at 220 W board / ~280 W wall |
+| PSU | Continuous rating | Load with a 220 W board |
 |-----|-------------------|----------------------------------------|
-| Mean Well LOP-300-12 | 300 W (12 V × 25 A) with about 11 CFM of air over it, **180 W (15 A) without a fan** | With a fan: 93% load, no margin for transients. Without: over rated capacity |
-| FSP FSP500-30AS (FlexATX 500W) | 500 W (12 V rail ~40 A) | 56% load, comfortable |
-| Dell D220P / D250AD | 220-250 W | **Over rated capacity**, do not use |
+| Mean Well LOP-300-12 | 300 W (25 A) with about 11 CFM of air over it, **180 W (15 A) without a fan** | 73% with a fan, **over its rating without one** |
+| FSP FSP500-30AS (FlexATX 500W) | 500 W (12 V rail ~40 A) | 44%, comfortable |
+| Dell D220P / D250AD | 220-250 W | 88 to 100%, no margin: do not use |
 
 A 300 W PSU works for stock 24 CU gaming and for capped 40 CU (1500 MHz) compute, but it's borderline for sustained 40 CU at 2 GHz. If you plan to run sustained full-CU compute loads (LLM serving, long stable-diffusion batches), a 500 W FlexATX or a 400 W+ ATX is the safer floor.
 
 ## Recommended PSU Options
+
+Data sheet values, sizes and reports for each model are in the [power supply table](power-supplies.md).
 
 !!!danger "Avoid Low-Wattage PSUs"
     Dell D220P-01 and D250AD-00 PSUs are **NOT RECOMMENDED** despite appearing cheap. At 220W/250W, they are insufficient for the BC-250's peak loads and have been reported to "cut out or even break" under gaming loads. 300W or more on the 12V rail is recommended for reliable operation (250W is the absolute minimum).
@@ -60,8 +62,9 @@ A 300 W PSU works for stock 24 CU gaming and for capped 40 CU (1500 MHz) compute
 
 **Specifications:**
 - **Model:** Mean Well LOP-300-12
-- **Output:** 12V @ 25A (300W) with 10.98 CFM of forced air, 12V @ 15A (180W) without ([datasheet](https://www.meanwell.com/Upload/PDF/LOP-300/LOP-300-SPEC.PDF))
-- **Form Factor:** Open frame
+- **Output:** 12V @ 25A (300W) with 10.98 CFM of air over it, 15A (180W) without a fan ([data sheet](https://www.meanwell.com/Upload/PDF/LOP-300/LOP-300-SPEC.PDF))
+- **Peak:** 37.5A for 3 seconds
+- **Form Factor:** Open frame, 101.6 x 50.8 x 25.4mm
 - **Pros:** High quality, medical-grade, reliable
 - **Cons:** Requires custom mounting and wiring
 
@@ -81,7 +84,7 @@ A 300 W PSU works for stock 24 CU gaming and for capped 40 CU (1500 MHz) compute
 
 **Specifications:**
 - **Form Factor:** FlexATX (150mm x 81.5mm x 40.5mm)
-- **Output:** 500W total, ~300W on 12V rail
+- **Output:** 500W total. Some units give nearly all of it on 12V (FSP500-30AS: 40A), others less, so read the label
 - **Pros:** Standard ATX connectors, compact, modular options available
 - **Cons:** Fan can be loud
 

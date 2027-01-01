@@ -92,8 +92,8 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 #### Fan Headers
 
 - **Primary Fan:** 1x 4-pin PWM header (J1)
-- **Secondary Fan:** J4003, a 2x8 multi-fan header for up to five 80mm rack fans (see [Pinouts](pinouts.md#j4003-multi-fan-header))
-- **Voltage:** 12V
+- **More Fans:** J4003 carries the PWM and speed signals for five fans, without 12V (see [Pinouts](pinouts.md#j4003-multi-fan-header))
+- **Voltage:** 12V on J1 only. Its current limit is not published, see [what each header can supply](pinouts.md#header-limits)
 - **Control:** PWM (Pulse Width Modulation)
 
 !!!tip "Fan Control"

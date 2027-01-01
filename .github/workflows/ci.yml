@@ -41,6 +41,9 @@ jobs:
       - name: Validate case catalogue
         run: python3 .github/validate_cases.py
 
+      - name: Validate data tables
+        run: python3 .github/validate_data.py
+
       - name: Build site
         run: mkdocs build --strict
 

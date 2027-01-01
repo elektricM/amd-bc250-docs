@@ -16,7 +16,7 @@ The BC-250 requires active cooling for gaming and desktop use. This guide covers
     The stock heatsink is designed for rack airflow, not desktop use. Add a fan for gaming workloads.
 
 !!!info "Backplate VRAM Cooling Recommended"
-    The BC-250 has VRAM chips on the backplate with no temperature sensor. Ensuring airflow over the backplate is recommended, especially for sustained gaming. Pixel artifacts during gaming can indicate VRAM overheating. Many community builds work fine with basic case airflow over the backplate — a dedicated backplate fan is ideal but not strictly required if your case has decent airflow.
+    The BC-250 has VRAM chips on the backplate. Linux shows no temperature for them by default. [bc250-memory-dkms](https://github.com/Hexxeh/bc250-memory-dkms) can read it, but it changes the running SMU firmware, was made for BIOS P3.00 and can crash the system. Ensuring airflow over the backplate is recommended, especially for sustained gaming. Pixel artifacts during gaming can indicate VRAM overheating. Many community builds work fine with basic case airflow over the backplate — a dedicated backplate fan is ideal but not strictly required if your case has decent airflow.
 
 ## Temperature Targets
 
@@ -57,15 +57,17 @@ For 24 CU stock at gaming workloads the dual P12 Max is comfortable. The thermal
 
 ## Recommended Cooling Solutions
 
+All coolers with their mounts and reported temperatures are in the [cooler table](cooler-data.md).
+
 ### Option 1: Arctic P12 Max / P12 Pro (Most Popular)
 
 **Specifications:**
 - **Model:** Arctic P12 Max or P12 Pro
 - **Size:** 120mm x 25mm
-- **Speed:** Up to 3300 RPM (Max), 2100 RPM (Pro)
-- **Static Pressure:** 4.35 mm H2O (P12 Max, from the [Arctic product page](https://www.arctic.de/en/P12-Max/ACFAN00280A)); see the Arctic spec sheet for the P12 Pro
-- **Airflow:** 73.3 CFM (Max), 68.9 CFM (Pro)
-- **Noise:** 52.5 dB(A) at max (Max), 37.8 dB(A) at max (Pro)
+- **Speed:** Up to 3300 RPM (Max), 3000 RPM (Pro)
+- **Static Pressure:** 4.35 mm H2O ([Max](https://www.arctic.de/en/P12-Max/ACFAN00280A)), 6.9 mm H2O ([Pro PST](https://www.arctic.de/media/2c/de/c6/1750758983/Spec_Sheet_P12_Pro_PST_EN.pdf))
+- **Airflow:** 81 CFM (Max), 77 CFM (Pro)
+- **Current:** 0.33 A (Pro)
 
 **Performance:**
 - GPU temps: 65-75°C during gaming
@@ -142,7 +144,8 @@ For 24 CU stock at gaming workloads the dual P12 Max is comfortable. The thermal
 
 **Wiring:**
 - Use fan splitter cable for single PWM control
-- Or connect second fan to J4003 header
+- Or take 12V for the second fan from the power supply and its PWM and speed signals from J4003, which has [no 12V](pinouts.md#j4003-multi-fan-header)
+- For three fans or a pump, see [what the fan header can supply](pinouts.md#header-limits)
 
 !!!tip "Best Practice"
     Dual fan setups give the best thermal results. Recommended for heavy gaming or overclocking.
@@ -168,6 +171,16 @@ Some users have successfully mounted AM4 tower coolers:
 !!!warning "Advanced Modification"
     Tower cooler conversions require fabricating custom mounting brackets. Not recommended for beginners.
 
+### Liquid Coolers { #liquid-coolers }
+
+Liquid coolers need a printed adapter. Models, mounts and temperatures are in the [cooler table](cooler-data.md).
+
+- **Voltage converters and memory:** the stock heatsink also cools the converters, a liquid cooler does not. Put heatsinks and a fan on them, and keep air moving over the back. One board with a 240 mm cooler switched off in FurMark after two minutes with its [converters at about 100 °C](https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/04-cooling-guide.md?plain=1#L341).
+- **Pump:** run it on its own channel at a steady high speed. On a splitter with the fans, a fan curve slows the pump too, and all of them load [one header](pinouts.md#header-limits).
+- **Pressure:** the designer of the NexGen3D mount uses springs with even tension and a brace on the back, and takes [more than 67 °C](https://github.com/NexGen-3D-Printing/SteamMachine/discussions/90) with a 240 mm cooler as a sign of a bad mount.
+- **Paste:** use paste or PTM7950 on the chip, not putty. One owner went from [90 to 66 °C](https://github.com/NexGen-3D-Printing/SteamMachine/discussions/90) with that change.
+- **Air in the loop:** the pump must not be the [highest point](https://www.technewstoday.com/aio-pump-noise/) of the loop.
+
 ## Backplate VRAM Cooling Solutions
 
 The VRAM chips on the backplate benefit from active cooling, especially under sustained load. If you see pixel artifacts during gaming, VRAM temps may be the cause.
@@ -190,7 +203,7 @@ The VRAM chips on the backplate benefit from active cooling, especially under su
 - Mount 80mm fan with spacers positioned to blow directly over backplate
 - Fan can be mounted inside case pointed at backplate
 - Ideal: 80mm fan at 50-100% speed continuously
-- Can use J4003 header or fan splitter
+- Can use a fan splitter, or J4003 for the signals with 12V from the power supply
 
 !!!success "Best Practice"
     Combine thermal pads + rear airflow for optimal backplate temperatures. At minimum, ensure active airflow over the backplate surface.
@@ -244,7 +257,7 @@ The thermal paste on used BC-250 boards is often dried out.
 - Thermalright TFX (budget option)
 
 **Application Method:**
-1. Remove heatsink (4 screws)
+1. Remove heatsink (4 screws). Keep the thin plastic washer under each screw: without them the heatsink does not touch the chip
 2. Clean old paste with isopropyl alcohol
 3. Apply small dot (pea-sized) of new paste to APU die
 4. Remount heatsink with even pressure
@@ -421,7 +434,7 @@ Recommended fans (Arctic P12 Max, Noctua NF-A12x25, Arctic P14 PWM) are compared
 
 **Causes:**
 - Fan not connected
-- Wrong header (use J1 or J4003)
+- Wrong header: only J1 (CPU_FAN1) has 12V
 - Fan header disabled in BIOS
 - Faulty fan
 

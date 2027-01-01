@@ -200,18 +200,6 @@ sudo flashrom -p ch341a_spi -v P3.00_mod.bin
 - Check for other hardware damage
 - May need professional repair
 
-### Method 4: Dual BIOS (If Available)
-
-**Some BC-250 boards may have dual BIOS:**
-
-1. Locate BIOS switch (small switch near BIOS chip)
-2. Power off board
-3. Toggle switch to backup BIOS
-4. Boot from backup BIOS
-5. Reflash main BIOS from within working system
-
-**Note:** Not all BC-250 boards have dual BIOS. Check your specific board.
-
 ## Prevention
 
 ### Before Flashing
@@ -322,14 +310,7 @@ sudo flashrom -p ch341a_spi -v backup_$(date +%Y%m%d).bin
 
 ### Stock BIOS
 
-**P2.11 (Stock):**
-- Original BIOS from mining use
-- Limited options
-- 8GB/8GB or 12GB/4GB fixed splits only
-
-**P3.00 (Stock):**
-- Updated official BIOS
-- Still limited compared to modded version
+All stock versions are listed in [BIOS Versions](versions.md).
 
 ### Verifying BIOS Files
 

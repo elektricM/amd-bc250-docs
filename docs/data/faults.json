@@ -1,0 +1,229 @@
+[
+  {
+    "id": "washers-lost",
+    "symptom": "90 °C or more at idle, or the board switches off seconds after the start, after work on the heatsink",
+    "cause": "One of the four thin plastic washers under the spring screws is missing, or a pad is too thick. The heatsink does not touch the chip.",
+    "fix": "Put the four washers back, use pads as thick as the old ones and tighten the screws crosswise, a little at a time.",
+    "evidence": "several",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/04-cooling-guide.md?plain=1#L42",
+        "date": "2026-01-23"
+      },
+      {
+        "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/91",
+        "date": "2026-09-08"
+      },
+      {
+        "url": "https://bc250.info/troubleshooting/",
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  {
+    "id": "cold-heatsink",
+    "symptom": "The chip goes from 50 to 95 °C in a second and the heatsink stays cold",
+    "cause": "Bad contact between chip and cooler",
+    "fix": "Mount the cooler again with new paste and even pressure.",
+    "evidence": "one",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/10-troubleshooting.md?plain=1#L819",
+        "date": "2026-09-29"
+      }
+    ]
+  },
+  {
+    "id": "fan-header-12v",
+    "symptom": "The fan on CPU_FAN1 does not turn and the board still runs",
+    "cause": "The 12 V line to the header is burnt, after too many fans or a short",
+    "fix": "Take 12 V and ground for the fans from the power supply, and the PWM and speed wires from J4003. See the fan header limits.",
+    "evidence": "one",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/04-cooling-guide.md?plain=1#L273",
+        "date": "2026-09-30"
+      }
+    ]
+  },
+  {
+    "id": "smd-knocked-off",
+    "symptom": "No picture after work on the fins",
+    "cause": "Small parts next to the M.2 slot or the fan connector were knocked off",
+    "fix": "Look at the board with a magnifier and solder the missing parts. Always take the heatsink off before you work on it.",
+    "evidence": "several",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/hardware.md?plain=1#L55",
+        "date": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/hardware.md?plain=1#L625",
+        "date": "2026-06-11"
+      }
+    ]
+  },
+  {
+    "id": "q11-missing",
+    "symptom": "Fans and light on, no picture, or random switch-offs",
+    "cause": "The small transistor Q11 near the Nuvoton chip has come off",
+    "fix": "Solder a new one. The reports name different part types, so check the part against a working board first.",
+    "evidence": "several",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/10-troubleshooting.md?plain=1#L31",
+        "date": "2026-06"
+      },
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/hardware.md?plain=1#L1368",
+        "date": "2026-02-27"
+      }
+    ]
+  },
+  {
+    "id": "slow-power-on",
+    "symptom": "The board takes minutes to start after a long time without power",
+    "cause": "A part next to the fan connector does not let 12 V through quickly",
+    "fix": "Needs measuring and soldering; no replacement part is confirmed.",
+    "evidence": "several",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/hardware.md?plain=1#L1279",
+        "date": "2026-05-30"
+      }
+    ]
+  },
+  {
+    "id": "memory-solder",
+    "symptom": "Green screen during an install, again and again",
+    "cause": "Broken solder joints under memory chips",
+    "fix": "New solder balls on the memory chips. One owner did it and replaced one chip; the board then ran day and night.",
+    "evidence": "one",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/10-troubleshooting.md?plain=1#L186",
+        "date": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "id": "memory-timing",
+    "symptom": "Starts on some days and not on others",
+    "cause": "The memory no longer manages its full speed at the start",
+    "fix": "A script sets slower memory timing at the start. Six clean starts out of six for one owner.",
+    "evidence": "one",
+    "sources": [
+      {
+        "url": "https://github.com/Dream-Cypher/bc250-memory-timing-boot-fix",
+        "read": "2027-01-01"
+      },
+      {
+        "url": "https://bc250.info/troubleshooting/",
+        "date": "2026-12-28"
+      }
+    ]
+  },
+  {
+    "id": "weak-core",
+    "symptom": "Crashes on every system, also with a better power supply",
+    "cause": "One CPU core fails under load",
+    "fix": "Find it with MemTest86+, one core at a time, and keep it switched off in Linux.",
+    "evidence": "one",
+    "sources": [
+      {
+        "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/101",
+        "date": "2026-10-08"
+      }
+    ]
+  },
+  {
+    "id": "usb-dead",
+    "symptom": "No USB device works, not even in the BIOS",
+    "cause": "The 5 V line for USB is down, or a data line is broken",
+    "fix": "Measure 5 V at a port. A powered hub helps when only the 5 V is missing.",
+    "evidence": "one",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/10-troubleshooting.md?plain=1#L768",
+        "date": "2026-10-09"
+      }
+    ]
+  },
+  {
+    "id": "usb-weak",
+    "symptom": "Keyboard or mouse drops out when a second device is added",
+    "cause": "The 5 V for USB falls under load: 4.3 V with one device and 2.3 to 3.2 V with two, on one board",
+    "fix": "Use a hub with its own power supply.",
+    "evidence": "several",
+    "sources": [
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/16-usb-peripherals.md?plain=1#L25",
+        "date": "2026-12-21"
+      }
+    ]
+  },
+  {
+    "id": "cmos-cap",
+    "symptom": "Dead after new paste",
+    "cause": "The jumper cap of CLRCMOS1 was lost during the work",
+    "fix": "Put a cap on pins 1 and 2 of CLRCMOS1.",
+    "evidence": "one",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/10-troubleshooting.md?plain=1#L811",
+        "date": "2026-09-27"
+      }
+    ]
+  },
+  {
+    "id": "plug-melted",
+    "symptom": "Brown or melted 8-pin plug",
+    "cause": "Around 300 W for a long time through one plug, or a poor cable",
+    "fix": "Replace plug and cable. Lower the power, or share the load with J2000 and J2001.",
+    "evidence": "several",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/03-power-supply-guide.md?plain=1#L146",
+        "date": "2026-10-03"
+      },
+      {
+        "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/14",
+        "date": "2026-07-12"
+      }
+    ]
+  },
+  {
+    "id": "vrm-trip",
+    "symptom": "Switches off or goes black in FurMark after minutes with a cool chip",
+    "cause": "The voltage converters reach about 100 °C: under a liquid cooler nothing cools them",
+    "fix": "Heatsinks on the converters and a fan on them. One owner used a piece of the old heatsink: 93 °C after 20 minutes, no more stops.",
+    "evidence": "several",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/04-cooling-guide.md?plain=1#L341",
+        "date": "2026-11-17"
+      },
+      {
+        "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/75",
+        "date": "2026-08-19"
+      }
+    ]
+  },
+  {
+    "id": "psu-one-second",
+    "symptom": "The board switches off about a second after every start",
+    "cause": "The supply sees a short, or the supply is faulty",
+    "fix": "Look for metal under the board and in the fins, then try another supply. In one case two supplies failed and a third worked.",
+    "evidence": "several",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/10-troubleshooting.md?plain=1#L65",
+        "date": "2026-12-21"
+      },
+      {
+        "url": "https://bc250.info/troubleshooting/",
+        "date": "2026-12-28"
+      }
+    ]
+  }
+]

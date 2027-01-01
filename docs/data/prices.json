@@ -1,0 +1,255 @@
+[
+  {
+    "id": "us-2024-10",
+    "region": "World",
+    "place": "eBay, AliExpress",
+    "item": "board",
+    "low": 50,
+    "currency": "USD",
+    "date": "2024-10",
+    "kind": "asking",
+    "source": {
+      "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/11-community-and-resources.md?plain=1#L296",
+      "date": "2024-10"
+    },
+    "high": 80
+  },
+  {
+    "id": "us-2025-12",
+    "region": "USA",
+    "place": "Community reports",
+    "item": "board",
+    "low": 62,
+    "currency": "USD",
+    "date": "2025-12",
+    "kind": "mixed",
+    "source": {
+      "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/README.md?plain=1#L84",
+      "date": "2025-12"
+    },
+    "high": 125
+  },
+  {
+    "id": "us-2026-01",
+    "region": "USA",
+    "place": "Community reports",
+    "item": "board",
+    "low": 150,
+    "currency": "USD",
+    "date": "2026-01",
+    "kind": "mixed",
+    "source": {
+      "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/README.md?plain=1#L84",
+      "date": "2026-01-24"
+    },
+    "high": 200
+  },
+  {
+    "id": "us-2026-08-ali",
+    "region": "USA",
+    "place": "AliExpress",
+    "item": "board",
+    "low": 166.54,
+    "currency": "USD",
+    "date": "2026-08",
+    "kind": "asking",
+    "source": {
+      "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/11-community-and-resources.md?plain=1#L334",
+      "date": "2026-08-17"
+    },
+    "high": 196
+  },
+  {
+    "id": "au-2026-08",
+    "region": "Australia",
+    "place": "AliExpress",
+    "item": "board",
+    "low": 211,
+    "currency": "AUD",
+    "date": "2026-08",
+    "kind": "asking",
+    "source": {
+      "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/11-community-and-resources.md?plain=1#L334",
+      "date": "2026-08-17"
+    }
+  },
+  {
+    "id": "us-2026-10-ali",
+    "region": "USA",
+    "place": "AliExpress",
+    "item": "board",
+    "low": 281,
+    "currency": "USD",
+    "date": "2026-10-09",
+    "kind": "asking",
+    "source": {
+      "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/11-community-and-resources.md?plain=1#L335",
+      "date": "2026-10-09"
+    }
+  },
+  {
+    "id": "eu-2026-10",
+    "region": "Europe",
+    "place": "eBay",
+    "item": "board",
+    "low": 400,
+    "currency": "EUR",
+    "date": "2026-10-20",
+    "kind": "asking",
+    "source": {
+      "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/11-community-and-resources.md?plain=1#L336",
+      "date": "2026-10-20"
+    },
+    "high": 450
+  },
+  {
+    "id": "uk-2026-10",
+    "region": "United Kingdom",
+    "place": "eBay",
+    "item": "board",
+    "low": 175,
+    "currency": "GBP",
+    "date": "2026-10",
+    "kind": "asking",
+    "source": {
+      "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/14-reddit.md?plain=1#L143",
+      "date": "2026-10"
+    }
+  },
+  {
+    "id": "uk-2026-10-private",
+    "region": "United Kingdom",
+    "place": "Private sale",
+    "item": "board",
+    "low": 125,
+    "currency": "GBP",
+    "date": "2026-10",
+    "kind": "sold",
+    "source": {
+      "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/14-reddit.md?plain=1#L143",
+      "date": "2026-10"
+    }
+  },
+  {
+    "id": "au-2026-10",
+    "region": "Australia",
+    "place": "Online shops",
+    "item": "board",
+    "low": 400,
+    "currency": "AUD",
+    "date": "2026-10-26",
+    "kind": "asking",
+    "source": {
+      "url": "https://github.com/NexGen-3D-Printing/SteamMachine/discussions/107",
+      "date": "2026-10-26"
+    },
+    "high": 1100,
+    "note": "230 to 260 four weeks earlier, delivered."
+  },
+  {
+    "id": "us-2026-10-late",
+    "region": "USA",
+    "place": "eBay",
+    "item": "tested board",
+    "low": 200,
+    "currency": "USD",
+    "date": "2026-10",
+    "kind": "asking",
+    "source": {
+      "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/11-community-and-resources.md?plain=1#L337",
+      "date": "2026-10-27"
+    },
+    "high": 240
+  },
+  {
+    "id": "us-2026-10-late-ali",
+    "region": "USA",
+    "place": "AliExpress",
+    "item": "board",
+    "low": 207,
+    "currency": "USD",
+    "date": "2026-10",
+    "kind": "asking",
+    "source": {
+      "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/11-community-and-resources.md?plain=1#L337",
+      "date": "2026-10-27"
+    },
+    "high": 209
+  },
+  {
+    "id": "us-2026-11",
+    "region": "USA",
+    "place": "eBay",
+    "item": "board",
+    "low": 165,
+    "currency": "USD",
+    "date": "2026-11-16",
+    "kind": "sold",
+    "source": {
+      "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/11-community-and-resources.md?plain=1#L338",
+      "date": "2026-11-16"
+    },
+    "note": "Plus 15 shipping. Arrived working."
+  },
+  {
+    "id": "de-2026-11",
+    "region": "Germany",
+    "place": "Kleinanzeigen",
+    "item": "board",
+    "low": 270,
+    "currency": "EUR",
+    "date": "2026-12",
+    "kind": "asking",
+    "source": {
+      "url": "https://www.kleinanzeigen.de/s-bc250/k0",
+      "date": "2026-12"
+    },
+    "high": 350,
+    "note": "Four private offers from November and December."
+  },
+  {
+    "id": "de-2026-12-pc",
+    "region": "Germany",
+    "place": "Kleinanzeigen",
+    "item": "complete PC",
+    "low": 500,
+    "currency": "EUR",
+    "date": "2026-12-11",
+    "kind": "asking",
+    "source": {
+      "url": "https://www.kleinanzeigen.de/s-pcs/bc250/k0c228",
+      "date": "2026-12"
+    },
+    "note": "1 TB SSD and 500 W supply."
+  },
+  {
+    "id": "us-2026-12",
+    "region": "USA",
+    "place": "eBay",
+    "item": "board",
+    "low": 200,
+    "currency": "USD",
+    "date": "2026-12",
+    "kind": "asking",
+    "source": {
+      "url": "https://bc250.info/buying/",
+      "date": "2026-12-28"
+    },
+    "high": 280
+  },
+  {
+    "id": "us-2026-12-build",
+    "region": "USA",
+    "place": "Own build",
+    "item": "complete PC",
+    "low": 350,
+    "currency": "USD",
+    "date": "2026-12",
+    "kind": "estimate",
+    "source": {
+      "url": "https://bc250.info/buying/",
+      "date": "2026-12-28"
+    },
+    "high": 500
+  }
+]

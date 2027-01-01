@@ -1,0 +1,215 @@
+[
+  {
+    "id": "p2-00",
+    "name": "P2.00",
+    "base": "P2.00",
+    "kind": "stock",
+    "file": "BC250_2.00.bin",
+    "sha256": "ee6150dfed33bd05ea46063a352549416fdf3f45fa0e5edac2a68ef78d71083c",
+    "checked": "2027-01-01",
+    "origin": "Dump of a board",
+    "sources": [
+      {
+        "url": "https://github.com/kenavru/BC-250",
+        "read": "2027-01-01"
+      }
+    ]
+  },
+  {
+    "id": "p3-00",
+    "name": "P3.00",
+    "base": "P3.00",
+    "kind": "stock",
+    "file": "BC250_3.00.ROM",
+    "sha256": "07595ca3aecf8a4caa28a397b5298f3946a1b769f87b16f67adc369c3f69045c",
+    "checked": "2027-01-01",
+    "origin": "Dump of a board after a settings clear",
+    "changes": "The version most boards come with. Fan modes and the IOMMU switch are in its menu.",
+    "problems": "One board with a P3.00 sticker gave a dump with another checksum (56c548af…).",
+    "sources": [
+      {
+        "url": "https://gitlab.com/TuxThePenguin0/bc250-bios/",
+        "read": "2027-01-01"
+      },
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/02-bios-and-firmware.md?plain=1#L701",
+        "date": "2026-08-04"
+      }
+    ]
+  },
+  {
+    "id": "p4-00",
+    "name": "P4.00 and P4.00G",
+    "base": "P4.00",
+    "kind": "stock",
+    "origin": "Found on some boards. No public file",
+    "changes": "Memory split of 4 GB and 12 GB on some boards.",
+    "problems": "3D programs crash (one report). Solved by flashing a P5.00 and clearing CMOS. The memory split can stay after a flash until CMOS is cleared.",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/02-bios-and-firmware.md?plain=1#L19",
+        "date": "2026-05"
+      },
+      {
+        "url": "https://github.com/mothenjoyer69/bc250-documentation/blob/7d4ce613ab62b1fefc3700e7a5baa34d86c14cee/README.md?plain=1#L80",
+        "date": "2026-03-01"
+      }
+    ]
+  },
+  {
+    "id": "p5-00",
+    "name": "P5.00",
+    "base": "P5.00",
+    "kind": "stock",
+    "file": "Robin5.00",
+    "sha256": "0d6f136cb120cf3b2de26d5c4d7f255604fdbf4b9442af5ba55419b95b89aa82",
+    "checked": "2027-01-01",
+    "origin": "ASRock update kit \"4U12G BIOS Update\", file dated 2022-05-03",
+    "changes": "Against P4.00: network boot is on.",
+    "problems": "The core unlock from an EFI script does not work on it (one report).",
+    "sources": [
+      {
+        "url": "https://github.com/kenavru/BC-250",
+        "read": "2027-01-01"
+      },
+      {
+        "url": "https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/08-bios.md?plain=1#L11",
+        "date": "2026-12-21"
+      },
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/02-bios-and-firmware.md?plain=1#L13",
+        "date": "2026-09-29"
+      }
+    ]
+  },
+  {
+    "id": "p3-00-chipsetmenu",
+    "name": "P3.00 chipset menu",
+    "base": "P3.00",
+    "kind": "mod",
+    "file": "BC250_3.00_CHIPSETMENU.ROM",
+    "sha256": "48fbe5d366e6a56e2fdffdca848426216ba1f083610dab63db89d2f4e6c940b5",
+    "checked": "2027-01-01",
+    "origin": "TuxThePenguin0 (Segfault)",
+    "changes": "Shows the Chipset menu with the memory split and the NBIO options.",
+    "problems": "Wrong values in the new menus can stop the board from starting.",
+    "sources": [
+      {
+        "url": "https://gitlab.com/TuxThePenguin0/bc250-bios/",
+        "read": "2027-01-01"
+      }
+    ]
+  },
+  {
+    "id": "meimeidxe-v2-1",
+    "name": "P3.00 MeiMeiDXE v2.1",
+    "base": "P3.00",
+    "kind": "mod",
+    "file": "BIOS-v3.00_MeiMeiDXE-v2.1.bin",
+    "sha256": "7f807e7b0a49bbb16e84c827601add79acfeff347937b812aba89c7da7662504",
+    "checked": "2027-01-01",
+    "origin": "RescueMei, packed by Forbidden-Darkness",
+    "changes": "Chipset menu, switch for 8 CPU cores, ACPI tables.",
+    "problems": "One board did not start after the flash.",
+    "sources": [
+      {
+        "url": "https://github.com/Forbidden-Darkness/AMD-BC-250-UEFI-v2.2-Firmware-Menu-Script",
+        "read": "2027-01-01"
+      },
+      {
+        "url": "https://github.com/RescueMei/BC250-DXEv2-BIOSMOD",
+        "read": "2027-01-01"
+      },
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/02-bios-and-firmware.md?plain=1#L15",
+        "date": "2026-08-08"
+      }
+    ]
+  },
+  {
+    "id": "meimeidxe-v3-0-fd",
+    "name": "P3.00 MeiMeiDXE v3.0, Forbidden-Darkness file",
+    "base": "P3.00",
+    "kind": "mod",
+    "file": "BIOS-v3.00_MeiMeiDXE-v3.0.bin",
+    "sha256": "606a7a7f9ef8fb1c445d8ccfa9640de0339bfec5ab52969135a9e87d62028182",
+    "checked": "2027-01-01",
+    "origin": "RescueMei, packed by Forbidden-Darkness",
+    "changes": "As v2.1, with a choice of cores and the SMU unlock.",
+    "problems": "Not the same file as the one RescueMei’s patch makes.",
+    "sources": [
+      {
+        "url": "https://github.com/Forbidden-Darkness/AMD-BC-250-UEFI-v2.2-Firmware-Menu-Script",
+        "read": "2027-01-01"
+      }
+    ]
+  },
+  {
+    "id": "meimeidxe-v3-rescuemei",
+    "name": "P3.00 MeiMeiDXEv3, RescueMei patch",
+    "base": "P3.00",
+    "kind": "mod",
+    "file": "BC250_3.00_MeiMeiDXEv3.ROM",
+    "md5": "38b7f947d6d0fd7e296485524ccd8967",
+    "origin": "You make it yourself from the chipset menu file with a patch",
+    "changes": "Choice of cores, ACPI tables, SMU unlock and patch, own menu.",
+    "problems": "Some cores cannot be enabled; the two core groups must have the same number of cores.",
+    "sources": [
+      {
+        "url": "https://github.com/RescueMei/BC250-DXEv3-BIOSMOD",
+        "date": "2026-10-10"
+      }
+    ]
+  },
+  {
+    "id": "ftpm-secureboot",
+    "name": "P3.00 with fTPM and Secure Boot",
+    "base": "P3.00",
+    "kind": "mod",
+    "file": "bc250-ftpm-secureboot.rom",
+    "sha256": "a0638a1dba8423d837aefb30cd5fa1d7d33834217ed29460d14e7a3ed9b52326",
+    "checked": "2027-01-01",
+    "origin": "Ciphay",
+    "changes": "TPM 2.0 from the chip, Secure Boot, switch for 8 CPU cores, working IOMMU with its Linux script or kernel 7.4.",
+    "problems": "Three boards so far. Its author has not tried an external programmer.",
+    "sources": [
+      {
+        "url": "https://github.com/Ciphay/bc250-bios-ftpm-secureboot",
+        "date": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "id": "p5-00-clv",
+    "name": "P5.00_clv",
+    "base": "P5.00",
+    "kind": "mod",
+    "origin": "Passed on by Discord only",
+    "changes": "Shows every hidden menu, with ReBAR.",
+    "problems": "No public checksum. Easy to brick with a wrong setting.",
+    "sources": [
+      {
+        "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/02-bios-and-firmware.md?plain=1#L13",
+        "date": "2026-02-24"
+      }
+    ]
+  },
+  {
+    "id": "p5-00-clv-8core",
+    "name": "P5.00_clv with 8 cores",
+    "base": "P5.00",
+    "kind": "mod",
+    "file": "BC250_P5clv_8core_v2.ROM",
+    "sha256": "e7347f3aafc40202a0aad3811b607442d3a51fe31d3df467726a03423185b5c2",
+    "checked": "2027-01-01",
+    "origin": "GabriWar",
+    "changes": "P5.00_clv with a switch for 8 CPU cores, off at first, so that a CMOS clear goes back to 6.",
+    "problems": "As P5.00_clv. Tested by its author on one board.",
+    "sources": [
+      {
+        "url": "https://github.com/GabriWar/bc250-core-cu-unlock/tree/master/bios",
+        "read": "2027-01-01"
+      }
+    ]
+  }
+]
