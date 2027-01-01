@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Cooler Data
+# Coolers
 
 Every temperature is one person's report. Compare only rows with the same load and clocks: almost nobody states the room temperature or which sensor they read.
 

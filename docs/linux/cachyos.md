@@ -226,7 +226,7 @@ CachyOS repos include CPU-optimized builds of packages.
 - Select **x86-64-v4** for maximum performance (verify your CPU supports AVX-512)
 
 **Performance gains:**
-- ~5-10% better FPS in some games vs stock packages
+- Packages built for newer CPUs. [Side by side](../system/benchmarks.md#bazzite-cachyos-and-windows) CachyOS and Bazzite were within 6% in 12 tests on one board
 - Faster compilation, compression, encoding
 - More responsive desktop
 
@@ -313,7 +313,7 @@ sudo reboot
 
 **Performance:**
 - **BORE scheduler** improves frame times and reduces latency
-- **Optimized packages** (x86-64-v3/v4) provide 5-10% better FPS in some games
+- **Optimized packages** (x86-64-v3/v4)
 - **Latest Mesa** and kernel updates for best GPU performance
 - More responsive desktop feel compared to other distros
 

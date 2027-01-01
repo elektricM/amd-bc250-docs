@@ -8,7 +8,7 @@ PWM **write** access requires the out-of-tree `nct6687` driver. If it is not set
 
 ## How the fan header maps to Linux
 
-The NCT6686D Super I/O chip exposes up to 8 fan channels, but the board has two fan connectors:
+The NCT6686D Super I/O chip exposes up to 8 fan channels. The board uses these:
 
 | Header | Linux (nct6687) | Notes |
 |---|---|---|

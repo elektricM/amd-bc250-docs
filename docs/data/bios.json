@@ -153,11 +153,15 @@
     "md5": "38b7f947d6d0fd7e296485524ccd8967",
     "origin": "You make it yourself from the chipset menu file with a patch",
     "changes": "Choice of cores, ACPI tables, SMU unlock and patch, own menu.",
-    "problems": "Some cores cannot be enabled; the two core groups must have the same number of cores.",
+    "problems": "Some cores cannot be enabled; the two core groups must have the same number of cores. Some patched kernels then show a GPU temperature of 0 °C: update the kernel first.",
     "sources": [
       {
         "url": "https://github.com/RescueMei/BC250-DXEv3-BIOSMOD",
         "date": "2026-10-10"
+      },
+      {
+        "url": "https://github.com/MastaG/linux-cachyos-bc250/commit/9b9fcced",
+        "date": "2026-12-31"
       }
     ]
   },
@@ -175,6 +179,24 @@
     "sources": [
       {
         "url": "https://github.com/Ciphay/bc250-bios-ftpm-secureboot",
+        "date": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "id": "mastag-ftpm-meimeiv3-cu",
+    "name": "P3.00 with fTPM, MeiMeiDXEv3 and 40 CU",
+    "base": "P3.00",
+    "kind": "mod",
+    "file": "bc250-p3.00-ftpm-meimeiv3-cu-20261231-v2.rom",
+    "sha256": "d4443f138bcadba13a4ef3731fd6643aca01343def396456e49abc0d8acc478b",
+    "checked": "2027-01-01",
+    "origin": "MastaG",
+    "changes": "TPM 2.0, Secure Boot (off at first), 8 CPU cores, SMU patch and the 40 CU unlock in the menu.",
+    "problems": "Test version, tried on three boards, all with CachyOS. Secure Boot and the Macronix chip not tried. Needs kernel 7.4.0-6.560 or newer of the same author, older ones show a GPU temperature of 0 °C.",
+    "sources": [
+      {
+        "url": "https://github.com/MastaG/bc250-bios/releases/tag/20261231-v2.1",
         "date": "2026-12-31"
       }
     ]

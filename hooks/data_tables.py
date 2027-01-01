@@ -15,16 +15,6 @@ from filters import Filter, Sort, link, tag
 
 DATA = Path(__file__).resolve().parent.parent / "docs/data"
 MARKER = re.compile(r"<!-- data:([a-z-]+) -->")
-STYLE = """
-.md-content__inner { max-width: 72rem; }
-.md-typeset .data-table table:not([class]) :is(th, td) { min-width: 4rem; padding: 0.4rem 0.5rem; vertical-align: top; }
-.md-typeset .data-table table:not([class]) :is(th, td):first-child { min-width: 8rem; }
-.md-typeset .data-table table:not([class]) .data-wide { min-width: 14rem; }
-.md-typeset .data-table td p { margin: 0.25rem 0 0; }
-.md-typeset .data-table td p:first-child { margin: 0; }
-.md-typeset .data-table .data-hash { word-break: break-all; font-size: 0.55rem; }
-.data-nowrap { white-space: nowrap; }
-"""
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 SITES = {
     "www.meanwell.com": "Mean Well", "elektricm.github.io": "These docs", "bc250.info": "bc250.info", "github.com": "GitHub",
@@ -195,7 +185,7 @@ def build(name):
         cells, values, order = read(row)
         items.append(filters.item("tr", "".join(tag("td", cell) for cell in cells), values, order, id=row["id"]))
     add = link(f"https://github.com/elektricM/amd-bc250-docs/edit/main/docs/data/{name}.json", "Add or correct an entry", class_="data-button")
-    return f"<style>{STYLE}</style>" + filters.app(f"{name}-data", filters_of(rows), sorts, items, unit, head=head, actions=add)
+    return filters.app(f"{name}-data", filters_of(rows), sorts, items, unit, head=head, actions=add)
 
 
 def on_page_content(html, page, config, files):

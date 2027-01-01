@@ -24,10 +24,11 @@ Minimum requirements:
 
 **Power draw by use case:**
 
-- Idle: 65-85W (with governor), 85-105W (without governor)
-- Medium gaming (1080p): 120-150W
-- Heavy gaming: 160-200W
-- Maximum load (RT on): Up to 235W (can exceed 250W+ with GPU frequency patch)
+- Idle: 33 to 82 W
+- Games: 168 to 225 W
+- Stress tests: up to 350 W
+
+Sources and conditions: [Measured Power Consumption](../hardware/power.md#measured-power-consumption).
 
 **Recommended PSUs:**
 

@@ -240,7 +240,7 @@ cat /sys/class/drm/card0/device/pp_dpm_sclk
 
 ## Fan Speeds
 
-The board has two fan headers: **J1** (primary, CPU_FAN1 in the pin map) and **J4003** (secondary). The chip exposes up to 8 channels, but only connected headers report RPM. Check with:
+The board has one fan header with 12V, **J1** (CPU_FAN1 in the pin map), and **J4003** with the signals for more fans. Only connected fans report RPM. Check with:
 
 ```bash
 sensors | grep -i fan

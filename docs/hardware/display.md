@@ -89,16 +89,7 @@ aplay -l
 
 ### Tested Adapter Compatibility
 
-| Adapter Type | Display Works | Audio Works | Notes |
-|--------------|---------------|-------------|-------|
-| UGREEN 8K Active (Realtek RTD2173) | Yes | Yes, with the [DP audio clock fix](../troubleshooting/audio.md) | Silent without the fix. Verified at 4K60 and 1080p120; HDMI-CEC works. Tested by @Weijtmans |
-| Generic Passive | Usually | Sometimes | Hit or miss |
-| Cable Matters Active | Yes | No | 4K works, no audio |
-| Club3D Active | Yes | Yes, with the [DP audio clock fix](../troubleshooting/audio.md) | Silent without the fix. Verified at 4K120. Tested by @GabMus |
-| StarTech Active | Yes | No | Reliable display, no audio |
-
-!!!note "The 'No audio' rows predate the root cause discovery"
-    The Cable Matters/StarTech results were collected before the [DP audio clock bug](../troubleshooting/audio.md) was identified. The mechanism predicts they fail for the same reason and work on a kernel with the fix, but that has not been re-tested. If you own one, re-test on a current kernel and report back with the output of `uname -r`.
+The tested adapters, with resolution, sound, HDR and VRR, are on [Accessories](accessories.md).
 
 ## Common Display Problems
 
@@ -340,13 +331,7 @@ Tested by: @Weijtmans. BC-250, Bazzite (Fedora Atomic 43), kernel 6.17.7-ba29, S
 - Works for productivity
 - Limited resolution per display
 
-### Tested MST Hubs Compatibility  
-| Adapter | Display-out | DP Version | Display Works | Audio Works | Notes |
-|------------------|-----------|---------|----------|-------|------------|
-| StarTech MST14DP122DP | DP (2) | 1.4 | Yes | Yes | Worked consistently with different monitors and DP cables |
-| Monoprice 21972 | DP (2) | 1.2 | Mirror only | Yes | Was only able to get displays to mirror |
-| ENBUER | DP (2) | 1.2? | Mirror only | Yes | Was only able to get displays to mirror |
-| Generic | HDMI (2) | N/A | No | No | No audio or video output |
+The tested hubs are on [Accessories](accessories.md).
 
 **Option 3: Multiple BC-250 Boards**
 - Use separate board per monitor

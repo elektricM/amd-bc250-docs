@@ -4,7 +4,7 @@ Power draw, PSU choice and power tuning for the BC-250. All commands run in a te
 
 ## Power Draw and PSU
 
-- Measured draw (idle 65-85 W with a governor, about 235 W peak in games) and PSU sizing are in [Measured Power Consumption](../hardware/power.md#measured-power-consumption) and [PSU Requirements](../hardware/power.md#psu-requirements). Short version: a PSU with 300 W or more on a single 12 V rail (250 W absolute minimum) and a PCIe 8-pin connector.
+- Measured draw (33 to 82 W at idle, up to about 235 W in games) and PSU sizing are in [Measured Power Consumption](../hardware/power.md#measured-power-consumption) and [PSU Requirements](../hardware/power.md#psu-requirements). Short version: a PSU with 300 W or more on a single 12 V rail (250 W absolute minimum) and a PCIe 8-pin connector.
 - Do not power the board through SATA-to-8-pin or Molex-to-8-pin adapters. SATA is limited to about 55 W, which is a fire hazard with a 220 W board.
 - Signs of an undersized PSU: random shutdowns under load, fan speed swings, crashes in demanding games, overcurrent protection trips. Recommended PSUs are listed on the [hardware power page](../hardware/power.md#recommended-psu-options).
 
@@ -77,7 +77,7 @@ The CPU is undervolted through the SMU with `bc250-detect` from [bc250_smu_oc](h
 
 ## Idle Power
 
-1. **Install the governor.** Idle drops from 85-105 W (GPU locked at 1500 MHz) to 65-85 W (GPU at its 1000 MHz minimum). See [Governor installation](governor.md#installation). The shipped default already idles at 1000 MHz; going lower needs a custom lower `min` and a matching low safe point.
+1. **Install the governor.** The GPU then idles at 1000 MHz and not at 1500 MHz. See [Governor installation](governor.md#installation). The shipped default already idles at 1000 MHz; going lower needs a custom lower `min` and a matching low safe point.
 2. **Install the ACPI fix** for CPU idle states and frequency scaling. Without it the CPU has no cpufreq interface and `cpupower frequency-set` does nothing. Steps: [ACPI Fix Installation](governor.md#acpi-fix-installation) (works on stock 6-core and unlocked 8-core boards). Then pick a CPU governor:
 
     ```bash

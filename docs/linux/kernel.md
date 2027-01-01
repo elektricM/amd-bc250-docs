@@ -80,12 +80,7 @@ GRUB_CMDLINE_LINUX_DEFAULT="quiet"
 
 ### Performance Parameters (Optional)
 
-Disabling CPU security mitigations provides a noticeable performance boost for gaming:
-
-**Performance Impact of `mitigations=off`:**
-- +18 FPS in Cyberpunk 2077 (60 → 78 FPS at 1080p high settings)
-- Reduces CPU overhead from Spectre/Meltdown mitigations
-- **Security trade-off:** Disables CPU vulnerability mitigations
+`mitigations=off` turns off the protection against Spectre, Meltdown and similar attacks, which costs CPU time. [One test](../system/benchmarks.md#mitigationsoff) in Horizon Zero Dawn went from 77 to 80 FPS (+4%).
 
 !!!warning "Security vs Performance"
     `mitigations=off` improves performance but disables all CPU vulnerability mitigations. Only use it on dedicated gaming systems, not for systems handling sensitive data. Do not confuse it with `mitigations=auto,nosmt`, which keeps mitigations on and disables SMT.
@@ -244,7 +239,7 @@ For detailed setup instructions, see the [GPU Governor Setup guide](../system/go
 # Display kernel version
 uname -r
 
-# Example output: 6.18.x-200.fc43.x86_64
+# Example output: 7.3.11-200.fc44.x86_64
 ```
 
 ### Installing Specific Kernel Version

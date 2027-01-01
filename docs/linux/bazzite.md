@@ -175,7 +175,7 @@ Raising the governor's frequency ceiling raises power draw and temperatures. Che
 For additional gaming performance, disable CPU security mitigations with the Bazzite tab of [Post-install setup](post-install.md#3-set-kernel-parameters) (`rpm-ostree kargs --append-if-missing="mitigations=off"`, then reboot).
 
 !!!warning "Security Trade-off"
-    This disables Spectre/Meltdown mitigations for improved performance (+18 FPS in some games). Only recommended for dedicated gaming systems. See [Kernel Configuration](kernel.md#performance-parameters-optional) for details.
+    This disables Spectre/Meltdown mitigations for a small gain ([+4% in one test](../system/benchmarks.md#mitigationsoff)). Only recommended for dedicated gaming systems. See [Kernel Configuration](kernel.md#performance-parameters-optional) for details.
 
 ---
 

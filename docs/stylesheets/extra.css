@@ -275,6 +275,44 @@
   border-bottom: none;
 }
 
+/* Data tables: all pages with a search and filters */
+@media screen and (max-width: 119.99em) {
+  .md-content__inner:has(.data-app) {
+    max-width: 72rem;
+  }
+}
+
+.md-typeset .data-table table:not([class]) :is(th, td) {
+  min-width: 4rem;
+  padding: 0.4rem 0.5rem;
+  vertical-align: top;
+}
+
+.md-typeset .data-table table:not([class]) :is(th, td):first-child {
+  min-width: 8rem;
+}
+
+.md-typeset .data-table table:not([class]) .data-wide {
+  min-width: 14rem;
+}
+
+.md-typeset .data-table td p {
+  margin: 0.25rem 0 0;
+}
+
+.md-typeset .data-table td p:first-child {
+  margin: 0;
+}
+
+.md-typeset .data-table .data-hash {
+  word-break: break-all;
+  font-size: 0.55rem;
+}
+
+.data-nowrap {
+  white-space: nowrap;
+}
+
 /* Checklist styling */
 .task-list-item {
   list-style-type: none;

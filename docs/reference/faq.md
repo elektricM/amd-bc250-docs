@@ -8,7 +8,7 @@ Short answers to the questions beginners ask most. Each answer links to the page
 
 ## Is the BC-250 worth buying?
 
-It depends on what you want from it. It is a cheap way to get a Linux gaming or desktop machine with a capable GPU, but you must supply the power supply, cooling, case and display adapters yourself, and you need to flash a modded BIOS. Read the [Introduction](../getting-started/introduction.md) for who the board suits and who it does not, then the [Prerequisites](../getting-started/prerequisites.md#before-you-order) checklist before ordering.
+It depends on what you want from it. It is a cheap way to get a Linux gaming or desktop machine with a capable GPU, but you must supply the power supply, cooling, case and display adapters yourself, and you need to flash a modded BIOS. Read the [Introduction](../getting-started/introduction.md) for who the board suits and who it does not, then the [Prerequisites](../getting-started/prerequisites.md#before-you-order) checklist before ordering. Prices are on [Buying a Board](../hardware/buying.md), game speeds on [Frame Rates](../gaming/frame-rates.md).
 
 ## Can the BC-250 run Windows?
 
@@ -28,7 +28,7 @@ The board has a single pool of shared GDDR6 memory (see [Specifications](../hard
 
 ## Can the BC-250 run local AI and LLMs?
 
-Community members run local models on it with Ollama and Vulkan. The [home page](../index.md) points to the [akandr/bc250](https://github.com/akandr/bc250) project for that use case. This site focuses on the Linux, driver and BIOS setup that any such workload depends on, starting with [Quick Start](../getting-started/quick-start.md) and [RADV Driver](../drivers/radv.md).
+Yes, with Vulkan. [Local AI](../system/local-ai.md) has the setup and the measured speed of each model.
 
 ## Can the BC-250 run PS5 games?
 

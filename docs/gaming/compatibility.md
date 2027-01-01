@@ -55,8 +55,8 @@ Frame generation works in supported games and adds some delay to the controls.
 ### Fortnite
 
 **Issue:** Does not run on the BC-250
-**Cause:** Fortnite has worked on some Linux PCs since 2 December 2026, but asks for IOMMU. With IOMMU on, the BC-250 [has no picture](https://bc250.info/gaming/).
-**Workaround:** None
+**Cause:** Fortnite has worked on some Linux PCs since 2 December 2026, but asks for IOMMU. Before Linux 7.4 the BC-250 [has no picture](https://bc250.info/gaming/) with IOMMU on. Nobody has reported a try with 7.4, which [changes that](../troubleshooting/boot.md#iommu-conflicts)
+**Workaround:** None known
 
 ### The Last of Us Part I
 
@@ -269,15 +269,6 @@ Check anti-cheat compatibility: [areweanticheatyet.com](https://areweanticheatye
 - Some games with kernel-level anti-cheat don't work on Linux
 - Situation improving over time
 
-## Performance Expectations
-
-### vs. Desktop GPUs
-
-**Approximate Equivalent:**
-- Rasterization: Between RX 6600 and RX 6600 XT
-- Ray Tracing: Similar to RX 6600
-- Memory: 16GB total (split), vs 8GB dedicated
-
 ## Tips for Best Experience
 
 1. **Use FSR:** Free performance boost in supported games
@@ -286,7 +277,7 @@ Check anti-cheat compatibility: [areweanticheatyet.com](https://areweanticheatye
 4. **Try Proton-GE:** Better compatibility than stock Proton
 5. **Monitor Temps:** Keep GPU < 85°C for stability
 6. **Adequate VRAM:** Use 4GB split for AAA games
-7. **Disable Mitigations:** `mitigations=off` helps when the CPU is the limit. [One test](../system/benchmarks.md#mitigationsoff) gave 4%, other owners report more
+7. **Disable Mitigations:** `mitigations=off` helps when the CPU is the limit. [One test](../system/benchmarks.md#mitigationsoff) gave 4%
 8. **Optimize Kernel:** See [recommended kernels](../linux/kernel.md#recommended-kernels) (minimum 6.12, avoid 6.15.0-6.15.6 and 6.17.8-6.17.10)
 
 ## See Also

@@ -2,7 +2,7 @@
 
 RADV is the open-source Vulkan driver in Mesa and the only graphics driver for the BC-250 on Linux. These docs cover Linux only. Games use it directly through Vulkan (Steam/Proton uses it through DXVK), and OpenGL apps use Mesa's radeonsi driver or, optionally, Zink (OpenGL on top of Vulkan).
 
-AMDVLK and AMD's proprietary driver do not support this GPU, and neither does ROCm (see [Local AI](../system/local-ai.md)).
+AMDVLK and AMD's proprietary driver do not support this GPU. AMD's ROCm does not either as shipped, but works with patches (see [Local AI](../system/local-ai.md)).
 
 ## The GPU as Linux sees it
 

@@ -87,21 +87,21 @@ You need two things: the **Flashing Tools** (EFI shell utilities) and the **Modd
 
 ### Verified BIOS Sources and SHA256 Hashes { #bios-files }
 
-These BIOS files are publicly hosted on at least one community repo, with hashes confirmed across independent sources where listed. Run `sha256sum your_file.rom` in a terminal and compare before you flash.
+Run `sha256sum your_file.rom` in a terminal and compare before you flash. The hashes of all other versions are in [BIOS Versions](versions.md).
 
-| File | Type | SHA256 | Sources |
-|------|------|--------|---------|
-| `BC250_3.00_CHIPSETMENU.ROM` | Modded P3.00 (VRAM + chipset unlock, **recommended**) | `48fbe5d366e6a56e2fdffdca848426216ba1f083610dab63db89d2f4e6c940b5` | [TuxThePenguin0 (GitLab)](https://gitlab.com/TuxThePenguin0/bc250-bios/-/blob/main/BC250_3.00_CHIPSETMENU.ROM), [forgenam](https://github.com/forgenam/BC250-Bios-Update-Guide), [tipitochen](https://github.com/tipitochen/debiantools_bc250flash), [csabakecskemeti](https://github.com/csabakecskemeti/amd_bc-250_how-to) (named `Robin3.00` in his repo), [scrakcho](https://github.com/scrakcho/BC-250), [dannybastos](https://github.com/dannybastos/bc-250-archlinux) (inside `Mod bios.zip`) |
-| `Robin5.00` | Stock P5.00 (16 MB) | `0d6f136cb120cf3b2de26d5c4d7f255604fdbf4b9442af5ba55419b95b89aa82` | [forgenam](https://github.com/forgenam/BC250-Bios-Update-Guide), [MrrZed0](https://github.com/MrrZed0/bc-250-bios), [csabakecskemeti](https://github.com/csabakecskemeti/amd_bc-250_how-to), [scrakcho](https://github.com/scrakcho/BC-250) (inside the UEFI MOD zip), [dannybastos](https://github.com/dannybastos/bc-250-archlinux) (inside `Mod bios.zip`) |
-| `BC250_3.00.ROM` | Stock P3.00 (16 MB) | `07595ca3aecf8a4caa28a397b5298f3946a1b769f87b16f67adc369c3f69045c` | [TuxThePenguin0 (GitLab)](https://gitlab.com/TuxThePenguin0/bc250-bios/-/blob/main/BC250_3.00.ROM) |
-| `BC250_2.00.bin` | Stock P2.00 (16 MB) | `ee6150dfed33bd05ea46063a352549416fdf3f45fa0e5edac2a68ef78d71083c` | [kenavru](https://github.com/kenavru/BC-250) |
-| `P5.00_clv` | Modded P5.00 (unlock everything) | not published anywhere we can find | Discord only, no public hash |
+**`BC250_3.00_CHIPSETMENU.ROM`** (recommended):
+
+```
+48fbe5d366e6a56e2fdffdca848426216ba1f083610dab63db89d2f4e6c940b5
+```
+
+The same file is also at [forgenam](https://github.com/forgenam/BC250-Bios-Update-Guide), [tipitochen](https://github.com/tipitochen/debiantools_bc250flash), [csabakecskemeti](https://github.com/csabakecskemeti/amd_bc-250_how-to) (named `Robin3.00`), [scrakcho](https://github.com/scrakcho/BC-250) and [dannybastos](https://github.com/dannybastos/bc-250-archlinux) (inside `Mod bios.zip`).
 
 Notes:
 
 - The modded P3.00 appears under different names in different repos (`BC250_3.00_CHIPSETMENU.ROM`, `BC250CHIPSETMENU.ROM`, `Robin3.00`). They all have the same hash.
 - `Robin5.00` is the **stock** P5.00, not the modded P5.00_clv.
-- If your own dump from `AfuEfix64` matches one of these hashes, you have a known-good copy. If not, your board may run a different stock revision or a custom mod, so be extra careful.
+- If your own dump from `AfuEfix64` matches one of the hashes in [BIOS Versions](versions.md), you have a known-good copy. If not, your board may run a different stock revision or a custom mod, so be extra careful.
 
 ### Step 2: Prepare the USB Stick
 

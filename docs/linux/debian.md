@@ -47,7 +47,6 @@ Debian and PikaOS offer stable, low-power options for the BC-250. While requirin
 
 **Best for:**
 - Users who prioritize stability over bleeding edge
-- Lower idle power consumption (~50-60W vs ~70W on other distros)
 - Those familiar with Debian ecosystem
 - Gaming on PikaOS with less configuration
 
@@ -269,18 +268,9 @@ Run the checks in [Post-install setup](post-install.md#7-verify-the-setup). For 
 
 ---
 
-## Power Consumption Benefits
+## Power Consumption
 
-Debian/PikaOS users report lower idle power consumption:
-
-- **Debian:** ~50-60W idle
-- **Other distros:** ~70W idle
-- **Under load:** Similar across all distros (~150-235W)
-
-This makes Debian ideal for:
-- Always-on servers
-- HTPC use cases
-- Power-conscious users
+Owners have reported a lower idle power than on other distributions, without a side by side test. Published readings are under [Power draw](../system/benchmarks.md#power-draw).
 
 ---
 
@@ -354,7 +344,7 @@ sudo systemctl restart cyan-skillfish-governor-smu
 
 ### Disable Mitigations (Optional)
 
-Setting `mitigations=off` gives a performance boost at the cost of CPU security mitigations. Only use it if you understand the implications. See the Debian tab of [Post-install setup](post-install.md#3-set-kernel-parameters).
+Setting `mitigations=off` gives a [small gain](../system/benchmarks.md#mitigationsoff) at the cost of CPU security mitigations. Only use it if you understand the implications. See the Debian tab of [Post-install setup](post-install.md#3-set-kernel-parameters).
 
 ### Install Performance Tools
 

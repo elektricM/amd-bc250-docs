@@ -73,7 +73,7 @@ Limits the size of a single Vulkan allocation in llama.cpp to avoid out-of-memor
 GGML_VK_FORCE_MAX_ALLOCATION_SIZE=2000000000  # 2 GB
 ```
 
-See [Local AI](../system/local-ai.md) for the full llama.cpp setup. ROCm and HSA variables are not covered because ROCm does not support the BC-250 GPU.
+See [Local AI](../system/local-ai.md) for the full llama.cpp setup. ROCm and HSA variables are not covered because AMD's ROCm does not support this GPU as shipped. Patched versions are on that page.
 
 ### TTM module configuration
 
@@ -91,7 +91,7 @@ Makes Flatpak apps use mesa-git. The full setup is in [Flatpak Mesa Override](..
 
 ## mitigations=off
 
-A kernel boot parameter, not an environment variable. It turns off CPU security mitigations (Spectre, Meltdown and others). Only use it on a trusted, isolated system, It mainly helps emulation and CPU-bound games.
+A kernel boot parameter, not an environment variable. It turns off CPU security mitigations (Spectre, Meltdown and others). Only use it on a trusted, isolated system. [One test](../system/benchmarks.md#mitigationsoff) in Horizon Zero Dawn went from 77 to 80 FPS (+4%).
 
 Edit the GRUB file with `sudo nano /etc/default/grub` and add the parameter to the existing line:
 

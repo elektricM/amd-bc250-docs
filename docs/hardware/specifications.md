@@ -97,7 +97,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 - **Control:** PWM (Pulse Width Modulation)
 
 !!!tip "Fan Control"
-    For **read-only** sensor monitoring: use the `nct6683` kernel module (with `force=true`).
+    For **read-only** sensor monitoring: use the `nct6683` kernel module (with `force=true` before Linux 6.15).
     For **read+write PWM fan control**: use the `nct6687` module ([Fred78290/nct6687d](https://github.com/Fred78290/nct6687d)) with `force=true`. The in-kernel `nct6683` driver cannot write PWM values up to Linux 7.4; [Linux 7.5 adds it](../system/sensors.md#fan-control-in-the-kernel).
 
 #### Other Headers
@@ -132,17 +132,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 
 ### Measured Power Draw
 
-| State | Power Consumption |
-|-------|-------------------|
-| Idle (no governor) | 85-105W |
-| Idle (with governor) | 65-85W |
-| Desktop use | 70-90W |
-| Light gaming | 120-150W |
-| AAA gaming | 160-200W |
-| Maximum (Cyberpunk RT) | 235W |
-
-!!!info "Power Optimization"
-    Installing the GPU governor can save 20-30W at idle by reducing GPU frequency to 1000 MHz.
+33 to 82 W at idle, 168 to 225 W in games and up to 350 W in FurMark. Most of these were read at the wall. See [Measured Power Consumption](power.md#measured-power-consumption).
 
 ### Power Efficiency
 
