@@ -26,7 +26,7 @@ Created and maintained by [elektricM](https://github.com/elektricM), with the he
 - **Troubleshooting** - boot issues, performance problems, stability fixes
 - **Gaming compatibility** - tested games, settings, FPS data
 - **Driver setup** - RADV configuration, environment variables
-- **Community cases catalogue** - 263 case/enclosure designs, sorted by popularity and filterable
+- **Community cases catalogue** - [321 designs](https://elektricM.github.io/amd-bc250-docs/community/cases/) with pictures, search and filters
 - **System configuration** - GPU governor (cyan-skillfish-governor-smu recommended), sensors, power management
 
 ## Building Locally
