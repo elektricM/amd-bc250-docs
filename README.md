@@ -8,6 +8,8 @@
 
 **Run the AMD BC-250 (a cut-down PS5 APU on an ex-mining board) as a Linux gaming PC or desktop. Step by step guides for BIOS flashing, Fedora, Bazzite, CachyOS and more, plus drivers, cooling, troubleshooting and game compatibility.**
 
+Created and maintained by [elektricM](https://github.com/elektricM), with the help of [these contributors](https://github.com/elektricM/amd-bc250-docs/graphs/contributors).
+
 - **Read the docs:** [elektricM.github.io/amd-bc250-docs](https://elektricM.github.io/amd-bc250-docs/)
 - **New to the BC-250?** [Start here](https://elektricM.github.io/amd-bc250-docs/getting-started/start-here/) for a shopping checklist and the path from BIOS flash to gaming.
 - **Questions?** [FAQ](https://elektricM.github.io/amd-bc250-docs/reference/faq/) and [Glossary](https://elektricM.github.io/amd-bc250-docs/reference/glossary/)
@@ -70,6 +72,10 @@ Built from:
 
 - Documentation: CC BY-SA 4.0
 - Code: MIT
+
+Credit for reuse:
+
+> [AMD BC250 Documentation](https://github.com/elektricM/amd-bc250-docs) by elektricM and contributors, CC BY-SA 4.0
 
 ---
 
