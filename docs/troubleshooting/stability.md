@@ -281,9 +281,53 @@ sudo systemctl daemon-reload
 
 Revert by deleting the symlink and running `daemon-reload` again. Contributed by @tfabris in [#59](https://github.com/elektricM/amd-bc250-docs/issues/59) and confirmed by a second user.
 
+### Native Hibernation (S4) Hangs on Freeze or Resume
+
+Hibernation (S4) writes RAM to disk and powers the board off, so it does not use the broken `s2idle` suspend. It worked on one BC-250, twice in a row, after the two changes below. Before them, that board hung in two places:
+
+- **While hibernating:** the board stayed on with a blinking red LED. The next boot logged `PM: Image not found (code -22)` and `Previous system reset reason [0x40010400]: a parity error occurred`.
+- **On resume:** it hung after the root disk was unlocked.
+
+**Before you start:**
+
+- Set up hibernation itself: swap on disk (ZRAM does not count) and the `resume=` kernel parameter. See the [Arch Wiki](https://wiki.archlinux.org/title/Power_management/Suspend_and_hibernate#Hibernation). On Omarchy, `omarchy hibernation setup` does this.
+- If you masked the sleep targets (Option A above), run `sudo systemctl unmask sleep.target hibernate.target`. Suspend stays masked.
+- If you added `amdgpu` to the initramfs yourself (`MODULES=(amdgpu)` or `add_drivers`), remove it.
+- Keep a second boot entry, and save your work before each test. If a resume hangs, cut the power: the board then boots normally, but the saved session is lost.
+
+**Changes (Arch / mkinitcpio, tested on BIOS P3.00, kernel `7.3.10-6-omarchy`, Omarchy 4.6, LUKS + Btrfs swapfile + Limine UKI):**
+
+1. Add `amdgpu.reset_method=3` to your [kernel command line](../linux/basics.md#add-a-kernel-parameter). On Omarchy: `sudo omarchy-boot-cmdline set amdgpu-reset-method amdgpu.reset_method=3`.
+2. Remove `kms` from `HOOKS` in `/etc/mkinitcpio.conf`, so that `amdgpu` loads after the resume and not before it. Omarchy sets `HOOKS` in `/etc/mkinitcpio.conf.d/00-omarchy-hooks.conf`, which overrides that file. There, create `/etc/mkinitcpio.conf.d/90-no-kms.conf` instead:
+
+    ```bash
+    HOOKS=($(printf '%s\n' "${HOOKS[@]}" | grep -vx kms))
+    OMARCHY_SPLASH_NO_KMS=1
+    ```
+
+3. Rebuild the initramfs (`sudo mkinitcpio -P`, or `sudo omarchy-boot-rebuild` on Omarchy) and reboot once before you hibernate.
+
+To undo it, remove the parameter, put `kms` back and rebuild.
+
+On dracut distributions such as Fedora, step 2 would be `omit_drivers+=" amdgpu "` in a file in `/etc/dracut.conf.d/`. That is not tested on a BC-250 yet.
+
+**Why `reset_method=3`:** it selects the MODE2 reset, for which the driver has [no function on this chip](https://github.com/torvalds/linux/blob/v7.3/drivers/gpu/drm/amd/pm/swsmu/smu11/cyan_skillfish_ppt.c), so nothing is reset. The default is MODE1 ([nv.c](https://github.com/torvalds/linux/blob/v7.3/drivers/gpu/drm/amd/amdgpu/nv.c)). Why the default hangs is not known: mainline 7.3 has [no MODE1 function](https://github.com/torvalds/linux/blob/v7.3/drivers/gpu/drm/amd/amdgpu/psp_v11_0_8.c) for this chip either.
+
+**Log of a working resume** (`journalctl -b 0`, default `HibernateMode=platform`). Tested by: @Klebiano, one board.
+
+```text
+PM: hibernation: Allocated 1533808 pages for snapshot
+PM: hibernation: Allocated 6135232 kbytes in 1.11 seconds (5527.23 MB/s)
+amdgpu 0000:01:00.0: MODE2 reset
+amdgpu 0000:01:00.0: SMU is resuming...
+amdgpu 0000:01:00.0: SMU is resumed successfully!
+PM: hibernation: hibernation exit
+System returned from sleep operation 'hibernate'.
+```
+
 ### Sleep State Power Issues
 
-Linux on the BC-250 has no usable low-power sleep states. Idle power is 65-85W with the governor, and putting the CPU into idle states saves only 2-3W.
+Linux on the BC-250 has no usable low-power suspend (`s2idle`/S3) states. Idle power is 65-85W with the governor, and putting the CPU into idle states saves only 2-3W. To save the session and power off, see [Native Hibernation (S4)](#native-hibernation-s4-hangs-on-freeze-or-resume).
 
 ---
 
