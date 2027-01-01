@@ -1,207 +1,34 @@
 ---
-description: "AMD BC-250 game compatibility: community-tested games on Linux with Proton, FPS data, ray tracing and FSR notes, and known issues."
+description: "AMD BC-250 game compatibility: which games run on Linux with Proton, which need a fix, which are blocked by anti-cheat, and the known issues."
+hide:
+  - toc
 ---
 
-# Game Compatibility and Performance
+# Game Compatibility
 
-Community-tested games with performance data and known issues for the BC-250.
+PC games on Linux. See also [Frame Rates](frame-rates.md), [Emulation](emulation.md) and [PS5 games](ps5-games.md).
 
-Looking for PS5 games? See [Running PS5 games on the BC-250](ps5-games.md). This page covers PC games on Linux.
+## Does it run?
 
-## Performance Overview
+<!-- measured:game-status -->
 
-The BC-250 delivers solid 1080p gaming performance, comparable to an RX 6600 or GTX 1660 Ti.
-
-**Typical Performance:**
-- **1080p High Settings:** 60-100+ FPS in most titles
-- **1080p Medium Settings:** 80-120+ FPS
-- **1440p:** Playable in many titles with FSR
-- **Ray Tracing:** Entry-level performance (30-60 FPS with compromises)
-
-## Tested AAA Games
-
-### Cyberpunk 2077
-
-**Performance:**
-- **1080p High + FSR:** 70-90 FPS (no RT)
-- **1080p High + FSR + RT (lighting only):** 50-60 FPS
-- **1080p Ultra + FSR3.1:** 100+ FPS
-
-**Settings Recommendations:**
-- Enable FSR 2.0/3.1 Quality mode
-- Ray tracing: Lighting only (disable RT shadows)
-- DLSS/FSR Frame Generation works well
-
-**Known Issues:**
-- Maximum power draw game (up to 235W)
-- Requires good cooling
-
-**Benchmarks:**
-- Stock (2000 MHz @ 1000mV): 57.66 FPS
-- OC (2230 MHz @ 1035mV on this board, voltage varies per chip): 60.82 FPS
-- With `mitigations=off`: +18 FPS boost
-
-### The Last of Us Part I
-
-**Performance:**
-- **1080p Medium-High:** 60 FPS (stable)
-
-**Settings Recommendations:**
-- Medium-High settings for 60 FPS
-- FSR helps maintain frame rate
-
-**Launch Options:**
-```
-WINE_HIDE_APU=1 %command%
-```
-Makes the game see a discrete GPU so it uses the full VRAM budget, see [WINE_HIDE_APU](../drivers/environment.md#wine_hide_apu).
-
-**Known Issues:**
-- Heat: 90-100°C during shader compilation
-- Some clicking in audio reported
-
-### Control
-
-**Performance:**
-- **1080p + RT:** 40 FPS
-
-**Settings Recommendations:**
-- Ray tracing works but demanding
-- Lower RT quality for better FPS
-
-**Notes:**
-- Good RT performance for entry-level RT hardware
-
-### Detroit: Become Human
-
-**Performance:**
-- **1080p Medium:** 60 FPS (capped)
-
-**Settings Recommendations:**
-- Medium settings for best frame latency
-- Caps at 60 FPS for cinematic feel
-
-**Notes:**
-- Runs smoothly, no issues reported
-
-### Devil May Cry 5
-
-**Performance:**
-- **1080p High:** 100 FPS
-
-**Settings Recommendations:**
-- High settings easily achievable
-- Lowest frame latency (10ms) of tested games
-
-**Notes:**
-- Excellent optimization, runs great
-
-### Company of Heroes 3
-
-**Performance:**
-- **Playable**
-
-**Settings Recommendations:**
-- Use 4GB VRAM split (512MB causes artifacts/crashes)
-
-**Notes:**
-- VRAM-sensitive game, needs adequate allocation
-
-### Red Dead Redemption 2
-
-**Performance:**
-- **Benchmark:** 45+ FPS minimum
-
-**Settings Recommendations:**
-- Use `-useMaximumSettings` launch flag
-- May detect as software rendering - change adapter in graphics settings to match `vulkaninfo --summary` output
-
-**Known Issues:**
-- Can detect wrong graphics adapter
-
-## Popular Games
-
-### Fortnite
-
-!!! failure "Does Not Work"
-    Fortnite uses Easy Anti-Cheat which does not support Linux. **Cannot run on BC-250.**
-
-### Apex Legends
-
-**Status:** Not tested extensively
-**Expected:** Good performance expected
-
-### Valorant
-
-**Status:** Anti-cheat may have issues on Linux
-**Expected:** Technical challenges
-
-### CS2 (Counter-Strike 2)
-
-**Status:** Works well
-**Expected:** 100+ FPS at 1080p
-
-### Rocket League
-
-**Status:** Works well
-**Expected:** 120+ FPS at 1080p
-
-### Elden Ring
-
-**Status:** Playable
-**Expected:** 60 FPS with some settings adjustments
+"One report" means that one owner got this result: yours may differ. Reports linked to ProtonDB come from its [public data](https://github.com/bdefore/protondb-data), November 2026 ([ODbL](https://opendatacommons.org/licenses/odbl/)). The anti-cheat state is from [Are We Anti-Cheat Yet](https://areweanticheatyet.com), read on 1 January 2027, and is about Linux in general, not this board.
 
 ## Streaming (Sunshine and Moonlight)
 
 [Sunshine](https://docs.lizardbyte.dev/projects/sunshine/) on the BC-250 and [Moonlight](https://moonlight-stream.org/) on another device let you play on a second screen. The BC-250 has no usable hardware video encoder: the [MastaG/linux-cachyos-bc250](https://github.com/MastaG/linux-cachyos-bc250) README says its attempt to enable the video block froze the machine. Sunshine therefore encodes on the CPU, which the game also needs. In Sunshine's web page, set the encoder to software if you get a black stream.
 
-## Emulation
-
-### Ryujinx (Nintendo Switch)
-
-**Game:** The Legend of Zelda: Tears of the Kingdom
-
-**Performance:**
-- **Consistent:** 20 FPS across multiple boards and distros
-- **Appears to be board limitation** for this specific game
-- Other users report 60+ FPS with specific configurations
-
-**Notes:**
-- Performance varies significantly by game
-- Some games run at 60 FPS
-- TOTK specifically seems problematic
-
-### Other Emulators
-
-**Status:** Generally good
-**PCSX2 (PS2):** Excellent
-**RPCS3 (PS3):** Good for lighter titles
-**Dolphin (GameCube/Wii):** Excellent
-
-## Ray Tracing Performance
-
-### Games with RT Tested
-
-| Game | Resolution | FPS | Notes |
-|------|------------|-----|-------|
-| Cyberpunk 2077 | 1080p | 50-60 | RT lighting only, FSR quality |
-| Control | 1080p | 40 | Full RT |
-| Portal 2 RTX | 720p | 40 | Software RT |
-| Half-Life 2 RTX | 720p | 20-30 | Very demanding |
-
 ## FSR (FidelityFX Super Resolution)
 
-**FSR 2.0/3.0 Support:** Excellent
+FSR 2 and 3 work. They help less than on a normal PC, because the CPU is often the limit:
 
-**Performance Gains:**
-- FSR Quality: +20-30% FPS
-- FSR Balanced: +30-40% FPS
-- FSR Performance: +40-60% FPS
+| Game, 1080p | Native | FSR Quality | Change | Source |
+|---|---|---|---|---|
+| Resident Evil Requiem, Normal | 60.7 FPS (Native AA) | 66.1 FPS | +9% | [Own test](https://www.youtube.com/watch?v=C7BkObSf5zA), 20 Mar 2026 |
+| Cyberpunk 2077, Low, 40 CU, 8 cores | 89 FPS | 93 FPS (FSR 2, mode not stated) | +4% | [Second-hand](https://github.com/katzzero/bc250-unofficial-community-guide/blob/main/07-game-benchmarks.md), 30 Jul 2026 |
+| Cyberpunk 2077, Ultra, 40 CU, 8 cores | 58 FPS | 70 FPS (FSR 2, mode not stated) | +21% | Same |
 
-**FSR Frame Generation:**
-- Works in supported games
-- Can double frame rate
-- Adds slight latency
+Frame generation works in supported games and adds some delay to the controls.
 
 **FSR 4 with Optiscaler:**
 - Community reports Balance mode better than FSR 3.1.5 Quality
@@ -221,10 +48,38 @@ Makes the game see a discrete GPU so it uses the full VRAM budget, see [WINE_HID
 ### Final Fantasy VII Rebirth
 
 **Issue:** "DX12 is not supported on your system"
-**Cause:** Game checks for specific GPU compatibility
-**Cause in detail:** The game needs DirectX 12 Ultimate features such as mesh shaders, which stock Mesa does not offer on this GPU.
-**Status:** Not fixed in stock Mesa. It runs with the patched Mesa from [MastaG/linux-cachyos-bc250](../linux/kernel.md#patched-bc-250-kernels): one owner reports 60-70 FPS ([#49](https://github.com/MastaG/linux-cachyos-bc250/issues/49), 2026-12-23).
-**Proton version:** Choose Proton 11.0-3. With newer builds, Proton Experimental included, the same owner dropped to 10-17 FPS in busy scenes.
+**Cause:** The game needs DirectX 12 Ultimate features such as mesh shaders, which stock Mesa does not offer on this GPU
+**Workaround:** A patched Mesa, for example the one from [MastaG/linux-cachyos-bc250](../linux/kernel.md#patched-bc-250-kernels). Two owners differ: one reports 60-70 FPS ([#49](https://github.com/MastaG/linux-cachyos-bc250/issues/49), 2026-12-23), another on Bazzite with a mesh shader patch calls it [unstable](https://www.protondb.com/app/2909400), with hangs after a few minutes when the settings are too high (2026-08-31)
+**Proton version:** Choose Proton 11.0-3. With newer builds, Proton Experimental included, the first owner dropped to 10-17 FPS in busy scenes.
+
+### Fortnite
+
+**Issue:** Does not run on the BC-250
+**Cause:** Fortnite has worked on some Linux PCs since 2 December 2026, but asks for IOMMU. With IOMMU on, the BC-250 [has no picture](https://bc250.info/gaming/).
+**Workaround:** None
+
+### The Last of Us Part I
+
+**Issue:** The game takes the GPU for an integrated one and uses too little memory
+**Workaround:** Launch option `WINE_HIDE_APU=1 %command%`, see [WINE_HIDE_APU](../drivers/environment.md#wine_hide_apu)
+
+### Red Dead Redemption 2
+
+**Issue:** The game can pick software rendering
+**Workaround:** In the graphics settings, choose the adapter that `vulkaninfo --summary` shows
+
+**Issue:** Low frame rate with a large fixed memory split. One owner measured 40 FPS at 1440p with 8 GB fixed and 80 to 90 in the benchmark with 512 MB dynamic ([second-hand](https://github.com/katzzero/bc250-unofficial-community-guide/blob/main/07-game-benchmarks.md))
+**Workaround:** The 512 MB split, see [VRAM Configuration](../bios/vram.md)
+
+### Company of Heroes 3
+
+**Issue:** Artifacts and crashes with the 512 MB split
+**Workaround:** The 4 GB split
+
+### Resident Evil Requiem
+
+**Issue:** Hair draws as blocks when hair strands are on. Seen by [two](https://www.youtube.com/watch?v=C7BkObSf5zA) [reviewers](https://www.tomshardware.com/pc-components/cpus/benchmarking-amds-bc-250-offering-steam-machine-like-performance-at-half-the-price-unlocking-40-cus-eight-zen-2-cores-on-the-repurposed-ps5-apu)
+**Workaround:** Turn hair strands off
 
 ### Black Myth Wukong
 
@@ -375,31 +230,6 @@ amdgpu.gttsize=14750 ttm.pages_limit=3959290 ttm.page_pool_size=3959290
 
 This lets the 512MB split reach about 14.4GiB of dynamic VRAM, versus 8.25GB by default. See [Raising the dynamic VRAM limit](../bios/vram.md#raising-the-dynamic-vram-limit).
 
-## Benchmark Scores
-
-### Unigine Superposition (1080p Extreme)
-
-| Configuration | Score | GPU Temp |
-|---------------|-------|----------|
-| Stock (2000 MHz, 1000mV) | 3888 | 76°C |
-| Patched (2230 MHz, 1035mV on this board) | 4118 | 86°C |
-| 40 CU, 1500 MHz (another board) | 4139 | not listed |
-| 40 CU, 2000 MHz (the same other board) | 5167 | not listed |
-
-The 40 CU rows are one board's results (2026-12, kernel 7.1.3, 6 cores). Its cooler was faulty, so its temperatures say nothing about a normal build.
-
-### Furmark (Stress Test)
-
-**Warning:** Unrealistic load, not representative of gaming
-
-| Configuration | Power Draw |
-|---------------|------------|
-| Stock (2000 MHz, 1000mV) | 250W |
-| OC (2230 MHz, 1085mV, Furmark test) | 320W |
-
-!!!danger "Furmark Power Draw"
-    Furmark draws significantly more power than any game. Use game benchmarks for realistic testing.
-
 ## Game-Specific Tweaks
 
 ### Improve Stuttering
@@ -456,7 +286,7 @@ Check anti-cheat compatibility: [areweanticheatyet.com](https://areweanticheatye
 4. **Try Proton-GE:** Better compatibility than stock Proton
 5. **Monitor Temps:** Keep GPU < 85°C for stability
 6. **Adequate VRAM:** Use 4GB split for AAA games
-7. **Disable Mitigations:** `mitigations=off` for +10-15% FPS
+7. **Disable Mitigations:** `mitigations=off` helps when the CPU is the limit. [One test](../system/benchmarks.md#mitigationsoff) gave 4%, other owners report more
 8. **Optimize Kernel:** See [recommended kernels](../linux/kernel.md#recommended-kernels) (minimum 6.12, avoid 6.15.0-6.15.6 and 6.17.8-6.17.10)
 
 ## See Also

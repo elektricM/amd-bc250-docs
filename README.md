@@ -25,7 +25,8 @@ Created and maintained by [elektricM](https://github.com/elektricM), with the he
 - **Hardware specs** - power requirements, cooling, display compatibility
 - **Hardware data** - [power supplies](https://elektricM.github.io/amd-bc250-docs/hardware/power-supplies/), [coolers](https://elektricM.github.io/amd-bc250-docs/hardware/cooler-data/), [accessories](https://elektricM.github.io/amd-bc250-docs/hardware/accessories/), [board prices](https://elektricM.github.io/amd-bc250-docs/hardware/buying/), [BIOS versions](https://elektricM.github.io/amd-bc250-docs/bios/versions/), [faults and repairs](https://elektricM.github.io/amd-bc250-docs/troubleshooting/repairs/)
 - **Troubleshooting** - boot issues, performance problems, stability fixes
-- **Gaming compatibility** - tested games, settings, FPS data
+- **Gaming** - [which games run](https://elektricM.github.io/amd-bc250-docs/gaming/compatibility/), [frame rates](https://elektricM.github.io/amd-bc250-docs/gaming/frame-rates/), [emulation](https://elektricM.github.io/amd-bc250-docs/gaming/emulation/)
+- **Measurements** - [benchmarks and power draw](https://elektricM.github.io/amd-bc250-docs/system/benchmarks/), [local AI speeds](https://elektricM.github.io/amd-bc250-docs/system/local-ai/)
 - **Driver setup** - RADV configuration, environment variables
 - **Community cases catalogue** - [321 designs](https://elektricM.github.io/amd-bc250-docs/community/cases/) with pictures, search and filters
 - **System configuration** - GPU governor (cyan-skillfish-governor-smu recommended), sensors, power management
