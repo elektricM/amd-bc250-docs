@@ -151,6 +151,9 @@ When to pick runtime over the kernel patch:
 - **Pick runtime UMR if:** you don't want to rebuild `amdgpu` after every kernel update, you're on Bazzite or another rpm-ostree distro where you cannot (see [below](#bazzite-and-other-rpm-ostree-distros)), you want to A/B different WGP layouts live (per-WGP toggle), or you're on a board with a scattered harvest map and you want to experiment safely without rebooting between each test.
 - **Pick the kernel patch if:** you want `active_cu_number 40` reflected in the driver topology from boot 0, you want everything to go through standard module loading without an extra service, or you're packaging this into a distro image.
 
+!!!warning "ROCm and a runtime unlock"
+    The driver sizes the save area for ROCm compute queues from the CUs it counts when it loads. If the other 16 CUs are switched on later, that area is too small. SkillFishOS, which also unlocks after the driver has loaded, lost the board in 4 of 10 ROCm starts that way, and in 0 of 12 with the CUs enabled at driver load ([SkillFishOS#183](https://github.com/MTSistemi/SkillFishOS/pull/183), 2026-12-28). The live manager was not part of that test, but it unlocks at the same point. For ROCm, use the kernel patch. Games do not use this save area.
+
 Both approaches end at the same hardware state when applied. The runtime tool reads the driver's factory topology as the baseline and refuses to disable driver-active WGPs live, which makes per-board experimentation noticeably safer than hand-running `umr -w` commands.
 
 ## Distro-Specific Notes

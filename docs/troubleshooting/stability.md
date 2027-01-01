@@ -293,6 +293,7 @@ Hibernation (S4) writes RAM to disk and powers the board off, so it does not use
 - Set up hibernation itself: swap on disk (ZRAM does not count) and the `resume=` kernel parameter. See the [Arch Wiki](https://wiki.archlinux.org/title/Power_management/Suspend_and_hibernate#Hibernation). On Omarchy, `omarchy hibernation setup` does this.
 - If you masked the sleep targets (Option A above), run `sudo systemctl unmask sleep.target hibernate.target`. Suspend stays masked.
 - If you added `amdgpu` to the initramfs yourself (`MODULES=(amdgpu)` or `add_drivers`), remove it.
+- Close games and other large programs first. If there is not enough free memory for the image, hibernation stops and the GPU may not come back (error `-62`) until you cut the power. Seen on one BC-250, also with `reset_method=3` ([drm/amd 6402](https://gitlab.freedesktop.org/drm/amd/-/issues/6402)).
 - Keep a second boot entry, and save your work before each test. If a resume hangs, cut the power: the board then boots normally, but the saved session is lost.
 
 **Changes (Arch / mkinitcpio, tested on BIOS P3.00, kernel `7.3.10-6-omarchy`, Omarchy 4.6, LUKS + Btrfs swapfile + Limine UKI):**

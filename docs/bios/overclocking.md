@@ -6,7 +6,7 @@ How to go past the default 1500 MHz GPU lock, plus CPU overclocking and the RAM-
 
 1. Install a governor: [Governor Setup](../system/governor.md). It lifts the 1500 MHz lock and scales the GPU up to 2000-2230 MHz.
 2. Raise voltage and frequency in the governor config (see [Governor config](#governor-config) below).
-3. You only need a patched kernel for the TT governor or manual sysfs overclocking with the extended range. The [`cyan-skillfish-governor-smu`](https://github.com/filippor/cyan-skillfish-governor/tree/smu) works on any distribution without one, and Bazzite and PikaOS already ship the patch.
+3. You only need a patched kernel for the TT governor or manual sysfs overclocking with the extended range. The [`cyan-skillfish-governor-smu`](https://github.com/filippor/cyan-skillfish-governor/tree/smu) works on any distribution without one. PikaOS ships the patch. Bazzite no longer does.
 
 Before you start you need:
 
@@ -22,12 +22,10 @@ The stock kernel limits the GPU to 1000-2000 MHz. The patch (by ViRazY, [GitHub]
 
 Pre-patched kernels, so you do not need to build anything:
 
-- **Bazzite:** [kernel-bazzite releases](https://github.com/bazzite-org/kernel-bazzite/releases).
-- **Arch (AUR):** `linux-bazzite-bin` or `linux-lts-amd-bc250-headers`.
 - **PikaOS:** patched by default.
 - **CachyOS:** see [Patched BC-250 kernels](../linux/kernel.md#patched-bc-250-kernels).
 
-For any other distribution use the SMU governor. If you do want to patch your own kernel, the patch is shared in the BC-250 Discord (`bc250-resources`, "Increased GPU frequency range kernel patch"); [linux-tkg](https://github.com/Frogging-Family/linux-tkg) can apply it as a userpatch. This is an advanced build, see the [kernel page](../linux/kernel.md) first.
+For any other distribution use the SMU governor. That includes Bazzite, whose current kernel keeps the stock limits ([details](../linux/kernel.md#gpu-frequency-range-patch)). If you do want to patch your own kernel, the patch is shared in the BC-250 Discord (`bc250-resources`, "Increased GPU frequency range kernel patch"); [linux-tkg](https://github.com/Frogging-Family/linux-tkg) can apply it as a userpatch. This is an advanced build, see the [kernel page](../linux/kernel.md) first.
 
 To check that the patch is active, run this in a terminal. The range should read 350-2230 MHz:
 
@@ -151,18 +149,19 @@ Then run a stability test (below). Repeat for each frequency you care about and 
 sudo nano /etc/cyan-skillfish-governor-smu/config.toml
 ```
 
-Each `safe-points` entry is `[MHz, mV]`:
+Each point is its own `[[safe-points]]` block. Keep the points that are in the file and add yours after the last one. The older `[MHz, mV]` list form is refused by the current governor.
 
 ```toml
-safe-points = [
-    [1000, 700],
-    [1500, 900],
-    [2000, 1000],
-    [2100, 1025],
-    [2175, 1050],
-    [2300, 1075],  # good air cooling only
-]
+[[safe-points]]
+frequency = 2100   # MHz
+voltage = 1025     # mV
+
+[[safe-points]]
+frequency = 2175
+voltage = 1050
 ```
+
+`max` in `[frequency-range]` is 1850 in the shipped file. Raise it too, or the governor never reaches the new points.
 
 Save with Ctrl+O, Enter, exit with Ctrl+X, then restart the governor:
 

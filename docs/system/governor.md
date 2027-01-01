@@ -312,6 +312,10 @@ sudo systemctl restart cyan-skillfish-governor-smu
 
 If the service does nothing right after boot, update to the latest release (see the tip under [Governor Options](#governor-options)).
 
+### Governor Does Not Start Again After It Crashed or Was Killed
+
+With `fix-metrics = true` (the default), version 0.4.15 cannot restart after a crash or a `kill -9`. The log shows `gpu_metrics: move_mount() failed: No such file or directory`, and the GPU stays at the last clock and voltage that was set. Reboot to recover. A normal `systemctl stop` or `restart` is not affected. A fix is proposed in [#41](https://github.com/filippor/cyan-skillfish-governor/pull/41) (2026-12-22, not merged yet).
+
 ### Migrating from Oberon Governor
 
 ```bash
@@ -395,6 +399,7 @@ Reference points (from earlier community testing, board and cooling dependent):
 - 2100-2175 MHz at 1025-1050 mV: works on many boards, test thoroughly.
 - 2230 MHz at 1060 mV: air cooled, conservative maximum.
 - 2300 MHz at 1075 mV: good air cooling (Arctic P12 Max or better).
+- Below 1000 MHz is for idle only. One board ran fine at a fixed 500 MHz on the desktop, but the GPU hung after about 20 seconds of a game ([#39](https://github.com/filippor/cyan-skillfish-governor/pull/39)).
 
 For higher clocks and CPU/BIOS overclocking see the [BIOS Overclocking Guide](../bios/overclocking.md).
 

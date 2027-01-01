@@ -102,7 +102,7 @@ These docs cover Linux only. Windows is not supported here.
 
 **Recommended (easiest setup):**
 
-- **Fedora 43 Workstation** - Most tested, good documentation (Fedora 42 is EOL)
+- **Fedora 44 Workstation** - Most tested, good documentation (Fedora 42 and 43 are end of life)
 - **Bazzite** - Gaming-focused, works out-of-box
 
 **Also work well:**

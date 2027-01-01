@@ -10,7 +10,7 @@ Choosing the right Linux distribution for your BC-250 is important for a smooth 
 
 | User Type | Recommended Distro | Reason |
 |-----------|-------------------|--------|
-| **Beginners** | Fedora 43 or Bazzite | Easy setup, works out-of-box, good documentation |
+| **Beginners** | Fedora 44 or Bazzite | Easy setup, works out-of-box, good documentation |
 | **Gaming Focus** | Bazzite | Steam Deck experience, pre-configured for gaming |
 | **Performance** | CachyOS | Optimized packages, best frame times |
 | **Advanced Users** | Arch Linux | Full control, latest packages |
@@ -25,22 +25,22 @@ Several community projects bundle the common post-install steps (governor, overc
 - **CachyOS:** [redbeard1083/bc250-toolkit](https://github.com/redbeard1083/bc250-toolkit) is a menu-driven setup covering governor, swap, on-the-fly overclock and compute-unit unlock. It needs the Limine bootloader.
 - **Arch:** [pnbarbeito/bc250-arch](https://github.com/pnbarbeito/bc250-arch) installs oberon-governor and mesa-git; [Boundbygravity/bc250-arch-setup](https://github.com/Boundbygravity/bc250-arch-setup) is a post-install setup script.
 
-## Fedora 43 (Most Recommended for Beginners)
+## Fedora 44 (Most Recommended for Beginners)
 
-!!!warning "Fedora 42 is End of Life"
-    Fedora 42 reached EOL. Upgrade to Fedora 43.
+!!!warning "Fedora 42 and 43 are End of Life"
+    Fedora 43 reached EOL on 2026-12-02. Upgrade to Fedora 44.
 
 ### Overview
 
 **Status:** Highly recommended, most tested
 - **Desktop:** GNOME or KDE Plasma
 - **Kernel:** latest 6.18.x LTS or newer stable, see [Recommended kernels](kernel.md#recommended-kernels)
-- **Mesa:** 25.x in mainline repos (Fedora 43)
+- **Mesa:** 26.3 in the Fedora repos
 
 ### Pros
 
 - Easiest setup with automated scripts
-- Mesa 25.1 now in official repositories (no COPR needed)
+- New enough Mesa in the official repositories (no COPR needed)
 - Extensive community documentation
 - Good power efficiency (~10W less idle vs some distros)
 - Strong hardware support
@@ -456,7 +456,7 @@ sudo apt update && sudo apt upgrade
 
 ### Fedora (Easiest)
 
-1. Download Fedora 43 Workstation ISO
+1. Download Fedora 44 Workstation ISO
 2. Flash to USB
 3. Boot in "Basic Graphics Mode"
 4. Install normally

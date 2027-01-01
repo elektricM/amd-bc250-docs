@@ -6,22 +6,23 @@ The Linux kernel version and configuration is critical for BC-250 stability and 
 
 ### Recommended Kernels
 
-The minimum supported kernel is 6.12. Within a series, use the latest point release rather than pinning an old one: for 6.18 that means 6.18.20 or newer, because earlier 6.18 releases have the DisplayPort audio bug. Checked on 2026-12-15 against kernel.org (mainline 7.4-rc7, stable 7.3.9, longterm 6.18.68, 6.12.122, 6.6.165, 6.1.195).
+The minimum supported kernel is 6.12. Within a series, use the latest point release rather than pinning an old one: for 6.18 that means 6.18.20 or newer, because earlier 6.18 releases have the DisplayPort audio bug. Checked on 2027-01-01 against kernel.org (mainline 7.4, stable 7.3.11, longterm 6.18.71, 6.12.124, 6.6.167, 6.1.197).
 
 Fedora ships the current stable series (7.3.x at the time of checking) and Bazzite ships its own recent kernel, neither uses 6.18 LTS, so on those systems keep the distribution kernel up to date.
 
 | Series | Status | Reason | Source |
 |---|---|---|---|
-| 7.3.x (newest stable, 7.3.9) | **Recommended** (non-LTS, moves every few months) | Has both DP-audio fixes. If a 7.3 kernel freezes your board, boot the previous kernel or use 6.18.20 or newer (see the next row) | kernel.org releases.json; [audio page](../troubleshooting/audio.md#which-kernels-are-affected) |
+| 7.4 (released 2026-12-20) | OK, new | Few reports on a BC-250 yet. CachyOS and the [patched BC-250 kernels](#patched-bc-250-kernels) already use it. Keep the IOMMU off: with it on, several NVMe SSDs log errors on 7.4, and one user of another computer had corrupted files | [CachyOS#1263](https://github.com/CachyOS/linux-cachyos/issues/1263) |
+| 7.3.x (newest stable, 7.3.11) | **Recommended** (non-LTS, moves every few months) | Has both DP-audio fixes. If a 7.3 kernel freezes your board, boot the previous kernel or use 6.18.20 or newer (see the next row) | kernel.org releases.json; [audio page](../troubleshooting/audio.md#which-kernels-are-affected) |
 | 7.2.x, 7.1.10 and newer 7.1.x | OK | Both DP-audio fixes. Upstream EOL, so only if the distro ships it | audio page; ChangeLog-7.1.10 |
-| 6.18 LTS, **6.18.20 and newer** (latest 6.18.68) | **Recommended LTS** | Longterm. DP audio has only the 0.19% drift (about 7 s per hour) | ChangeLog-6.18.20 contains "fix dcn 2.01 check" |
+| 6.18 LTS, **6.18.20 and newer** (latest 6.18.71) | **Recommended LTS** | Longterm. DP audio has only the 0.19% drift (about 7 s per hour) | ChangeLog-6.18.20 contains "fix dcn 2.01 check" |
 | 6.19.10 to 6.19.14, 7.0.x, 7.1.0 to 7.1.9 | OK | Small DP-audio drift only. 6.19 and 7.0 are EOL | audio page |
-| 6.12 LTS, **6.12.78 and newer** (latest 6.12.122) | OK (fallback, Debian 13 default) | Small drift only | ChangeLog-6.12.78 contains the fix |
+| 6.12 LTS, **6.12.78 and newer** (latest 6.12.124) | OK (fallback, Debian 13 default) | Small drift only | ChangeLog-6.12.78 contains the fix |
 | 6.18.0 to 6.18.19, 6.19 before 6.19.10, 6.12 before 6.12.78, 6.13 to 6.17 (except the broken ranges) | OK for games, **avoid if you use DisplayPort audio** | About 17.7% slow or silent DP audio | audio page; ChangeLog-6.18.19 and 6.12.77 lack the fix |
 | 6.15.0 to 6.15.6, 6.17.8 to 6.17.10 | **Avoid** | GPU init fails, kernel panics (see the Broken Kernels section) | [Broken Kernels](#broken-kernels) |
 | 6.10 and 6.11 | Works, not recommended | Needs `amdgpu.sg_display=0` on 6.9 and older only; no DP-audio fix | [sg_display](#amdgpusg_display) |
 | 6.6, 6.1 and older | Avoid | Below the minimum (6.12) and large DP-audio error | audio page |
-| 7.4-rc (7.4-rc7 on 2026-12-15), linux-next | Do not use | Release candidates, for developers | kernel.org |
+| Any `-rc` kernel, linux-next | Do not use | Release candidates, for developers | kernel.org |
 
 If DisplayPort-to-HDMI adapter audio matters, prefer 7.2 or newer. Distribution pages link here instead of repeating version numbers.
 
@@ -257,7 +258,7 @@ dnf list kernel --showduplicates
 # appears in your list). Fedora ships the current stable series, not
 # the 6.18 longterm series: its last 6.18 build was 6.18.16, which has
 # the DP audio bug, so do not pin 6.18 on Fedora.
-KVER=7.3.9-200.fc44
+KVER=7.3.11-200.fc44
 
 # Install specific version
 sudo dnf install kernel-$KVER

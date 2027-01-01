@@ -6,7 +6,7 @@ Bazzite is a gaming-focused Linux distribution based on Fedora that provides an 
 
 **Status:** Recommended for gaming, works out-of-the-box
 **Base:** Fedora Atomic (OSTree-based)
-**Mesa Version:** 25.1+ included (as of 2026-12-15 stable `45.20261207`, based on Fedora 45, ships kernel 7.3.6-ogc4.1 and Mesa 26.3.1-2, per its [release notes](https://github.com/ublue-os/bazzite/releases/tag/45.20261207))
+**Mesa Version:** 25.1+ included (as of 2027-01-01 stable `45.20261228`, based on Fedora 45, ships kernel 7.3.9-ogc1.1 and Mesa 26.3.3-1, per its [release notes](https://github.com/ublue-os/bazzite/releases/tag/45.20261228))
 **Desktop Options:** GNOME, KDE, or Deck UI
 
 ---
@@ -243,6 +243,8 @@ systemctl reboot
 **Symptom:** After Bazzite moved from Fedora 44 to Fedora 45 images, Game Mode freezes or restarts to the login screen when a game starts (one reporter used Cyberpunk 2077), while Desktop Mode still works. The log shows `Failed to pin framebuffer: -ENOMEM`. See [bazzite#6334](https://github.com/ublue-os/bazzite/issues/6334) (open).
 
 **What you can do:** Use Desktop Mode, or go back to the previous Bazzite version. In a terminal run `rpm-ostree rollback`, then `systemctl reboot`. This is how the reporters got a working system again. A second report, [bazzite#6359](https://github.com/ublue-os/bazzite/issues/6359) (open), describes Game Mode (gamescope) aborting on images from `45.20261111` while `45.20261105` still worked.
+
+Both were still open on 2027-01-01. One reporter says the third-party kernel patch [bc250-512mb-dynamic-vram-patch](https://github.com/alexcid123/bc250-512mb-dynamic-vram-patch) ended the crashes with the 512MB setting. It is one person's work and is not part of Bazzite. Setting 4 GB of fixed VRAM helped another reporter only partly.
 
 ### Computer Freezes When Running clinfo or OpenCL Programs
 
