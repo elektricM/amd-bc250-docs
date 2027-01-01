@@ -68,7 +68,7 @@ After booting with nomodeset:
 
 ```bash
 # Install drivers (distro-specific)
-# Fedora 43 - Mesa 25.1+ included in repos:
+# Fedora - Mesa 25.1+ included in repos:
 sudo dnf update
 sudo dnf install mesa-vulkan-drivers mesa-dri-drivers
 

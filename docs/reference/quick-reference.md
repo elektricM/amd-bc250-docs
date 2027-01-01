@@ -77,7 +77,7 @@ Fans: **Arctic P12 Max** (4.35 mmH2O, best value), **Noctua NF-A12x25** (quieter
 
 ## Operating System and Drivers
 
-- **Recommended:** Fedora 43 Workstation (easiest), Bazzite (gaming), CachyOS (performance, harder setup).
+- **Recommended:** Fedora 44 Workstation (easiest), Bazzite (gaming), CachyOS (performance, harder setup).
 - **Also works:** Manjaro, Arch, Debian, SteamOS (with effort).
 - These docs are Linux only.
 

@@ -8,7 +8,7 @@ Step-by-step guide to installing and configuring Fedora on the BC-250.
 
 Fedora is the most recommended distribution for BC-250, offering:
 - Easy installation process
-- Mesa 25.1+ in official repositories (Fedora 43)
+- Mesa 26.3 in official repositories (Fedora 44 and 45)
 - Extensive BC-250 community support
 - Automated setup scripts available
 
@@ -22,7 +22,7 @@ Fedora is the most recommended distribution for BC-250, offering:
 
 ## Download Fedora
 
-**Recommended Version:** Fedora 43 Workstation
+**Recommended Version:** Fedora 44 Workstation. Fedora 45 works too and has the same kernel and Mesa versions
 
 **Download from:** [getfedora.org](https://getfedora.org/workstation/)
 
@@ -56,10 +56,10 @@ Fedora is the most recommended distribution for BC-250, offering:
 
 ### Step 2: Select Boot Mode
 
-!!!warning "Fedora 42 is End of Life"
-    Fedora 42 reached EOL. If still running Fedora 42, upgrade to Fedora 43.
+!!!warning "Fedora 42 and 43 are End of Life"
+    Fedora 43 reached EOL on 2026-12-02 and gets no more kernel, Mesa or security updates ([Bodhi](https://bodhi.fedoraproject.org/releases/)). Upgrade to Fedora 44.
 
-**For Fedora 43 with a working kernel (see [Recommended kernels](kernel.md#recommended-kernels)):**
+**For Fedora 44 with a working kernel (see [Recommended kernels](kernel.md#recommended-kernels)):**
 
 You can try the standard "Install Fedora" option. If it boots successfully, no need for basic graphics mode.
 
@@ -70,7 +70,7 @@ You can try the standard "Install Fedora" option. If it boots successfully, no n
 3. This enables `nomodeset` automatically
 
 !!!info "Nomodeset May Not Be Required"
-    On Fedora 43 with a working kernel version, nomodeset is often no longer needed during installation. However, if you encounter a black screen, use basic graphics mode.
+    On Fedora with a working kernel version, nomodeset is often no longer needed during installation. However, if you encounter a black screen, use basic graphics mode.
 
 !!!info "Recommended Kernel Versions"
     - Use the latest 6.18.x LTS or the newest stable series, see [Recommended kernels](kernel.md#recommended-kernels)
@@ -107,7 +107,7 @@ sudo dnf install -y git cmake make gcc-c++ libdrm-devel lm_sensors
 
 ### Step 3: Continue with the shared post-install steps
 
-As of 2026-12-15 Fedora 43 ships kernel 7.3.6 and Mesa 25.3.6, Fedora 44 and 45 ship kernel 7.3.8 and Mesa 26.2.8 ([Bodhi](https://bodhi.fedoraproject.org/)). All are usable, so no extra Mesa setup is needed. Then follow [Post-install setup](post-install.md): verify Mesa, install the governor (COPR `filippor/bazzite`), remove `nomodeset` and set kernel parameters (GRUB with `grub2-mkconfig`), install the ACPI tables, set up sensors and run the verification checks. Reboot when you are done.
+As of 2027-01-01 Fedora 44 and 45 ship kernel 7.3.11 and Mesa 26.3.3 ([Bodhi](https://bodhi.fedoraproject.org/)). Both are usable, so no extra Mesa setup is needed. Then follow [Post-install setup](post-install.md): verify Mesa, install the governor (COPR `filippor/bazzite`), remove `nomodeset` and set kernel parameters (GRUB with `grub2-mkconfig`), install the ACPI tables, set up sensors and run the verification checks. Reboot when you are done.
 
 !!!info "Governor Package"
     The `filippor/bazzite` COPR provides both `cyan-skillfish-governor-smu` (recommended, no kernel patch needed) and `cyan-skillfish-governor-tt` (alternative, requires kernel patch). Confirmed stable as of Mar 2026.

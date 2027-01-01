@@ -98,7 +98,7 @@ Before you begin, be aware of these essential requirements:
 
 Based on extensive community testing:
 
-1. **Fedora 43** - Most tested, beginner-friendly, Mesa 25.x in repos (Fedora 42 is EOL)
+1. **Fedora 44** - Most tested, beginner-friendly, Mesa 26.3 in repos (Fedora 42 and 43 are end of life)
 2. **Bazzite** - Gaming-focused, works out-of-box
 3. **CachyOS** - Best performance for advanced users
 4. **Arch Linux** - Maximum control and flexibility
@@ -157,7 +157,7 @@ For those eager to get started, here's a minimal checklist:
 
 - [ ] Verify you have proper cooling (high static pressure fan recommended)
 - [ ] Ensure 300W+ 12V power supply with 8-pin PCIe connector
-- [ ] Download Linux distribution ISO (Fedora 43 or Bazzite recommended for beginners)
+- [ ] Download Linux distribution ISO (Fedora 44 or Bazzite recommended for beginners)
 - [ ] Flash BIOS to P3.00 with 512MB dynamic VRAM allocation
 - [ ] Install Linux with `nomodeset` boot parameter
 - [ ] Install a current Mesa (25.3 or newer recommended, 25.1.0 minimum) and RADV driver

@@ -44,11 +44,11 @@ Boot into BIOS (Del key during startup) and configure:
 ### Step 3: Install Linux
 
 !!!tip "Recommended: Fedora or Bazzite"
-    Fedora 43 and Bazzite have the best out-of-box support. Other distros work but need more manual setup.
+    Fedora 44 and Bazzite have the best out-of-box support. Other distros work but need more manual setup.
 
 **Fedora Installation:**
 
-1. Download Fedora 43 Workstation
+1. Download Fedora 44 Workstation
 2. Boot installer in "Basic Graphics Mode" (enables nomodeset automatically)
 3. Complete installation normally
 4. Reboot
@@ -62,8 +62,8 @@ Boot into BIOS (Del key during startup) and configure:
 The full checklist for every distribution is on [Post-install setup](../linux/post-install.md). The short version for Fedora:
 
 ```bash
-# For Fedora 43 (Fedora 42 is EOL — upgrade if still on it)
-# Mesa 25.x is included in Fedora 43 repos - no additional setup needed
+# For Fedora 44 (Fedora 42 and 43 are EOL, upgrade if still on them)
+# The Fedora repos have a new enough Mesa - no additional setup needed
 sudo dnf update
 
 # Install governor from COPR

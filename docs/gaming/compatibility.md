@@ -206,6 +206,7 @@ Makes the game see a discrete GPU so it uses the full VRAM budget, see [WINE_HID
 **FSR 4 with Optiscaler:**
 - Community reports Balance mode better than FSR 3.1.5 Quality
 - Worth testing in supported games
+- If the full FSR 4 model flickers and stays coarse until you restart the board, the cause is in Mesa: this GPU does not number compute waves, and Mesa's substitute can be wrong. MastaG's Mesa has a fix since 2026-12-31 ([commit](https://github.com/MastaG/linux-cachyos-bc250/commit/6bb8cca4)) and SkillFishOS has merged it for its next release. Without it, restart the board
 
 **HelixSR:** [HelixSR](https://github.com/lonewolf0622/HelixSR) is a closed-source freeware upscaler and frame generator that its README says was developed and tested on the BC-250 under Linux. You install it per game with its Linux AppImage or `./helixsr-setup.sh`, then pick the game's DLSS option. During setup it asks before downloading NVIDIA's DLSS DLL from NVIDIA and builds its network on your machine from it; its license says that result belongs to NVIDIA and must not be shared. Its license also forbids modifying or redistributing HelixSR. Expect problems in some games: the project has many open issues.
 
@@ -221,8 +222,9 @@ Makes the game see a discrete GPU so it uses the full VRAM budget, see [WINE_HID
 
 **Issue:** "DX12 is not supported on your system"
 **Cause:** Game checks for specific GPU compatibility
-**Status:** No fix for BC-250 yet
-**Workaround:** None currently
+**Cause in detail:** The game needs DirectX 12 Ultimate features such as mesh shaders, which stock Mesa does not offer on this GPU.
+**Status:** Not fixed in stock Mesa. It runs with the patched Mesa from [MastaG/linux-cachyos-bc250](../linux/kernel.md#patched-bc-250-kernels): one owner reports 60-70 FPS ([#49](https://github.com/MastaG/linux-cachyos-bc250/issues/49), 2026-12-23).
+**Proton version:** Choose Proton 11.0-3. With newer builds, Proton Experimental included, the same owner dropped to 10-17 FPS in busy scenes.
 
 ### Black Myth Wukong
 

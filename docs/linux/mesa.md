@@ -10,9 +10,9 @@ Mesa provides the OpenGL and Vulkan (RADV) drivers the BC-250 GPU needs. All com
 
 ### Recommended Version
 
-**Use Mesa 26.2.1 or newer if your distribution offers it.** The [26.2.1 release notes](https://docs.mesa3d.org/relnotes/26.2.1.html) list "ac/gpu_info: fix detecting AMD BC250 as RDNA1", so Mesa 26.2.0 can misdetect the board and should be avoided. Older series (25.3.6 and 26.1.x) predate that regression and are fine. As of 2026-12-15 the newest Mesa release is 26.3.2.
+**Use Mesa 26.2.1 or newer if your distribution offers it.** The [26.2.1 release notes](https://docs.mesa3d.org/relnotes/26.2.1.html) list "ac/gpu_info: fix detecting AMD BC250 as RDNA1", so Mesa 26.2.0 can misdetect the board and should be avoided. Older series (25.3.6 and 26.1.x) predate that regression and are fine. As of 2027-01-01 the newest Mesa release is [26.3.3](https://docs.mesa3d.org/relnotes/26.3.3.html) (2026-12-21); its notes list no BC-250 change.
 
-Mesa 25.3.6 was confirmed working on Fedora 43 (March 2026). To see what your distribution ships:
+To see what your distribution ships:
 
 ```bash
 apt policy mesa-vulkan-drivers      # Debian, Ubuntu, Mint, PikaOS
@@ -53,7 +53,7 @@ vulkaninfo | grep "driverName"      # should say: driverName = radv
 
 ## Installation by Distribution
 
-### Fedora 43
+### Fedora
 
 Mesa is already new enough in the official repositories:
 
@@ -63,8 +63,8 @@ dnf list mesa-\*
 sudo reboot
 ```
 
-!!!warning "Fedora 42 is End of Life"
-    Upgrade to Fedora 43.
+!!!warning "Fedora 42 and 43 are End of Life"
+    Upgrade to Fedora 44. Fedora 43 stays on Mesa 25.3.6.
 
 ### Arch Linux / CachyOS / Manjaro
 
@@ -78,7 +78,7 @@ sudo reboot
 
 #### Debian 13 (trixie)
 
-Debian 13 stable ships Mesa 25.0.7, which is too old. Use `trixie-backports` (26.1.6-1~bpo13+1 as of 2026-12-15; sid and forky have 26.3.2). Backports is built against stable, so do not use experimental or sid.
+Debian 13 stable ships Mesa 25.0.7, which is too old. Use `trixie-backports` (26.1.6-1~bpo13+1 as of 2027-01-01; sid has 26.3.3). Backports is built against stable, so do not use experimental or sid.
 
 ```bash
 echo "deb http://deb.debian.org/debian trixie-backports main" | sudo tee /etc/apt/sources.list.d/backports.list
