@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "One definition per data file in this folder. Leave a field out when it is not known. Checked by .github/validate_measurements.py",
+  "$defs": {
+    "url": { "type": "string", "pattern": "^https://\\S+$" },
+    "date": { "type": "string", "pattern": "^20\\d\\d-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?$", "description": "Day or month of the measurement, or of the source when it gives none" },
+    "kind": { "enum": ["measured", "report", "secondhand", "maintainer"], "description": "measured: the source shows its own test. report: one owner's report. secondhand: the source repeats somebody else. maintainer: measured on the maintainer's board, no link needed" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "number": { "type": "number", "exclusiveMinimum": 0 },
+    "cu": { "type": "integer", "minimum": 2, "maximum": 40 },
+    "cores": { "type": "integer", "minimum": 1, "maximum": 8 },
+    "gpu": { "type": "integer", "minimum": 50, "maximum": 2600 },
+    "cpu": { "type": "integer", "minimum": 400, "maximum": 4500 },
+    "sourced": {
+      "required": ["date", "kind"],
+      "if": { "properties": { "kind": { "const": "maintainer" } } },
+      "then": {},
+      "else": { "required": ["source"] }
+    },
+    "games": {
+      "type": "object", "additionalProperties": false, "required": ["game", "status"], "allOf": [{ "$ref": "#/$defs/sourced" }],
+      "properties": {
+        "game": { "$ref": "#/$defs/text" },
+        "status": { "enum": ["works", "fix", "broken"] },
+        "fix": { "$ref": "#/$defs/text", "description": "What to do, or why it does not run" },
+        "anti_cheat": { "$ref": "#/$defs/text" },
+        "resolution": { "$ref": "#/$defs/text", "description": "Output resolution, for example 1080p" },
+        "preset": { "$ref": "#/$defs/text" },
+        "upscaler": { "$ref": "#/$defs/text", "description": "For example FSR 3 Quality, or none for native" },
+        "frame_generation": { "$ref": "#/$defs/text" },
+        "ray_tracing": { "$ref": "#/$defs/text" },
+        "fps": { "$ref": "#/$defs/number", "description": "Average" },
+        "fps_from": { "$ref": "#/$defs/number" }, "fps_to": { "$ref": "#/$defs/number" },
+        "low_1": { "$ref": "#/$defs/number", "description": "1% low" }, "low_01": { "$ref": "#/$defs/number", "description": "0.1% low" }, "low_5": { "$ref": "#/$defs/number", "description": "5% low" },
+        "fps_min": { "$ref": "#/$defs/number", "description": "Lowest value of the run" },
+        "compute_units": { "$ref": "#/$defs/cu" }, "cores": { "$ref": "#/$defs/cores" }, "gpu_mhz": { "$ref": "#/$defs/gpu" }, "cpu_mhz": { "$ref": "#/$defs/cpu" },
+        "memory": { "$ref": "#/$defs/text", "description": "Memory split in the BIOS" }, "os": { "$ref": "#/$defs/text" }, "kernel": { "$ref": "#/$defs/text" }, "mesa": { "$ref": "#/$defs/text" }, "proton": { "$ref": "#/$defs/text" },
+        "note": { "$ref": "#/$defs/text" }, "source": { "$ref": "#/$defs/url" }, "date": { "$ref": "#/$defs/date" }, "kind": { "$ref": "#/$defs/kind" }
+      }
+    },
+    "benchmarks": {
+      "type": "object", "additionalProperties": false, "required": ["test", "score", "unit"], "allOf": [{ "$ref": "#/$defs/sourced" }],
+      "properties": {
+        "test": { "$ref": "#/$defs/text" }, "settings": { "$ref": "#/$defs/text" },
+        "score": { "$ref": "#/$defs/number" }, "score_to": { "$ref": "#/$defs/number" }, "unit": { "$ref": "#/$defs/text" },
+        "compute_units": { "$ref": "#/$defs/cu" }, "cores": { "$ref": "#/$defs/cores" }, "gpu_mhz": { "$ref": "#/$defs/gpu" }, "cpu_mhz": { "$ref": "#/$defs/cpu" },
+        "memory": { "$ref": "#/$defs/text" }, "os": { "$ref": "#/$defs/text" }, "kernel": { "$ref": "#/$defs/text" }, "mesa": { "$ref": "#/$defs/text" },
+        "note": { "$ref": "#/$defs/text" }, "source": { "$ref": "#/$defs/url" }, "date": { "$ref": "#/$defs/date" }, "kind": { "$ref": "#/$defs/kind" }
+      }
+    },
+    "comparisons": {
+      "type": "object", "additionalProperties": false, "required": ["change", "test", "before", "after", "value_before", "value_after", "unit"], "allOf": [{ "$ref": "#/$defs/sourced" }],
+      "properties": {
+        "change": { "enum": ["compute units", "CPU cores", "GPU clock", "CPU clock", "async compute patch", "mitigations=off", "system"] },
+        "test": { "$ref": "#/$defs/text" }, "before": { "$ref": "#/$defs/text" }, "after": { "$ref": "#/$defs/text" },
+        "value_before": { "$ref": "#/$defs/number" }, "value_after": { "$ref": "#/$defs/number" }, "unit": { "$ref": "#/$defs/text" },
+        "lower_is_better": { "const": true },
+        "same": { "$ref": "#/$defs/text", "description": "What both runs have in common" },
+        "note": { "$ref": "#/$defs/text" }, "source": { "$ref": "#/$defs/url" }, "date": { "$ref": "#/$defs/date" }, "kind": { "$ref": "#/$defs/kind" }
+      }
+    },
+    "ai": {
+      "type": "object", "additionalProperties": false, "required": ["task", "model", "engine", "backend"], "allOf": [{ "$ref": "#/$defs/sourced" }],
+      "properties": {
+        "task": { "enum": ["text", "picture", "video", "speech"] },
+        "model": { "$ref": "#/$defs/text" }, "quantisation": { "$ref": "#/$defs/text" },
+        "size_gb": { "$ref": "#/$defs/number", "description": "Model file in GB" },
+        "engine": { "$ref": "#/$defs/text" }, "backend": { "enum": ["Vulkan", "ROCm", "CPU"] },
+        "context": { "$ref": "#/$defs/text", "description": "Length of the prompt" },
+        "prompt_tps": { "$ref": "#/$defs/number", "description": "Tokens per second, reading the prompt" }, "answer_tps": { "$ref": "#/$defs/number", "description": "Tokens per second, writing the answer" },
+        "long": {
+          "type": "array", "minItems": 1, "description": "The same setup with longer prompts",
+          "items": { "type": "object", "additionalProperties": false, "required": ["context", "prompt_tps", "answer_tps"], "properties": { "context": { "$ref": "#/$defs/text" }, "prompt_tps": { "$ref": "#/$defs/number" }, "answer_tps": { "$ref": "#/$defs/number" } } }
+        },
+        "output": { "$ref": "#/$defs/text", "description": "Size of the picture or video" }, "steps": { "type": "integer", "minimum": 1 }, "seconds": { "$ref": "#/$defs/number", "description": "Time for one output" },
+        "memory_gib": { "$ref": "#/$defs/number", "description": "GPU memory in use, in GiB" }, "boards": { "type": "integer", "minimum": 2 },
+        "compute_units": { "$ref": "#/$defs/cu" }, "cores": { "$ref": "#/$defs/cores" }, "gpu_mhz": { "$ref": "#/$defs/gpu" }, "cpu_mhz": { "$ref": "#/$defs/cpu" },
+        "memory": { "$ref": "#/$defs/text" }, "os": { "$ref": "#/$defs/text" }, "kernel": { "$ref": "#/$defs/text" }, "mesa": { "$ref": "#/$defs/text" },
+        "note": { "$ref": "#/$defs/text" }, "source": { "$ref": "#/$defs/url" }, "date": { "$ref": "#/$defs/date" }, "kind": { "$ref": "#/$defs/kind" }
+      }
+    },
+    "emulation": {
+      "type": "object", "additionalProperties": false, "required": ["system", "game", "status"], "allOf": [{ "$ref": "#/$defs/sourced" }],
+      "properties": {
+        "system": { "$ref": "#/$defs/text" }, "emulator": { "$ref": "#/$defs/text" }, "game": { "$ref": "#/$defs/text" }, "status": { "enum": ["works", "fix", "broken"] },
+        "resolution": { "$ref": "#/$defs/text" }, "fps": { "$ref": "#/$defs/number" }, "fps_from": { "$ref": "#/$defs/number" }, "fps_to": { "$ref": "#/$defs/number" },
+        "compute_units": { "$ref": "#/$defs/cu" }, "cores": { "$ref": "#/$defs/cores" }, "gpu_mhz": { "$ref": "#/$defs/gpu" }, "cpu_mhz": { "$ref": "#/$defs/cpu" },
+        "memory": { "$ref": "#/$defs/text" }, "os": { "$ref": "#/$defs/text" }, "kernel": { "$ref": "#/$defs/text" }, "mesa": { "$ref": "#/$defs/text" },
+        "note": { "$ref": "#/$defs/text" }, "source": { "$ref": "#/$defs/url" }, "date": { "$ref": "#/$defs/date" }, "kind": { "$ref": "#/$defs/kind" }
+      }
+    },
+    "power": {
+      "type": "object", "additionalProperties": false, "required": ["load", "measured_at"], "allOf": [{ "$ref": "#/$defs/sourced" }],
+      "properties": {
+        "load": { "enum": ["idle", "game", "benchmark", "ai", "stress test", "peak"] }, "detail": { "$ref": "#/$defs/text" },
+        "watts": { "$ref": "#/$defs/number" }, "watts_from": { "$ref": "#/$defs/number" }, "watts_to": { "$ref": "#/$defs/number" },
+        "measured_at": { "enum": ["wall", "sensor", "not stated"], "description": "wall: a meter at the socket. sensor: what the chip reports, without the rest of the board" },
+        "compute_units": { "$ref": "#/$defs/cu" }, "cores": { "$ref": "#/$defs/cores" }, "gpu_mhz": { "$ref": "#/$defs/gpu" }, "cpu_mhz": { "$ref": "#/$defs/cpu" },
+        "memory": { "$ref": "#/$defs/text" }, "os": { "$ref": "#/$defs/text" }, "kernel": { "$ref": "#/$defs/text" }, "mesa": { "$ref": "#/$defs/text" },
+        "note": { "$ref": "#/$defs/text" }, "source": { "$ref": "#/$defs/url" }, "date": { "$ref": "#/$defs/date" }, "kind": { "$ref": "#/$defs/kind" }
+      }
+    }
+  }
+}

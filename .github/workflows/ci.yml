@@ -44,6 +44,9 @@ jobs:
       - name: Validate data tables
         run: python3 .github/validate_data.py
 
+      - name: Validate measurements
+        run: python3 .github/validate_measurements.py
+
       - name: Build site
         run: mkdocs build --strict
 

@@ -124,6 +124,44 @@ python3 .github/validate_data.py
 mkdocs build --strict
 ```
 
+## Add a measurement
+
+Frame rates, benchmark scores, AI speeds, emulation and power draw are data, not text. The tables on the site are built from the files in `docs/measurements`. To add a result, append one object to the right file:
+
+| File | What | Shown on |
+|---|---|---|
+| `games.json` | A game: frame rate, or whether it runs | Frame Rates, Game Compatibility |
+| `benchmarks.json` | A benchmark score | Benchmarks & Power Draw |
+| `comparisons.json` | Two runs where only one thing changed | Benchmarks & Power Draw |
+| `ai.json` | A language, picture or video model | Local AI |
+| `emulation.json` | A console game in an emulator | Emulation |
+| `power.json` | Power draw | Benchmarks & Power Draw |
+
+```json
+{
+  "game": "Cyberpunk 2077",
+  "status": "works",
+  "resolution": "1080p",
+  "preset": "High",
+  "upscaler": "none",
+  "fps": 53.9,
+  "low_1": 40.3,
+  "compute_units": 36,
+  "gpu_mhz": 2000,
+  "cpu_mhz": 3850,
+  "source": "https://www.youtube.com/watch?v=HbW4EX4ujuk",
+  "date": "2026-06-25",
+  "kind": "measured"
+}
+```
+
+- All fields are in [`docs/measurements/schema.json`](docs/measurements/schema.json). Leave a field out when you do not know it. Do not guess, and do not average different runs.
+- `source` links to the place where the number can be seen, `date` is the day or month of the test.
+- `kind`: `measured` (the source shows its own test), `report` (one owner's word) or `secondhand` (the source repeats somebody else).
+- No names of private persons.
+
+Check it with `python3 .github/validate_measurements.py` (needs `pip install -r requirements.txt`). CI runs the same check.
+
 ## Documentation Structure
 
 ```
@@ -134,7 +172,8 @@ docs/
 ├── linux/             # Distribution setup guides
 ├── drivers/           # RADV, environment variables
 ├── system/            # Governor, sensors, power management
-├── gaming/            # Game compatibility
+├── gaming/            # Games, frame rates, emulation
+├── measurements/      # Measurements behind the tables
 ├── troubleshooting/   # Common problems and solutions
 └── reference/         # Quick references
 ```
