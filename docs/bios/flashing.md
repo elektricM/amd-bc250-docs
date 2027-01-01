@@ -22,10 +22,30 @@ The modded BIOS enables **dynamic VRAM allocation**, custom VRAM splits beyond t
 
 *   **P3.00 Chipset Menu (recommended):** the community standard and the most tested. Unlocks VRAM allocation and the chipset menu without extra instability.
 *   **P3.00 MeiMeiDXE-T-v2:** P3.00 with the chipset menu plus a `Bc250CoreUnlockDxe` driver that enables all 8 CPU cores at every boot ([Forbidden-Darkness](https://github.com/Forbidden-Darkness/AMD-BC-250-UEFI-v2.2-Firmware-Menu-Script)). You can try the cores from Linux without flashing, see [8 Core CPU Unlock](../system/8core-unlock.md). It flashes the boot block, so it is the highest-risk option here.
+*   **P3.00 with TPM 2.0 and Secure Boot (new, December 2026):** see [BIOS builds with TPM 2.0](#bios-tpm). Test versions, only tried on a few boards.
 *   **P5.00_clv:** newer base, unlocks every hidden menu (including ReBAR). Very easy to brick by changing the wrong setting. Stick to P3.00 unless you are an advanced user.
 
 !!!warning "P5.00_clv availability"
     `P5.00_clv` is not in any public repository we know of. It only circulates as a Discord attachment, so there is no canonical hash. If you want it anyway, get a copy from at least two people independently and confirm both have the same SHA256 before flashing. `BC250_3.00_CHIPSETMENU.ROM` has several public sources (see below).
+
+---
+
+### BIOS Builds with TPM 2.0 and Secure Boot { #bios-tpm }
+
+Two P3.00 builds turn on the TPM that is inside the APU (fTPM) and add Secure Boot. Most people do not need them: Linux runs without both.
+
+| Build | Adds | Tested, per its README on 2027-01-01 |
+|---|---|---|
+| [Ciphay/bc250-bios-ftpm-secureboot](https://github.com/Ciphay/bc250-bios-ftpm-secureboot) (2026-12-30) | TPM 2.0, Secure Boot (off by default), their menus | The author's board and two other owners |
+| [MastaG/bc250-bios](https://github.com/MastaG/bc250-bios) (2026-12-31, marked as a test version) | The same TPM part, plus all 8 cores, the SMU patch and the [40 CU unlock](../system/40cu-unlock.md) in the BIOS menu | Three boards, all on CachyOS. Secure Boot not tried |
+
+Both come with a `flash.sh` that runs on the board, makes a backup, refuses a BIOS that is not based on P3.00 and keeps your settings. Follow the README of the build you choose, not the steps on this page.
+
+Before you flash one:
+
+- Have a 3.3 V [hardware programmer](recovery.md) and a copy of your own BIOS on another device. A failed write can leave the board dead.
+- With the MastaG build and its kernel, update to `7.4.0-6.560` or newer first. Older ones show a GPU temperature of 0 °C, so a governor cannot protect the GPU. Check the temperature before you play.
+- Leave the IOMMU off, see [IOMMU conflicts](../troubleshooting/boot.md#iommu-conflicts).
 
 ---
 

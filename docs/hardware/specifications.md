@@ -166,10 +166,10 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 
 #### IOMMU Issues
 
-- **IOMMU:** **Broken on BC-250 - MUST be disabled**
+- **IOMMU:** keep it **disabled** in the BIOS. There is no picture when the IOMMU translates the GPU's memory accesses
 - **Impact:** Causes display failures, black screens, and system crashes
 - **Virtualization:** GPU passthrough not possible
-- **Required:** Always disable IOMMU in BIOS
+- **Linux 7.4 and newer:** the kernel leaves the GPU out of the translation by itself, see [IOMMU conflicts](../troubleshooting/boot.md#iommu-conflicts). You still do not need the IOMMU for games or desktop use
 
 #### Memory Architecture
 
@@ -180,8 +180,8 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 ### Unsupported Features
 
 - **Windows:** not supported here, these docs cover Linux only
-- **Secure Boot:** Not supported
-- **TPM:** Not present
+- **Secure Boot:** Not in the stock BIOS. Two modded P3.00 builds add it, see [BIOS builds with TPM 2.0](../bios/flashing.md#bios-tpm)
+- **TPM:** Not available with the stock BIOS. The same two builds turn on the TPM 2.0 inside the APU
 - **Thunderbolt:** Not available
 
 ## Comparison to Similar Hardware
