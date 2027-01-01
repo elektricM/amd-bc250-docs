@@ -110,11 +110,11 @@ The repo ships `test-cores.sh` to run this sweep on your own board. As with the 
 
 ## Performance
 
-Which Linux CPU numbers belong to the newly unlocked cores is not documented here yet. Core mapping evidence is welcome, ideally the `lscpu -e` output before and after the unlock.
+On an unlocked board the new cores are **CPUs 6 and 7** (core 3) and **CPUs 14 and 15** (core 7). The two threads of a core have neighbouring numbers. Measured on one board (2026-12); check yours with `lscpu -e`.
 
 ### A Clock-Matched A/B On One Boot
 
-Pinning to the CPU set `0-5,8-13` is meant to reproduce the 6-core machine without reverting anything: same silicon, same clocks, same boot (the reporter's choice of set; check it against your own `lscpu -e` output). An unpinned `--cpu 12` run would not be a fair baseline, because the scheduler would spread the 12 workers over all eight cores.
+Pinning to the CPU set `0-5,8-13` leaves out the new cores and reproduces the 6-core machine without reverting anything: same silicon, same clocks, same boot. An unpinned `--cpu 12` run would not be a fair baseline, because the scheduler would spread the 12 workers over all eight cores.
 
 ```bash
 taskset -c 0-5,8-13 stress-ng --cpu 12 --cpu-method all --verify --metrics-brief -t 60   # stock six cores
@@ -134,7 +134,7 @@ Scaling is best in threaded workloads. Anything memory-bound is still limited by
 
 ## Known Issues
 
-- **GPU frequency reporting breaks.** After unlocking, `pp_dpm_sclk` reports nonsense (for example `1: 15Mhz` where it should read `1500Mhz`) and `gpu_busy_percent` may return empty. The GPU still clocks correctly according to your [governor](governor.md) curve — this is a monitoring bug, not a performance one. Reported by the BC-250 Telegram community and reproduced on the tested board.
+- **GPU frequency reporting breaks.** After unlocking, `pp_dpm_sclk` reports nonsense (for example `1: 15Mhz` where it should read `1500Mhz`) and `gpu_busy_percent` may return empty. On one 8-core board (2026-12) no GPU load reading worked at any time. The GPU still clocks correctly according to your [governor](governor.md) curve — this is a monitoring bug, not a performance one. Reported by the BC-250 Telegram community and reproduced on the tested board.
 - **Patched SMU firmware is needed for correct telemetry on MastaG kernels.** The README of [MastaG/linux-cachyos-bc250](https://github.com/MastaG/linux-cachyos-bc250) (see [Patched BC-250 kernels](../linux/kernel.md#patched-bc-250-kernels)) says its kernels decode the 8-core telemetry table assuming patched SMU firmware, with no fallback for stock firmware. If you unlock 8 cores without it, clocks, power, temperatures and `gpu_busy_percent` read as garbage. Its README points to a prebuilt UEFI that bundles the unlock with the SMU patch, or to [bc250-smu-unlock](https://github.com/rw-r-r-0644/bc250-smu-unlock) to patch a running system. Read the README first.
 - **A GPU temperature of 0 °C means: do not play yet.** The current MeiMeiDXEv3 BIOS module keeps AMD's own sensor table and adds the two cores behind it. Kernels patched for the older, wider table then show 0 °C, and a governor cannot slow down a hot GPU. MastaG's kernels read both tables since `7.4.0-6.560` ([commit](https://github.com/MastaG/linux-cachyos-bc250/commit/9b9fcced), 2026-12-31). Update the kernel before you flash that BIOS.
 - **Your ACPI tables need updating.** The 6-core SSDTs leave CPUs 12-15 without C-states — see [below](#acpi-tables-must-be-updated-too).

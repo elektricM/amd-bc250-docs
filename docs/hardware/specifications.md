@@ -16,7 +16,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 - **Base Clock:** ~3.5 GHz
 - **Architecture:** Zen 2 microarchitecture
 - **Instruction Set:** x86-64
-- **Cache:** 8 MB L3, reported as two 4 MB slices (one per core complex). Not yet confirmed from `lscpu` output in this repo
+- **Cache:** 8 MB L3 as two 4 MB slices, one per core complex (confirmed on one board, 2026-12)
 - **FPU:** [Reduced FPU throughput](https://chipsandcheese.com/p/the-nerfed-fpu-in-ps5s-zen-2-cores) versus desktop Zen 2. The instruction set is complete, AVX2 included; the 256-bit datapath is halved
 
 !!!info "CPU Performance"
@@ -28,7 +28,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 - **Compute Units:** 24 CUs (down from 36 CUs in the full PS5 APU). Up to 40 CU can be [unlocked](../system/40cu-unlock.md), board-dependent and only if stable
 - **Codename:** Cyan Skillfish (gfx1013)
 - **Base Frequency:** 1500 MHz (locked without governor)
-- **Maximum Frequency:** 2000 MHz stock kernel, up to 2230 MHz with kernel patch and governor
+- **Frequency range:** 1000-2000 MHz through the stock kernel's own interface. `cyan-skillfish-governor-smu` goes outside it without a kernel patch: one board ran at 350 and at 2200 MHz on an unpatched range. What is stable depends on the board, see [Governor](../system/governor.md#overclocking-with-governor)
 - **Performance:** Comparable to RX 6600 / GTX 1660 Ti in gaming workloads
 
 !!!success "GPU Features"
@@ -193,7 +193,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 | CPU Cores | 6 cores (8 [unlockable](../system/8core-unlock.md)) | 8 cores |
 | CPU Clock | ~3.5 GHz fixed | Up to 3.5 GHz (variable) |
 | GPU CUs | 24 CUs (up to 40 CU, [unlock](../system/40cu-unlock.md) is board-dependent / if stable) | 36 CUs |
-| GPU Clock | 2000 MHz max | 2230 MHz (variable) |
+| GPU Clock | 2000 MHz (stock kernel limit, higher with the SMU governor) | 2230 MHz (variable) |
 | Memory | 16GB GDDR6 | 16GB GDDR6 |
 | VCN | Disabled | Enabled |
 | Form Factor | Mining board | Console |

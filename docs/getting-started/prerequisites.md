@@ -33,7 +33,7 @@ Minimum requirements:
 
 - **Budget:** Flex ATX 500W
 - **Compact:** FSP500-30AS
-- **Ultra-compact:** MeanWell LOP-300-12 (bare PCB, requires knowledge)
+- **Ultra-compact:** MeanWell LOP-300-12 (bare PCB, requires knowledge; 300 W only with a fan blowing over it, 180 W without)
 - **Full ATX:** Any 400W+ ATX PSU you have lying around
 
 !!!warning "6-pin Adapters"
