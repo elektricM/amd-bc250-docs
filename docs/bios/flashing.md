@@ -20,6 +20,8 @@ The modded BIOS enables **dynamic VRAM allocation**, custom VRAM splits beyond t
 
 ### Which BIOS
 
+All known versions, with checksums and problems, are in [BIOS Versions](versions.md).
+
 *   **P3.00 Chipset Menu (recommended):** the community standard and the most tested. Unlocks VRAM allocation and the chipset menu without extra instability.
 *   **P3.00 MeiMeiDXE-T-v2:** P3.00 with the chipset menu plus a `Bc250CoreUnlockDxe` driver that enables all 8 CPU cores at every boot ([Forbidden-Darkness](https://github.com/Forbidden-Darkness/AMD-BC-250-UEFI-v2.2-Firmware-Menu-Script)). You can try the cores from Linux without flashing, see [8 Core CPU Unlock](../system/8core-unlock.md). It flashes the boot block, so it is the highest-risk option here.
 *   **P3.00 with TPM 2.0 and Secure Boot (new, December 2026):** see [BIOS builds with TPM 2.0](#bios-tpm). Test versions, only tried on a few boards.
@@ -217,10 +219,10 @@ The board features a 2.54mm header specifically for flashing. This is safer than
 | **2** | **GND** | `[` `]` | **VCC (3.3V)** | **1** |
 | **4** | **SCLK** | `[` `]` | **CS** | **3** |
 | **6** | **MOSI** | `[` `]` | **MISO** | **5** |
-| **8** | *(UNK)* | `[` `]` | *(UNK)* | **7** |
+| **8** | *(UNK)* | `[` `]` | *(no pin)* | **7** |
 
 *   **Orientation:** Pin 1 (VCC) is marked by the arrow `>` or a square pad on the PCB.
-*   **Note:** Pins 7 & 8 are grounded via 10kΩ resistors and are unused for flashing.
+*   **Note:** Pin 8 is tied to ground through a 10kΩ resistor and is not used for flashing.
 
 ### 3. Flashing Process
 

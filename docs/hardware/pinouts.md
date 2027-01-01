@@ -50,9 +50,9 @@ M-keyed M.2 slot supporting:
 > [ SCL SDA GND ]
 ```
 
-The SCL pin is on the "lower" side of the board, closer to the power connectors.
+The SCL pin is on the "lower" side of the board, closer to the power connectors. [BC250-Telemetry](https://github.com/onlinermm/BC250-Telemetry/blob/main/hardware.md) reports the opposite order, `SDA SCL GND`, with SDA on that side. Measure yours before you connect something.
 
-This exposes an I2C interface which hosts PMBUS communications to the Intersil PMICs.
+This exposes an I2C interface which hosts PMBUS communications to the Intersil PMICs. You do not need it to read the voltage converters: [bc250-vrm-dkms](https://github.com/Hexxeh/bc250-vrm-dkms) 1.1.0 and newer works without wires.
 
 ### TPMS1 (LPC Header)
 
@@ -102,7 +102,7 @@ Note: Pins `TEST18`, `TEST19`, `DBRDY0` are left floating on this PCB.
 
 ### CPU_FAN1
 
-Standard 4-pin PWM-capable fan header:
+Standard 4-pin PWM-capable fan header, called J1 in some guides:
 
 ```
 [ PWM Tach 12V GND ]
@@ -111,7 +111,7 @@ Standard 4-pin PWM-capable fan header:
 
 ### J4003 (Multi-Fan Header)
 
-2.54mm-pitch connector for controlling five 80mm fans (designed for rack chassis):
+2.54mm-pitch connector for controlling five 80mm fans (designed for rack chassis). It has signals and ground only, [no 12V](https://github.com/mothenjoyer69/bc250-documentation#fans): take 12V and ground for these fans from the power supply.
 
 ```
 [ GND F1T F2T F3T F4T F5T DET     ]
@@ -139,6 +139,21 @@ Fan 1 signals correspond to `CPU_FAN1` tachometer and PWM pins.
 | 3 | 4 |
 | 4 | 5 |
 | 5 | 1 |
+
+### What each header can supply { #header-limits }
+
+ASRock has published no limit for any header.
+
+| Header | What is known |
+|---|---|
+| `CPU_FAN1` | No rated limit. One owner drew [4.32 A, and the port died when that fan stalled](https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L352). Another board lost the 12V line to [too many fans or a short](https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/04-cooling-guide.md?plain=1#L273). The designer of the NexGen3D cases saw the fans [slow down under FurMark](https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/cooling.md?plain=1#L2233) and [advises against](https://github.com/NexGen-3D-Printing/SteamMachine/discussions/72) a pump and its radiator fans together on it |
+| `J4003` | Signals only, no 12V |
+| `TPMS1` pin 9 (3.3V) | Not known. Use it only to sense that the board is on |
+| USB ports | Not known. One board fell from 5.1 V to [4.3 V with a keyboard, and to 2.3 to 3.2 V with a mouse as well](https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/docs/en/16-usb-peripherals.md) |
+| `J2000`, `J2001` | Inputs, see [below](#j2000-and-j2001) |
+
+!!!warning "Add up the rated currents"
+    An Arctic P12 Pro PST is rated [0.33 A](https://www.arctic.de/media/2c/de/c6/1750758983/Spec_Sheet_P12_Pro_PST_EN.pdf), the pump of a Thermaltake TH240 V2 [5.16 W](https://manuals.plus/asin/B0CCXG57HT), about 0.43 A. That pump and two such fans add up to about 1.1 A. For a pump with fans, or for three fans, use a fan hub that takes 12V from the power supply and only the PWM signal from `CPU_FAN1`.
 
 ## Power Connectors
 
@@ -255,8 +270,8 @@ Use both J2000 and J2001 for redundancy when powering from these connectors.
 | # | Designator | Chip | Description |
 |---|------------|------|-------------|
 | 1 | `M2U2` | NXP CBTL04083B | 2:1 PCIe x4 Multiplexer |
-| 2 | `PUIO1` | Intersil ISL95712 | Core supply PMIC |
-| 3 | `PUA11`, etc | Intersil ISL99360 | Smart Power Stage (phase controller) |
+| 2 | `PUIO1` | [Intersil ISL95712](https://www.renesas.com/en/products/isl95712) | Core supply PMIC |
+| 3 | `PUA11`, etc | [Intersil ISL99360](https://www.renesas.com/en/products/isl99360) | Smart Power Stage, rated 60 A each |
 | 4 | `PUA1` | Intersil ISL69247 | Main PMIC |
 | 5 | `U30` | Realtek RTL8111H | Ethernet NIC (PCIe x1) |
 | 6 | `BIOS_A1` | Winbond W25Q128JVSQ (varies by board, see [SPI flash chips](#spi-flash-chips)) | 16MiB SPI flash (BIOS) |
@@ -276,9 +291,18 @@ The BIOS flash `BIOS_A1` is a 16MiB (128Mbit) 8-pin SPI NOR chip. The part varie
 
 - Winbond W25Q128JVSQ (named on the board map and confirmed by a user report, issue #62)
 - Macronix MX25L12835F / MX25L12873F (flashrom uses one definition for both: `-c "MX25L12835F/MX25L12873F"`)
+- Macronix MX25L12872F ([one report](https://github.com/Expired-Pasta/AMD_BC250_BIOS_Reprogramming_MX25L12872F))
 - Macronix MX25L12805D (one flashrom log in issue #69 listed it among several matching definitions, so it is not a confirmed identification)
 
 The SuperIO flash `SIO1_R` is a 512KiB Macronix MX25L4006E (flashrom reports it as the MX25L4005 family; same chip).
+
+### Memory Chips
+
+Eight GDDR6 chips of 2 GB on the back of the board. Most boards have [Micron](https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/02-bios-and-firmware.md?plain=1#L88) chips. One owner read [MT61K512M32KPA-14:C](https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/hardware.md?plain=1#L1102) on theirs, a 14 Gbps part. We found no confirmed board with another make.
+
+### Board Revisions
+
+Only revision [1.0](https://github.com/mkukuruza/awesome-bc250/blob/194f3e3515170f8e2e3e55ff24263699d91b6f00/knowledge/hardware.md?plain=1#L830) has been reported. Boards differ in the heatsink, the BIOS version and the make of the BIOS chip.
 
 ## See Also
 

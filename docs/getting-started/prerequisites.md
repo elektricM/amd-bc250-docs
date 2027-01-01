@@ -8,8 +8,8 @@ Before you start, make sure you have everything you need. Missing a critical com
 
 **AMD BC-250 Board**
 
-- Where to buy: AliExpress, eBay
-- What to look for: Any BIOS version is fine (boards ship with 1.00, 2.00, 3.00 or 5.00)
+- Where to buy: AliExpress, eBay. Prices and a checklist are on [Buying a Board](../hardware/buying.md)
+- What to look for: Any BIOS version is fine, but on P4.00 [3D programs crash](../bios/versions.md) until you flash another
 - Avoid: Boards without heatsink or obvious physical damage
 
 ### Power Supply
@@ -169,7 +169,8 @@ The board has one M.2 2280 slot (PCIe Gen 2 x2).
 The board has NO built-in wireless.
 
 - **Budget:** Any USB WiFi dongle
-- **Recommended:** Realtek RTL8822BU chipset (in-kernel driver as of 6.12+)
+- **Tested models:** see [Accessories](../hardware/accessories.md)
+- **Chipset:** Realtek RTL8822BU has an in-kernel driver as of 6.12+
 - **Alternative:** USB-C DAC/headphones for audio
 
 !!!warning "WiFi and Custom Kernels"

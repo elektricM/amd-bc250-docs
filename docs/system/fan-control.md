@@ -13,7 +13,7 @@ The NCT6686D Super I/O chip exposes up to 8 fan channels, but the board has two 
 | Header | Linux (nct6687) | Notes |
 |---|---|---|
 | CPU_FAN1 (J1) | **Pump Fan** (fan2), PWM file `pwm2` | Main cooling fan; 4-pin PWM |
-| J4003 | other fan channels | Secondary multi-fan header, see [Pinouts](../hardware/pinouts.md#j4003-multi-fan-header) |
+| J4003 | other fan channels | Signals for more fans, no 12V, see [Pinouts](../hardware/pinouts.md#j4003-multi-fan-header) |
 
 The hwmon device shows up as `nct6686` (driver module `nct6687`):
 
@@ -28,6 +28,9 @@ cat "$HWMON/pwm2"         # duty cycle 0-255
 
 !!!info "BIOS numbering is different"
     The BIOS calls the same header "CPU Fan" and numbers it differently from Linux. See the fan-numbering table in [Pinouts](../hardware/pinouts.md#fan-headers).
+
+!!!warning "Pump and fans on one splitter"
+    Everything on a CPU_FAN1 splitter gets the same PWM signal, so a fan curve slows a pump too. The current limit of the header is not known, see [Pinouts](../hardware/pinouts.md#header-limits).
 
 ## Manual PWM control
 
