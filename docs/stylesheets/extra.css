@@ -28,6 +28,11 @@
   color: var(--md-typeset-color);
 }
 
+/* The bar at the top is dark in both themes */
+.md-banner .md-typeset {
+  color: var(--md-footer-fg-color);
+}
+
 .md-typeset h1 {
   font-size: 1.375rem;
   font-weight: 600;
@@ -188,6 +193,14 @@
 
   .md-content__inner {
     max-width: 85rem;
+  }
+}
+
+/* The phone menu slides in from a place 12.1rem left of the screen: wider, and a strip of it shows */
+@media screen and (max-width: 76.1875em) {
+  .md-sidebar--primary {
+    left: -12.1rem;
+    width: 12.1rem;
   }
 }
 
