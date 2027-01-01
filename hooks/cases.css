@@ -1,0 +1,69 @@
+/* Long selectors: the theme has its own rules for lists and definition lists */
+.md-typeset .data-app ul.cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.7rem; }
+.md-typeset .data-app .cases > li {
+  position: relative; margin: 0; display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid var(--md-default-fg-color--lighter); border-radius: 0.35rem; background: var(--md-default-bg-color);
+}
+.cases > li:hover { border-color: var(--md-default-fg-color--light); }
+.case-photo { flex: none; aspect-ratio: 4 / 3; background: var(--md-default-fg-color--lightest); overflow: hidden; }
+.case-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.case-photo-none {
+  background: var(--md-default-fg-color--lightest) center / 28% no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-linejoin='round'%3E%3Cpath d='M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9'/%3E%3C/svg%3E");
+}
+.case-body { flex: 1; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.5rem 0.6rem 0.6rem; min-width: 0; }
+.md-typeset .case-name { margin: 0; padding: 0; border: 0; font-size: 0.76rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; scroll-margin-top: 6rem; }
+.md-typeset .case-name a { color: inherit; }
+/* The whole card opens the details. Links and buttons stay on top */
+.data-app[data-dialog] .case-name a::after { content: ""; position: absolute; inset: 0; }
+.data-app[data-dialog] .case-body :is(.case-links, .case-by) a { position: relative; z-index: 1; }
+.data-app[data-dialog] .case details { display: none; }
+.md-typeset .case-by { margin: 0; font-size: 0.66rem; color: var(--data-muted); overflow-wrap: anywhere; }
+.md-typeset .case-by a { color: inherit; text-decoration: underline; text-decoration-color: var(--md-default-fg-color--lighter); }
+.md-typeset .case-specs, .md-typeset .case-facts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.05rem 0.5rem; font-size: 0.68rem; line-height: 1.45; }
+.md-typeset :is(.case-specs, .case-facts) dt { color: var(--data-muted); }
+.md-typeset :is(.case-specs, .case-facts) dd { margin: 0; overflow-wrap: anywhere; }
+.case-unknown { color: var(--data-muted); }
+.case-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; font-size: 0.62rem; line-height: 1.5; margin-top: auto; }
+.case-tag { font-weight: 600; padding: 0 0.35rem; border-radius: 0.2rem; background: var(--md-default-fg-color--lightest); }
+.case-tag-free { background: #d7efd9; color: #14521a; }
+.case-tag-paid { background: #ffe3c7; color: #7a3200; }
+[data-md-color-scheme="slate"] .case-tag-free { background: #1d4a23; color: #c3ecc6; }
+[data-md-color-scheme="slate"] .case-tag-paid { background: #5e2f0c; color: #ffd9b8; }
+.case-count { margin-left: auto; white-space: nowrap; font-weight: 600; }
+.case-links { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.md-typeset .case-links a { font-size: 0.64rem; padding: 0.12rem 0.45rem; border-radius: 0.25rem; color: var(--md-default-fg-color); border: 1px solid var(--md-default-fg-color--light); }
+.md-typeset .case-links a:hover { background: var(--md-default-fg-color--lightest); text-decoration: none; }
+.md-typeset .data-app .case details { margin: 0; padding: 0; border: 0; box-shadow: none; }
+.md-typeset .case-text { font-size: 0.72rem; margin: 0.6rem 0 0; overflow-wrap: anywhere; }
+
+/* Details */
+.case-dialog {
+  --data-muted: color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+  width: min(46rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; margin: auto; overflow: auto; overscroll-behavior: contain;
+  color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lighter); border-radius: 0.4rem;
+}
+.case-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.case-dialog header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.5rem 0.5rem 0.9rem; background: var(--md-default-bg-color); border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset.case-dialog h2 { flex: 1; margin: 0; padding: 0; border: 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.case-dialog header button { flex: none; width: 2.2rem; height: 2.2rem; font-size: 1.2rem; line-height: 1; cursor: pointer; border-radius: 0.25rem; }
+.case-dialog header button:hover { background: var(--md-default-fg-color--lightest); }
+.case-dialog :is(button, a):focus-visible { outline: 0.12rem solid var(--md-accent-fg-color); outline-offset: 0.05rem; }
+.case-dialog-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.9rem; padding: 0.9rem; align-items: start; }
+.case-dialog .case-photo { aspect-ratio: auto; border-radius: 0.3rem; background-color: transparent; }
+.case-dialog .case-photo-none { aspect-ratio: 4 / 3; background-color: var(--md-default-fg-color--lightest); }
+.case-dialog .case-photo img, .case-photos img { display: block; width: 100%; height: auto; border-radius: 0.3rem; }
+.case-photos { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.md-typeset .case-credit { margin: 0.3rem 0 0.6rem; font-size: 0.64rem; color: var(--data-muted); }
+.md-typeset :is(.case-credit, .case-facts) a { color: inherit; text-decoration: underline; }
+.case-dialog .case-links { margin: 0.4rem 0 0.7rem; }
+
+@media (max-width: 44.99em) {
+  .md-typeset .data-app ul.cases { grid-template-columns: 1fr; gap: 0.5rem; }
+  .md-typeset .data-app .cases > li { flex-direction: row; }
+  .cases .case-photo { width: 5.5rem; height: 5.5rem; margin: 0.5rem 0 0 0.5rem; border-radius: 0.25rem; }
+  .md-typeset .case-links a { padding: 0.3rem 0.55rem; }
+  .case-dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+  .case-dialog-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media print { .data-form, .data-bar { display: none; } }

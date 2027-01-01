@@ -46,9 +46,9 @@ Anything that helps the next person fix a problem faster:
 
 ## Add a case to the catalogue
 
-The [cases catalogue](https://elektricm.github.io/amd-bc250-docs/community/cases/) is generated from `docs/community/cases-data.json`. There are two ways to add a design.
+The [cases catalogue](https://elektricm.github.io/amd-bc250-docs/community/cases/) is built from `docs/community/cases-data.json` by `hooks/cases.py`. There are two ways to add a design.
 
-**Path 1: issue form (no Git needed).** Open a [new issue](https://github.com/elektricM/amd-bc250-docs/issues/new/choose) and pick "Add a case". Fill in the name, link, author, PSU type, fan size, free or paid, a photo URL and whether you tested it on a BC-250. A maintainer adds the entry.
+**Path 1: issue form (no Git needed).** Open a [new issue](https://github.com/elektricM/amd-bc250-docs/issues/new/choose) and pick "Add a case". Fill in what the listing says: name, link, author, PSU, cooler, fans, size, printer bed, free or paid, a photo URL and whether you tested it on a BC-250. A maintainer adds the entry.
 
 **Path 2: pull request.** Append an object to the array in `docs/community/cases-data.json`. The file is checked against `docs/community/cases-schema.json` in CI, and ids must be unique. Fields:
 
@@ -64,10 +64,10 @@ The [cases catalogue](https://elektricm.github.io/amd-bc250-docs/community/cases
 | `description` | string | What it is and anything you verified, in your own words. Do not guess |
 | `links` | object | Any of `printables`, `makerworld`, `thingiverse`, `cults3d`, `reddit`, `discord`, `github`, `ebay`, `etsy`, `gdrive` |
 | `printables_id`, `makerworld_id` | string or null | Numeric id from the model URL, as a string |
-| `thumbnail` | string or null | Image URL on the listing's own site, in a small size if the site offers one. Do not copy images into this repo |
+| `thumbnail` | string or null | Image URL on the listing's own site. The script below copies it |
 | `is_remix` | boolean | Whether it is a remix of another design |
 
-These fields are optional. Leave one out when the listing does not say, the page then shows nothing for it:
+These fields are optional. Leave one out when the listing does not say: the page shows it as not stated, and a filter lists the case under "not stated". The full list with all other fields is in `cases-schema.json`.
 
 | Field | Type | Notes |
 |---|---|---|
@@ -76,6 +76,10 @@ These fields are optional. Leave one out when the listing does not say, the page
 | `cooling` | list | `stock` (stock heatsink), `cpu-cooler` or `liquid` |
 | `fans` | string | For example `2× 120 mm + 1× 92 mm` |
 | `bed_mm` | number | Smallest printer bed the listing names, in mm |
+| `size_mm`, `volume_l` | list, number | Outside size in mm, and the volume in litres if the listing states it. The page works the volume out from the size |
+| `psu_models`, `coolers` | list | Models the listing names |
+| `pictures` | list | Up to three more image URLs |
+| `copy_pictures` | boolean | `false` when the maker forbids copies. The page then shows a neutral box |
 | `published`, `licence` | string | Filled in by the script below: the first publish date on Printables or MakerWorld, and the licence there or on GitHub |
 | `stats` | object | Downloads, likes, makes or stars per site, with the date they were read. Never type these by hand |
 
@@ -85,7 +89,13 @@ The page sorts by `stats`. To refresh the numbers of all cases, run this from th
 python3 .github/update_case_stats.py
 ```
 
-Only add designs you have seen yourself. Mark anything unverified as such in the description, and update the design count at the top of `docs/community/cases.md`.
+The page shows copies of the pictures, with the maker and the listing as credit. To copy the pictures of new entries (needs `pip install pillow`):
+
+```bash
+python3 .github/fetch_case_pictures.py
+```
+
+Without it the case shows a neutral box instead of its picture. Only add designs you have seen yourself. Mark anything unverified as such in the description.
 
 ## Documentation Structure
 

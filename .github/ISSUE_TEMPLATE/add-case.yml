@@ -36,6 +36,7 @@ body:
         - MeanWell LOP
         - MeanWell LRS or UHP
         - Server PSU
+        - 12V LED power supply
         - PS3 PSU
         - External PSU, or the PSU of a PC case
         - Other
@@ -52,6 +53,11 @@ body:
     attributes:
       label: Cooler
       placeholder: "stock heatsink, a CPU cooler model, or an AIO size"
+  - type: input
+    id: size
+    attributes:
+      label: Outside size or volume
+      placeholder: "for example 325 x 113 x 186 mm, or 7 L"
   - type: input
     id: bed
     attributes:
