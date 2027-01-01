@@ -107,7 +107,10 @@ def update(case):
         if licence and licence not in licences:
             licences.append(licence)
     if fresh and not problems:
-        case["stats"] = {"date": TODAY, **fresh}
+        # Sites this script cannot read keep their numbers and the day those were read
+        old = case.get("stats", {})
+        kept = {site: {"date": old["date"], **numbers} for site, numbers in old.items() if site != "date" and site not in fresh}
+        case["stats"] = {"date": TODAY, **fresh, **kept}
     if dates and not case.get("published"):
         case["published"] = min(dates)
     if licences and not case.get("licence"):

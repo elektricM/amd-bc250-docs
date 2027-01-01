@@ -70,6 +70,12 @@ plugins:
       separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
   - tags
 
+hooks:
+  - hooks/cases.py
+
+watch:
+  - hooks
+
 # Extensions
 markdown_extensions:
   - abbr
