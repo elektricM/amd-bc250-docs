@@ -333,131 +333,133 @@ System returned from sleep operation 'hibernate'.
 
 The `SMU 0x98` core unlock (`0x77 -> 0xFF`) is volatile and only takes effect after a warm reset. After S4 powers the board off, the cold boot brings up only **12 threads** (`0x77`). Trying to resume a **16-thread** hibernation image on that 12-thread kernel froze at login/resume and required a hard reset (tested on one BC-250, kernel `7.4.0-1-omarchy`).
 
-On Arch Linux (`mkinitcpio` with the busybox `udev` hook), an early initramfs hook placed right after `udev` — **before** `encrypt` and `resume` — solves both cold boot and S4 resume without a BIOS flash or a second LUKS prompt:
+On Arch Linux (`mkinitcpio` with the busybox `udev` hook), an early initramfs hook placed right after `udev` — **before** `encrypt` and `resume` — solves both cold boot and S4 resume without a BIOS flash or a second LUKS prompt. It sends `SMU 0x98` via `setpci` (`pciutils`), verifies `0xFF`, and performs one warm reset before touching LUKS or the swapfile image (bypass with `bc250.no_cpu_unlock=1`).
 
-1. Create `/etc/initcpio/install/bc250-cpu-unlock`:
+??? note "Arch Linux (`mkinitcpio` / `udev`) — `bc250-cpu-unlock` hook"
 
-    ```bash
-    #!/bin/bash
+    1. Create `/etc/initcpio/install/bc250-cpu-unlock`:
 
-    build() {
-        add_binary /usr/bin/setpci
-        add_runscript
-    }
+        ```bash
+        #!/bin/bash
 
-    help() {
-        cat <<HELPEOF
-    Unlocks the 2 factory-disabled CPU cores on AMD BC-250 (6c/12t -> 8c/16t)
-    via SMU message 0x98 before LUKS unlock and hibernation resume. Performs a
-    single warm reset when the cold-boot core mask is 0x77 so the resume kernel
-    boots with all 16 threads present. Bypass with bc250.no_cpu_unlock=1.
-    HELPEOF
-    }
-    ```
+        build() {
+            add_binary /usr/bin/setpci
+            add_runscript
+        }
 
-2. Create `/etc/initcpio/hooks/bc250-cpu-unlock` (pure POSIX `ash`, `pciutils` required for `setpci`):
+        help() {
+            cat <<HELPEOF
+        Unlocks the 2 factory-disabled CPU cores on AMD BC-250 (6c/12t -> 8c/16t)
+        via SMU message 0x98 before LUKS unlock and hibernation resume. Performs a
+        single warm reset when the cold-boot core mask is 0x77 so the resume kernel
+        boots with all 16 threads present. Bypass with bc250.no_cpu_unlock=1.
+        HELPEOF
+        }
+        ```
 
-    ```sh
-    #!/usr/bin/ash
+    2. Create `/etc/initcpio/hooks/bc250-cpu-unlock` (pure POSIX `ash`, `pciutils` required for `setpci`):
 
-    _bc250_smn_read() {
-        setpci -s 0000:00:00.0 "B8.L=$1" >/dev/null 2>&1 || return 1
-        setpci -s 0000:00:00.0 BC.L 2>/dev/null
-    }
+        ```sh
+        #!/usr/bin/ash
 
-    _bc250_smn_write() {
-        setpci -s 0000:00:00.0 "B8.L=$1" >/dev/null 2>&1 || return 1
-        setpci -s 0000:00:00.0 "BC.L=$2" >/dev/null 2>&1
-    }
+        _bc250_smn_read() {
+            setpci -s 0000:00:00.0 "B8.L=$1" >/dev/null 2>&1 || return 1
+            setpci -s 0000:00:00.0 BC.L 2>/dev/null
+        }
 
-    _bc250_rsp_done() {
-        case "$((0x$1))" in
-            1|252|253|254|255) return 0 ;;
-        esac
-        return 1
-    }
+        _bc250_smn_write() {
+            setpci -s 0000:00:00.0 "B8.L=$1" >/dev/null 2>&1 || return 1
+            setpci -s 0000:00:00.0 "BC.L=$2" >/dev/null 2>&1
+        }
 
-    run_hook() {
-        # Escape hatch via kernel cmdline
-        case " $(cat /proc/cmdline 2>/dev/null) " in
-            *" bc250.no_cpu_unlock=1 "*)
-                echo "bc250-cpu-unlock: disabled via cmdline"
-                return 0
-                ;;
-        esac
+        _bc250_rsp_done() {
+            case "$((0x$1))" in
+                1|252|253|254|255) return 0 ;;
+            esac
+            return 1
+        }
 
-        # Already booted with all 16 threads (8c/16t)
-        [ "$(cat /sys/devices/system/cpu/present 2>/dev/null)" = "0-15" ] && return 0
-        [ -x /usr/bin/setpci ] || return 0
-        [ -r /sys/bus/pci/devices/0000:00:00.0/config ] || return 0
+        run_hook() {
+            # Escape hatch via kernel cmdline
+            case " $(cat /proc/cmdline 2>/dev/null) " in
+                *" bc250.no_cpu_unlock=1 "*)
+                    echo "bc250-cpu-unlock: disabled via cmdline"
+                    return 0
+                    ;;
+            esac
 
-        # Cyan Skillfish / BC-250 SMN registers
-        mask_reg="0115a870"
-        q3_cmd="03b10a20"
-        q3_rsp="03b10a80"
-        q3_arg="03b10a88"
-        q3_arg_hi="03b10a8c"
-        msg_unlock="00000098"
+            # Already booted with all 16 threads (8c/16t)
+            [ "$(cat /sys/devices/system/cpu/present 2>/dev/null)" = "0-15" ] && return 0
+            [ -x /usr/bin/setpci ] || return 0
+            [ -r /sys/bus/pci/devices/0000:00:00.0/config ] || return 0
 
-        before="$(_bc250_smn_read "$mask_reg")" || return 0
-        [ -n "$before" ] || return 0
-        lo=$((0x$before & 0xFF))
+            # Cyan Skillfish / BC-250 SMN registers
+            mask_reg="0115a870"
+            q3_cmd="03b10a20"
+            q3_rsp="03b10a80"
+            q3_arg="03b10a88"
+            q3_arg_hi="03b10a8c"
+            msg_unlock="00000098"
 
-        # Only write on stock 0x77 mask; never loop on 0xFF or unknown values
-        [ "$lo" -eq 119 ] || return 0
+            before="$(_bc250_smn_read "$mask_reg")" || return 0
+            [ -n "$before" ] || return 0
+            lo=$((0x$before & 0xFF))
 
-        i=0
-        while [ "$i" -lt 6 ]; do
-            rsp="$(_bc250_smn_read "$q3_rsp")" || return 0
-            [ -n "$rsp" ] && _bc250_rsp_done "$rsp" && break
+            # Only write on stock 0x77 mask; never loop on 0xFF or unknown values
+            [ "$lo" -eq 119 ] || return 0
+
+            i=0
+            while [ "$i" -lt 6 ]; do
+                rsp="$(_bc250_smn_read "$q3_rsp")" || return 0
+                [ -n "$rsp" ] && _bc250_rsp_done "$rsp" && break
+                sleep 1
+                i=$((i + 1))
+            done
+
+            _bc250_smn_write "$q3_rsp" "00000000" || return 0
+            _bc250_smn_write "$q3_arg" "$mask_reg" || return 0
+            _bc250_smn_write "$q3_arg_hi" "00000000" || return 0
+            _bc250_smn_write "$q3_cmd" "$msg_unlock" || return 0
+
+            ok=0
+            i=0
+            while [ "$i" -lt 6 ]; do
+                rsp="$(_bc250_smn_read "$q3_rsp")" || return 0
+                if [ -n "$rsp" ] && _bc250_rsp_done "$rsp"; then
+                    [ "$((0x$rsp))" -eq 1 ] && ok=1
+                    break
+                fi
+                sleep 1
+                i=$((i + 1))
+            done
+
+            [ "$ok" -eq 1 ] || return 0
+
             sleep 1
-            i=$((i + 1))
-        done
-
-        _bc250_smn_write "$q3_rsp" "00000000" || return 0
-        _bc250_smn_write "$q3_arg" "$mask_reg" || return 0
-        _bc250_smn_write "$q3_arg_hi" "00000000" || return 0
-        _bc250_smn_write "$q3_cmd" "$msg_unlock" || return 0
-
-        ok=0
-        i=0
-        while [ "$i" -lt 6 ]; do
-            rsp="$(_bc250_smn_read "$q3_rsp")" || return 0
-            if [ -n "$rsp" ] && _bc250_rsp_done "$rsp"; then
-                [ "$((0x$rsp))" -eq 1 ] && ok=1
-                break
+            after="$(_bc250_smn_read "$mask_reg")" || return 0
+            if [ -n "$after" ] && [ "$((0x$after & 0xFF))" -eq 255 ]; then
+                echo "bc250-cpu-unlock: armed 0x77 -> 0xFF; triggering warm reset for 8c/16t"
+                [ -w /proc/sys/kernel/sysrq ] && echo 1 > /proc/sys/kernel/sysrq
+                [ -w /proc/sysrq-trigger ] && echo b > /proc/sysrq-trigger
+                sleep 2
+                reboot -f
             fi
-            sleep 1
-            i=$((i + 1))
+        }
+        ```
+
+    3. Add `bc250-cpu-unlock` immediately after `udev` in `HOOKS` in `/etc/mkinitcpio.conf` (before `encrypt` and `resume`). If your distro overrides `HOOKS` via `/etc/mkinitcpio.conf.d/` (such as Omarchy's `00-omarchy-hooks.conf`), insert it in a later drop-in such as `/etc/mkinitcpio.conf.d/95-bc250-cpu-unlock.conf`:
+
+        ```bash
+        _bc250_hooks=()
+        for _bc250_h in "${HOOKS[@]}"; do
+          _bc250_hooks+=("$_bc250_h")
+          [[ $_bc250_h == "udev" ]] && _bc250_hooks+=("bc250-cpu-unlock")
         done
+        HOOKS=("${_bc250_hooks[@]}")
+        unset _bc250_hooks _bc250_h
+        ```
 
-        [ "$ok" -eq 1 ] || return 0
-
-        sleep 1
-        after="$(_bc250_smn_read "$mask_reg")" || return 0
-        if [ -n "$after" ] && [ "$((0x$after & 0xFF))" -eq 255 ]; then
-            echo "bc250-cpu-unlock: armed 0x77 -> 0xFF; triggering warm reset for 8c/16t"
-            [ -w /proc/sys/kernel/sysrq ] && echo 1 > /proc/sys/kernel/sysrq
-            [ -w /proc/sysrq-trigger ] && echo b > /proc/sysrq-trigger
-            sleep 2
-            reboot -f
-        fi
-    }
-    ```
-
-3. Add `bc250-cpu-unlock` immediately after `udev` in `HOOKS` in `/etc/mkinitcpio.conf` (before `encrypt` and `resume`). If your distro overrides `HOOKS` via `/etc/mkinitcpio.conf.d/` (such as Omarchy's `00-omarchy-hooks.conf`), insert it in a later drop-in such as `/etc/mkinitcpio.conf.d/95-bc250-cpu-unlock.conf`:
-
-    ```bash
-    _bc250_hooks=()
-    for _bc250_h in "${HOOKS[@]}"; do
-      _bc250_hooks+=("$_bc250_h")
-      [[ $_bc250_h == "udev" ]] && _bc250_hooks+=("bc250-cpu-unlock")
-    done
-    HOOKS=("${_bc250_hooks[@]}")
-    unset _bc250_hooks _bc250_h
-    ```
-
-4. Rebuild the initramfs (`sudo mkinitcpio -P`, or `sudo omarchy-boot-rebuild` on Omarchy). To bypass it from the bootloader, append `bc250.no_cpu_unlock=1`.
+    4. Rebuild the initramfs (`sudo mkinitcpio -P`, or `sudo omarchy-boot-rebuild` on Omarchy). To bypass it from the bootloader, append `bc250.no_cpu_unlock=1`.
 
 > On `mkinitcpio` systems using the `systemd` initramfs hook instead of busybox `udev`, `add_runscript` hooks do not execute; an equivalent early systemd unit ordered before `systemd-cryptsetup@.service` and `systemd-hibernate-resume.service` would be required (**not tested yet**).
 
