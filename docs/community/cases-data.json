@@ -6631,7 +6631,7 @@
     "psu_label": "LOP-300-12",
     "availability": "public",
     "section": "MeanWell LOP",
-    "description": "Desk console case with an internal Mean Well LOP-300-12 and two 120 mm fans blowing down onto the heatsink. Designed to fit the stock heatsink. Stands upright with a top cap and two controller hooks, or lies flat with backlit side panels. The designer measured 66\u00b0C CPU and 65\u00b0C GPU in The Witcher 3 at 112 W chip power, with a cut heatsink in an earlier printed version. The newest stand, top cap and cable clips are not test-printed yet.",
+    "description": "Desk console case with an internal Mean Well LOP-300-12 and two 120 mm fans blowing down onto the heatsink. Uses the stock heatsink with its fin cover cut off. Stands upright with a top cap and two controller hooks, or lies flat with backlit side panels. The designer measured 66\u00b0C CPU and 65\u00b0C GPU in The Witcher 3 at 112 W chip power, in an earlier printed version. The newest stand, top cap and cable clips are not test-printed yet.",
     "links": {
       "makerworld": "https://makerworld.com/en/models/3963547"
     },
