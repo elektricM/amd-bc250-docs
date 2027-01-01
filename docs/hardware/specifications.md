@@ -98,14 +98,14 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 
 !!!tip "Fan Control"
     For **read-only** sensor monitoring: use the `nct6683` kernel module (with `force=true`).
-    For **read+write PWM fan control**: use the `nct6687` module ([Fred78290/nct6687d](https://github.com/Fred78290/nct6687d)) with `force=true`. The in-kernel `nct6683` driver cannot write PWM values.
+    For **read+write PWM fan control**: use the `nct6687` module ([Fred78290/nct6687d](https://github.com/Fred78290/nct6687d)) with `force=true`. The in-kernel `nct6683` driver cannot write PWM values up to Linux 7.4; [Linux 7.5 adds it](../system/sensors.md#fan-control-in-the-kernel).
 
 #### Other Headers
 
 - **Power Button:** Onboard button only (no header - soldering required for external switch)
 - **Debug Header:** AMD HDT+ 20-pin debug connector (J2 footprint, unpopulated, 1.27mm pitch)
 - **SPI Flash:** Header for BIOS flashing
-- **Super I/O:** NCT6686D chip for sensors and fan control (sensor module: `nct6683`, PWM control module: `nct6687` — both require `force=true`)
+- **Super I/O:** NCT6686D chip for sensors and fan control (sensor module: `nct6683`, PWM control module: `nct6687`, see [Sensors](../system/sensors.md#superio-driver-setup) for `force=true`)
 
 ## Heatsink and Cooling
 

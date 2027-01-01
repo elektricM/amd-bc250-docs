@@ -2,7 +2,7 @@
 
 Software fan control for the BC-250: set the CPU_FAN1 fan speed by hand or set a temperature-based fan curve with CoolerControl. This is useful when the BIOS fan modes are unsuitable: the default mode runs the board too hot, "Full Speed" runs the fan constantly at 100%.
 
-PWM **write** access requires the out-of-tree `nct6687` driver. If it is not set up yet, follow [Sensors & Monitoring - Full PWM Fan Control](sensors.md#option-b-full-pwm-fan-control-nct6687-recommended) first. The in-kernel `nct6683` driver is read-only.
+PWM **write** access requires the out-of-tree `nct6687` driver. If it is not set up yet, follow [Sensors & Monitoring - Full PWM Fan Control](sensors.md#option-b-full-pwm-fan-control-nct6687-recommended) first. The in-kernel `nct6683` driver is read-only up to Linux 7.4; [Linux 7.5 adds fan control for this board](sensors.md#fan-control-in-the-kernel).
 
 ---
 
@@ -87,7 +87,7 @@ The BIOS offers three fan modes:
 **Solution:**
 1. Close CoolerControl or stop its service (`sudo systemctl stop coolercontrold`), because it overwrites the channel.
 2. Make sure the channel is in manual mode: `echo 1 | sudo tee "$HWMON/pwmX_enable"`.
-3. If writes are still ignored, check which driver is loaded: `lsmod | grep nct668`. The in-kernel `nct6683` driver is read-only - swap to `nct6687 force=true` (see [Sensors & Monitoring](sensors.md#option-b-full-pwm-fan-control-nct6687-recommended)).
+3. If writes are still ignored, check which driver is loaded: `lsmod | grep nct668`. The in-kernel `nct6683` driver is read-only up to Linux 7.4 - swap to `nct6687 force=true` (see [Sensors & Monitoring](sensors.md#option-b-full-pwm-fan-control-nct6687-recommended)).
 
 ### `nct6683` and `nct6687` loaded together
 
