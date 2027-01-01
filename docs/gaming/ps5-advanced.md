@@ -32,6 +32,14 @@ The launcher normally sets these for you, but they can be set by hand:
 
 Without `KYTY_UPSCALER_PROFILE`, only a title with a built-in profile gets one; profile files in the profile directory are not selected automatically. If you generated a profile for a title, pass its file with `KYTY_UPSCALER_PROFILE`. The variables are read in the fork's [nativeUpscaler.cpp](https://github.com/dmorazasanchez/KytyPS5-Native---BC-250-HelixSR-/blob/main/src/graphics/native_gpu/nativeUpscaler.cpp); the build option is in [CMakeLists.txt](https://github.com/dmorazasanchez/KytyPS5-Native---BC-250-HelixSR-/blob/main/CMakeLists.txt).
 
+### MAKO
+
+MAKO ([eugeniosegala/MAKO](https://github.com/eugeniosegala/MAKO)) is a separate Vulkan layer, descended from lsfg-vk. It does spatial scaling and frame generation inside the game's own swapchain and is not one of the `KYTY_UPSCALER` values. Its own frame generation and scaler need no Lossless Scaling files.
+
+- Since 0.2.0 the HelixSR fork also offers MAKO's own frame generation in games on its PSSR route. The model (CC BY-NC 4.0) is downloaded only after you accept its license.
+- The HelixSR fork's two **Lossless Scaling** frame-generation modes (Fixed 2×, Adaptive 60 FPS) use the MAKO presentation layer and need a compatible `Lossless.dll` from your own Lossless Scaling installation (`--setup-lossless "/path/to/Lossless.dll"`). See the fork's [GRAPHICS.md](https://github.com/dmorazasanchez/KytyPS5-Native---BC-250-HelixSR-/blob/main/docs/GRAPHICS.md).
+- On a BC-250 (RADV GFX1013), MAKO Renderer v5.8.0 installed user-locally: the standalone **Scaler 1.50×** upscaled 500×500 to 750×750 on `vkcube`, and frame generation ran at 2× and 3× on `vkcube` (0.5 GiB VRAM at 956×1052). Those are standalone-layer runs, not a Kyty launch route.
+
 ## Headless streaming
 
 The emulator still needs an X11 or Xwayland display. A headless compositor such as sway works when Xwayland is enabled. On a headless BC-250 running Sunshine:
