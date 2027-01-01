@@ -196,6 +196,14 @@
   }
 }
 
+/* The phone menu slides in from a place 12.1rem left of the screen: wider, and a strip of it shows */
+@media screen and (max-width: 76.1875em) {
+  .md-sidebar--primary {
+    left: -12.1rem;
+    width: 12.1rem;
+  }
+}
+
 /* Enhance admonition styling */
 .md-typeset .admonition,
 .md-typeset details {
