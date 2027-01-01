@@ -107,7 +107,7 @@ Start at 2000 MHz @ 1000 mV and work up. There is no single voltage for a given 
 
 **Good air cooling (Arctic P12 Max or better):** 2300 MHz @ 1075 mV.
 
-**Liquid cooling:** 2400 MHz @ 1125 mV, per NexGen3D testing.
+**Liquid cooling:** 2400 MHz @ 1125 mV, per NexGen3D testing. Treat this as one board's result: another board hung at 2100 MHz with 1110 mV and ran clean with 1075 mV, see [Sudden Hangs Under Graphics Load](../system/governor.md#sudden-hangs).
 
 Gains shrink above about 2100 MHz while power and heat keep rising, so a stable 2000-2100 MHz is often the better choice.
 
@@ -185,7 +185,7 @@ Start at 2000 MHz @ 1000 mV, lower the voltage by 25 mV, test, and repeat until 
 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
-| Crash or freeze right away | Voltage too low for the frequency | Add 25-50 mV, or lower frequency by 50-100 MHz |
+| Crash or freeze right away | Voltage too low for the frequency, or [above 1075 mV](../system/governor.md#sudden-hangs) | Lower frequency by 50-100 MHz, or add 25 mV but stay at 1075 mV or less |
 | Crash after 10-30 minutes | Heat or marginal stability | Check temperatures (below 85 °C), improve cooling, add a little voltage, or lower frequency |
 | Black textures, flicker, corrupted graphics | Unstable clock/voltage, or overheating | Lower frequency, check cooling |
 | Slower than before | Thermal throttling or PSU limit | Check temperatures and PSU wattage, try another frequency |

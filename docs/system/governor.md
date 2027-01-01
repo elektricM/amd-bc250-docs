@@ -345,7 +345,7 @@ If the GPU crashes during a game while the governor is running, the screen can s
 
 ### System Crashes with Governor
 
-Crashes when the GPU clock changes come from heat, too little voltage for the frequency, or an unstable overclock. Work through these in order:
+Crashes when the GPU clock changes come from heat, too little voltage for the frequency, or an unstable overclock. If the board stops dead at a low temperature with nothing in the log, read [Sudden Hangs Under Graphics Load](#sudden-hangs) first. Otherwise work through these in order:
 
 **1. Check temperatures first.** This is almost always the real cause on stock cooling.
 
@@ -376,6 +376,28 @@ adjust = 400_000
 ```
 
 Then restart the service and read the log with `sudo journalctl -u cyan-skillfish-governor-smu -f`.
+
+### Sudden Hangs Under Graphics Load { #sudden-hangs }
+
+The picture freezes or goes black, the network is gone, the log usually shows no GPU error, and only cutting the power helps. It happens when a game or benchmark starts or changes load, at normal temperatures. Two projects published measurements in December 2026, each from its own board. The last row is a single hang on a third board:
+
+| Source | Setting | Result |
+|---|---|---|
+| [BC-250 study](https://kerneltainted.github.io/BC-250-study/) (40 CU) | GPU 2200 MHz at 975 mV, CPU overclocked to 3700 MHz and undervolted | 2 hangs in 27 `vkmark` runs, at 41-45 °C |
+| Same board | GPU 2000 MHz at 900 mV, same CPU setting | 1 hang in 70 runs |
+| Same board | GPU 2200 MHz at 975 mV, CPU at 3500 MHz with a smaller undervolt | 0 hangs in 70 runs |
+| Same board | GPU 2000 MHz at 900 mV, CPU at 3500 MHz with a smaller undervolt | 0 hangs in 175 runs |
+| [SkillFishOS](https://github.com/MTSistemi/SkillFishOS/pull/172) | 2100 MHz at 1110 mV | Hung on the second climb from idle, 2 times out of 2, at 46-48 °C |
+| Same board | 2100 MHz at 1060 or 1075 mV | No hang in 84 and 116 climbs |
+| One owner's board, 40 CU and 8 cores | 2200 MHz at 1045 mV | Hung once, 15 seconds into Superposition |
+
+Nobody knows the cause yet. The study says its counts are too small to blame the GPU or the CPU setting. What you can take from it:
+
+- **More voltage is not always safer.** The SkillFishOS board hung at 1110 mV and not at 1075 mV. Do not go above 1075 mV.
+- **Staying below 1075 mV does not prevent it.** The other two boards hung at 900, 975 and 1045 mV.
+- **Passing a compute test proves little.** All four graphics hangs in the study came at settings that had passed `memtest_vulkan`, `vkpeak` and `llama-bench`. Test with many runs of a graphics program.
+- **Go back in steps.** Set `max` to 2000, then set the CPU to stock. If it still hangs at 1500 MHz, look at the [power supply](../hardware/power.md#psu-requirements).
+- **Do not count on the hardware watchdog.** It was armed for 6 of the study's 7 hangs and recovered none.
 
 ## Overclocking with Governor
 
