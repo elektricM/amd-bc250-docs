@@ -5,7 +5,7 @@ How to read temperatures, fan speeds, voltages and power on the BC-250. All comm
 ## Overview
 
 - **Nuvoton NCT6686D SuperIO chip**: board temperatures, voltages and fan speeds.
-    - Read-only: the in-kernel `nct6683` driver (needs `force=true`).
+    - Read-only: the in-kernel `nct6683` driver (needs `force=true` before Linux 6.15). It gets fan control on this board in Linux 7.5, see [below](#fan-control-in-the-kernel).
     - Read and write (PWM fan control): the out-of-tree `nct6687` driver, [Fred78290/nct6687d](https://github.com/Fred78290/nct6687d) (needs `force=true`).
 - **amdgpu**: GPU temperature, voltage, power and clocks.
 - **k10temp**: CPU temperature.
@@ -17,7 +17,7 @@ For safe temperature ranges see [Cooling Solutions](../hardware/cooling.md#tempe
 
 ## SuperIO Driver Setup
 
-The chip is not auto-detected, so both drivers need `force=true`. Whichever module you load, `sensors` reports the chip as `nct6686-isa-0a20`.
+The chip is not loaded automatically. `nct6687` needs `force=true`, and so does `nct6683` before Linux 6.15, which added the board's ID. The option does no harm on newer kernels. Whichever module you load, `sensors` reports the chip as `nct6686-isa-0a20`.
 
 Load only one of the two modules, they conflict. Blacklist the one you do not use.
 
@@ -38,6 +38,16 @@ Make it permanent:
 ```bash
 echo 'options nct6683 force=true' | sudo tee /etc/modprobe.d/sensors.conf
 echo 'nct6683' | sudo tee /etc/modules-load.d/99-sensors.conf
+```
+
+##### Fan control in the kernel (Linux 7.5) { #fan-control-in-the-kernel }
+
+Mainline Linux has a change that lets `nct6683` control the fans of the BC-250 ([commit](https://github.com/torvalds/linux/commit/c83a38cbdef93891bf15d6b102f0857ad83256f5), 2026-12-17). It is not in 7.4 or 7.3.11, so the first release with it will be 7.5. Until your kernel has it, use Option B for fan control.
+
+With that kernel you need no extra module. `pwmN` controls the fan that `fanN_input` reports, and `pwmN_enable` takes `1` (manual) or `2` (automatic), as on the [Fan Control](fan-control.md) page. If you blacklisted `nct6683` for Option B, undo that first. To see whether your kernel has it, load the module and check for write permission (`w`) on `pwm2_enable`:
+
+```bash
+ls -l /sys/class/hwmon/hwmon*/pwm2_enable
 ```
 
 #### Option B: Full PWM Fan Control (nct6687, Recommended) { #option-b-full-pwm-fan-control-nct6687-recommended }
