@@ -45,7 +45,7 @@ The peak board draws in the table above translate to roughly 280-300 W at the wa
 
 | PSU | Continuous rating | Headroom at 220 W board / ~280 W wall |
 |-----|-------------------|----------------------------------------|
-| Mean Well LOP-300-12 | 300 W (12 V × 25 A) | 93% load, no margin for transients |
+| Mean Well LOP-300-12 | 300 W (12 V × 25 A) with about 11 CFM of air over it, **180 W (15 A) without a fan** | With a fan: 93% load, no margin for transients. Without: over rated capacity |
 | FSP FSP500-30AS (FlexATX 500W) | 500 W (12 V rail ~40 A) | 56% load, comfortable |
 | Dell D220P / D250AD | 220-250 W | **Over rated capacity**, do not use |
 
@@ -60,7 +60,7 @@ A 300 W PSU works for stock 24 CU gaming and for capped 40 CU (1500 MHz) compute
 
 **Specifications:**
 - **Model:** Mean Well LOP-300-12
-- **Output:** 12V @ 25A (300W)
+- **Output:** 12V @ 25A (300W) with 10.98 CFM of forced air, 12V @ 15A (180W) without ([datasheet](https://www.meanwell.com/Upload/PDF/LOP-300/LOP-300-SPEC.PDF))
 - **Form Factor:** Open frame
 - **Pros:** High quality, medical-grade, reliable
 - **Cons:** Requires custom mounting and wiring
@@ -70,6 +70,9 @@ A 300 W PSU works for stock 24 CU gaming and for capped 40 CU (1500 MHz) compute
 - Over-voltage protection
 - Thermal shutdown
 - Medical-grade safety certification
+
+!!!warning "It needs its own airflow"
+    A BC-250 draws more than 180 W in heavy games, so the LOP-300-12 needs a fan blowing over it. Its CN101 connector gives 12 V at up to 0.5 A for that fan. Overload protection starts between 105% and 180% of the rated power.
 
 !!!warning "Wiring Required"
     This PSU has bare terminals. You'll need to crimp your own PCIe 8-pin connector.

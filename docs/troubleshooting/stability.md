@@ -100,7 +100,7 @@ If you see random crashes when the load changes:
 
 A sudden power-off and restart under load points at the PSU or its cabling.
 
-- **Wattage:** the BC-250 draws up to 235W in the heaviest games (see [measured power](../hardware/power.md#measured-power-consumption)). Add 20-30W for fans, storage and peripherals, so use a 300W PSU or better. The Meanwell LOP-300 is a popular choice.
+- **Wattage:** the BC-250 draws up to 235W in the heaviest games (see [measured power](../hardware/power.md#measured-power-consumption)). Add 20-30W for fans, storage and peripherals, so use a 300W PSU or better. The Meanwell LOP-300 is a popular choice, but it gives 300W only with a fan blowing over it (about 11 CFM) and 180W without, see [PSU options](../hardware/power.md#option-1-mean-well-lop-300-12).
 - **Voltage stability:** some cheap PSUs cannot hold a stable 12V as the load varies. One user's two units ran fine at 940mV but shut off under load at higher voltages.
 - **Connectors:** check the 8-pin PCIe power connector is firmly seated. For custom builds use 16 AWG wire minimum and clean solder joints.
 

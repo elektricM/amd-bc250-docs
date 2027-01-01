@@ -381,6 +381,10 @@ This lets the 512MB split reach about 14.4GiB of dynamic VRAM, versus 8.25GB by 
 |---------------|-------|----------|
 | Stock (2000 MHz, 1000mV) | 3888 | 76°C |
 | Patched (2230 MHz, 1035mV on this board) | 4118 | 86°C |
+| 40 CU, 1500 MHz (another board) | 4139 | not listed |
+| 40 CU, 2000 MHz (the same other board) | 5167 | not listed |
+
+The 40 CU rows are one board's results (2026-12, kernel 7.1.3, 6 cores). Its cooler was faulty, so its temperatures say nothing about a normal build.
 
 ### Furmark (Stress Test)
 

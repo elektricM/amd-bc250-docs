@@ -355,6 +355,12 @@ At 95-100 °C the fix is cooling (fans, repaste, airflow), not voltage. Extra vo
 
 **3. Only then add voltage.** If temperatures are fine and it still crashes at 2150-2200 MHz, try +25 mV on the top point only (for example `voltage = 1025` at 2200 MHz). More than that rarely helps and mostly adds heat; drop the top point and live with 2 GHz instead.
 
+### Idle Voltage Stays High After Restarting the Governor
+
+Restarting `cyan-skillfish-governor-smu` at the moment a GPU load stops can leave the GPU at a load voltage while idle. On one board it stayed at 824 mV and 58 W. Restarting the service again, with the GPU idle, brought it to 699 mV and 35 W. Check with `sensors` (`vddgfx` and `PPT`).
+
+*One board, kernel 7.1.3, 40 CU, 2026-12.*
+
 ### Governor High CPU Usage
 
 Normal usage is 0.9-1.3% CPU for both SMU and TT. Above 2%, raise the polling interval in `/etc/cyan-skillfish-governor-smu/config.toml` (microseconds) and keep `adjust` at about 400 times `sample`:
@@ -375,7 +381,16 @@ Limits depend on your cooling. Test 30+ minutes of load at each step.
 
 ```bash
 sudo systemctl stop cyan-skillfish-governor-smu   # or -tt
-echo vc 0 2100 1050 | sudo tee /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
+echo vc 0 1900 950 | sudo tee /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
+echo c | sudo tee /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage   # commit
+```
+
+On a stock kernel this file accepts 1000 to 2000 MHz only. To test a point outside that range, leave the SMU governor running and use its test mode, which sets one clock (MHz) and voltage (mV) and stops the automatic scaling ([governor README](https://github.com/filippor/cyan-skillfish-governor/tree/smu#testmode-interface)). Restart the service to go back:
+
+```bash
+sudo busctl --system call com.cyanskillfish.Governor /com/cyanskillfish/Governor \
+  com.cyanskillfish.Governor.TestMode SetTestMode uu 2100 1050
+sudo systemctl restart cyan-skillfish-governor-smu   # back to normal
 ```
 
 **Step 2: add the stable point** to `/etc/cyan-skillfish-governor-smu/config.toml` as a `[[safe-points]]` block:
@@ -390,7 +405,7 @@ voltage = 1050     # the voltage that held it
 
 Reference points (from earlier community testing, board and cooling dependent):
 
-- 1000 MHz is the minimum on a stock kernel, 350 MHz with the kernel frequency range patch.
+- 350 MHz and 2200 MHz both work through the SMU governor without the kernel frequency range patch (one board, 2026-12). The 1000-2000 MHz limit of a stock kernel applies to sysfs and to the TT governor. This is the range the governor can set, not a promise of stability: the same board hung once at 2200 MHz with 1045 mV, 15 seconds into a benchmark.
 - 2000 MHz at 1000 mV: safe starting point for all boards.
 - 2100-2175 MHz at 1025-1050 mV: works on many boards, test thoroughly.
 - 2230 MHz at 1060 mV: air cooled, conservative maximum.
