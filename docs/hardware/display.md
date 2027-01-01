@@ -4,7 +4,7 @@ Guide to connecting displays to the BC-250 and troubleshooting display issues.
 
 ## Display Output Overview
 
-### Available Connectors
+### Available Connectors { #specifications }
 
 - **DisplayPort:** 1x full-size DisplayPort 1.4
 - **HDMI:** None (requires adapter)
@@ -209,6 +209,35 @@ glxinfo | grep "OpenGL renderer"
 2. Reduce GPU overclock
 3. Check GPU temperature
 4. Try different monitor input
+
+### Dead Display Port { #dead-display-port }
+
+**Symptoms:**
+- Never had display working
+- Tried the fixes in [Display troubleshooting](../troubleshooting/display.md)
+- Multiple adapters don't work
+
+**Diagnosis:**
+
+1. **Verify board powers on:**
+   - Fan spins
+   - LED lights
+   - Gets warm
+
+2. **Test on different monitor**
+
+3. **Try a different DisplayPort cable or adapter**
+
+**If truly dead:**
+
+The DisplayPort output may be damaged.
+
+**Options:**
+- Return to seller (if recently purchased)
+- Use board for headless compute
+- Hardware repair (advanced)
+
+For the software-side checks first, see [Display troubleshooting](../troubleshooting/display.md).
 
 ### HDMI 2.1 / 4K @120Hz Issues
 

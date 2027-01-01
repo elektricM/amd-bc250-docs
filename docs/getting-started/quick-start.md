@@ -1,3 +1,7 @@
+---
+description: "AMD BC-250 quick start checklist: flash the modded BIOS, install Linux, set up the GPU governor and drivers, and get gaming on the PS5-derived board."
+---
+
 # Quick Start Guide
 
 Get your BC-250 up and running with this fast-track checklist.
@@ -55,7 +59,7 @@ Boot into BIOS (Del key during startup) and configure:
 
 ### Step 4: Install Drivers & Governor
 
-Run the automated setup script:
+The full checklist for every distribution is on [Post-install setup](../linux/post-install.md). The short version for Fedora:
 
 ```bash
 # For Fedora 43 (Fedora 42 is EOL — upgrade if still on it)
@@ -72,7 +76,7 @@ sudo systemctl enable --now cyan-skillfish-governor-smu.service
     The `cyan-skillfish-governor-tt` is also available from the same COPR. It requires the kernel frequency range patch, which current Bazzite kernels do not carry.
 
 !!!success "ACPI Fix — Recommended"
-    The [bc250-collective/bc250-acpi-fix](https://github.com/bc250-collective/bc250-acpi-fix) enables CPU C-States (idle power savings) and P-States (CPU frequency scaling 800-3200 MHz). Loaded via initrd override. See the [Governor page](../system/governor.md) for installation instructions.
+    The [e-tho/bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix) enables CPU C-States (idle power savings) and P-States (CPU frequency scaling 800-3200 MHz). Loaded via initrd override. See the [Governor page](../system/governor.md) for installation instructions.
 
 !!!warning "Governor Device Targeting"
     **Known Issue:** Governor may target incorrect device (card0 vs card1). Verify correct device assignment in governor configuration.
@@ -180,7 +184,7 @@ This fixes graphical glitches in some games.
 **Solution:**
 
 1. Verify Mesa 25.1+ installed: `dnf list mesa-*`
-2. Check kernel version: `uname -r` (should be 6.18.18 LTS, 6.17.11+, or 6.12-6.14 LTS — NOT 6.15.0-6.15.6 or 6.17.8-6.17.10)
+2. Check kernel version: `uname -r` (pick from [Recommended kernels](../linux/kernel.md#recommended-kernels); NOT 6.15.0-6.15.6 or 6.17.8-6.17.10)
 3. Verify nomodeset was removed from GRUB
 
 ### Poor Performance / Low FPS

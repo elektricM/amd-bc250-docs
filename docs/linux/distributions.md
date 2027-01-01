@@ -1,3 +1,7 @@
+---
+description: "Which Linux distribution to run on the AMD BC-250: Fedora, Bazzite, CachyOS, Arch, Debian and Alpine compared, with pros, cons and setup notes."
+---
+
 # Linux Distribution Recommendations
 
 Choosing the right Linux distribution for your BC-250 is important for a smooth experience. This guide covers tested distributions with their pros, cons, and suitability.
@@ -17,7 +21,7 @@ Choosing the right Linux distribution for your BC-250 is important for a smooth 
 
 Several community projects bundle the common post-install steps (governor, overclock, swap, compute-unit unlock) into one script or menu. They move fast and aren't maintained here, so read what they do before running them. The per-distro guides below stay the reference for what each step actually does.
 
-- **Bazzite:** [NexGen-3D-Printing/SteamMachine](https://github.com/NexGen-3D-Printing/SteamMachine) gives you one-shot tuning scripts plus a 3D-printed case; [samedayhurt/bc250-buddy](https://github.com/samedayhurt/bc250-buddy) is a modular setup with matching revert scripts; [NeOdYmS/bazzite-bc250-toolkit](https://github.com/NeOdYmS/bazzite-bc250-toolkit) is a menu-driven setup that includes the nct6683 to nct6687 sensor switch.
+- **Bazzite:** [NexGen-3D-Printing/SteamMachine](https://github.com/NexGen-3D-Printing/SteamMachine) gives you one-shot tuning scripts plus a 3D-printed case.
 - **CachyOS:** [redbeard1083/bc250-toolkit](https://github.com/redbeard1083/bc250-toolkit) is a menu-driven setup covering governor, swap, on-the-fly overclock and compute-unit unlock. It needs the Limine bootloader.
 - **Arch:** [pnbarbeito/bc250-arch](https://github.com/pnbarbeito/bc250-arch) installs oberon-governor and mesa-git; [Boundbygravity/bc250-arch-setup](https://github.com/Boundbygravity/bc250-arch-setup) is a post-install setup script.
 
@@ -30,7 +34,7 @@ Several community projects bundle the common post-install steps (governor, overc
 
 **Status:** Highly recommended, most tested
 - **Desktop:** GNOME or KDE Plasma
-- **Kernel:** 6.18.18 LTS (current LTS, recommended), 6.17.11+ working (Dec 2025+)
+- **Kernel:** latest 6.18.x LTS or newer stable, see [Recommended kernels](kernel.md#recommended-kernels)
 - **Mesa:** 25.x in mainline repos (Fedora 43)
 
 ### Pros
@@ -43,7 +47,7 @@ Several community projects bundle the common post-install steps (governor, overc
 
 ### Cons
 
-- Kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 break BC-250 (use 6.18.18 LTS or 6.17.11+)
+- Kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 break BC-250 (see [Recommended kernels](kernel.md#recommended-kernels))
 - Some users report MTG Arena crashes specifically on Fedora
 - Auto-updates can break things if not careful
 
@@ -88,13 +92,9 @@ Several community projects bundle the common post-install steps (governor, overc
 
 ### Setup
 
-```bash
-# After installation, install governor:
-sudo dnf copr enable filippor/bazzite
-rpm-ostree install cyan-skillfish-governor-smu
-systemctl reboot
-sudo systemctl enable --now cyan-skillfish-governor-smu.service
+After installation, follow [Post-install setup](post-install.md) (governor, kernel parameters, ACPI tables, sensors).
 
+```bash
 # Pin working version after successful boot:
 rpm-ostree pin 0
 ```
@@ -131,7 +131,7 @@ systemctl reboot
 
 - May need Arch migration if standard ISO fails
 - SMU governor now available via AUR packages without requiring a pre-patched kernel
-- Kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 cause panics (use 6.18.18 LTS or 6.17.11+)
+- Kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 cause panics (see [Recommended kernels](kernel.md#recommended-kernels))
 - More complex setup
 
 !!!success "SMU Governor Alternative"
@@ -142,7 +142,7 @@ systemctl reboot
 **Option 1: Arch + Migration (Recommended)**
 
 1. Install Arch Linux following the [Arch Installation Guide](https://wiki.archlinux.org/title/Installation_guide)
-2. Use `linux-lts` kernel (6.12.x - 6.14.x or 6.18.18 LTS)
+2. Use `linux-lts` kernel (see [Recommended kernels](kernel.md#recommended-kernels))
 3. Boot with `nomodeset` if needed (remove after driver installation)
 4. Use CachyOS migration script from their documentation
 5. Install CachyOS LTS kernel during migration
@@ -167,7 +167,7 @@ grep -rl 'linux-cachyos' ./ | xargs sed -i 's/linux\-cachyos/linux\-cachyos\-lts
 
 **Status:** Works well, requires manual configuration
 - **Desktop:** Your choice
-- **Kernel:** 6.12-6.14 LTS recommended
+- **Kernel:** see [Recommended kernels](kernel.md#recommended-kernels)
 - **Mesa:** 25.1+ from official repos
 
 ### Pros
@@ -190,7 +190,7 @@ grep -rl 'linux-cachyos' ./ | xargs sed -i 's/linux\-cachyos/linux\-cachyos\-lts
 **Option 1: Automated Script**
 
 ```bash
-# Clone and run bc250-arch script
+# Clone and run the pnbarbeito/bc250-arch script (legacy community script, installs oberon-governor)
 git clone https://github.com/pnbarbeito/bc250-arch
 cd bc250-arch
 ./install.sh
@@ -204,16 +204,17 @@ Follow the [Arch Installation Guide](https://wiki.archlinux.org/title/Installati
 # Install required packages after base installation:
 pacman -S base-devel cmake git mesa vulkan-radeon
 
-# Install governor (see system/governor.md)
 ```
+
+Then follow [Post-install setup](post-install.md).
 
 ## Debian / PikaOS (Stable Choice)
 
 ### Overview
 
 **Status:** Very stable, requires some manual work
-- **Kernel:** 6.12-6.14 (Xanmod recommended)
-- **Mesa:** 25.1.3+ from experimental repos
+- **Kernel:** Debian 13 default 6.12.78 or newer, or Xanmod, see [Recommended kernels](kernel.md#recommended-kernels)
+- **Mesa:** 25.1+ from trixie-backports (Debian 13 stable has 25.0.7), see [Mesa](mesa.md#debian-13-trixie)
 - **Desktop:** GNOME or KDE Plasma
 
 ### Pros
@@ -228,7 +229,7 @@ pacman -S base-devel cmake git mesa vulkan-radeon
 
 - Requires manual compilation of some components
 - Fewer gaming-specific optimizations
-- Mesa from experimental repositories
+- Mesa from trixie-backports on Debian 13
 - Qt 6.83+ required for Plasma to work properly
 
 ### PikaOS (Debian-based Gaming Distro)
@@ -243,6 +244,32 @@ pacman -S base-devel cmake git mesa vulkan-radeon
 - Download and install PikaOS
 - Works mostly out-of-box
 - Install governor manually
+
+## SkillFishOS (Built for This Board)
+
+!!!info "Community-maintained, not verified by the docs maintainers"
+    SkillFishOS is a separate project by [@MTSistemi](https://github.com/MTSistemi). It is not maintained here and this guide has not tested it. Everything below is taken from the project's own README and release notes, so read those before you install it.
+
+**What the project says it is** ([README](https://github.com/MTSistemi/SkillFishOS)):
+
+- Based on Debian sid (unstable, rolling), with the KDE Plasma desktop, licensed GPL-3.0
+- Two editions: **BC-250** and **Generic x86-64**
+- Its own `linux-tkg` kernel with BC-250 patches (GPU clock range 350-2230 MHz, and an opt-in 40 CU unlock)
+- Btrfs with Snapper snapshots, so you can roll back from the GRUB menu
+- Board-specific packages come from the project's own signed apt repository. The kernel is the exception: `skillfishos-kernel` is a small package that downloads the kernel `.deb` from the project's GitHub Releases
+
+Unlike the other entries on this page, it is not a general distribution that you tune for the BC-250 afterwards. The tuning is part of the image.
+
+!!!warning "The 8-core unlock reboots the board by itself"
+    SkillFishOS includes the [8-core CPU unlock](../system/8core-unlock.md). According to the project's [26.06.4 release notes](https://github.com/MTSistemi/SkillFishOS/blob/main/RELEASE-NOTES-26.06.4.md) it is off by default and is switched on from the Tuner, and once on it causes one extra reboot on every cold start. Read the 8-core page before you turn it on.
+
+!!!warning "Installed from an image older than 26.06.4?"
+    The project's [26.06.4 release notes](https://github.com/MTSistemi/SkillFishOS/blob/main/RELEASE-NOTES-26.06.4.md) explain that older images were built by cloning the developer's own board and carried files that belong to that one machine. Read those notes and the project's [changelog](https://github.com/MTSistemi/SkillFishOS/blob/main/CHANGELOG.md) to see what to remove.
+
+**Getting it:** download the **BC-250** edition ISO from the project's [SourceForge files](https://sourceforge.net/projects/skillfishos/files/). If a checksum file is next to the ISO, check it before writing the ISO to a USB stick.
+
+- Project site and documentation: <https://www.skillfishos.com>
+- Source: [MTSistemi/SkillFishOS](https://github.com/MTSistemi/SkillFishOS)
 
 ## Alpine Linux (Minimal Advanced Option)
 
@@ -290,7 +317,7 @@ See the [Detailed Alpine Setup Guide](alpine.md).
 **Status:** Works out-of-box
 - **Base:** Arch Linux (user-friendly)
 - **Desktop:** KDE Plasma or GNOME (GNOME more stable)
-- **Kernel:** 6.14+
+- **Kernel:** see [Recommended kernels](kernel.md#recommended-kernels)
 
 ### Pros
 
@@ -316,7 +343,7 @@ See the [Detailed Alpine Setup Guide](alpine.md).
 ### Ubuntu
 
 **Status:** Works with updated Mesa
-- **Mesa:** 25.1.5 available via PPAs. Ubuntu 26.04 daily server ISO includes Mesa 25+ and kernel 6.17/6.18 with out-of-box BC-250 support.
+- **Mesa:** 25.1+ available via PPAs. Ubuntu 26.04 daily server ISO includes Mesa 25+ and kernel 6.17/6.18 with out-of-box BC-250 support.
 - **Kernel:** 6.18.x LTS recommended
 - **Desktop:** GNOME by default
 
@@ -332,7 +359,7 @@ See the [Detailed Alpine Setup Guide](alpine.md).
 
 **Setup:**
 ```bash
-# Add PPA for Mesa 25.1.5+
+# Add PPA for a recent Mesa (25.1.0 is the minimum)
 sudo add-apt-repository ppa:kisak/kisak-mesa
 sudo apt update && sudo apt upgrade
 
@@ -361,7 +388,7 @@ sudo apt update && sudo apt upgrade
 ### Kernel Compatibility
 
 !!!danger "Avoid Broken Kernel Versions"
-    Kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 cause kernel panics and GPU initialization failures on BC-250. **Use 6.18.18 LTS (recommended) or 6.17.11+ for best performance.**
+    Kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 cause kernel panics and GPU initialization failures on BC-250. **Use the latest 6.18.x LTS or a newer stable series, see [Recommended kernels](kernel.md#recommended-kernels).**
 
 !!!warning "GPU Stability Testing"
     CLI stress tests (Furmark, etc.) may not catch GPU instability reliably. BC-250 design causes full system crashes at unstable voltages without artifacting first. Users attempting frequency tuning need this warning to prevent data loss. Incremental tuning with small voltage steps is required; always save work frequently when testing.
@@ -456,7 +483,7 @@ sudo apt update && sudo apt upgrade
 ### Debian
 
 - **Issue:** Requires manual Mesa compilation
-- **Solution:** Use experimental repos or wait for stable update
+- **Solution:** Use trixie-backports (Debian 13 stable has Mesa 25.0.7)
 
 ## Switching Distributions
 

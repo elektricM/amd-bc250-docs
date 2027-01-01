@@ -90,9 +90,11 @@ Guide to recovering from a bad BIOS flash or corrupted BIOS on the BC-250.
 **Location:** Near BIOS chip on board
 
 **Chip Model:**
-- **MX25L12873F** (most common)
-- MX25L12835F (some boards)
-- Winbond 25Q128 (rare)
+The model varies by board, so read the marking on your chip. See [SPI flash chips](../hardware/pinouts.md#spi-flash-chips) for the parts reported so far:
+
+- MX25L12873F
+- MX25L12835F
+- Winbond W25Q128
 
 **Chip Package:** SOP8 or SOIC8 (8-pin)
 
@@ -350,7 +352,7 @@ Get-FileHash BC250_3.00_CHIPSETMENU.ROM -Algorithm SHA256
 | `BC250_3.00.ROM` (Stock P3.00) | `07595ca3aecf8a4caa28a397b5298f3946a1b769f87b16f67adc369c3f69045c` |
 | `BC250_2.00.bin` (Stock P2.00) | `ee6150dfed33bd05ea46063a352549416fdf3f45fa0e5edac2a68ef78d71083c` |
 
-See [Verified BIOS Sources and SHA256 Hashes](flashing.md#verified-bios-sources-and-sha256-hashes) for repository links.
+See [Verified BIOS Sources and SHA256 Hashes](flashing.md#bios-files) for repository links.
 
 **File size:**
 - All known BC-250 BIOS files: exactly 16 MB (16777216 bytes)

@@ -1,3 +1,7 @@
+---
+description: "AMD BC-250 specifications: cut-down PS5 APU (Cyan Skillfish) CPU, GPU, GDDR6 memory, power and board details."
+---
+
 # Hardware Specifications
 
 Complete technical specifications for the AMD BC-250 board.
@@ -21,7 +25,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 ### GPU Specifications
 
 - **Architecture:** RDNA 2 (same generation as RX 6000 series)
-- **Compute Units:** 24 CUs (down from 36 CUs in full PS5 APU)
+- **Compute Units:** 24 CUs (down from 36 CUs in the full PS5 APU). Up to 40 CU can be [unlocked](../system/40cu-unlock.md), board-dependent and only if stable
 - **Codename:** Cyan Skillfish (gfx1013)
 - **Base Frequency:** 1500 MHz (locked without governor)
 - **Maximum Frequency:** 2000 MHz stock kernel, up to 2230 MHz with kernel patch and governor
@@ -30,7 +34,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 !!!success "GPU Features"
     - Hardware ray tracing support (RDNA 2 RT cores)
     - FSR (FidelityFX Super Resolution) compatible
-    - Vulkan 1.4 support (1.4.328 with Mesa 25.3+)
+    - Vulkan 1.4 support (1.4.328 with Mesa 25.3 or newer, see [Mesa versions](../linux/mesa.md#version-requirements))
     - No video encoding/decoding (VCN disabled)
 
 ### Memory Configuration
@@ -44,7 +48,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 !!!warning "Memory Split Required"
     The 16GB is shared between CPU and GPU. You must configure the split in BIOS:
 
-    - **512MB (Dynamic):** Recommended for most users - GPU can access up to ~14GB+ as needed
+    - **512MB (Dynamic):** Recommended for most users - GPU can access about 8.25GB by default, and up to about 14.4GiB with the `ttm.pages_limit` override (see [VRAM Configuration](../bios/vram.md#raising-the-dynamic-vram-limit))
     - **6GB GPU / 10GB CPU:** Best for AAA gaming if ZRAM conflicts occur
     - **8GB GPU / 8GB CPU:** Balanced split for compute workloads
 
@@ -69,12 +73,12 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 - **Maximum Draw:** 220W TDP (measured up to 235W in extreme cases)
 
 !!!danger "Power Requirements"
-    Use a quality PSU with at least 220W available on the 12V rail. Poor quality power supplies can cause instability and system crashes.
+    Use a quality PSU with 300W or more on the 12V rail (250W absolute minimum). See [PSU requirements](power.md#psu-requirements). Poor quality power supplies can cause instability and system crashes.
 
 #### Display Output
 
 - **DisplayPort:** 1x full-size DisplayPort 1.4
-- **Resolution Support:** Up to 4K @120Hz, 8K @60Hz
+- **Resolution Support:** Up to 4K @120Hz
 - **Audio:** Audio over DisplayPort (compatibility varies)
 - **HDMI:** None (requires DP to HDMI adapter)
 
@@ -88,7 +92,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 #### Fan Headers
 
 - **Primary Fan:** 1x 4-pin PWM header (J1)
-- **Secondary Fan:** 1x 4-pin PWM header (J4003)
+- **Secondary Fan:** J4003, a 2x8 multi-fan header for up to five 80mm rack fans (see [Pinouts](pinouts.md#j4003-multi-fan-header))
 - **Voltage:** 12V
 - **Control:** PWM (Pulse Width Modulation)
 
@@ -99,7 +103,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 #### Other Headers
 
 - **Power Button:** Onboard button only (no header - soldering required for external switch)
-- **Debug Header:** 20-pin AMD HDT1 debug connector
+- **Debug Header:** AMD HDT+ 20-pin debug connector (J2 footprint, unpopulated, 1.27mm pitch)
 - **SPI Flash:** Header for BIOS flashing
 - **Super I/O:** NCT6686D chip for sensors and fan control (sensor module: `nct6683`, PWM control module: `nct6687` — both require `force=true`)
 
@@ -175,7 +179,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 
 ### Unsupported Features
 
-- **Windows Gaming:** No Windows GPU drivers available
+- **Windows:** not supported here, these docs cover Linux only
 - **Secure Boot:** Not supported
 - **TPM:** Not present
 - **Thunderbolt:** Not available
@@ -188,7 +192,7 @@ The BC-250 features a cut-down PS5 APU (codenamed "Oberon" / "Cyan Skillfish"):
 |---------|--------|---------------|
 | CPU Cores | 6 cores (8 [unlockable](../system/8core-unlock.md)) | 8 cores |
 | CPU Clock | ~3.5 GHz fixed | Up to 3.5 GHz (variable) |
-| GPU CUs | 24 CUs | 36 CUs |
+| GPU CUs | 24 CUs (up to 40 CU, [unlock](../system/40cu-unlock.md) is board-dependent / if stable) | 36 CUs |
 | GPU Clock | 2000 MHz max | 2230 MHz (variable) |
 | Memory | 16GB GDDR6 | 16GB GDDR6 |
 | VCN | Disabled | Enabled |

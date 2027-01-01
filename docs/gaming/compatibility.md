@@ -1,6 +1,12 @@
+---
+description: "AMD BC-250 game compatibility: community-tested games on Linux with Proton, FPS data, ray tracing and FSR notes, and known issues."
+---
+
 # Game Compatibility and Performance
 
 Community-tested games with performance data and known issues for the BC-250.
+
+Looking for PS5 games? See [Running PS5 games on the BC-250](ps5-games.md). This page covers PC games on Linux.
 
 ## Performance Overview
 
@@ -32,7 +38,7 @@ The BC-250 delivers solid 1080p gaming performance, comparable to an RX 6600 or 
 
 **Benchmarks:**
 - Stock (2000 MHz @ 1000mV): 57.66 FPS
-- OC (2230 MHz @ 1035mV): 60.82 FPS
+- OC (2230 MHz @ 1035mV on this board, voltage varies per chip): 60.82 FPS
 - With `mitigations=off`: +18 FPS boost
 
 ### The Last of Us Part I
@@ -43,6 +49,12 @@ The BC-250 delivers solid 1080p gaming performance, comparable to an RX 6600 or 
 **Settings Recommendations:**
 - Medium-High settings for 60 FPS
 - FSR helps maintain frame rate
+
+**Launch Options:**
+```
+WINE_HIDE_APU=1 %command%
+```
+Makes the game see a discrete GPU so it uses the full VRAM budget, see [WINE_HIDE_APU](../drivers/environment.md#wine_hide_apu).
 
 **Known Issues:**
 - Heat: 90-100°C during shader compilation
@@ -139,6 +151,10 @@ The BC-250 delivers solid 1080p gaming performance, comparable to an RX 6600 or 
 **Status:** Playable
 **Expected:** 60 FPS with some settings adjustments
 
+## Streaming (Sunshine and Moonlight)
+
+[Sunshine](https://docs.lizardbyte.dev/projects/sunshine/) on the BC-250 and [Moonlight](https://moonlight-stream.org/) on another device let you play on a second screen. The BC-250 has no usable hardware video encoder: the [MastaG/linux-cachyos-bc250](https://github.com/MastaG/linux-cachyos-bc250) README says its attempt to enable the video block froze the machine. Sunshine therefore encodes on the CPU, which the game also needs. In Sunshine's web page, set the encoder to software if you get a black stream.
+
 ## Emulation
 
 ### Ryujinx (Nintendo Switch)
@@ -170,11 +186,8 @@ The BC-250 delivers solid 1080p gaming performance, comparable to an RX 6600 or 
 |------|------------|-----|-------|
 | Cyberpunk 2077 | 1080p | 50-60 | RT lighting only, FSR quality |
 | Control | 1080p | 40 | Full RT |
-| Portal 2 RTX | 720p | 40 | Software RT in Mesa 25.2+ |
+| Portal 2 RTX | 720p | 40 | Software RT |
 | Half-Life 2 RTX | 720p | 20-30 | Very demanding |
-
-!!!info "Real Hardware RT"
-    BC-250 uses real RDNA 2 hardware RT, not software emulation (with Mesa 25.2+).
 
 ## FSR (FidelityFX Super Resolution)
 
@@ -193,6 +206,8 @@ The BC-250 delivers solid 1080p gaming performance, comparable to an RX 6600 or 
 **FSR 4 with Optiscaler:**
 - Community reports Balance mode better than FSR 3.1.5 Quality
 - Worth testing in supported games
+
+**HelixSR:** [HelixSR](https://github.com/lonewolf0622/HelixSR) is a closed-source freeware upscaler and frame generator that its README says was developed and tested on the BC-250 under Linux. You install it per game with its Linux AppImage or `./helixsr-setup.sh`, then pick the game's DLSS option. During setup it asks before downloading NVIDIA's DLSS DLL from NVIDIA and builds its network on your machine from it; its license says that result belongs to NVIDIA and must not be shared. Its license also forbids modifying or redistributing HelixSR. Expect problems in some games: the project has many open issues.
 
 ## Known Game Issues
 
@@ -214,6 +229,60 @@ The BC-250 delivers solid 1080p gaming performance, comparable to an RX 6600 or 
 **Issue:** Cleaned files version - "CreateProcess() returned 2" error
 **Cause:** Anti-tamper detection
 **Workaround:** Use unmodified game files
+
+### Star Wars Zero Company
+
+**Issue:** Intermittent GPU page faults, usually about 50 s after launch. The game drops to `CrashReportClient`, or the whole board hangs and needs a power cycle. In `journalctl -k -b` (or `-b -1` after a hang) look for an amdgpu `[gfxhub] page fault` with `Process GameThread`, thread `vkd3d_queue`, `Faulty UTCL2 client ID: TCP (0x8)` and `GCVM_L2_PROTECTION_FAULT_STATUS: 0x00641041` (or `0x00741041`). The Proton log contains `VK_ERROR_DEVICE_LOST`.
+**Cause:** vkd3d-proton descriptor-table change. Proton Experimental `experimental-11.0-20261105c` ships vkd3d-proton [563eb6ca](https://github.com/HansKristian-Work/vkd3d-proton/commit/563eb6caaa8fb1386cbc629e7527c6522f5bfde8), which includes [03a508fb](https://github.com/HansKristian-Work/vkd3d-proton/commit/03a508fb) ("Clear descriptor table offsets to 0 on heap rebind"). Upstream made it opt-in in [1a46e2f7](https://github.com/HansKristian-Work/vkd3d-proton/commit/1a46e2f7).
+**Status:** Upstream vkd3d-proton master did not fault in testing; waiting for Proton Experimental to ship it.
+**Workaround:** Swap the [vkd3d-proton v3.1](https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.1) DLLs into a copy of Proton Experimental.
+
+??? note "Steps: custom Proton Experimental with vkd3d-proton 3.1"
+    Run these commands in a terminal on the BC-250. They do not touch your installed Proton: they make a separate copy (a few GB of disk space) and change only the copy, so the stock Proton Experimental stays as the backup. To undo, delete the folder `~/.local/share/Steam/compatibilitytools.d/ExpV31` and restart Steam. The paths assume the normal Steam install (not the Flatpak version) and that Proton Experimental is installed.
+
+    Check whether your Proton Experimental already includes the upstream change (checked on `experimental-11.0-20261105c`, where it is not yet fixed):
+    ```bash
+    grep -q clear_table_offsets_on_rebind \
+      ~/.local/share/Steam/steamapps/common/"Proton - Experimental"/files/lib/wine/vkd3d-proton/x86_64-windows/d3d12core.dll \
+      && echo "included" || echo "not yet"
+    ```
+    This only identifies the build.
+
+    Create the custom compatibility tool:
+    ```bash
+    T=~/.local/share/Steam/compatibilitytools.d/ExpV31
+    mkdir -p "${T%/*}"
+    cp -a --reflink=auto ~/.local/share/Steam/steamapps/common/"Proton - Experimental" "$T"  # independent copy
+    cd "$(mktemp -d)"
+    curl -sSLO https://github.com/HansKristian-Work/vkd3d-proton/releases/download/v3.1/vkd3d-proton-3.1.tar.zst
+    tar --zstd -xf vkd3d-proton-3.1.tar.zst
+    for a in x64:x86_64 x86:i386; do
+      for f in d3d12.dll d3d12core.dll; do
+        cp -f "vkd3d-proton-3.1/${a%:*}/$f" "$T/files/lib/wine/vkd3d-proton/${a#*:}-windows/"
+      done
+    done
+    echo "1 ExpV31" > "$T/version"
+    cat > "$T/compatibilitytool.vdf" <<'VDF'
+    "compatibilitytools"
+    {
+      "compat_tools"
+      {
+        "ExpV31"
+        {
+          "install_path" "."
+          "display_name" "Proton Experimental (vkd3d 3.1)"
+          "from_oslist" "windows"
+          "to_oslist" "linux"
+        }
+      }
+    }
+    VDF
+    ```
+    Restart Steam, then pick **Proton Experimental (vkd3d 3.1)** in the game's Properties, Compatibility. When the check prints `included` after an update, test stock Proton Experimental again before removing the workaround.
+
+    If the fault hangs the whole board instead of crashing the game, see [Black Screen on GPU Reset](../troubleshooting/stability.md#black-screen-on-gpu-reset-governor-running).
+
+*Source: tested by @gojomoso1, Nov 2026. BC-250 on Bazzite (kernel 7.2.15, Mesa 26.2.6, cyan-skillfish-governor-smu, 8-core/40-CU unlocked). Stock Proton Experimental: 11 launches (some with diagnostic env vars) gave 5 GPU faults, 1 hard hang, 1 early exit and 4 runs still alive after 150-430 s. ExpV31 had 5/5 clean 5-minute runs. vkd3d-proton master (2576c0b4) was also 5/5 clean, and 2/2 hung with `VKD3D_CONFIG=clear_table_offsets_on_rebind`, which re-enables the regressed behavior.*
 
 ## Proton Compatibility
 
@@ -302,6 +371,8 @@ sudo cpupower frequency-set -g performance
 amdgpu.gttsize=14750 ttm.pages_limit=3959290 ttm.page_pool_size=3959290
 ```
 
+This lets the 512MB split reach about 14.4GiB of dynamic VRAM, versus 8.25GB by default. See [Raising the dynamic VRAM limit](../bios/vram.md#raising-the-dynamic-vram-limit).
+
 ## Benchmark Scores
 
 ### Unigine Superposition (1080p Extreme)
@@ -309,7 +380,7 @@ amdgpu.gttsize=14750 ttm.pages_limit=3959290 ttm.page_pool_size=3959290
 | Configuration | Score | GPU Temp |
 |---------------|-------|----------|
 | Stock (2000 MHz, 1000mV) | 3888 | 76°C |
-| Patched (2230 MHz, 1035mV) | 4118 | 86°C |
+| Patched (2230 MHz, 1035mV on this board) | 4118 | 86°C |
 
 ### Furmark (Stress Test)
 
@@ -318,7 +389,7 @@ amdgpu.gttsize=14750 ttm.pages_limit=3959290 ttm.page_pool_size=3959290
 | Configuration | Power Draw |
 |---------------|------------|
 | Stock (2000 MHz, 1000mV) | 250W |
-| OC (2230 MHz, 1085mV) | 320W |
+| OC (2230 MHz, 1085mV, Furmark test) | 320W |
 
 !!!danger "Furmark Power Draw"
     Furmark draws significantly more power than any game. Use game benchmarks for realistic testing.
@@ -375,12 +446,12 @@ Check anti-cheat compatibility: [areweanticheatyet.com](https://areweanticheatye
 
 1. **Use FSR:** Free performance boost in supported games
 2. **Install Governor:** Essential for dynamic frequency scaling
-3. **Update Mesa:** Always use Mesa 25.1.3+ for best compatibility
+3. **Update Mesa:** Use a current Mesa (25.1.0 minimum, 25.3 or newer recommended, see [Mesa version requirements](../linux/mesa.md#version-requirements))
 4. **Try Proton-GE:** Better compatibility than stock Proton
 5. **Monitor Temps:** Keep GPU < 85°C for stability
 6. **Adequate VRAM:** Use 4GB split for AAA games
 7. **Disable Mitigations:** `mitigations=off` for +10-15% FPS
-8. **Optimize Kernel:** Use 6.18.18 LTS (recommended), 6.19.x stable, or 6.17.11+, avoid 6.15.0-6.15.6 and 6.17.8-6.17.10
+8. **Optimize Kernel:** See [recommended kernels](../linux/kernel.md#recommended-kernels) (minimum 6.12, avoid 6.15.0-6.15.6 and 6.17.8-6.17.10)
 
 ## See Also
 

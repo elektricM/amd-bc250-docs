@@ -10,7 +10,7 @@ The BC-250 requires active cooling for gaming and desktop use. This guide covers
 - **Fin Orientation:** Vertical, front-to-back
 - **Design Purpose:** Rack-mounted passive or low-airflow cooling
 - **Desktop Use:** Inadequate without active airflow
-- **Variants:** Three heatsink variants exist (8-row and 9-row fins). Quick ID: a QR code next to the PCIe 8-pin connector indicates the 9-row variant. The variant with fewer, thicker-gauge aluminum fins may cool slightly better stock.
+- **Variants:** Several heatsink variants exist (including 8-row and 9-row fins). Quick ID: a QR code next to the PCIe 8-pin connector indicates the 9-row variant. The variant with fewer, thicker-gauge aluminum fins may cool slightly better stock.
 
 !!!warning "Active Cooling Required"
     The stock heatsink is designed for rack airflow, not desktop use. Add a fan for gaming workloads.
@@ -63,7 +63,7 @@ For 24 CU stock at gaming workloads the dual P12 Max is comfortable. The thermal
 - **Model:** Arctic P12 Max or P12 Pro
 - **Size:** 120mm x 25mm
 - **Speed:** Up to 3300 RPM (Max), 2100 RPM (Pro)
-- **Static Pressure:** 6.9 mm H2O (both models)
+- **Static Pressure:** 4.35 mm H2O (P12 Max, from the [Arctic product page](https://www.arctic.de/en/P12-Max/ACFAN00280A)); see the Arctic spec sheet for the P12 Pro
 - **Airflow:** 73.3 CFM (Max), 68.9 CFM (Pro)
 - **Noise:** 52.5 dB(A) at max (Max), 37.8 dB(A) at max (Pro)
 
@@ -339,142 +339,12 @@ Quick DIY solution using cardboard or foam board.
 
 ## Fan Control
 
-### PWM Control with nct6687
+Fan control has its own page: [Fan Control](../system/fan-control.md). In short:
 
-The BC-250 uses the NCT6686D Super I/O chip. For PWM fan control, you need the `nct6687` module ([Fred78290/nct6687d](https://github.com/Fred78290/nct6687d)). The in-kernel `nct6683` module is read-only and cannot set fan speeds.
-
-**Driver Installation:**
-
-```bash
-# Build and install nct6687 module
-git clone https://github.com/Fred78290/nct6687d.git
-cd nct6687d && make && sudo make install
-
-# Blacklist nct6683 and enable nct6687
-echo 'blacklist nct6683' | sudo tee /etc/modprobe.d/sensors.conf
-echo 'options nct6687 force=true' | sudo tee -a /etc/modprobe.d/sensors.conf
-echo 'nct6687' | sudo tee /etc/modules-load.d/99-sensors.conf
-
-# Rebuild initramfs
-sudo dracut --regenerate-all --force  # Fedora
-sudo mkinitcpio -P  # Arch
-sudo update-initramfs -u  # Debian/Ubuntu
-
-# Reboot
-sudo reboot
-```
-
-**Verify:**
-```bash
-sensors
-# Should show nct6686-isa-0a20 with named fan speeds and temperatures
-```
-
-### CoolerControl (GUI Fan Curves)
-
-CoolerControl provides a GUI for creating custom fan curves.
-
-**Installation:**
-
-```bash
-# Bazzite
-ujust install-coolercontrol
-
-# Fedora
-sudo dnf copr enable codifryed/CoolerControl
-sudo dnf install coolercontrol
-sudo systemctl enable --now coolercontrold
-
-# Arch
-yay -S coolercontrol
-```
-
-Web UI available at `https://localhost:11987` after installation.
-
-**Configuration:**
-1. Open CoolerControl web UI or launch the GUI app
-2. Select the nct6686 device (BC-250's SuperIO chip)
-3. Create custom curve on pwm2 (Pump Fan header) using k10temp Tctl as source
-4. Apply and test
-
-### Systemd Fan Curve (Lightweight Alternative)
-
-If you prefer a simple script without a GUI:
-
-```bash
-# Create fan curve script
-sudo tee /usr/local/bin/bc250-fancurve << 'SCRIPT'
-#!/bin/bash
-HWMON_PWM=/sys/class/hwmon/hwmon1/pwm2
-HWMON_ENABLE=/sys/class/hwmon/hwmon1/pwm2_enable
-TEMP_INPUT=/sys/class/hwmon/hwmon3/temp1_input
-echo 1 > $HWMON_ENABLE
-while true; do
-    TEMP=$(($(cat $TEMP_INPUT) / 1000))
-    if [ $TEMP -le 40 ]; then PWM=60
-    elif [ $TEMP -le 50 ]; then PWM=80
-    elif [ $TEMP -le 60 ]; then PWM=120
-    elif [ $TEMP -le 70 ]; then PWM=160
-    elif [ $TEMP -le 80 ]; then PWM=200
-    elif [ $TEMP -le 85 ]; then PWM=230
-    else PWM=255; fi
-    echo $PWM > $HWMON_PWM
-    sleep 3
-done
-SCRIPT
-sudo chmod +x /usr/local/bin/bc250-fancurve
-```
-
-!!!note "hwmon numbering"
-    hwmon paths may change between kernel versions or reboots. Verify `cat /sys/class/hwmon/hwmon*/name` to find the correct hwmon for nct6686 (fan control) and k10temp (CPU temperature).
-
-### BIOS Fan Settings
-
-The BIOS offers three fan modes:
-
-**1. Default Mode:**
-- Targets high temperatures
-- Fans run at 40% minimum
-- Not recommended (inadequate cooling)
-
-**2. Full Speed Mode:**
-- Fans at 100% constantly
-- Simplest and safest option
-- Noisy but effective
-
-**3. Customize Mode:**
-- Set custom temperature thresholds
-- Define fan speeds at each threshold
-- More granular than Default
-- Can conflict with OS-level control
-
-!!!warning "BIOS vs OS Control"
-    Do not use both BIOS Customize mode and CoolerControl simultaneously. They will fight for control.
-
-### Manual Fan Control
-
-Set fan speed manually (for testing):
-
-```bash
-# Find the hwmon for the nct6686 chip
-HWMON=$(grep -l nct6686 /sys/class/hwmon/hwmon*/name | head -1 | xargs dirname)
-
-# Enable manual PWM mode (required before writing PWM values)
-# Main fan is on pwm2 (Pump Fan header)
-echo 1 | sudo tee $HWMON/pwm2_enable
-
-# Set fan to 80% speed (value 0-255)
-echo 200 | sudo tee $HWMON/pwm2
-
-# Set to 100% (255 = full speed)
-echo 255 | sudo tee $HWMON/pwm2
-```
-
-!!!warning "Requires nct6687 Module"
-    PWM fan control requires the `nct6687` module. The in-kernel `nct6683` module is read-only.
-
-!!!info "Fan Header Mapping"
-    The main cooling fan is typically connected to the **Pump Fan** header, which is `fan2`/`pwm2` in sysfs. `CPU Fan` (fan1) and `System Fan` headers (fan3+) are usually unused.
+- PWM write access needs the out-of-tree `nct6687` driver (the in-kernel `nct6683` is read-only). Setup is in [Sensors & Monitoring](../system/sensors.md#option-b-full-pwm-fan-control-nct6687-recommended).
+- The main fan on CPU_FAN1 (J1) is `pwm2` / `fan2_input`; J4003 carries the other four channels.
+- The BIOS has three modes (Default, Full Speed, Customize). Default runs the board hot, Full Speed is the safe choice.
+- For a GUI with fan curves use [CoolerControl](../system/sensors.md#coolercontrol); the [Fan Control](../system/fan-control.md) page covers the rest.
 
 ## Cooling Solutions by Budget
 
@@ -509,7 +379,12 @@ echo 255 | sudo tee $HWMON/pwm2
 
 ## Troubleshooting Cooling Issues
 
-### High Temps (>85°C) During Gaming
+### High Temps (>85°C) During Gaming { #high-temps-85c-during-gaming }
+
+**Symptoms:**
+- Performance starts good, then degrades after 5-15 minutes
+- GPU frequency drops under sustained load (thermal throttling)
+- Temperatures above 85-90°C
 
 **Causes:**
 - Insufficient fan speed
@@ -524,6 +399,9 @@ echo 255 | sudo tee $HWMON/pwm2
 3. Replace thermal paste
 4. Remove case panels for testing
 5. Ensure room temperature <25°C
+6. If throttling persists, lower the GPU voltage in the governor config (see [Governor](../system/governor.md)) and test stability.
+
+Recommended fans (Arctic P12 Max, Noctua NF-A12x25, Arctic P14 PWM) are compared in [Recommended Cooling Solutions](#recommended-cooling-solutions).
 
 ### System Crashes After 30 Minutes
 

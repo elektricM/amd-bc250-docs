@@ -9,6 +9,16 @@ This is also the real story behind ["active DP-HDMI adapters break audio"](displ
 
 ---
 
+## Quick fixes
+
+- **No sound, or sound plays slow and low-pitched, over DisplayPort or a DP-HDMI adapter:** update the kernel (7.2 or newer, or 7.1.10 or newer). See [The fix: update the kernel](#the-fix-update-the-kernel).
+- **Not sure whether your kernel is affected:** see [Which kernels are affected](#which-kernels-are-affected).
+- **Audio drifts out of sync with the picture, or video stutters:** same cause, same fix. See [Symptoms](#symptoms).
+- **Cannot update the kernel yet:** see [Workaround for older kernels](#workaround-for-older-kernels).
+- **Want to confirm it is this bug and not something else:** run the two-minute checks in [Diagnosis](#diagnosis).
+
+---
+
 ## Symptoms
 
 - No audio at all. Most often through an active DP-HDMI adapter or a strict TV/AVR chain that refuses to lock to the off-spec stream
@@ -33,19 +43,7 @@ Check your kernel with `uname -r` and find it below. Checked against the kernel.
 
 The longterm branches may still pick up the second fix; if they do, it will appear in their changelog as "drm/amd: Disable DP audio spread spectrum for Cyan Skillfish".
 
-What common systems ship at the time of writing (distribution kernels move every week, so the version from `uname -r` is what counts):
-
-| System | Kernel | DP audio |
-|---|---|---|
-| Bazzite stable, 44.20260820 (20 August 2026) and newer | 7.2 (7.2.4-ogc in 44.20260921) | Correct |
-| Fedora 43 and 44 | 7.2.7 | Correct |
-| Arch `linux` / `linux-lts` | 7.2.7 / 6.18.54 | Correct / small drift |
-| CachyOS `linux-cachyos` / `linux-cachyos-lts` | 7.2.8 / 6.18.52 | Correct / small drift |
-| Debian 13 (trixie) / trixie-backports | 6.12.107 / 7.1.8 | Small drift |
-| Debian testing and unstable | 7.2 | Correct |
-| Ubuntu 26.04 LTS | 7.0.0 | Small drift |
-| SteamOS 3.8.28 stable (25 September 2026) | 6.18.50 | Small drift |
-| SteamOS stable before 3.8.28 | 6.16 or older | About 17.7% slow, or silent |
+Distribution kernels move every week, so the version from `uname -r` is what counts. The overall kernel recommendation, checked against kernel.org, is in [Recommended kernels](../linux/kernel.md#recommended-kernels).
 
 Older Bazzite images carried older kernels (the 43.x images had 6.17.7-ba, with the large error), and so can patched images built on an older Bazzite base. If you rebased onto a community image, check `uname -r` rather than the image name.
 

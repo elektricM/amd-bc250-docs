@@ -6,7 +6,7 @@ Debian and PikaOS offer stable, low-power options for the BC-250. While requirin
 
 **Status:** Works well with some effort
 **Difficulty:** Intermediate to Advanced
-**Base:** Debian Testing/Sid required (not Stable)
+**Base:** Debian 13 (trixie) with trixie-backports, or Testing/Sid
 **Power Usage:** Lowest among tested distros
 
 ---
@@ -22,8 +22,8 @@ Debian and PikaOS offer stable, low-power options for the BC-250. While requirin
 - Large package repository
 
 **Considerations:**
-- Requires Testing or Sid (Stable too old)
-- Mesa 25.1+ only in experimental repos (upstream BC-250 support standard since 25.1)
+- Requires Debian 13 (trixie) with trixie-backports, or Testing/Sid (older stable releases are too old)
+- Debian 13 stable ships Mesa 25.0.7 (too old); use trixie-backports for Mesa 25.1+ (see [Mesa](mesa.md#debian-13-trixie))
 - More manual configuration needed
 - Kernel selection critical
 
@@ -75,16 +75,16 @@ See [BIOS Flashing Guide](../bios/flashing.md).
 
 ### Prerequisites
 
-- Debian Testing or Sid ISO (not Stable)
+- Debian 13 (trixie) ISO with trixie-backports, or a Testing/Sid ISO
 - USB drive (4GB+)
 - Ethernet connection recommended
 - Passive DP-to-HDMI adapter
 
 ### Installation Steps
 
-1. **Download Debian Testing ISO**
+1. **Download the Debian ISO**
    - Get from [debian.org](https://www.debian.org/devel/debian-installer/)
-   - Choose "testing" installer
+   - Choose the Debian 13 (trixie) stable installer, or the "testing" installer
 
 2. **Create Bootable USB**
    - Use balenaEtcher or dd
@@ -102,65 +102,50 @@ See [BIOS Flashing Guide](../bios/flashing.md).
 
 ## Post-Installation Setup
 
-### 1. Add Experimental Repository
+### 1. Add the Backports Repository
 
-Mesa 25.1+ is only in experimental repos.
-
-```bash
-# Edit sources list
-sudo nano /etc/apt/sources.list
-
-# Add experimental repo
-deb http://deb.debian.org/debian experimental main contrib non-free non-free-firmware
-```
-
-Create pin preferences to prevent unwanted upgrades:
+Debian 13 (trixie) stable ships Mesa 25.0.7, which is too old for the BC-250 (25.1.0 is the minimum, see [Mesa version requirements](mesa.md#version-requirements)). Use `trixie-backports`, not experimental.
 
 ```bash
-sudo nano /etc/apt/preferences.d/experimental
+echo "deb http://deb.debian.org/debian trixie-backports main contrib non-free non-free-firmware" | sudo tee /etc/apt/sources.list.d/backports.list
 
-# Add:
-Package: *
-Pin: release a=experimental
-Pin-Priority: 1
-
-Package: mesa-vulkan-drivers libgl1-mesa-dri
-Pin: release a=experimental
-Pin-Priority: 500
-```
-
-Update package lists:
-
-```bash
 sudo apt update
 ```
 
 ---
 
-### 2. Install Mesa 25.1+
+### 2. Install Mesa from Backports
 
 ```bash
-sudo apt install -t experimental mesa-vulkan-drivers libgl1-mesa-dri
+sudo apt install -t trixie-backports mesa-vulkan-drivers libgl1-mesa-dri mesa-utils
 ```
 
 Verify installation:
 
 ```bash
 glxinfo | grep "OpenGL version"
-# Should show: Mesa 25.1.X or higher (Mesa 26 confirmed working Jan 2026)
+# Should show Mesa 25.1 or higher
 ```
 
 !!!warning "Mesa 25.1+ Availability on Debian"
-    Debian stable/testing & Linux Mint: Mesa 25.1+ may not be available in standard package repositories. Consider using debian-experimental, backports, or compiling from source if your distro is pinned to older versions.
+    Debian 13 stable and Linux Mint releases based on older Debian/Ubuntu may not have Mesa 25.1+ in the standard repositories. Use trixie-backports on Debian 13. On older Debian/Ubuntu bases, use a newer base or compile from source. See [Mesa](mesa.md#debian-13-trixie).
 
 ---
 
 ### 3. Install Kernel
 
-**Option 1: Debian 6.12 LTS (Recommended)**
+**Option 1: Debian 6.12 LTS (fallback, Debian 13 default, use 6.12.78 or newer)**
 
 ```bash
 sudo apt install linux-image-6.12
+```
+
+**Option 1b: newer kernel from trixie-backports**
+
+As of 2026-12-15 `trixie-backports` carries kernel 7.3.4 ([source](https://packages.debian.org/trixie-backports/linux-image-amd64)). Run this in a terminal, after adding the backports line from the Mesa step above. Debian keeps your older kernel installed, so you can pick it in the boot menu if the new one misbehaves.
+
+```bash
+sudo apt install -t trixie-backports linux-image-amd64
 ```
 
 **Option 2: Xanmod (Better Performance)**
@@ -177,100 +162,31 @@ sudo apt update
 sudo apt install linux-xanmod-lts-x64v3
 ```
 
-**Confirmed working:** 6.18.3+ tested Jan 2026. Current LTS: 6.18.18.
-
-**Important:** Avoid kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 (broken). Use 6.18.18 LTS (recommended), 6.19.x stable, or 6.17.11+.
+**Which kernel:** use the latest 6.18.x longterm kernel or the newest stable series. Avoid 6.15.0-6.15.6 and 6.17.8-6.17.10 (broken). See [Recommended kernels](kernel.md#recommended-kernels) for the full table.
 
 ---
 
 ### 4. Configure Kernel Parameters
 
-```bash
-sudo nano /etc/default/grub
-
-# Find GRUB_CMDLINE_LINUX_DEFAULT and update:
-GRUB_CMDLINE_LINUX_DEFAULT="quiet amdgpu.sg_display=0"
-
-# Save and update GRUB
-sudo update-grub
-```
-
-Remove `nomodeset` if you added it during installation (after Mesa is installed).
+Remove `nomodeset` if you added it during installation (after Mesa is installed), then regenerate GRUB with `sudo update-grub`. See the Debian tab of [Post-install setup](post-install.md#3-set-kernel-parameters).
 
 ---
 
 ### 5. Install GPU Governor
 
-A GPU governor is required for proper GPU frequency scaling.
-
-**Option 1: Install cyan-skillfish-governor-smu from filippor's releases (recommended)**
-
-The SMU governor is distributed on [filippor's releases](https://github.com/filippor/cyan-skillfish-governor/releases) page, as a `.deb` since v0.4.10 and as a release tarball. It bypasses kernel patching entirely.
-
-```bash
-# Grab the latest cyan-skillfish-governor-smu_*_amd64.deb from the releases page, then:
-sudo apt install ./cyan-skillfish-governor-smu_*_amd64.deb   # also enables and starts the service
-```
-
-Or, with the tarball:
-
-```bash
-# Grab the latest cyan-skillfish-governor-smu-*-x86_64-linux.tar.gz from the releases page, then:
-tar -xf cyan-skillfish-governor-smu-*-x86_64-linux.tar.gz
-cd cyan-skillfish-governor-smu-*/
-sudo ./scripts/install.sh
-sudo systemctl enable --now cyan-skillfish-governor-smu.service
-```
-
-Verify:
-
-```bash
-systemctl status cyan-skillfish-governor-smu
-cat /sys/class/drm/card0/device/pp_dpm_sclk
-```
+Install `cyan-skillfish-governor-smu` from filippor's releases (`.deb` or tarball, recommended, no kernel patch needed) with the Debian tab of [Post-install setup](post-install.md#2-install-the-gpu-governor).
 
 ---
 
 ### 6. Configure Temperature Sensors
 
-```bash
-# Install lm-sensors
-sudo apt install lm-sensors
-```
-
-For **read-only monitoring** (temperatures, voltages, fan speeds):
-
-```bash
-echo 'nct6683' | sudo tee /etc/modules-load.d/nct6683.conf
-echo 'options nct6683 force=true' | sudo tee /etc/modprobe.d/sensors.conf
-sudo modprobe nct6683 force=true
-```
-
-For **PWM fan control**, use the `nct6687` module instead — see the [Sensors Guide](../system/sensors.md) for full instructions.
-
-Verify:
-
-```bash
-sensors
-# Should show nct6686-isa-0a20 with temperatures and fan speeds
-```
+Install `lm-sensors` and load `nct6683` with the Debian tab of [Post-install setup](post-install.md#5-set-up-sensors).
 
 ---
 
 ### 7. Install Gaming Tools
 
-```bash
-# Steam
-sudo dpkg --add-architecture i386
-sudo apt update
-sudo apt install steam
-
-# MangoHud
-sudo apt install mangohud
-
-# GameMode
-sudo apt install gamemode
-```
+Steam (with the i386 architecture enabled), MangoHud and GameMode: see the Debian tab of [Post-install setup](post-install.md#6-gaming-tools-and-mangohud).
 
 ---
 
@@ -317,50 +233,7 @@ PikaOS is a Debian-based gaming distro with BC-250 optimizations included.
 
 ## Verification
 
-### Check Installation
-
-```bash
-# Mesa version
-glxinfo | grep "OpenGL version"
-# Expected: Mesa 25.1.X+
-
-# Vulkan driver
-vulkaninfo | grep "driverName"
-# Expected: driverName = radv
-
-# GPU detection
-lspci | grep VGA
-# Expected: AMD/ATI device
-
-vulkaninfo | grep deviceName
-# Expected: AMD Radeon Graphics (RADV GFX1013)
-
-# Kernel version
-uname -r
-# Expected: 6.18.18 LTS (recommended) or 6.17.11+
-```
-
-### Check Governor
-
-```bash
-# Service status (use whichever you installed)
-systemctl status cyan-skillfish-governor-smu  # or cyan-skillfish-governor-tt
-
-# GPU frequency
-cat /sys/class/drm/card0/device/pp_dpm_sclk
-# Should show multiple frequencies with * moving
-```
-
-### Check Sensors
-
-```bash
-sensors
-
-# Expected:
-# nct6686-isa-0a20
-# GPU Temp: XX°C
-# Fan speeds
-```
+Run the checks in [Post-install setup](post-install.md#7-verify-the-setup). For the expected kernel version see [Recommended kernels](kernel.md#recommended-kernels).
 
 ---
 
@@ -371,8 +244,8 @@ sensors
 **Symptom:** vulkaninfo shows llvmpipe instead of radv
 
 **Solution:**
-- Ensure you're on Debian Testing/Sid (not Stable)
-- Install from experimental repository
+- On Debian 13 stable, install Mesa from `trixie-backports` (stable has 25.0.7)
+- Do not use experimental
 - Verify with `apt policy mesa-vulkan-drivers`
 
 ### Kernel Compatibility Issues
@@ -380,8 +253,8 @@ sensors
 **Symptom:** GPU initialization failures, black screens on 6.15.0-6.15.6 or 6.17.8–6.17.10
 
 **Solution:**
-- Use 6.18.18 LTS (recommended) or 6.17.11+
-- Or use 6.12-6.14 LTS kernels for guaranteed stability
+- Use the latest 6.18.x LTS or a newer stable series, see [Recommended kernels](kernel.md#recommended-kernels)
+- 6.12.78 or newer is the fallback
 - Avoid 6.15.0-6.15.6 and 6.17.8–6.17.10 (known broken)
 
 ### Audio Issues
@@ -426,8 +299,8 @@ sudo apt upgrade
 # From standard repos
 sudo apt install <package>
 
-# From experimental
-sudo apt install -t experimental <package>
+# From backports
+sudo apt install -t trixie-backports <package>
 ```
 
 ### Hold Packages
@@ -457,9 +330,9 @@ sudo apt-mark hold linux-image-6.12-amd64
 # Check Mesa version
 apt policy mesa-vulkan-drivers
 
-# Should show installed from experimental
+# Should show installed from trixie-backports
 # If not, reinstall:
-sudo apt install -t experimental mesa-vulkan-drivers libgl1-mesa-dri --reinstall
+sudo apt install -t trixie-backports mesa-vulkan-drivers libgl1-mesa-dri --reinstall
 ```
 
 ### Governor Not Working
@@ -481,19 +354,7 @@ sudo systemctl restart cyan-skillfish-governor-smu
 
 ### Disable Mitigations (Optional)
 
-For ~5-10% performance boost:
-
-```bash
-sudo nano /etc/default/grub
-
-# Add mitigations=off:
-GRUB_CMDLINE_LINUX_DEFAULT="quiet amdgpu.sg_display=0 mitigations=off"
-
-sudo update-grub
-sudo reboot
-```
-
-**Warning:** Disables CPU security mitigations. Only use if you understand the implications.
+Setting `mitigations=off` gives a performance boost at the cost of CPU security mitigations. Only use it if you understand the implications. See the Debian tab of [Post-install setup](post-install.md#3-set-kernel-parameters).
 
 ### Install Performance Tools
 

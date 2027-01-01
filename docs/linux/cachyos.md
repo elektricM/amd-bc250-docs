@@ -100,7 +100,7 @@ Install Arch Linux first, then migrate to CachyOS repositories for optimized pac
    Follow the [Arch Installation Guide](https://wiki.archlinux.org/title/Installation_guide)
 
    **Key selections:**
-   - Kernel: `linux-lts` (6.18.18 LTS recommended) or `linux` (verify version is 6.17.11+)
+   - Kernel: `linux-lts` (latest 6.18.x LTS recommended) or `linux` (check the version against [Recommended kernels](kernel.md#recommended-kernels))
    - Desktop: KDE Plasma or GNOME
    - Bootloader: GRUB
 
@@ -144,100 +144,32 @@ Install Arch Linux first, then migrate to CachyOS repositories for optimized pac
 
 GPU is locked at 1500MHz without governor.
 
-**Method 1: SMU Governor from AUR (Recommended — No Kernel Patch Needed)**
-```bash
-# Install cyan-skillfish-governor-smu (bypasses kernel patches entirely)
-yay -S cyan-skillfish-governor-smu
+Follow the CachyOS / Arch tab of [Post-install setup](post-install.md#2-install-the-gpu-governor): install `cyan-skillfish-governor-smu` from the AUR with `yay` and enable the service. The TT variant (`cyan-skillfish-governor-tt`) needs a kernel patch and is covered on the [GPU Governor](../system/governor.md) page.
 
-# Enable and start
-sudo systemctl enable --now cyan-skillfish-governor-smu.service
-
-# Verify
-systemctl status cyan-skillfish-governor-smu
-```
-
-**Method 2: TT Governor from AUR (Alternative — Requires Kernel Patch)**
-```bash
-# Install cyan-skillfish-governor-tt
-yay -S cyan-skillfish-governor-tt
-
-# Enable and start
-sudo systemctl enable --now cyan-skillfish-governor-tt.service
-
-# Verify
-systemctl status cyan-skillfish-governor-tt
-```
-
-**Method 3: Build from source**
-
-See [github.com/filippor/cyan-skillfish-governor](https://github.com/filippor/cyan-skillfish-governor) for build instructions. The SMU variant lives on the `smu` branch.
-
-**Verify it's working:**
-```bash
-cat /sys/class/drm/card0/device/pp_dpm_sclk
-# Should show multiple frequencies, * moves based on load
-# Note: Verify with: ls /sys/class/drm/  (BC-250 is usually card0 unless an iGPU is enumerated first)
-```
+To build from source instead, see [github.com/filippor/cyan-skillfish-governor](https://github.com/filippor/cyan-skillfish-governor). The SMU variant lives on the `smu` branch.
 
 ---
 
 ### Configure Sensors
 
-```bash
-# Install lm_sensors
-sudo pacman -S lm_sensors
-```
-
-For **read-only monitoring** (temperatures, voltages, fan speeds):
-
-```bash
-echo 'nct6683' | sudo tee /etc/modules-load.d/nct6683.conf
-echo 'options nct6683 force=true' | sudo tee /etc/modprobe.d/sensors.conf
-sudo mkinitcpio -P
-sudo reboot
-```
-
-For **PWM fan control**, use the `nct6687` module instead — see the [Sensors Guide](../system/sensors.md) for full instructions.
-
-Verify:
-
-```bash
-sensors
-# Should show nct6686-isa-0a20 with temperatures and fan speeds
-```
+Follow the CachyOS / Arch tab of [Post-install setup](post-install.md#5-set-up-sensors) (installs `lm_sensors`, loads `nct6683`, rebuilds the initramfs with `mkinitcpio -P`).
 
 ---
 
 ### Kernel Parameters
 
-```bash
-# Edit GRUB
-sudo nano /etc/default/grub
-
-# For kernels 6.10+, amdgpu.sg_display=0 not needed
-GRUB_CMDLINE_LINUX_DEFAULT="quiet"
-
-# With performance boost (disables security mitigations):
-GRUB_CMDLINE_LINUX_DEFAULT="quiet mitigations=off"
-
-# Update GRUB
-sudo grub-mkconfig -o /boot/grub/grub.cfg
-sudo reboot
-```
+Remove `nomodeset` and set optional parameters in `/etc/default/grub`, then run `sudo grub-mkconfig -o /boot/grub/grub.cfg`. See the CachyOS / Arch tab of [Post-install setup](post-install.md#3-set-kernel-parameters).
 
 ---
 
 ### Install Gaming Essentials
 
 ```bash
-# Steam and gaming tools
-sudo pacman -S steam mangohud goverlay gamemode gamescope
+# Steam, MangoHud, Goverlay, GameMode, Gamescope, Proton GE manager
+sudo pacman -S steam mangohud goverlay gamemode gamescope protonup-qt
 
 # Monitoring tools
 sudo pacman -S nvtop htop fastfetch
-
-# Proton GE
-sudo pacman -S protonup-qt
 ```
 
 ---
@@ -329,25 +261,13 @@ coolercontrol
 
 ## Verification Checklist
 
-```bash
-# 1. Check kernel
-uname -r  # Expected: 6.18.x-lts (recommended) or 6.17.11+
+Run the checks in [Post-install setup](post-install.md#7-verify-the-setup). On CachyOS the kernel should be `6.18.x-lts` (recommended) or `6.17.11+`: check with `uname -r`.
 
-# 2. Check Mesa
-glxinfo | grep "OpenGL version"  # Expected: Mesa 25.1.x+
+---
 
-# 3. Check GPU
-vulkaninfo | grep deviceName  # Expected: AMD Radeon Graphics (RADV GFX1013)
+## Patched BC-250 Kernel and Mesa (Community)
 
-# 4. Check governor (use whichever you installed)
-systemctl status cyan-skillfish-governor-smu  # Expected: active (running)
-
-# 5. Check GPU frequency
-cat /sys/class/drm/card0/device/pp_dpm_sclk  # Expected: Multiple frequencies
-
-# 6. Check sensors
-sensors  # Expected: nct6686-isa-0a20, GPU temp, fan speeds
-```
+CachyOS itself has no official BC-250 kernel package. A community project, [MastaG/linux-cachyos-bc250](https://github.com/MastaG/linux-cachyos-bc250), offers patched CachyOS kernels and Mesa for the BC-250 through an extra package repository. You only need it for PS5 games or the unlock features. Read [Patched BC-250 kernels](kernel.md#patched-bc-250-kernels) first, including the risks, and keep your normal kernel installed as a fallback.
 
 ---
 
@@ -366,9 +286,9 @@ sensors  # Expected: nct6686-isa-0a20, GPU temp, fan speeds
 ### Kernel Compatibility
 
 **Compatible kernels:**
-- **6.18.18 LTS** - Current LTS, RECOMMENDED
-- **6.17.11+** - Confirmed stable
-- **6.12.x - 6.14.x LTS** - Older but stable
+- **Latest 6.18.x LTS** - RECOMMENDED
+- **Newest stable series** - fine, see [Recommended kernels](kernel.md#recommended-kernels)
+- **6.12.78 and newer** - fallback
 
 **Broken kernels (avoid):**
 - **6.15.0 - 6.15.6** - GPU initialization failures, kernel panics
@@ -416,7 +336,7 @@ CachyOS now works well on BC-250 with standard installation. The complex custom 
 **Quick Start:**
 1. Download CachyOS ISO from [cachyos.org](https://cachyos.org/)
 2. Install normally (follow installer wizard)
-3. Verify compatible kernel is installed (6.18.18 LTS recommended, or 6.17.11+)
+3. Verify compatible kernel is installed (see [Recommended kernels](kernel.md#recommended-kernels))
 4. Install GPU governor (`cyan-skillfish-governor-smu` from AUR recommended)
 5. Configure sensors, install gaming tools, enjoy
 

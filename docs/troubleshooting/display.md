@@ -4,6 +4,20 @@ Display problems are the #1 issue new BC-250 users encounter. This guide covers 
 
 ---
 
+## Quick fixes
+
+- **Black screen while the installer boots:** use `nomodeset`. See [Black screen when booting installer](#problem-black-screen-when-booting-installer).
+- **Installed fine, black screen on first boot:** boot with `nomodeset`, install drivers. See [No display after installation](#no-display-after-installation).
+- **BIOS shows up, OS does not:** see [Display works in BIOS, fails in OS](#display-works-in-bios-fails-in-os).
+- **Nothing at all after a BIOS flash:** clear CMOS first. See [No display after BIOS flash](#no-display-after-bios-flash).
+- **Screen goes black at random:** see [Intermittent black screens](#intermittent-black-screens).
+- **Black screen after the monitor idles:** see [Black screen after idle](#problem-black-screen-after-idle-nothing-wakes-it).
+- **Flickering or artifacts:** see [Display flickering](#display-flickering-artifacts).
+- **Works with one adapter but not another:** see [Active vs passive adapters](#special-case-active-vs-passive-adapters) and [IOMMU](#iommu-related-display-issues).
+- **No display after a kernel update:** see [Kernel-specific display issues](#kernel-specific-display-issues).
+
+---
+
 ## Quick Diagnosis
 
 **Symptoms checklist:**
@@ -28,44 +42,7 @@ Display problems are the #1 issue new BC-250 users encounter. This guide covers 
 
 ### Problem: Black Screen When Booting Installer
 
-**Symptoms:**
-- USB boots, but screen goes black
-- No installer appears
-- Monitor shows "No Signal"
-
-**Cause:**
-Installer doesn't have BC-250 GPU drivers. Linux framebuffer (KMS) attempts to initialize GPU and fails.
-
-**Solution: Use nomodeset**
-
-!!!tip "Fedora: Use Basic Graphics Mode"
-    In Fedora installer boot menu, select "Troubleshooting" → "Install in Basic Graphics Mode". This enables nomodeset automatically.
-
-**Manual method (any distro):**
-
-1. At GRUB boot menu, press **e** to edit
-2. Find line starting with `linux` or `linuxefi`
-3. Go to end of that line
-4. Add a space, then type: `nomodeset`
-5. Press **Ctrl+X** to boot
-
-Example:
-```bash
-# Before:
-linux /vmlinuz root=live:CDLABEL=Fedora quiet
-
-# After:
-linux /vmlinuz root=live:CDLABEL=Fedora quiet nomodeset
-```
-
-**What nomodeset does:**
-- Disables kernel mode setting (KMS)
-- Forces fallback to VESA/UEFI framebuffer
-- Allows display without GPU drivers
-- Enables installation to proceed
-
-!!!warning "Must Remove After Install"
-    Once Mesa drivers are installed, nomodeset MUST be removed or GPU acceleration won't work.
+The installer has no BC-250 GPU driver, so kernel mode setting fails and the screen goes black. Boot the installer with `nomodeset` (Fedora: Troubleshooting, then "Install in Basic Graphics Mode"), and remove it once Mesa is installed. The full steps are in [Black Screen When Booting Installer](boot.md#problem-black-screen-when-booting-installer) on the boot page.
 
 ---
 
@@ -83,18 +60,7 @@ Same as installer - no GPU drivers yet.
 
 **Solution:**
 
-**Option 1: Boot with nomodeset (temporary fix)**
-
-1. At GRUB boot menu (shows briefly), press **e**
-2. Find `linux` line
-3. Add `nomodeset` at end
-4. Press **Ctrl+X** to boot
-5. Install drivers (see [driver installation guide](../linux/distributions.md))
-6. Remove nomodeset from GRUB permanently
-
-**Option 2: Install drivers from recovery mode**
-
-Some distros offer recovery/safe mode that includes basic display drivers.
+Boot once with `nomodeset` to get a picture (steps: [No display after installation](boot.md#no-display-after-installation)), then install drivers (see the [driver installation guide](../linux/distributions.md)). Some distros also offer a recovery mode with basic display drivers.
 
 **Permanent fix:**
 
@@ -110,13 +76,9 @@ sudo dnf install mesa-vulkan-drivers mesa-dri-drivers
 sudo dnf copr enable filippor/bazzite
 sudo dnf install cyan-skillfish-governor-smu
 sudo systemctl enable --now cyan-skillfish-governor-smu.service
-
-# Then remove nomodeset:
-sudo nano /etc/default/grub
-# Remove 'nomodeset' from GRUB_CMDLINE_LINUX_DEFAULT
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-sudo reboot
 ```
+
+Then remove `nomodeset`: see [Removing nomodeset](boot.md#removing-nomodeset-after-driver-installation).
 
 ---
 
@@ -133,7 +95,7 @@ sudo reboot
 OS tries to initialize GPU with KMS, fails because drivers missing or incompatible.
 
 **Solution:**
-Add nomodeset to kernel parameters (same as above sections).
+Add `nomodeset` to the kernel parameters (see [nomodeset](boot.md#nomodeset)).
 
 **If drivers ARE installed:**
 
@@ -142,19 +104,7 @@ Check kernel version:
 uname -r
 ```
 
-If kernel is 6.15.0-6.15.6 or 6.17.8-6.17.10:
-```bash
-# Install working kernel
-# Fedora:
-sudo dnf install kernel-6.18.18-*  # current LTS, recommended
-# Or: sudo dnf install kernel-6.17.11+
-
-# Update GRUB to use working kernel as default
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-```
-
-!!!danger "Broken Kernel Versions"
-    Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 have driver incompatibility with BC-250. Use 6.18.18 LTS (recommended) or 6.17.11+ for best performance.
+If the kernel is 6.15.0-6.15.6 or 6.17.8-6.17.10, see [Broken kernel versions](stability.md#broken-kernel-versions).
 
 ---
 
@@ -241,7 +191,7 @@ If using custom governor settings:
 
 ```bash
 # Edit governor config (e.g., /etc/cyan-skillfish-governor-smu/config.toml)
-# Reduce max_frequency or increase voltage
+# Reduce max in [frequency-range] or raise the safe-point voltage
 sudo systemctl restart cyan-skillfish-governor-smu
 ```
 
@@ -255,7 +205,7 @@ Test with lower power limit:
 ```bash
 # Limit max frequency to reduce power draw
 # Edit /etc/cyan-skillfish-governor-smu/config.toml
-# Set max safe-point to 1500 MHz
+# Set max in [frequency-range] to 1500
 ```
 
 **4. Display Adapter Overheating**
@@ -274,30 +224,7 @@ Some active adapters overheat and fail.
 
 **Cause: the box suspended and never resumed.** The BC-250 only offers `s2idle` (`cat /sys/power/mem_sleep` shows `[s2idle]` with no `deep` state), and resume from s2idle does not work reliably on this hardware. The machine hangs in suspend, which is why no input does anything.
 
-**Confirm it** after the forced reboot by looking at the end of the previous boot's journal:
-
-```bash
-journalctl -b -1 -n 5
-# A last line like "PM: suspend entry (s2idle)" with no resume entry after it
-# means the box suspended and hung there.
-```
-
-**Fix: stop anything from suspending the box.**
-
-```bash
-# GNOME desktop idle suspend:
-gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
-
-# System-wide. Also covers Steam Game Mode's own idle suspend,
-# which the desktop setting does not reach:
-sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
-```
-
-Revert with `sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target` if resume ever starts working on this hardware.
-
-The same fix, plus a second workaround that turns Sleep into Shutdown, is on the [stability page](stability.md#system-freezes-when-sleeping).
-
-Tested by: @Weijtmans. BC-250, Bazzite (Fedora Atomic 43), kernel 6.17.7-ba29.
+**Fix:** stop anything from suspending the box, for example `sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target`. The full fix, the journal check that confirms the hang, and a second workaround that turns Sleep into Shutdown are on the [stability page](stability.md#system-freezes-when-sleeping).
 
 ---
 
@@ -422,32 +349,7 @@ Reduce frequency or increase voltage in governor config.
 
 ### Problem: Display Fails with Certain Adapters
 
-**Symptoms:**
-- Works with some display adapters, not others
-- Random "no signal" issues
-- Display works initially then fails
-
-**Cause:**
-IOMMU is broken on BC-250 and **MUST be disabled**. It causes display failures, black screens, and system instability.
-
-**Solution:**
-
-Disable IOMMU in BIOS:
-
-1. Enter BIOS setup (Del during boot)
-2. Navigate to Advanced or Chipset menu
-3. Find "IOMMU" or "AMD IOMMU"
-4. Set to **Disabled**
-5. Save and exit
-
-Verify disabled in OS:
-```bash
-dmesg | grep -i iommu
-# Should show "AMD-Vi: AMD IOMMU disabled"
-```
-
-!!! danger "IOMMU is Broken on BC-250"
-    IOMMU is broken on BC-250 and causes display issues, black screens, and system instability. **ALWAYS keep it disabled**. Even for virtualization, IOMMU does not work reliably on this board.
+**Symptoms:** works with some display adapters and not others, random "no signal", or a display that works at first and then fails. IOMMU is broken on the BC-250 and must be disabled. The BIOS steps and the check from the OS are in [IOMMU conflicts](boot.md#iommu-conflicts).
 
 ---
 
@@ -455,32 +357,11 @@ dmesg | grep -i iommu
 
 ### Broken Kernel Versions - No Display
 
-**Problem:**
-- Upgraded kernel to 6.15.0-6.15.6 or 6.17.8-6.17.10
-- Now no display after boot
-
-**Cause:**
-Kernel 6.15.0-6.15.6 and 6.17.8-6.17.10 have driver incompatibility with BC-250. Use 6.18.18 LTS or 6.17.11+.
-
-**Solution:**
-
-Boot working kernel:
-1. At GRUB, select "Advanced options"
-2. Select kernel 6.18.x LTS, 6.17.11+, or 6.12-6.14 LTS
-3. Boot
-
-Make working kernel default:
-```bash
-# Fedora:
-sudo grubby --set-default /boot/vmlinuz-6.18.*  # 6.18.18 LTS recommended
-
-# Or remove broken kernel entirely
-sudo dnf remove kernel-6.15.5\* kernel-6.17.8\*  # example versions
-```
+If the display disappeared after upgrading to kernel 6.15.0-6.15.6 or 6.17.8-6.17.10, boot an older kernel from the GRUB "Advanced options" menu and install a working one. See [Broken kernel versions](stability.md#broken-kernel-versions).
 
 ### Kernel 6.10+ and sg_display Parameter
 
-**Note:** Kernel 6.10+ doesn't need `amdgpu.sg_display=0` parameter
+**Note:** Kernel 6.10+ doesn't need `amdgpu.sg_display=0` parameter (the minimum supported kernel is 6.12, so new installs should not set it)
 
 If you have this in your GRUB config and kernel ≥6.10, you can remove it:
 
@@ -496,32 +377,7 @@ sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 
 ### Dead Display Port
 
-**Symptoms:**
-- Never had display working
-- Tried everything above
-- Multiple adapters don't work
-
-**Diagnosis:**
-
-1. **Verify board powers on:**
-   - Fan spins
-   - LED lights
-   - Gets warm
-
-2. **Test on different monitor**
-
-3. **Try all four display port lanes:**
-   - Some DP ports are actually DP++ (dual mode)
-   - Try different orientation/pins
-
-**If truly dead:**
-
-This is rare but possible. Board may have damaged DP controller.
-
-**Options:**
-- Return to seller (if recently purchased)
-- Use board for headless compute
-- Hardware repair (advanced)
+If you never had a display, multiple adapters fail, and everything above has been tried, the DisplayPort may be dead. See [Dead Display Port](../hardware/display.md#dead-display-port) for the checks and options.
 
 ---
 
@@ -596,17 +452,17 @@ vulkaninfo | grep deviceName
 
 [BIOS recovery guide →](../bios/recovery.md)
 
-### If Display Works in Linux But Not Windows
+### If You Are Not Using Linux
 
-!!!info "No Windows Drivers"
-    BC-250 has NO Windows GPU drivers. Display will only work in BIOS and Linux. This is expected and cannot be fixed.
+!!!info "Linux only"
+    These docs cover Linux only. Windows is not supported here.
 
 ---
 
 ## FAQ
 
 **Q: Display worked yesterday, now doesn't. What changed?**
-A: Check if kernel updated (`uname -r`). If now on 6.15.0-6.15.6 or 6.17.8-6.17.10, boot working kernel (6.18.18 LTS or 6.17.11+).
+A: Check if kernel updated (`uname -r`). If now on 6.15.0-6.15.6 or 6.17.8-6.17.10, boot a kernel from [Recommended kernels](../linux/kernel.md#recommended-kernels).
 
 **Q: Can I use HDMI directly?**
 A: No, board only has DisplayPort. Must use DP cable or adapter.

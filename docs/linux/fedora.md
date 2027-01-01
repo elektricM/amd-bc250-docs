@@ -59,7 +59,7 @@ Fedora is the most recommended distribution for BC-250, offering:
 !!!warning "Fedora 42 is End of Life"
     Fedora 42 reached EOL. If still running Fedora 42, upgrade to Fedora 43.
 
-**For Fedora 43 with working kernels (6.18.18 LTS or 6.17.11+):**
+**For Fedora 43 with a working kernel (see [Recommended kernels](kernel.md#recommended-kernels)):**
 
 You can try the standard "Install Fedora" option. If it boots successfully, no need for basic graphics mode.
 
@@ -70,13 +70,11 @@ You can try the standard "Install Fedora" option. If it boots successfully, no n
 3. This enables `nomodeset` automatically
 
 !!!info "Nomodeset May Not Be Required"
-    On Fedora 43 with working kernel versions (6.18.18 LTS or 6.17.11+), nomodeset is often no longer needed during installation. However, if you encounter a black screen, use basic graphics mode.
+    On Fedora 43 with a working kernel version, nomodeset is often no longer needed during installation. However, if you encounter a black screen, use basic graphics mode.
 
 !!!info "Recommended Kernel Versions"
-    - Kernel 6.18.18 LTS: Current LTS, RECOMMENDED
-    - Kernel 6.17.11+: Working (Dec 2025+)
-    - Kernels 6.17.8–6.17.10: Known broken, avoid
-    - Kernel 6.19.x: Current stable, works well
+    - Use the latest 6.18.x LTS or the newest stable series, see [Recommended kernels](kernel.md#recommended-kernels)
+    - Kernels 6.17.8-6.17.10 and 6.15.0-6.15.6: Known broken, avoid
     - Note: Unpatched kernels have 1000–2000 MHz frequency limits. Custom kernel compilation or distro patches (e.g., CachyOS) unlock higher ranges.
 
 ### Step 3: Complete Installation
@@ -107,96 +105,12 @@ sudo dnf upgrade --refresh
 sudo dnf install -y git cmake make gcc-c++ libdrm-devel lm_sensors
 ```
 
-### Step 3: Verify Mesa Version
+### Step 3: Continue with the shared post-install steps
 
-```bash
-# Check Mesa version
-dnf list mesa-\*
-
-# Should show 25.1+ for Fedora 43
-# Fedora 43 ships Mesa 25.x — no additional setup needed
-```
-
-### Step 4: Install GPU Governor
-
-**Option 1: COPR (Recommended)**
-
-```bash
-# Use filippor/bazzite COPR with cyan-skillfish-governor-smu
-sudo dnf copr enable filippor/bazzite
-sudo dnf install cyan-skillfish-governor-smu
-sudo systemctl enable --now cyan-skillfish-governor-smu
-```
+As of 2026-12-15 Fedora 43 ships kernel 7.3.6 and Mesa 25.3.6, Fedora 44 and 45 ship kernel 7.3.8 and Mesa 26.2.8 ([Bodhi](https://bodhi.fedoraproject.org/)). All are usable, so no extra Mesa setup is needed. Then follow [Post-install setup](post-install.md): verify Mesa, install the governor (COPR `filippor/bazzite`), remove `nomodeset` and set kernel parameters (GRUB with `grub2-mkconfig`), install the ACPI tables, set up sensors and run the verification checks. Reboot when you are done.
 
 !!!info "Governor Package"
     The `filippor/bazzite` COPR provides both `cyan-skillfish-governor-smu` (recommended, no kernel patch needed) and `cyan-skillfish-governor-tt` (alternative, requires kernel patch). Confirmed stable as of Mar 2026.
-
-### Step 5: Configure Sensors
-
-For **read-only monitoring** (temperatures, voltages, fan speeds):
-
-```bash
-echo 'nct6683' | sudo tee /etc/modules-load.d/99-sensors.conf
-echo 'options nct6683 force=true' | sudo tee /etc/modprobe.d/options-sensors.conf
-sudo dracut --regenerate-all --force
-```
-
-For **PWM fan control** (recommended), use `nct6687` instead — see the [Sensors Guide](../system/sensors.md) for full setup instructions.
-
-### Step 6: Remove nomodeset and Configure GRUB
-
-```bash
-# Edit GRUB configuration
-sudo nano /etc/default/grub
-
-# Find: GRUB_CMDLINE_LINUX_DEFAULT="nomodeset quiet"
-# Change to: GRUB_CMDLINE_LINUX_DEFAULT="quiet"
-
-# Optional: Add mitigations=off for performance boost
-# GRUB_CMDLINE_LINUX_DEFAULT="quiet mitigations=off"
-
-# Note: amdgpu.sg_display=0 is only needed for kernels < 6.10
-
-# Save (Ctrl+O, Enter, Ctrl+X)
-
-# Update GRUB
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-```
-
-!!!info "Kernel Parameters Explained"
-    - `quiet` - Reduces boot messages
-    - `mitigations=off` - Disables CPU security mitigations (+18 FPS in Cyberpunk 2077)
-    - `amdgpu.sg_display=0` - Only needed for kernels < 6.10 (not needed on Fedora 43)
-
-### Step 7: Reboot
-
-```bash
-sudo reboot
-```
-
-After reboot, you should have full resolution and GPU acceleration.
-
-## Verification
-
-### Check GPU is Working
-
-```bash
-# Check Mesa version
-glxinfo | grep "OpenGL version"
-# Should show: Mesa 25.1.X
-
-# Check GPU detected
-vulkaninfo | grep deviceName
-# Should show: AMD Radeon Graphics (RADV GFX1013)
-
-# Check governor running
-systemctl status cyan-skillfish-governor-smu
-# Should show: active (running)
-
-# Check sensors
-sensors
-# Should show GPU temp, fan speeds, etc.
-```
 
 ## Install Gaming Software
 
@@ -223,19 +137,11 @@ sudo dnf install protonup-qt
 
 ### Gaming Tools
 
-```bash
-# Install useful gaming tools
-sudo dnf install mangohud goverlay gamemode gamescope
-
-# MangoHud: FPS overlay
-# Goverlay: MangoHud configurator
-# Gamemode: CPU governor optimization
-# Gamescope: Compositor for better frame pacing
-```
+MangoHud, Goverlay, GameMode and Gamescope are covered in [Post-install setup](post-install.md#6-gaming-tools-and-mangohud).
 
 ## Optional: Hold Kernel Version
 
-Since kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 break BC-250, you may want to prevent automatic kernel updates to broken versions. Note: 6.18.18 LTS and 6.17.11+ are confirmed working:
+Since kernel 6.15.0-6.15.6 and 6.17.8–6.17.10 break BC-250, you may want to prevent automatic kernel updates to broken versions. See [Recommended kernels](kernel.md#recommended-kernels) for working versions:
 
 ```bash
 # Install versionlock plugin
@@ -304,12 +210,14 @@ sudo dnf remove kernel-6.15.5\*
 # Or for 6.17.8-6.17.10 range
 sudo dnf remove kernel-6.17.9\*
 
-# Upgrade to latest kernel (6.17.11+ has the fix)
+# Upgrade to the latest kernel (recommended on Fedora)
 sudo dnf upgrade kernel
-
-# Or install LTS for stability
-sudo dnf install kernel-6.18.18-200
 ```
+
+Fedora ships the current stable kernel series, not a longterm one. Its
+last 6.18 build was 6.18.16, which still has the DP audio bug, so stay
+on the current Fedora kernel rather than pinning 6.18. See
+[Recommended kernels](kernel.md#recommended-kernels).
 
 ### MTG Arena Crashes on Fedora
 
@@ -322,7 +230,7 @@ sudo dnf install kernel-6.18.18-200
 ### CPU Frequency Scaling
 
 !!!info "Requires ACPI Fix"
-    CPU frequency scaling is not available by default on BC-250. Install the [bc250-acpi-fix](https://github.com/bc250-collective/bc250-acpi-fix) SSDT-PST table to enable cpufreq with 8 P-states (800-3200 MHz). With the fix, `schedutil` governor is recommended:
+    CPU frequency scaling is not available by default on BC-250. Install the [bc250-acpi-fix](https://github.com/e-tho/bc250-acpi-fix) SSDT-PST table to enable cpufreq with 8 P-states (800-3200 MHz). With the fix, `schedutil` governor is recommended:
 
     ```bash
     echo schedutil | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor

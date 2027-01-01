@@ -1,0 +1,27 @@
+name: Docs error
+description: Report wrong, outdated or missing information
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      placeholder: https://elektricm.github.io/amd-bc250-docs/...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong or missing
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should say
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Link, commit, Discord thread or your own test (with versions).

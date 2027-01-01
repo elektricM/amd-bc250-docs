@@ -17,7 +17,7 @@ The BC-250 is a high-performance board that requires proper power delivery for s
 !!!warning "Check Your PSU"
     Verify your PSU can deliver sufficient wattage on the 12V rail. Budget PSUs may not sustain rated output under load.
 
-## Measured Power Consumption
+## Measured Power Consumption { #measured-power-consumption }
 
 Real-world power measurements from community testing:
 
@@ -54,7 +54,7 @@ A 300 W PSU works for stock 24 CU gaming and for capped 40 CU (1500 MHz) compute
 ## Recommended PSU Options
 
 !!!danger "Avoid Low-Wattage PSUs"
-    Dell D220P-01 and D250AD-00 PSUs are **NOT RECOMMENDED** despite appearing cheap. At 220W/250W, they are insufficient for the BC-250's peak loads and have been reported to "cut out or even break" under gaming loads. Minimum 300W on the 12V rail is required for reliable operation.
+    Dell D220P-01 and D250AD-00 PSUs are **NOT RECOMMENDED** despite appearing cheap. At 220W/250W, they are insufficient for the BC-250's peak loads and have been reported to "cut out or even break" under gaming loads. 300W or more on the 12V rail is recommended for reliable operation (250W is the absolute minimum).
 
 ### Option 1: Mean Well LOP-300-12
 
@@ -125,7 +125,7 @@ A 300 W PSU works for stock 24 CU gaming and for capped 40 CU (1500 MHz) compute
 !!!danger "LED PSUs Not Recommended"
     12V LED/Industrial power supplies are **NOT RECOMMENDED** for the BC-250. They have unreliable ripple current and quality varies too widely to be safe. The risk of instability or component damage is too high.
 
-## PSU Safety and Requirements
+## PSU Safety and Requirements { #psu-requirements }
 
 ### Calculating Required Wattage
 
@@ -136,7 +136,7 @@ Required Wattage = 235W * 1.2 = 282W
 ```
 
 **Minimum:** 250W on 12V rail
-**Recommended:** 300W+ on 12V rail for overclocking headroom
+**Recommended:** 300W or more on 12V rail (also gives overclocking headroom)
 
 !!!tip "Check the 12V Rail"
     Many PSUs split 12V output across multiple rails. Ensure a single rail can provide at least 220W, or use a PSU with a single 12V rail.
@@ -152,29 +152,26 @@ Required Wattage = 235W * 1.2 = 282W
 
 | Pin | Function |
 |-----|----------|
-| 1-3 (bottom) | Ground, 12V, 12V, 12V |
+| 1-4 (bottom) | Ground, 12V, 12V, 12V |
 | 5-8 (top) | Ground x4 |
 
 This is the standard power connector and is perfectly suitable for powering the BC-250.
 
-!!!info "Using 6-pin Connector"
-    Many users run 6-pin PCIe connectors without issues. The missing pins 7-8 are sense/ground pins. A 6-pin connector works fine for most setups — 8-pin is only necessary if you're overclocking and pushing sustained high loads (250W+).
+!!!warning "6-pin connectors"
+    Use the 8-pin connector the board is designed for. Community advice on 6-pin connectors or adapters differs, and these docs have no power measurements that settle it, so a 6-pin connector is not recommended here. The board's measured draw is listed under [Measured Power Consumption](#measured-power-consumption).
 
 **J2000 and J2001 - Alternative Power Connectors:**
 
 These connectors are compatible with 8-pin Molex Micro-Fit connectors ([444280801](https://www.molex.com/en-us/products/part-detail/444280801)):
 
 ```
+        J2000                J2001
    v                     v
-[ LED1 12V 12V 12V ]  [ 12V 12V 12V GND ]
-[ LED2 GND GND GND ]  [ GND GND GND PGD ]
+[ LED1 12V 12V 12V ]  [ 12V 12V 12V PGD ]
+[ LED2 GND GND GND ]  [ GND GND GND GND ]
 ```
 
-| Pin | Purpose |
-|-----|---------|
-| `PGD` | `PGOOD` - 5V when PSU2 is connected to rack chassis |
-| `LED1` | Active-low LED output - mirrors green backplane LED |
-| `LED2` | Active-low LED output - mirrors red backplane LED |
+What the `LED1`, `LED2` and `PGD` pins do is described under [Pinouts: J2000 and J2001](pinouts.md#j2000-and-j2001).
 
 If powering the BC-250 from these connectors, use both J2000 and J2001 for redundancy.
 
@@ -235,6 +232,34 @@ For ATX PSUs, the 24-pin connector includes a power-on signal.
 
 ## Power Supply Issues and Troubleshooting
 
+### Board Powers On But Won't Boot { #board-powers-on-but-wont-boot }
+
+**Symptoms:**
+
+- Fan spins and the LED lights up
+- No display, no boot activity
+- No BIOS access
+
+**Checks:**
+
+1. **8-pin power:** firmly seated, no bent pins, and the PSU rail provides 12V (test with a multimeter if possible). PSU sizing is covered in [PSU Safety and Requirements](#psu-requirements). A Dell 220W brick is not sufficient under load.
+2. **CMOS battery:** make sure the battery is installed and fresh (CR2032).
+3. **Short circuit:** inspect the board for metal debris, mounting standoffs touching traces, and bent capacitors touching the heatsink.
+4. **NVMe SSD with Windows partitions:** an SSD that previously had Windows installed can stop the board from booting completely (no BIOS, no display, nothing), and it works fine without the SSD installed.
+
+**Fix for the NVMe case:**
+
+1. Remove the SSD from the BC-250.
+2. Connect it to another computer via a USB adapter.
+3. Wipe all partitions, especially the Windows EFI and recovery partitions.
+4. Reinstall it in the BC-250.
+
+```bash
+# On another Linux system, wipe the drive:
+sudo wipefs -a /dev/sdX  # Replace sdX with your SSD
+# Or use GParted to delete all partitions
+```
+
 ### System Crashes Under Load
 
 **Symptoms:**
@@ -245,7 +270,7 @@ For ATX PSUs, the 24-pin connector includes a power-on signal.
 **Cause:** PSU over-current protection triggered
 
 **Solutions:**
-1. **Verify PSU wattage** - must support 220W+ on 12V rail
+1. **Verify PSU wattage** - must meet the [PSU requirements](#psu-requirements) (300W or more recommended, 250W minimum, on the 12V rail)
 2. **Check cable connections** - loose connections create resistance
 3. **Reduce GPU voltage** - lower max voltage in governor config
 4. **Upgrade PSU** - use higher wattage unit

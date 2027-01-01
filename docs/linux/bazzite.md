@@ -6,13 +6,13 @@ Bazzite is a gaming-focused Linux distribution based on Fedora that provides an 
 
 **Status:** Recommended for gaming, works out-of-the-box
 **Base:** Fedora Atomic (OSTree-based)
-**Mesa Version:** 25.1+ included (stable `44.20260921` ships Mesa 26.2.2)
+**Mesa Version:** 25.1+ included (as of 2026-12-15 stable `45.20261207`, based on Fedora 45, ships kernel 7.3.6-ogc4.1 and Mesa 26.3.1-2, per its [release notes](https://github.com/ublue-os/bazzite/releases/tag/45.20261207))
 **Desktop Options:** GNOME, KDE, or Deck UI
 
 ---
 
 !!!tip "Prefer a script?"
-    Community toolkits like [NexGen-3D-Printing/SteamMachine](https://github.com/NexGen-3D-Printing/SteamMachine), [samedayhurt/bc250-buddy](https://github.com/samedayhurt/bc250-buddy) and [NeOdYmS/bazzite-bc250-toolkit](https://github.com/NeOdYmS/bazzite-bc250-toolkit) automate the steps below; see [Community Setup Toolkits](distributions.md#community-setup-toolkits).
+    The community toolkit [NexGen-3D-Printing/SteamMachine](https://github.com/NexGen-3D-Printing/SteamMachine) automates the steps below; see [Community Setup Toolkits](distributions.md#community-setup-toolkits).
 
 ## Why Choose Bazzite?
 
@@ -86,19 +86,7 @@ See [BIOS Flashing Guide](../bios/flashing.md) for details.
 
 ### Governor Installation
 
-```bash
-# Add COPR repository
-sudo dnf copr enable filippor/bazzite
-
-# Install governor (SMU variant — recommended, no kernel patch needed)
-rpm-ostree install cyan-skillfish-governor-smu
-
-# Reboot to apply
-systemctl reboot
-
-# Enable service after reboot
-sudo systemctl enable --now cyan-skillfish-governor-smu.service
-```
+Install the SMU governor with the Bazzite tab of [Post-install setup](post-install.md#2-install-the-gpu-governor): layer `cyan-skillfish-governor-smu` from the `filippor/bazzite` COPR with rpm-ostree, reboot, then enable the service.
 
 !!!info "TT Governor Alternative"
     The `cyan-skillfish-governor-tt` is also available via the same COPR, but it relies on the kernel frequency range patch, and current Bazzite kernels do not carry it (see [below](#prebuilt-bc-250-images-optional)). On Bazzite, use the SMU variant.
@@ -108,7 +96,7 @@ sudo systemctl enable --now cyan-skillfish-governor-smu.service
 
 ### Voltage Configuration
 
-The SMU governor reads `/etc/cyan-skillfish-governor-smu/config.toml`. The format, the frequency range and the voltage curve are explained on the [GPU Governor](../system/governor.md#cyan-skillfish-governor-smu-config-recommended) page; restart the service after editing it.
+The SMU governor reads `/etc/cyan-skillfish-governor-smu/config.toml`. The format, the frequency range and the voltage curve are explained on the [GPU Governor](../system/governor.md#cyan-skillfish-governor-smu-config) page; restart the service after editing it.
 
 ---
 
@@ -135,6 +123,35 @@ systemctl status cyan-skillfish-governor-smu  # Verify running
 
 `rpm-ostree rollback` takes you back to the previous deployment if the new one misbehaves.
 
+### Alternative: coenraadhuman images with more fixes built in
+
+[coenraadhuman/latest-bazzite-amd-bc-250-patched-images](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images) is a separate community project (its README says it is not a fork) that aims to work out of the box. It is also built from the official Bazzite `stable` image with no custom kernel, and signed with cosign. On top of the SMU governor it bakes in the fixes from this guide that you would otherwise apply by hand: the [`nct6687` sensors](../system/sensors.md), the `e-tho/bc250-acpi-fix` CPU tables, sleep turned off, a [VRAM split](../bios/vram.md) set to 6 GB without flashing the BIOS, `ttm.pages_limit`, a hardware watchdog, zswap with a swap file instead of ZRAM, and HDMI-CEC through DisplayPort adapters that pass it through. Each fix has a `ujust bc250-*` command to turn it off, and `ujust bc250-check` shows their state.
+
+Things to know before you pick it:
+
+- Only the Bazzite `stable` channel is built.
+- There are six images: `deck`, `deck-gnome`, `kde`, `gnome`, `dx` and `dx-gnome`.
+- The first boot sets the VRAM split and adds kernel arguments, then reboots once by itself.
+- If you applied the sensor or ACPI fixes by hand, undo them before rebasing, because duplicate ACPI tables fail to load. The project's [install notes](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images/blob/main/docs/install.md) list what to remove.
+
+!!!warning "The defaults are not neutral"
+    The images add `mitigations=off` and `amd_iommu=off` to the kernel command line. See [`mitigations=off`](../drivers/environment.md#mitigationsoff) for what the first one does, and read the project's [included fixes](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images/blob/main/docs/fixes.md) page before rebasing.
+
+!!!info "Community-maintained, not verified by the docs maintainers"
+    This is a community project, not part of Bazzite. Everything above comes from the project's own README. This guide has not tested the images, so read the project's notes before rebasing.
+
+The first rebase uses an unverified image because the signing policy ships inside the image; switch to the signed reference after the automatic reboot. Replace `deck-gnome` with the variant matching the desktop you already run:
+
+```bash
+rpm-ostree rebase ostree-unverified-registry:ghcr.io/coenraadhuman/bazzite-bc250-patched-deck-gnome:latest
+systemctl reboot
+
+# Wait for the automatic reboot after the first boot to finish, then switch to the signed image
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/coenraadhuman/bazzite-bc250-patched-deck-gnome:latest
+systemctl reboot
+ujust bc250-check
+```
+
 !!!note "Coming from the vietsman images?"
     The `ghcr.io/vietsman/bazzite-*-patched` images this page used to recommend are no longer maintained. Their build workflows have been disabled since the last builds on 2025-11-24, they are pinned to Bazzite 42 (Fedora 42, end of life), and they ship `oberon-governor` rather than the SMU governor. They were also where the USB WiFi breakage in [#10](https://github.com/elektricM/amd-bc250-docs/issues/10) was reported. If you are on one, rebase to stock Bazzite or to one of the images above. 62fixolab's README says to move the old `vietsman` patched-kernel COPR repo file out of `/etc/yum.repos.d` first, otherwise the rebase fails with a 404.
 
@@ -155,12 +172,7 @@ Raising the governor's frequency ceiling raises power draw and temperatures. Che
 
 ### Disable CPU Mitigations (Optional)
 
-For additional gaming performance, disable CPU security mitigations:
-
-```bash
-rpm-ostree kargs --append-if-missing="mitigations=off"
-systemctl reboot
-```
+For additional gaming performance, disable CPU security mitigations with the Bazzite tab of [Post-install setup](post-install.md#3-set-kernel-parameters) (`rpm-ostree kargs --append-if-missing="mitigations=off"`, then reboot).
 
 !!!warning "Security Trade-off"
     This disables Spectre/Meltdown mitigations for improved performance (+18 FPS in some games). Only recommended for dedicated gaming systems. See [Kernel Configuration](kernel.md#performance-parameters-optional) for details.
@@ -175,22 +187,7 @@ The [ACPI fix](../system/governor.md#acpi-fix-installation) enables CPU idle sta
 
 ### Temperature Sensors
 
-For **read-only monitoring** (temperatures, voltages, fan speeds):
-
-```bash
-echo 'nct6683' | sudo tee /etc/modules-load.d/nct6683.conf
-echo 'options nct6683 force=true' | sudo tee /etc/modprobe.d/sensors.conf
-systemctl reboot
-```
-
-For **PWM fan control**, use the `nct6687` module instead — see the [Sensors Guide](../system/sensors.md) for full instructions.
-
-Verify:
-
-```bash
-sensors
-# Should show nct6686-isa-0a20 with temperatures and fan speeds
-```
+Follow the Bazzite tab of [Post-install setup](post-install.md#5-set-up-sensors). Then `sensors` should show `nct6686-isa-0a20` with temperatures and fan speeds.
 
 ### CoolerControl (Optional)
 
@@ -240,6 +237,24 @@ systemctl reboot
 ---
 
 ## Known Issues & Solutions
+
+### Game Mode Crashes After Updating to Fedora 45
+
+**Symptom:** After Bazzite moved from Fedora 44 to Fedora 45 images, Game Mode freezes or restarts to the login screen when a game starts (one reporter used Cyberpunk 2077), while Desktop Mode still works. The log shows `Failed to pin framebuffer: -ENOMEM`. See [bazzite#6334](https://github.com/ublue-os/bazzite/issues/6334) (open).
+
+**What you can do:** Use Desktop Mode, or go back to the previous Bazzite version. In a terminal run `rpm-ostree rollback`, then `systemctl reboot`. This is how the reporters got a working system again. A second report, [bazzite#6359](https://github.com/ublue-os/bazzite/issues/6359) (open), describes Game Mode (gamescope) aborting on images from `45.20261111` while `45.20261105` still worked.
+
+### Computer Freezes When Running clinfo or OpenCL Programs
+
+**Symptom:** The whole board hangs and needs a power cycle when something uses OpenCL on the host, for example the `clinfo` command. Cause per the report: Bazzite's image registers a ROCm OpenCL driver and ROCm does not support the BC-250 GPU. See [bazzite#6343](https://github.com/ublue-os/bazzite/issues/6343) (closed).
+
+**Workaround:** Open a terminal and rename the driver file so it is ignored:
+
+```bash
+sudo mv /etc/OpenCL/vendors/amdocl64.icd /etc/OpenCL/vendors/amdocl64.icd.disabled
+```
+
+This only needs doing once. Bazzite merged an automatic fix for BC-250 boards ([bazzite#6555](https://github.com/ublue-os/bazzite/pull/6555), 2026-12-11), which will arrive in images built after that date; if you run `ls /etc/OpenCL/vendors/` and `amdocl64.icd.disabled` is already listed, nothing more is needed.
 
 ### Box Dead After Sitting Idle
 
@@ -409,6 +424,7 @@ rpm-ostree rollback && systemctl reboot
 
 - **Bazzite Official:** [bazzite.gg](https://bazzite.gg)
 - **Prebuilt images:** [62fixolab/Latest-Bazzite-AMD-BC-250-Patched-Images](https://github.com/62fixolab/Latest-Bazzite-AMD-BC-250-Patched-Images)
+- **Prebuilt images with more fixes built in:** [coenraadhuman/latest-bazzite-amd-bc-250-patched-images](https://github.com/coenraadhuman/latest-bazzite-amd-bc-250-patched-images)
 - **GPU Governor:** [cyan-skillfish-governor-smu](https://github.com/filippor/cyan-skillfish-governor/tree/smu) (recommended) or [cyan-skillfish-governor-tt](https://github.com/filippor/cyan-skillfish-governor) (alternative)
 
 ---

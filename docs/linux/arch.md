@@ -7,7 +7,7 @@ Both Arch Linux and Manjaro work excellently on the BC-250. Arch provides maximu
 **Status:** Both fully working
 **Difficulty:** Arch (Advanced), Manjaro (Intermediate)
 **Mesa:** 25.1+ in official repos with upstream BC-250 support. Mesa 26 (development/git) available and confirmed working on Debian sid and Ubuntu 26.04 daily as of Jan 2026.
-**Kernel:** Kernel 6.18.18 LTS (current LTS, recommended) and 6.19.x stable both work well. 6.17.11+ also confirmed stable. Avoid 6.17.8–6.17.10 and 6.15.0–6.15.6 (known broken).
+**Kernel:** use the latest 6.18.x LTS or the newest stable series, see [Recommended kernels](kernel.md#recommended-kernels). Avoid 6.17.8-6.17.10 and 6.15.0-6.15.6 (known broken).
 
 ---
 
@@ -69,10 +69,8 @@ See [BIOS Flashing Guide](../bios/flashing.md).
 **Key BC-250 Specific Requirements:**
 
 1. **Kernel Selection**
-   - **Recommended:** Kernel 6.18.18 LTS (current LTS) or `linux-lts` package
-   - **Also works:** 6.17.11+ confirmed stable
-   - **AVOID:** Kernel 6.15.0-6.15.6, 6.17.8–6.17.10 (GPU initialization failures)
-   - LTS kernels (6.12-6.14) remain supported for stability
+   - **Recommended:** the latest 6.18.x LTS (`linux-lts` if it tracks 6.18) or the newest stable series, see [Recommended kernels](kernel.md#recommended-kernels)
+   - **AVOID:** Kernel 6.15.0-6.15.6, 6.17.8-6.17.10 (GPU initialization failures)
 
 2. **Boot Parameters**
    - If black screen during installation, add `nomodeset` to kernel parameters
@@ -149,6 +147,9 @@ After installation, run the automated setup script to configure BC-250 specifics
 ### Automated Setup Script (Recommended)
 
 **For Arch:**
+
+This is a community script. A second one, [pnbarbeito/bc250-arch](https://github.com/pnbarbeito/bc250-arch), is listed on the [distributions page](distributions.md) (legacy, installs oberon-governor). Neither is maintained by this project, read the script before running it.
+
 ```bash
 git clone https://github.com/eabarriosTGC/BC250--ARCH.git
 cd BC250--ARCH
@@ -182,7 +183,7 @@ sudo ./bc520-manjaro.sh
      ```bash
      options amdgpu sg_display=0
      ```
-   - Only required for kernels < 6.10, harmless to keep on modern kernels
+   - Only required for kernels older than 6.10 (below the 6.12 minimum), so new installs should not set it; harmless if kept
 
 4. **Temperature Sensors**
    - Loads nct6683 module
@@ -201,111 +202,32 @@ sudo ./bc520-manjaro.sh
 
 ## Kernel Parameters
 
-After running the script, update GRUB with additional parameters.
-
-```bash
-sudo nano /etc/default/grub
-```
-
-Find `GRUB_CMDLINE_LINUX_DEFAULT` and update:
-
-**Basic:**
-```
-GRUB_CMDLINE_LINUX_DEFAULT="quiet"
-```
-
-**With performance boost:**
-```
-GRUB_CMDLINE_LINUX_DEFAULT="quiet mitigations=off"
-```
-
-**Remove nomodeset** (if added during install):
-```
-# WRONG:
-GRUB_CMDLINE_LINUX_DEFAULT="quiet nomodeset"
-
-# CORRECT:
-GRUB_CMDLINE_LINUX_DEFAULT="quiet"
-```
-
-!!!info "amdgpu.sg_display=0"
-    This parameter is only needed for kernels older than 6.10. On modern kernels (6.16+) it can be omitted.
-
-Update GRUB:
-```bash
-sudo grub-mkconfig -o /boot/grub/grub.cfg
-sudo reboot
-```
+After running the script, follow [Post-install setup](post-install.md#3-set-kernel-parameters) (CachyOS / Arch tab): remove `nomodeset`, set the optional parameters in `/etc/default/grub`, and run `sudo grub-mkconfig -o /boot/grub/grub.cfg`. See also [amdgpu.sg_display](kernel.md#amdgpusg_display).
 
 ---
 
 ## Verification
 
-### Check Mesa Version
+Run the checks in [Post-install setup](post-install.md#7-verify-the-setup) (Mesa, Vulkan driver, GPU name, governor, frequency, sensors). To install the utilities used by those checks:
 
 ```bash
-glxinfo | grep "OpenGL version"
-# Expected: Mesa 25.1.X+ (Mesa 26 also confirmed working)
+sudo pacman -S mesa-utils vulkan-tools fastfetch nvtop htop
 ```
 
-### Check Vulkan Driver
-
-```bash
-vulkaninfo | grep "driverName"
-# Expected: driverName = radv
-```
-
-### Check GPU
+To check the GPU directly:
 
 ```bash
 lspci | grep VGA
 # Expected: AMD/ATI Device
-
-vulkaninfo | grep deviceName
-# Expected: AMD Radeon Graphics (RADV GFX1013)
 ```
 
-### Install Utilities
-
-```bash
-sudo pacman -S mesa-utils vulkan-tools fastfetch nvtop htop
-
-# Test
-fastfetch  # Shows system info with GPU
-nvtop      # Real-time GPU monitoring
-```
-
-**If you see llvmpipe:**
-- Mesa drivers not working
-- Check Mesa version (must be 25.1+)
-- Check kernel parameters applied
-- Check dmesg: `dmesg | grep amdgpu`
+If you see `llvmpipe`, check `dmesg | grep amdgpu` and the [troubleshooting section below](#gpu-not-detected-llvmpipe).
 
 ---
 
 ## GPU Governor
 
-### Verify Governor Running
-
-```bash
-# Use whichever governor you installed:
-systemctl status cyan-skillfish-governor-smu  # SMU variant (recommended)
-systemctl status cyan-skillfish-governor-tt   # TT variant (alternative)
-systemctl status oberon-governor              # legacy (migrate to SMU)
-```
-
-### Check Frequency Scaling
-
-```bash
-cat /sys/class/drm/card0/device/pp_dpm_sclk
-
-# Example output:
-# 0: 1000MHz
-# 1: 1500MHz *
-# 2: 2000MHz
-```
-
-The `*` moves between frequencies based on load.
+Install and verify the governor with [Post-install setup](post-install.md#2-install-the-gpu-governor). If you still run the legacy `oberon-governor`, check it with `systemctl status oberon-governor` and migrate to the SMU variant.
 
 ### Known Issue: Governor Not Working on Boot
 
@@ -326,48 +248,20 @@ sudo systemctl restart cyan-skillfish-governor-smu  # or cyan-skillfish-governor
 
 ### Temperature Sensors
 
-```bash
-sensors
-
-# Expected output:
-# nct6686-isa-0a20
-# With nct6687: CPU: +XX°C, System: +XX°C, Pump Fan: XXXX RPM
-# With nct6683: VIN0-16, fan1-fan5, AMD TSI, Thermistors
-```
-
-**If not showing:**
-```bash
-lsmod | grep -E 'nct6683|nct6687'
-# Load the appropriate module (see sensors guide for nct6687 PWM option)
-dmesg | grep nct6683
-```
+Set up the `nct6683` module with [Post-install setup](post-install.md#5-set-up-sensors), then run `sensors`. Expected output is `nct6686-isa-0a20`: with nct6687 you get CPU, System and Pump Fan readings, with nct6683 you get VIN0-16, fan1-fan5, AMD TSI and thermistors. If nothing shows, check `lsmod | grep -E 'nct6683|nct6687'` and `dmesg | grep nct6683`.
 
 ### Fan Control (Optional)
 
-Load the nct6683 sensor module for temperature and fan monitoring:
+Set up the sensor module first, see [Post-install setup](post-install.md#5-set-up-sensors).
 
 ```bash
-echo 'nct6683' | sudo tee /etc/modules-load.d/nct6683.conf
-echo 'options nct6683 force=true' | sudo tee /etc/modprobe.d/sensors.conf
-sudo mkinitcpio -P
-sudo reboot
-
 # Install CoolerControl for GUI
 yay -S coolercontrol
 ```
 
 ### Gaming Tools
 
-```bash
-# Steam and Proton
-sudo pacman -S steam
-
-# Performance overlays and optimization
-sudo pacman -S mangohud goverlay gamemode gamescope
-
-# Proton GE manager
-sudo pacman -S protonup-qt
-```
+Steam, MangoHud, Goverlay, GameMode, Gamescope and the Proton GE manager (`protonup-qt`) are covered in [Post-install setup](post-install.md#6-gaming-tools-and-mangohud).
 
 ---
 
@@ -384,8 +278,10 @@ sudo pacman -S protonup-qt
 **Solution 2: Check kernel**
 ```bash
 uname -r
-# If 6.15.0-6.15.6 or 6.17.8–6.17.10, install working kernel (6.18.18 LTS or 6.17.11+)
+# If 6.15.0-6.15.6 or 6.17.8-6.17.10, install a working kernel
 ```
+
+See [Recommended kernels](kernel.md#recommended-kernels) for a working version.
 
 ### GPU Not Detected / llvmpipe
 
@@ -419,8 +315,8 @@ dmesg | grep amdgpu
 
 **Solution:**
 ```bash
-# Option 1: Install confirmed stable kernel (6.18.18 LTS or 6.17.11+)
-sudo pacman -S linux  # Check version is 6.17.11+ or 6.18.x
+# Option 1: Install a recommended kernel (see Recommended kernels on the kernel page)
+sudo pacman -S linux  # Check the version against the Recommended kernels table
 # Or
 # Option 2: Install LTS for guaranteed stability
 sudo pacman -S linux-lts linux-lts-headers

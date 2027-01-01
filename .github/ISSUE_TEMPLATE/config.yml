@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: BC-250 Discord
+    url: https://discord.gg/8eZfFWhczz
+    about: Ask questions and chat with other BC-250 owners
+  - name: GitHub Discussions
+    url: https://github.com/elektricM/amd-bc250-docs/discussions
+    about: Open-ended questions and ideas
