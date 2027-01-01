@@ -12,7 +12,7 @@ hide:
 
 # Cases & Enclosures
 
-**263 designs** for the AMD BC-250, from Printables, MakerWorld, Thingiverse, GitHub, Cults3D, shops, Reddit and Discord. Pick the PSU you have and the size of your printer to see what fits.
+**264 designs** for the AMD BC-250, from Printables, MakerWorld, Thingiverse, GitHub, Cults3D, shops, Reddit and Discord. Pick the PSU you have and the size of your printer to see what fits.
 
 The most downloaded cases come first: downloads on Printables and MakerWorld are added together. The two sites may count differently and new cases have had less time, so read the order as a guide, not a rating. [More about the numbers](#how-the-order-works).
 
