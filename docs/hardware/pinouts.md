@@ -211,7 +211,20 @@ Alternative power connectors compatible with Molex Micro-Fit BMI [444280801](htt
     Tested by: @tfabris, one board. The red-state levels are multimeter readings; the green state comes from the working circuit rather than a meter.
 
 !!!danger "Do not hang an LED directly on LED1 or LED2"
-    These are logic-level status outputs. Their driver circuit and current limit are not documented anywhere, and connecting a bare LED to `LED1` dimmed the red backplane LED to orange on the board in #42, which shows the external LED loading the same output. Buffer them: let the pin switch a small transistor or MOSFET, and run the front-panel LED with its series resistor from the 5 V or 12 V rail through that. @tfabris's [LED controller](https://github.com/tfabris/BC-250/tree/master/LED%20Controller) is a worked example: each pin drives a BC548 through a 10 kΩ base resistor, and the LEDs run from the PSU's 5 V.
+    These are logic-level status outputs, not LED supplies. Connecting a bare LED to `LED1` dimmed the red backplane LED to orange on the board in #42: the external LED draws its current through the green half of the onboard LED (circuit below). Buffer them: let the pin switch a small transistor or MOSFET, and run the front-panel LED with its series resistor from the 5 V or 12 V rail through that. @tfabris's [LED controller](https://github.com/tfabris/BC-250/tree/master/LED%20Controller) is a worked example: each pin drives a BC548 through a 10 kΩ base resistor, and the LEDs run from the PSU's 5 V.
+
+#### How LED1 and LED2 are driven
+
+Traced in the ASRock BC-250 boardview (r1.00) by @Promlg1104. The part values have not been measured. Both pins sit on the cathode side of the onboard red/green LED (`LED16`), and a 2N7002 MOSFET pulls a pin to ground to light that colour:
+
+```
++5V ──┬── LED16 green ── 100 Ω ──┬── LED1 (J2000 pin 1)
+      │                          └── 2N7002 ── GND
+      └── LED16 red ──── 150 Ω ──┬── LED2 (J2000 pin 5)
+                                 └── 2N7002 ── GND
+```
+
+When its MOSFET is off, a pin sits at about 3 V: 5 V minus the forward voltage of the onboard LED. That matches the 3 V measured in #42.
 
 Use both J2000 and J2001 for redundancy when powering from these connectors.
 
