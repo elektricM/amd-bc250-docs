@@ -13,6 +13,7 @@ Crashes, freezes and random reboots on the BC-250 usually come from the kernel, 
 - **Crashes after overclocking or undervolting:** see [Overclocking instability](#overclocking-instability) and [Voltage-related instability](#voltage-related-instability).
 - **Weird crashes with a correct setup:** make sure IOMMU is disabled ([IOMMU instability](#iommu-instability)) and CMOS was cleared ([BIOS settings not persisting](#bios-settings-not-persisting)).
 - **Freezes or black screen when sleeping or waking:** see [Power state and sleep issues](#power-state-and-sleep-issues).
+- **Board completely off the network after a freeze (ping dead, remote login dead):** see [Power-Cycle Recovery](../system/power-recovery.md) — first check remote login again after a few minutes; if the board is still unreachable, cut mains with a smart plug for longer than 30 s and restore. Do not cycle a board that still answers ping.
 
 Check these first, in order:
 

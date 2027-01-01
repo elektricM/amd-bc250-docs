@@ -40,6 +40,13 @@ echo "vc 0 1800 950" | sudo tee /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.
 echo "c" | sudo tee /sys/devices/pci0000:00/0000:00:08.1/0000:01:00.0/pp_od_clk_voltage
 ```
 
+!!!danger "Do not force GPU clocks on a kernel with the Ariel clock patch"
+    Some BC-250 kernels carry a [patch](https://github.com/MTSistemi/SkillFishOS/blob/main/kernel-build/userpatches-350/0102-ariel-03-gfx-clock-force-and-dpm-levels.mypatch) that lets two files force the GPU clock: `amdgpu_force_sclk` in debugfs, and `power_dpm_force_performance_level` with `high` or `low`. It sets the clock without raising the voltage. A high clock at a low voltage hangs the whole board: no ping, no SSH, and only a power cut brings it back (see [Power-Cycle Recovery](power-recovery.md)). Set clocks through the governor instead.
+
+    SkillFishOS [refuses these writes](https://github.com/MTSistemi/SkillFishOS/blob/main/kernel-build/userpatches-350/0320-bc250-guard-force-sclk.mypatch) since its kernel 7.4.0. The mainline 7.3 driver has no clock forcing for this chip.
+
+    Tested by: @ebowwa. BC-250, kernel 7.3.4-skillfishos (PMFW 88.6.0), skillfish-vf-governor active, 2026-11-16. Writing 2100 or 2500 to `/sys/kernel/debug/dri/0/amdgpu_force_sclk` hung the board. Writing `high` to `power_dpm_force_performance_level` had hung it earlier.
+
 ---
 
 ## Undervolting for Power Savings
