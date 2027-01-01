@@ -10,7 +10,7 @@
     "os": "Fedora 44",
     "kernel": "7.1.3",
     "date": "2026-12-25",
-    "kind": "maintainer"
+    "kind": "unlinked"
   },
   {
     "test": "Unigine Superposition",
@@ -23,7 +23,7 @@
     "os": "Fedora 44",
     "kernel": "7.1.3",
     "date": "2026-12-25",
-    "kind": "maintainer"
+    "kind": "unlinked"
   },
   {
     "test": "Unigine Superposition",

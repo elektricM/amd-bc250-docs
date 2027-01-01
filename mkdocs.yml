@@ -73,6 +73,7 @@ plugins:
 hooks:
   - hooks/data_tables.py
   - hooks/cases.py
+  - hooks/measurements.py
 
 watch:
   - hooks
@@ -179,9 +180,12 @@ nav:
     - Power Management: system/power.md
     - Power-Cycle Recovery: system/power-recovery.md
     - Local AI (LLMs): system/local-ai.md
+    - Benchmarks & Power Draw: system/benchmarks.md
 
   - Gaming & Performance:
     - Game Compatibility: gaming/compatibility.md
+    - Frame Rates: gaming/frame-rates.md
+    - Emulation: gaming/emulation.md
     - PS5 Games (KytyPS5): gaming/ps5-games.md
     - PS5 Advanced Settings: gaming/ps5-advanced.md
 

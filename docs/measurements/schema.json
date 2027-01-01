@@ -4,7 +4,7 @@
   "$defs": {
     "url": { "type": "string", "pattern": "^https://\\S+$" },
     "date": { "type": "string", "pattern": "^20\\d\\d-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?$", "description": "Day or month of the measurement, or of the source when it gives none" },
-    "kind": { "enum": ["measured", "report", "secondhand", "maintainer"], "description": "measured: the source shows its own test. report: one owner's report. secondhand: the source repeats somebody else. maintainer: measured on the maintainer's board, no link needed" },
+    "kind": { "enum": ["measured", "report", "secondhand", "unlinked"], "description": "measured: the source shows its own test. report: one owner's report. secondhand: the source repeats somebody else. unlinked: measured on one board for these docs, no link" },
     "text": { "type": "string", "minLength": 1, "maxLength": 200 },
     "number": { "type": "number", "exclusiveMinimum": 0 },
     "cu": { "type": "integer", "minimum": 2, "maximum": 40 },
@@ -13,7 +13,7 @@
     "cpu": { "type": "integer", "minimum": 400, "maximum": 4500 },
     "sourced": {
       "required": ["date", "kind"],
-      "if": { "properties": { "kind": { "const": "maintainer" } } },
+      "if": { "properties": { "kind": { "const": "unlinked" } } },
       "then": {},
       "else": { "required": ["source"] }
     },

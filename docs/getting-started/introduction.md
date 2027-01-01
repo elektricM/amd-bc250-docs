@@ -24,14 +24,13 @@ With proper Linux setup, the BC-250 delivers performance comparable to:
 - Frame generation support via FSR
 
 **Example Performance:**
-- Cyberpunk 2077: 70-90 FPS (1080p, high settings, FSR enabled, no ray tracing)
-- Control: 40 FPS with ray tracing
-- DMC 5: 100+ FPS (1080p, high settings)
+- Cyberpunk 2077, 1080p High with FSR: 65 FPS on average on a [stock board](https://bc250.info/gaming/) with a governor
+- More than 90 other games: [Frame Rates](../gaming/frame-rates.md)
 
 ### Compute & AI
 
-- LLM inference via llama.cpp (Vulkan): ~60 tokens/sec for 8B models
-- Stable Diffusion: ~1.1 it/s (512x512, SD1.5)
+- Language models with llama.cpp or Ollama (Vulkan): an 8B model writes about 32 tokens per second on a stock board, about 59 with 40 compute units at 2000 MHz. [All results](../system/local-ai.md#speed)
+- Pictures: [from 27 seconds](../system/local-ai.md#pictures-and-video) for 512×512
 - 10-12GB usable VRAM with the 4/6/8GB BIOS splits or the default limit; with the 512MB split it is 8.25GB by default and about 14.4 GiB with the kernel override (see [VRAM](../bios/vram.md#raising-the-dynamic-vram-limit))
 
 ### Limitations

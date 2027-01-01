@@ -39,7 +39,7 @@ At 2 GHz the same test bursts to 466 tok/s, but power and temps go up substantia
 
 Don't read the 181 W figure as a typical sustained draw, it's a single A/B-test snapshot. Plan PSU and cooling for the upper end (see [thermal reality](#thermal-reality-check) below).
 
-Graphics workloads see much less benefit (`glmark2` +4.4%), because 3D rendering is fill-rate bound rather than CU-bound. This is a compute unlock, not a gaming unlock.
+Games gain less than compute, and it depends on the game: 17 to 33% in the pairs measured on one board, 29% in Superposition, and only 4.4% in `glmark2`. A game that waits for the CPU gains nothing. All pairs are on [Benchmarks & Power Draw](benchmarks.md#24-to-40-compute-units).
 
 ## Requirements and Caveats
 
@@ -268,7 +268,7 @@ Sustained throughput drops about 10% over 10 minutes (3034 → 2835 tok/s) as th
 **Bottom line:** if you want to run a sustained overclock across all 40 CUs, you need effective cooling. Stock heatsinks and entry-level dual-fan setups will throttle under sustained load. With a 1500 MHz governor cap the heat stays manageable on the configuration above and the board runs comfortably. The unlock itself is solid: 25 minutes of looped Vulkan compute correctness testing produced zero `fp_errors`, zero `int_errors`, no amdgpu hangs, no resets, no oops. The thermal envelope is the constraint, not the silicon.
 
 !!!info "Running LLM / AI workloads on BC-250?"
-    [akandr/bc250](https://github.com/akandr/bc250) is a community deep-dive on running Ollama + Vulkan inference on this hardware (35B MoE at 37.5 tok/s, FLUX.2 image generation, 33 model benchmarks, GTT/TTM memory tuning, ROCm-vs-Vulkan analysis). If sustained AI inference is your use case, that guide covers everything this page intentionally skips (model selection, quantization impact, KV cache sizing, long-context behaviour).
+    [akandr/bc250](https://github.com/akandr/bc250) is a community deep-dive on running Ollama + Vulkan inference on this hardware (35B MoE at 107 tok/s with 40 CU at 2000 MHz, FLUX.2 image generation, 33 model benchmarks, GTT/TTM memory tuning, ROCm-vs-Vulkan analysis). If sustained AI inference is your use case, that guide covers everything this page intentionally skips (model selection, quantization impact, KV cache sizing, long-context behaviour).
 
 ## Selective CU Masking
 
