@@ -23,6 +23,7 @@ Created and maintained by [elektricM](https://github.com/elektricM), with the he
 - **Linux setup guides** for 7+ distributions (Fedora, Bazzite, CachyOS, Arch, Debian, Alpine, etc.)
 - **BIOS flashing** and configuration (including GPU frequency patch)
 - **Hardware specs** - power requirements, cooling, display compatibility
+- **Hardware data** - [power supplies](https://elektricM.github.io/amd-bc250-docs/hardware/power-supplies/), [coolers](https://elektricM.github.io/amd-bc250-docs/hardware/cooler-data/), [accessories](https://elektricM.github.io/amd-bc250-docs/hardware/accessories/), [board prices](https://elektricM.github.io/amd-bc250-docs/hardware/buying/), [BIOS versions](https://elektricM.github.io/amd-bc250-docs/bios/versions/), [faults and repairs](https://elektricM.github.io/amd-bc250-docs/troubleshooting/repairs/)
 - **Troubleshooting** - boot issues, performance problems, stability fixes
 - **Gaming compatibility** - tested games, settings, FPS data
 - **Driver setup** - RADV configuration, environment variables
