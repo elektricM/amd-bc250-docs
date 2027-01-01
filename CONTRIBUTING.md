@@ -103,8 +103,8 @@ Each table is one file in `docs/data/`. A row is one entry in it, and the page i
 
 | File | Page |
 |---|---|
-| `power-supplies.json` | [Power Supply Data](https://elektricm.github.io/amd-bc250-docs/hardware/power-supplies/) |
-| `cooling.json` | [Cooler Data](https://elektricm.github.io/amd-bc250-docs/hardware/cooler-data/) |
+| `power-supplies.json` | [Power Supplies](https://elektricm.github.io/amd-bc250-docs/hardware/power-supplies/) |
+| `cooling.json` | [Coolers](https://elektricm.github.io/amd-bc250-docs/hardware/cooler-data/) |
 | `accessories.json` | [Accessories](https://elektricm.github.io/amd-bc250-docs/hardware/accessories/) |
 | `prices.json` | [Buying a Board](https://elektricm.github.io/amd-bc250-docs/hardware/buying/) |
 | `bios.json` | [BIOS Versions](https://elektricm.github.io/amd-bc250-docs/bios/versions/) |

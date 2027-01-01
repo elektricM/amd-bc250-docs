@@ -35,7 +35,7 @@ At 2 GHz the same test bursts to 466 tok/s, but power and temps go up substantia
 
 - duggasco's controlled `llama-bench pp512` instantaneous snapshot: ~181 W, 96 °C
 - 10-minute sustained `llama-bench` with governor allowed to drift to 2060-2130 MHz: 220-230 W peak, package thermal-throttles after a few minutes
-- Heavier graphics workloads can push higher: the existing [power table](../hardware/power.md#measured-power-consumption) shows stock 24 CU Cyberpunk 2077 at 235 W and Furmark OC at 320 W, so a 40 CU board under similar load is reasonably expected to land above those numbers, not below
+- Heavier graphics workloads can push higher: FurMark took [336 W at the wall](benchmarks.md#power-draw) on a board with 38 CU at 1900 MHz
 
 Don't read the 181 W figure as a typical sustained draw, it's a single A/B-test snapshot. Plan PSU and cooling for the upper end (see [thermal reality](#thermal-reality-check) below).
 

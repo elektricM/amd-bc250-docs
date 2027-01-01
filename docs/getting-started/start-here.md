@@ -8,7 +8,7 @@ This page is for people who have heard about the AMD BC-250 (or just bought one)
 
 ## What is the BC-250?
 
-The BC-250 is a small motherboard built around a cut-down PlayStation 5 APU, originally sold for cryptocurrency mining. It has no case, no power supply and no cooler, so you have to supply those yourself. With a modded BIOS and Linux it works as a gaming and desktop PC. PS5 games run only through experimental community projects (see [PS5 games](../gaming/ps5-games.md)), and Windows has no GPU driver for it (see the [FAQ](../reference/faq.md)).
+The BC-250 is a small motherboard built around a cut-down PlayStation 5 APU, originally sold for cryptocurrency mining. It comes with a heatsink but without a case, a power supply or a fan. With a modded BIOS and Linux it works as a gaming and desktop PC. PS5 games run only through experimental community projects (see [PS5 games](../gaming/ps5-games.md)), and these docs do not cover Windows.
 
 For the full background, read the [Introduction](introduction.md).
 
@@ -23,10 +23,11 @@ For the full background, read the [Introduction](introduction.md).
 
 Get these before the board arrives. Exact requirements are kept on the linked pages so they stay in one place.
 
-- [ ] **Power supply:** see [Power Requirements](../hardware/power.md) and the PSU section of [Prerequisites](prerequisites.md).
+- [ ] **The board:** prices and what to check are on [Buying a Board](../hardware/buying.md).
+- [ ] **Power supply:** see [Power Requirements](../hardware/power.md) and the [models people use](../hardware/power-supplies.md).
 - [ ] **Cooling and fans:** see [Cooling Solutions](../hardware/cooling.md).
 - [ ] **Case or mounting:** see [Cases & Enclosures](../community/cases.md).
-- [ ] **Display and adapters:** see [Display Connectors](../hardware/display.md).
+- [ ] **Display adapter and Wi-Fi:** see [Accessories](../hardware/accessories.md).
 - [ ] **Everything else** (monitor, keyboard, USB installer stick, storage, network): see the "Before You Order" section in [Prerequisites](prerequisites.md#before-you-order).
 
 ## The path

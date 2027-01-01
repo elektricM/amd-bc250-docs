@@ -251,8 +251,8 @@
     "vrr": "Depends on its firmware",
     "sources": [
       {
-        "url": "https://elektricm.github.io/amd-bc250-docs/hardware/display/",
-        "read": "2027-01-01"
+        "url": "https://github.com/elektricM/amd-bc250-docs/pull/44",
+        "date": "2026-08-13"
       },
       {
         "url": "https://github.com/katzzero/bc250-unofficial-community-guide/blob/718aadf5682d341f27c4798c0750178f3b340d9e/08-display-and-audio.md?plain=1#L81",
@@ -279,7 +279,7 @@
         "date": "2026-09-13"
       },
       {
-        "url": "https://elektricm.github.io/amd-bc250-docs/hardware/display/",
+        "url": "https://github.com/elektricM/amd-bc250-docs/blob/6dea3f7/docs/hardware/display.md",
         "read": "2027-01-01"
       },
       {
@@ -298,8 +298,8 @@
     "sound": "Yes, with the audio fix",
     "sources": [
       {
-        "url": "https://elektricm.github.io/amd-bc250-docs/hardware/display/",
-        "read": "2027-01-01"
+        "url": "https://github.com/elektricM/amd-bc250-docs/pull/67",
+        "date": "2026-09-27"
       }
     ]
   },
@@ -312,7 +312,7 @@
     "sound": "No, on a kernel without the audio fix",
     "sources": [
       {
-        "url": "https://elektricm.github.io/amd-bc250-docs/hardware/display/",
+        "url": "https://github.com/elektricM/amd-bc250-docs/blob/6dea3f7/docs/hardware/display.md",
         "read": "2027-01-01"
       }
     ]
@@ -430,8 +430,8 @@
     "sound": "Yes",
     "sources": [
       {
-        "url": "https://elektricm.github.io/amd-bc250-docs/hardware/display/",
-        "read": "2027-01-01"
+        "url": "https://github.com/elektricM/amd-bc250-docs/pull/18",
+        "date": "2026-05-01"
       }
     ]
   },
@@ -458,8 +458,35 @@
     "sound": "Yes",
     "sources": [
       {
-        "url": "https://elektricm.github.io/amd-bc250-docs/hardware/display/",
-        "read": "2027-01-01"
+        "url": "https://github.com/elektricM/amd-bc250-docs/pull/18",
+        "date": "2026-05-01"
+      }
+    ]
+  },
+  {
+    "id": "enbuer-mst",
+    "name": "ENBUER MST hub",
+    "type": "mst-hub",
+    "status": "partial",
+    "text": "Both screens show the same picture.",
+    "sound": "Yes",
+    "sources": [
+      {
+        "url": "https://github.com/elektricM/amd-bc250-docs/pull/18",
+        "date": "2026-05-01"
+      }
+    ]
+  },
+  {
+    "id": "generic-hdmi-mst",
+    "name": "Unbranded MST hub, 2× HDMI",
+    "type": "mst-hub",
+    "status": "fails",
+    "text": "No picture and no sound (one hub).",
+    "sources": [
+      {
+        "url": "https://github.com/elektricM/amd-bc250-docs/pull/18",
+        "date": "2026-05-01"
       }
     ]
   },

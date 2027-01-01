@@ -324,16 +324,7 @@ sha256sum BC250_3.00_CHIPSETMENU.ROM
 Get-FileHash BC250_3.00_CHIPSETMENU.ROM -Algorithm SHA256
 ```
 
-**Known-good hashes (compare against your file):**
-
-| File | SHA256 |
-|------|--------|
-| `BC250_3.00_CHIPSETMENU.ROM` (Modded P3.00) | `48fbe5d366e6a56e2fdffdca848426216ba1f083610dab63db89d2f4e6c940b5` |
-| `Robin5.00` (Stock P5.00) | `0d6f136cb120cf3b2de26d5c4d7f255604fdbf4b9442af5ba55419b95b89aa82` |
-| `BC250_3.00.ROM` (Stock P3.00) | `07595ca3aecf8a4caa28a397b5298f3946a1b769f87b16f67adc369c3f69045c` |
-| `BC250_2.00.bin` (Stock P2.00) | `ee6150dfed33bd05ea46063a352549416fdf3f45fa0e5edac2a68ef78d71083c` |
-
-See [Verified BIOS Sources and SHA256 Hashes](flashing.md#bios-files) for repository links.
+The known-good hashes are in [BIOS Versions](versions.md).
 
 **File size:**
 - All known BC-250 BIOS files: exactly 16 MB (16777216 bytes)

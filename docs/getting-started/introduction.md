@@ -44,7 +44,7 @@ With proper Linux setup, the BC-250 delivers performance comparable to:
 - Audio over DisplayPort needs a current kernel; older kernels play it slow or not at all (see [DisplayPort audio](../troubleshooting/audio.md))
 - No built-in WiFi/Bluetooth (USB adapters work)
 - Reduced floating-point throughput versus desktop Zen 2: the instruction set is complete, AVX2 included, but the 256-bit FPU datapath is halved (see [CPU specifications](../hardware/specifications.md#cpu-specifications))
-- High idle power consumption (about 65-85W with the governor, 85-105W without)
+- High idle power consumption ([33 to 82 W](../hardware/power.md#measured-power-consumption) at the wall, by setup)
 
 !!!danger "Do NOT Use Smokeless_UMAF"
     Do not use Smokeless_UMAF on the BC-250 — it may cause **permanent damage** to the board.

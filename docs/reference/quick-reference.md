@@ -54,10 +54,11 @@ Edit `GRUB_CMDLINE_LINUX_DEFAULT` in `/etc/default/grub` (see [GRUB](#grub-confi
 
 | State | Power |
 |-------|-------|
-| Idle | 65-85W with governor (85-105W without) |
-| Medium gaming (1080p) | 120-150W |
-| Heavy gaming | 160-200W |
-| Maximum (RT) | up to 235W |
+| Idle | 33 to 82 W |
+| Games | 168 to 225 W |
+| FurMark | 210 to 350 W |
+
+[Where these come from](../hardware/power.md#measured-power-consumption)
 
 | State | Temperature |
 |-------|-------------|

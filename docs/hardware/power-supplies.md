@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Power Supply Data
+# Power Supplies
 
 Power is for the 12 V output. "Without a fan" is the data sheet value for still air. An empty field means that we found no source. What the board needs is on [Power Requirements](power.md).
 

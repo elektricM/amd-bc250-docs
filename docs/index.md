@@ -18,7 +18,7 @@ The AMD BC250 is a compact motherboard built around AMD's "Cyan Skillfish" APU, 
 - **CPU:** 6x AMD Zen 2 cores @ ~3.5GHz
 - **GPU:** 24 RDNA2 Compute Units (1536 shaders)
 - **Memory:** 16GB GDDR6 shared memory
-- **TDP:** 220W (idle about 65-85W with the governor, up to 235W max load; see [power](hardware/power.md#measured-power-consumption))
+- **TDP:** 220W (33 to 82 W at idle, up to about 235 W in games; see [power](hardware/power.md#measured-power-consumption))
 - **OS Support:** Linux only
 
 !!! warning "Important"
@@ -42,7 +42,7 @@ The AMD BC250 is a compact motherboard built around AMD's "Cyan Skillfish" APU, 
 
     Detailed hardware specifications, power requirements, cooling solutions, and pinouts.
 
-    [:octicons-arrow-right-24: Hardware Guide](hardware/specifications.md)
+    [:octicons-arrow-right-24: Hardware Guide](hardware/specifications.md) · [:octicons-arrow-right-24: Power supplies](hardware/power-supplies.md) · [:octicons-arrow-right-24: Coolers](hardware/cooler-data.md) · [:octicons-arrow-right-24: Accessories](hardware/accessories.md)
 
 -   :material-linux:{ .lg .middle } __Linux Setup__
 
@@ -66,7 +66,7 @@ The AMD BC250 is a compact motherboard built around AMD's "Cyan Skillfish" APU, 
 
     Game compatibility database, performance tips, benchmarks, FSR setup, and experimental PS5 game emulation.
 
-    [:octicons-arrow-right-24: Gaming Guide](gaming/compatibility.md) · [:octicons-arrow-right-24: PS5 games](gaming/ps5-games.md)
+    [:octicons-arrow-right-24: Gaming Guide](gaming/compatibility.md) · [:octicons-arrow-right-24: Frame rates](gaming/frame-rates.md) · [:octicons-arrow-right-24: PS5 games](gaming/ps5-games.md)
 
 -   :material-wrench:{ .lg .middle } __Troubleshooting__
 

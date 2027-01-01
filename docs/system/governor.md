@@ -1,6 +1,6 @@
 # GPU Governor Setup
 
-Without a governor the BC-250 GPU stays locked at 1500 MHz: it cannot reach 2000 MHz and idles at higher power (85-105 W instead of 65-85 W with a governor). A governor scales the GPU clock and voltage with load (about 1000 MHz idle, 2000 MHz or more under load). Install one on every BC-250 Linux setup.
+Without a governor the BC-250 GPU stays locked at 1500 MHz: it cannot reach 2000 MHz and idles at higher power. A governor scales the GPU clock and voltage with load (about 1000 MHz idle, 2000 MHz or more under load). Install one on every BC-250 Linux setup.
 
 !!!danger "Minimum voltage: 700 mV"
     Never set a GPU voltage below 700 mV. It locks the GPU to 1500 MHz and defeats the governor.
@@ -389,7 +389,7 @@ The picture freezes or goes black, the network is gone, the log usually shows no
 | Same board | GPU 2000 MHz at 900 mV, CPU at 3500 MHz with a smaller undervolt | 0 hangs in 175 runs |
 | [SkillFishOS](https://github.com/MTSistemi/SkillFishOS/pull/172) | 2100 MHz at 1110 mV | Hung on the second climb from idle, 2 times out of 2, at 46-48 °C |
 | Same board | 2100 MHz at 1060 or 1075 mV | No hang in 84 and 116 climbs |
-| One owner's board, 40 CU and 8 cores | 2200 MHz at 1045 mV | Hung once, 15 seconds into Superposition |
+| A third board, 40 CU and 8 cores | 2200 MHz at 1045 mV | Hung once, 15 seconds into Superposition |
 
 Nobody knows the cause yet. The study says its counts are too small to blame the GPU or the CPU setting. What you can take from it:
 

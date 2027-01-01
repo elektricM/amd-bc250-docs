@@ -194,7 +194,7 @@ Tested by: @Weijtmans. BC-250, Bazzite (Fedora Atomic 43), kernel 6.17.7-ba29.
 
 ### mitigations=off
 
-`mitigations=off` gives a noticeable FPS gain in games but disables CPU vulnerability mitigations. See [Kernel Requirements](../linux/kernel.md) for the numbers and how to apply it.
+`mitigations=off` disables CPU vulnerability mitigations. [One test](../system/benchmarks.md#mitigationsoff) in Horizon Zero Dawn went from 77 to 80 FPS (+4%). See [Kernel](../linux/kernel.md#performance-parameters-optional) for how to apply it.
 
 !!! danger "Security warning"
     Only use it on a dedicated gaming system, never one that runs code you do not trust or handles sensitive data.

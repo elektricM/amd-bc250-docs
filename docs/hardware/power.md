@@ -11,7 +11,7 @@ The BC-250 is a high-performance board that requires proper power delivery for s
 - **Voltage:** 12V DC
 - **Connector:** PCIe 8-pin (6+2 pin)
 - **TDP:** 220W (rated)
-- **Actual Power Draw:** 70-235W depending on workload
+- **Actual Power Draw:** up to about 235W in games, more in stress tests, see [below](#measured-power-consumption)
 - **Minimum PSU Recommendation:** 300W on 12V rail
 
 !!!warning "Check Your PSU"
@@ -19,29 +19,24 @@ The BC-250 is a high-performance board that requires proper power delivery for s
 
 ## Measured Power Consumption { #measured-power-consumption }
 
-Real-world power measurements from community testing:
+The range of the published readings. Each one, with its board, clocks and source, is under [Power draw](../system/benchmarks.md#power-draw).
 
-| Workload | Power Draw (Watts) | Notes |
-|----------|-------------------|-------|
-| Idle (no governor) | 85-105W | GPU locked at 1500 MHz |
-| Idle (with governor) | 65-85W | GPU at 1000 MHz minimum |
-| Desktop / Light Use | 70-90W | Web browsing, media playback |
-| Gaming (Medium) | 120-150W | 1080p gaming, non-RT |
-| Gaming (Heavy) | 160-200W | Demanding AAA titles |
-| Cyberpunk 2077 (RT) | **235W** | Maximum observed (stock) |
-| Gaming (with GPU freq patch) | **250W+** | Can exceed 235W with kernel patch |
-| Sustained 40 CU compute @ 2 GHz | **220-230W** | `llama-bench` 10 min, see [40 CU Unlock](../system/40cu-unlock.md) |
-| Furmark (Stock) | 250W | Stress test (unrealistic) |
-| Furmark (OC to 2230 MHz) | **320W** | Extreme stress test |
+| Load | Power | Measured |
+|---|---|---|
+| Idle | 33 to 82 W | At the wall, different supplies and governor settings |
+| Games at 1080p, 24 CU | 168 W typical, 203 W highest | At the wall, one board |
+| Games, 40 CU | up to 225 W | Whole system, where is not stated |
+| Superposition 1080p Extreme, 40 CU at 2300 MHz | 250 W | At the wall |
+| FurMark | 210 to 350 W | At the wall, by clock and performance profile |
+| `llama-bench` for 10 minutes, 40 CU at 2 GHz | 220 to 230 W peak | Chip sensor, see [40 CU Unlock](../system/40cu-unlock.md) |
 
-!!!info "Power Savings with Governor"
-    Installing the GPU governor can reduce idle power consumption by 20-30W by dynamically scaling GPU frequency.
+Older values in these docs without a recorded source: 235 W in Cyberpunk 2077 with ray tracing, and 85 to 105 W at idle without a governor.
 
-[See GPU Governor Guide](../system/governor.md)
+A [GPU governor](../system/governor.md) lowers the idle power.
 
 ### PSU Headroom Under Sustained Load
 
-The peak board draws in the table above translate to roughly 280-300 W at the wall once you account for PSU efficiency. For some common supplies, this means:
+The rating of a supply is its output. A board that takes 220 W loads some common supplies like this:
 
 | PSU | Continuous rating | Load with a 220 W board |
 |-----|-------------------|----------------------------------------|

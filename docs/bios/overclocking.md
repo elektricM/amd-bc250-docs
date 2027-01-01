@@ -40,7 +40,7 @@ If the GPU stays at 1500 MHz with a patched kernel, first check that the governo
     - Do not exceed 1129 mV (hardware degradation risk).
     - Do not use Smokeless_UMAF: it may permanently damage the board.
     - Cooling: 2230 MHz @ 1050 mV runs much hotter than stock. Monitor temperatures.
-    - PSU: full GPU load (Furmark) can pull over 320 W. Games typically draw 220-250 W.
+    - PSU: FurMark reached [350 W at the wall](../system/benchmarks.md#power-draw) at 2100 MHz. Games stay near 200 W.
 
 ## CPU Overclocking & Undervolting (SMU Tool)
 
