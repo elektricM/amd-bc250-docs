@@ -115,7 +115,12 @@ dmesg | grep -i iommu
 ```
 
 !!! danger "Keep IOMMU disabled"
-    IOMMU is broken on the BC-250 and causes display issues, black screens and instability. This includes virtualization: it does not work reliably on this board.
+    With the IOMMU on, the BC-250 gets display issues, black screens and instability. This includes virtualization: it does not work reliably on this board.
+
+??? note "Linux 7.4 changes this, but leave it off"
+    Since 7.4 the kernel keeps the GPU of AMD APUs in `identity` mode, which means its memory accesses are not translated ([commit](https://github.com/torvalds/linux/commit/bf5bdfd1f8d4)). The author of the [TPM 2.0 BIOS](../bios/flashing.md#bios-tpm) reports a working picture and GPU acceleration on a BC-250 with kernel 7.4.0 and the IOMMU on. On 7.3 and older the screen stays black unless you install the script from [that project](https://github.com/Ciphay/bc250-bios-ftpm-secureboot#iommu-on-linux).
+
+    There is a new problem on 7.4: with the IOMMU on, several NVMe SSD models read outside their memory area. The log shows `IO_PAGE_FAULT` lines with `nvme`, and one user of another computer had corrupted files ([CachyOS#1263](https://github.com/CachyOS/linux-cachyos/issues/1263)).
 
 #### 2. VRAM Allocation Not Applied
 

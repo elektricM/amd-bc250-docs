@@ -124,7 +124,7 @@ amdgpu.gttsize=14750 ttm.pages_limit=3959290 ttm.page_pool_size=3959290
 ```
 
 !!! danger "Do NOT Enable IOMMU"
-    **NEVER use `amd_iommu=on`** - IOMMU is broken on BC-250 and causes crashes and display failures. The memory parameters above work WITHOUT enabling IOMMU.
+    **NEVER use `amd_iommu=on`** - the IOMMU causes crashes and display failures on the BC-250 ([what changed in 7.4](../troubleshooting/boot.md#iommu-conflicts)). The memory parameters above work WITHOUT enabling IOMMU.
 
 **Purpose:**
 - Allows GPU to access more system RAM
