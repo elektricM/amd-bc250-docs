@@ -153,8 +153,7 @@ cat /sys/class/drm/card0/device/pp_dpm_sclk
 ```bash
 sudo dnf install steam mangohud goverlay
 
-# Enable Steam Proton for Windows games
-# In Steam: Settings → Compatibility → Enable Proton for all titles
+# Steam uses Proton for Windows games by default, nothing to enable
 ```
 
 ### Step 8: Test a Game!
