@@ -120,11 +120,9 @@ As of 2027-01-01 Fedora 44 and 45 ship kernel 7.3.11 and Mesa 26.3.3 ([Bodhi](ht
 sudo dnf install steam
 ```
 
-**Enable Proton for Windows games:**
-1. Open Steam
-2. Settings → Compatibility
-3. Check "Enable Steam Play for all other titles"
-4. Select Proton version (latest is fine)
+**Proton for Windows games:** nothing to enable. Since June 30, 2025, Steam uses Proton [by default](https://store.steampowered.com/news/app/593110/view/500577186633220571) for games without a Linux version.
+
+To use another version for all of them, go to Settings → Compatibility and change "Default compatibility tool" ([which Proton version to pick](https://steamvaults.org/blog/steam-linux-native-vs-proton-build#which-proton)).
 
 ### Proton GE (Recommended)
 
